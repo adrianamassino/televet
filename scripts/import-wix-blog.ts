@@ -73,6 +73,11 @@ async function main() {
   console.log("blog sitemaps:", maps.join(" "));
   const all: string[] = [];
   for (const m of maps) { try { all.push(...locs(await (await get(m)).text())); } catch (e) { console.error("sitemap", m, (e as Error).message); } }
+  // plus a hand-kept list (articles in other languages that Wix's sitemaps leave out)
+  try {
+    const { readFile } = await import("node:fs/promises");
+    all.push(...(await readFile("content/blog/_extra-urls.txt", "utf8")).split("\n").map((l) => l.trim()).filter((l) => l.startsWith("http")));
+  } catch { /* no extra list */ }
   const urls = [...new Set(all)].filter((u) => { const p = postOf(new URL(u).pathname); return p && BLOG_HOME[p.lang]; }).slice(0, limit);
   console.log(`${urls.length} posts in the sitemap`);
   const index: unknown[] = [];
