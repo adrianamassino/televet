@@ -64,6 +64,13 @@ async function main() {
   const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
   let maps = locs(await (await get(`${ORIGIN}/sitemap.xml`)).text()).filter((u) => /blog-posts-sitemap\.xml/.test(u));
   if (!maps.length) maps = [`${ORIGIN}/blog-posts-sitemap.xml`];
+  // the other languages have their own sitemap under their prefix (/it/sitemap.xml…)
+  for (const l of Object.keys(BLOG_HOME).filter((x) => x !== "fr")) {
+    try { maps.push(...locs(await (await get(`${ORIGIN}/${l}/sitemap.xml`)).text()).filter((u) => /blog-posts-sitemap\.xml/.test(u))); }
+    catch { maps.push(`${ORIGIN}/${l}/blog-posts-sitemap.xml`); }
+  }
+  maps = [...new Set(maps)];
+  console.log("blog sitemaps:", maps.join(" "));
   const all: string[] = [];
   for (const m of maps) { try { all.push(...locs(await (await get(m)).text())); } catch (e) { console.error("sitemap", m, (e as Error).message); } }
   const urls = [...new Set(all)].filter((u) => { const p = postOf(new URL(u).pathname); return p && BLOG_HOME[p.lang]; }).slice(0, limit);
