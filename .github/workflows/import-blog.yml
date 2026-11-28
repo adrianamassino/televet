@@ -5,7 +5,6 @@ name: Import the Wix blog
 on:
   push:
     branches: [blog-import]
-    paths: [scripts/import-wix-blog.ts, .github/workflows/import-blog.yml]
   workflow_dispatch:
 permissions:
   contents: write
