@@ -17,6 +17,14 @@ const ORIGIN = "https://www.televet.co";
 const BODY_SELECTORS = ['[data-hook="post-description"]', '[data-hook="post-content"]', "article", "main"];
 const limit = Number(process.argv[process.argv.indexOf("--limit") + 1]) || Infinity;
 
+/** Wix language prefix → country of the new site where that language's blog lives (/{lang}/{country}/blog). Keep in step with next.config.mjs. */
+const BLOG_HOME: Record<string, string> = { fr: "fr", it: "it", es: "es", pt: "pt", en: "gb", pl: "pl", de: "de", nl: "be" };
+/** "/it/post/x" → { lang: "it", slug: "x" }; no prefix = French. */
+function postOf(pathname: string): { lang: string; slug: string } | null {
+  const m = decodeURIComponent(pathname).replace(/\/$/, "").match(/^(?:\/([a-z]{2}))?\/post\/(.+)$/);
+  return m ? { lang: m[1] ?? "fr", slug: m[2] } : null;
+}
+
 /** Old absolute links inside the articles → new URLs (adjust once the new pages exist). */
 const LINK_MAP: Record<string, string> = {
   "/teleconsultation-veterinaire": "/fr/fr/veterinaire-en-ligne",
@@ -43,23 +51,28 @@ function rewriteLink(href: string) {
     const u = new URL(href, ORIGIN);
     if (!/(^|\.)televet\.co$/.test(u.hostname)) return href;
     const p = decodeURIComponent(u.pathname).replace(/\/$/, "");
-    const m = p.match(/^(\/it)?\/post\/(.+)$/);
-    if (m) return `/${m[1] ? "it/it" : "fr/fr"}/blog/${m[2]}`;
-    if (p.startsWith("/blog/categories/") || p.startsWith("/blog/tags/")) return "/fr/fr/blog";
+    const post = postOf(p);
+    if (post && BLOG_HOME[post.lang]) return `/${post.lang}/${BLOG_HOME[post.lang]}/blog/${post.slug}`;
+    const tag = p.match(/^(?:\/([a-z]{2}))?\/blog\/(categories|tags)\//);
+    if (tag) { const l = tag[1] ?? "fr"; return BLOG_HOME[l] ? `/${l}/${BLOG_HOME[l]}/blog` : "/fr/fr/blog"; }
     return LINK_MAP[p] ?? href;
   } catch { return href; }
 }
 
 async function main() {
-  const sitemap = await (await get(`${ORIGIN}/blog-posts-sitemap.xml`)).text();
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).slice(0, limit);
+  // a multilingual Wix site lists one blog sitemap per language in /sitemap.xml
+  const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+  let maps = locs(await (await get(`${ORIGIN}/sitemap.xml`)).text()).filter((u) => /blog-posts-sitemap\.xml/.test(u));
+  if (!maps.length) maps = [`${ORIGIN}/blog-posts-sitemap.xml`];
+  const all: string[] = [];
+  for (const m of maps) { try { all.push(...locs(await (await get(m)).text())); } catch (e) { console.error("sitemap", m, (e as Error).message); } }
+  const urls = [...new Set(all)].filter((u) => { const p = postOf(new URL(u).pathname); return p && BLOG_HOME[p.lang]; }).slice(0, limit);
   console.log(`${urls.length} posts in the sitemap`);
   const index: unknown[] = [];
 
   for (const url of urls) {
     const u = new URL(url);
-    const lang = u.pathname.startsWith("/it/") ? "it" : "fr";
-    const slug = decodeURIComponent(u.pathname.replace(/^\/(it\/)?post\//, ""));
+    const { lang, slug } = postOf(u.pathname)!;
     try {
       const $ = cheerio.load(await (await get(encodeURI(decodeURI(url)))).text());
       const meta = (n: string) => $(`meta[property="${n}"],meta[name="${n}"]`).attr("content") ?? "";
@@ -86,8 +99,10 @@ async function main() {
         const ext = (orig.match(/\.(png|jpe?g|webp|avif|gif)(?:$|\?)/i)?.[1] ?? "jpg").toLowerCase();
         const file = `img-${++n}.${ext}`;
         await mkdir(dir, { recursive: true });
-        await writeFile(path.join(dir, file), Buffer.from(await (await get(orig)).arrayBuffer()));
-        $(img).attr("src", `/blog/${encodeURI(slug)}/${file}`);
+        try {
+          await writeFile(path.join(dir, file), Buffer.from(await (await get(orig)).arrayBuffer()));
+          $(img).attr("src", `/blog/${encodeURI(slug)}/${file}`);
+        } catch { $(img).attr("src", orig); n--; continue; } // keep the Wix image rather than lose the article
         if (n === 1) cover = `/blog/${encodeURI(slug)}/${file}`;
         // Wix puts the keyword list in alt: keep a short readable alt instead
         const alt = ($(img).attr("alt") ?? "").trim();

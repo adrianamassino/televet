@@ -1,0 +1,29 @@
+name: Import the Wix blog
+# Downloads every article of the current Wix blog (all languages) into content/blog/<lang>/ and its images into public/blog/,
+# then commits them on the branch it ran on. Runs when the "blog-import" branch is pushed (GitHub's servers can reach
+# www.televet.co), or by hand. Review the result, then merge it into dev: next.config.mjs then adds one 301 per article.
+on:
+  push:
+    branches: [blog-import]
+    paths: [scripts/import-wix-blog.ts, .github/workflows/import-blog.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: import-blog, cancel-in-progress: false }
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save tsx@4 cheerio@1 turndown@7
+      - run: npx tsx scripts/import-wix-blog.ts
+      - name: Commit the articles on this branch
+        run: |
+          git config user.name "televet-bot"; git config user.email "bot@televet.co"
+          git add content/blog public/blog
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "Blog imported from Wix $(date -u +%F)"
+          git push origin HEAD:${GITHUB_REF_NAME}
