@@ -5,6 +5,7 @@ import path from "node:path";
 /** Wix language prefix → country of the new site where that language lives. Keep in step with scripts/import-wix-blog.ts. */
 const HOME = { fr: "fr", it: "it", es: "es", pt: "pt", en: "gb", pl: "pl", de: "de", nl: "be" };
 /** Old Wix languages with no version on the new site: sent to the English one. */
+const VIDEO = { it: "veterinario-online", en: "online-vet", es: "veterinario-online", pt: "veterinario-online", de: "online-tierarzt", pl: "weterynarz-online", nl: "online-dierenarts" };
 const OTHER_LANGS = ["ar", "ru", "bn", "zh", "ja", "hi", "tr", "uk"];
 
 /** One 301 per migrated article, read from content/blog/<lang>/<slug>.md (/post/<slug> → /fr/fr/blog/<slug>, /pl/post/<slug> → /pl/pl/blog/<slug>). */
@@ -15,7 +16,9 @@ function wixPostRedirects() {
     fs.readdirSync(path.join(root, d.name)).filter((f) => f.endsWith(".md")).map((f) => {
       const slug = f.slice(0, -3);
       const cc = HOME[d.name] ?? d.name;
-      return { source: d.name === "fr" ? `/post/${slug}` : `/${d.name}/post/${slug}`, destination: `/${d.name}/${cc}/blog/${slug}`, permanent: true };
+      // browsers send accented letters percent-encoded (/post/%C3%A0-quelle…): the rule must use the same form
+      const enc = encodeURIComponent(slug);
+      return { source: d.name === "fr" ? `/post/${enc}` : `/${d.name}/post/${enc}`, destination: `/${d.name}/${cc}/blog/${enc}`, permanent: true };
     }));
 }
 
@@ -41,6 +44,18 @@ const nextConfig = {
       ...OTHER_LANGS.flatMap((l) => [
         { source: `/${l}`, destination: "/en/gb/", permanent: true },
         { source: `/${l}/:path*`, destination: "/en/gb/", permanent: true },
+      ]),
+      // old Wix service pages (still indexed, and linked from the articles)
+      { source: "/home-a", destination: "/fr/fr/", permanent: true },
+      { source: "/services-veterinaires-:n(.*)", destination: "/fr/fr/", permanent: true },
+      { source: "/teleconsultation-veterinaire", destination: "/fr/fr/teleconsultation-veterinaire", permanent: true },
+      { source: "/teleconsultation-veterinaire-:n(.*)", destination: "/fr/fr/teleconsultation-veterinaire", permanent: true },
+      { source: "/veterinaire-a-domicile-paris", destination: "/fr/fr/veterinaire-a-domicile", permanent: true },
+      { source: "/blog/hashtags/:path*", destination: "/fr/fr/blog", permanent: true },
+      ...Object.entries(HOME).filter(([l]) => l !== "fr").flatMap(([l, cc]) => [
+        { source: `/${l}/services-veterinaires-:n(.*)`, destination: `/${l}/${cc}/`, permanent: true },
+        { source: `/${l}/teleconsult:rest(.*)`, destination: `/${l}/${cc}/${VIDEO[l]}`, permanent: true },
+        { source: `/${l}/blog/hashtags/:path*`, destination: `/${l}/${cc}/blog`, permanent: true },
       ]),
       ...wixPostRedirects(),
     ];
