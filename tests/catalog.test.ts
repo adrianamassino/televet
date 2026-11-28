@@ -76,3 +76,10 @@ test("species pages are in the sitemap", () => {
   assert.ok(e.some((x) => x.path === "/fr/fr/veterinaire-chats"));
   assert.ok(e.some((x) => x.path === "/it/it/veterinario-roditori"));
 });
+
+test("the mobile apps use the same animals and consultations as the website", () => {
+  for (const f of ["species.ts", "consult-catalog.ts"]) {
+    const site = readFileSync(`src/lib/${f}`, "utf8"), app = readFileSync(`mobile/src/lib/shared/${f}`, "utf8");
+    assert.equal(app.split("\n").slice(2).join("\n"), site, `${f}: run cp src/lib/${f} mobile/src/lib/shared/ (keeping the 2-line header)`);
+  }
+});

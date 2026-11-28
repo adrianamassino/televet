@@ -1,3 +1,4 @@
+import { speciesName } from "@/lib/shared/species";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -7,7 +8,7 @@ import { ProGate, serviceName } from "@/components/pro";
 import { Screen } from "@/components/Screen";
 import { Card, Empty, Field, Icon, Notice, Pill, PillButton, Row, Txt, statusTone } from "@/components/ui";
 import type { CopyKey } from "@/copy";
-import { SPECIES_ICON, TYPE_ICON, apiMessage, callPhone, openMap, openVideo, speciesKey, typeKey } from "@/lib/actions";
+import { TYPE_ICON, apiMessage, callPhone, openMap, openVideo, typeKey, speciesIcon } from "@/lib/actions";
 import { ApiError } from "@/lib/api";
 import { dayLabel, hour, money } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
@@ -46,7 +47,7 @@ export default function BookingDetail() {
         <View style={{ padding: 20, gap: 10 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             <Icon name={TYPE_ICON[b.type] ?? "stethoscope"} size={20} color="#D9ECFF" />
-            <Txt v="small" color="#D9ECFF" style={{ flex: 1 }} numberOfLines={1}>{[t(typeKey(b.type)), serviceName(b, t)].join(" · ")}</Txt>
+            <Txt v="small" color="#D9ECFF" style={{ flex: 1 }} numberOfLines={1}>{[t(typeKey(b.type)), serviceName(b, t, lang)].join(" · ")}</Txt>
             <Pill tone={statusTone(b.status)} label={t((`s_${b.status}`) as CopyKey)} />
           </View>
           <Text style={st.hour}>{hour(b.starts_at, lang, tz)} – {hour(b.ends_at, lang, tz)}</Text>
@@ -66,7 +67,7 @@ export default function BookingDetail() {
       <Card style={{ paddingVertical: 8 }}>
         <Row icon="account-outline" label={t("client")} value={b.owners?.full_name || "—"} />
         {b.owners?.phone ? <Row icon="phone-outline" label={t("callClient")} value={b.owners.phone} onPress={() => callPhone(b.owners!.phone!)} /> : null}
-        {b.pets ? <Row icon={SPECIES_ICON[b.pets.species] ?? "paw"} label={t("pet")} value={`${b.pets.name} · ${t(speciesKey(b.pets.species))}`} /> : null}
+        {b.pets ? <Row icon={speciesIcon(b.pets.species)} label={t("pet")} value={`${b.pets.name} · ${speciesName(b.pets.species, lang)}`} /> : null}
       </Card>
 
       {b.motive ? <Card style={{ gap: 4 }}><Txt v="tiny">{t("reason")}</Txt><Txt v="body">{b.motive}</Txt></Card> : null}

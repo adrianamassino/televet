@@ -79,7 +79,7 @@ export default function Agenda() {
             </View>
             <View style={{ gap: 4 }}>
               <Txt v="h3" color={C.white} numberOfLines={1}>{clientLine(next)}</Txt>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}><Icon name={TYPE_ICON[next.type] ?? "stethoscope"} size={17} color="#D9ECFF" /><Txt v="small" color="#D9ECFF" numberOfLines={1} style={{ flex: 1 }}>{[t(typeKey(next.type)), serviceName(next, t)].join(" · ")}</Txt></View>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}><Icon name={TYPE_ICON[next.type] ?? "stethoscope"} size={17} color="#D9ECFF" /><Txt v="small" color="#D9ECFF" numberOfLines={1} style={{ flex: 1 }}>{[t(typeKey(next.type)), serviceName(next, t, lang)].join(" · ")}</Txt></View>
             </View>
             <View style={{ flexDirection: "row", gap: 10, flexWrap: "wrap" }}>
               {next.type === "video" && <PillButton kind="white" small icon="video-outline" label={t("openVideo")} loading={opening} onPress={async () => { setOpening(true); setNote(""); const m = await openVideo(next.id, t, lang); setOpening(false); if (m) setNote(m); }} style={{ alignSelf: "flex-start" }} />}

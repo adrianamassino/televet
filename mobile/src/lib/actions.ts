@@ -1,3 +1,4 @@
+import { categoryOf } from "./shared/species";
 import * as WebBrowser from "expo-web-browser";
 import { Linking } from "react-native";
 import type { CopyKey } from "@/copy";
@@ -10,7 +11,10 @@ type TFn = (key: CopyKey, vars?: Record<string, string | number>) => string;
 
 export const TYPE_ICON: Record<ServiceType, IconName> = { video: "video-outline", home: "home-heart", clinic: "hospital-building", expertise: "stethoscope" };
 export const SPECIES = ["dog", "cat", "rabbit", "ferret", "bird", "horse", "other"] as const;
-export const SPECIES_ICON: Record<string, IconName> = { dog: "dog", cat: "cat", rabbit: "rabbit", bird: "bird", ferret: "paw", horse: "horse", other: "paw" };
+export const SPECIES_ICON: Record<string, IconName> = { dog: "dog", cat: "cat", rabbit: "rabbit", bird: "bird", ferret: "paw", horse: "horse", other: "paw",
+  rodent: "rodent", small_mammal: "paw", reptile: "turtle", aquatic: "fish", equine: "horse", farm: "cow", snake: "snake", sheep: "sheep", pig: "pig", poultry: "duck", cattle: "cow" };
+/** Icon of an animal: its own, else its category's (guinea pig → rodent), else a paw. */
+export const speciesIcon = (code: string): IconName => SPECIES_ICON[code] ?? SPECIES_ICON[categoryOf(code) ?? ""] ?? "paw";
 export const typeKey = (type: string): CopyKey => (`t_${["video", "home", "clinic", "expertise"].includes(type) ? type : "clinic"}`) as CopyKey;
 export const speciesKey = (s: string): CopyKey => (`sp_${(SPECIES as readonly string[]).includes(s) ? s : "other"}`) as CopyKey;
 export const flag = (cc: string) => String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 127397 + c.charCodeAt(0)));

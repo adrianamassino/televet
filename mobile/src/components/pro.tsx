@@ -2,7 +2,8 @@ import * as WebBrowser from "expo-web-browser";
 import { StyleSheet, Text, View } from "react-native";
 import { Card, Empty, Icon, IconTile, Loading, Notice, Pill, PillButton, Txt, statusTone } from "./ui";
 import { siteLang, type CopyKey } from "@/copy";
-import { SPECIES_ICON, TYPE_ICON, typeKey } from "@/lib/actions";
+import { TYPE_ICON, speciesIcon, typeKey } from "@/lib/actions";
+import { serviceTitle } from "@/lib/shared/consult-catalog";
 import { API_URL } from "@/lib/config";
 import { hour } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
@@ -12,7 +13,8 @@ import { C, F } from "@/lib/theme";
 import type { ProBooking } from "@/lib/types";
 
 export const clientLine = (b: ProBooking) => [b.owners?.full_name, b.pets?.name].filter(Boolean).join(" — ") || "—";
-export const serviceName = (b: ProBooking, t: (k: CopyKey) => string) => b.services?.custom_name || t(typeKey(b.type));
+/** The consultation as the vet named it: their own words, else the catalogue name in the app language, else the kind of appointment. */
+export const serviceName = (b: ProBooking, t: (k: CopyKey) => string, lang = "en") => serviceTitle(b.services ?? {}, lang, t(typeKey(b.type)));
 
 /** One appointment in a list of the vets' app: time, type, client and pet. */
 export function BookingRow({ b, tz, onPress, showStatus }: { b: ProBooking; tz: string; onPress: () => void; showStatus?: boolean }) {
@@ -24,8 +26,8 @@ export function BookingRow({ b, tz, onPress, showStatus }: { b: ProBooking; tz: 
       <View style={{ flex: 1, gap: 1 }}>
         <Txt v="strong" numberOfLines={1}>{b.owners?.full_name || "—"}</Txt>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-          {b.pets && <Icon name={SPECIES_ICON[b.pets.species] ?? "paw"} size={15} color={C.soft} />}
-          <Txt v="small" numberOfLines={1} style={{ flex: 1 }}>{[b.pets?.name, serviceName(b, t)].filter(Boolean).join(" · ")}</Txt>
+          {b.pets && <Icon name={speciesIcon(b.pets.species)} size={15} color={C.soft} />}
+          <Txt v="small" numberOfLines={1} style={{ flex: 1 }}>{[b.pets?.name, serviceName(b, t, lang)].filter(Boolean).join(" · ")}</Txt>
         </View>
         {showStatus && <Pill tone={statusTone(b.status)} label={t((`s_${b.status}`) as CopyKey)} />}
       </View>
