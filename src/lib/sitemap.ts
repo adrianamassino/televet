@@ -3,6 +3,7 @@
  * Only canonical, indexable pages go in; every entry carries its translations (reciprocal hreflang) and, when known,
  * the date its content last changed. A new clinic, vet or city appears in the right file on the next request.
  */
+import REGIONS from "./geo/regions.json";
 import { COUNTRIES } from "./countries";
 import { SERVICE_SLUGS, SITE, slugify } from "./seo";
 import { SPECIES_LANGS, SPECIES_PAGES, speciesSlug } from "./species";
@@ -110,6 +111,14 @@ export function buildEntries(d: SitemapData): Entry[] {
     // the clinic's own directory page, when it has a full public address (same rule as the page's index tag);
     // a claimed listing is replaced by the clinic's profile, already listed under "clinics"
     if (x.slug && x.address && x.postal_code && x.status !== "claimed") out.push(...group("listings", versionsOf([x.country], (l, c) => `/${l}/${c}/annuaire/${city}/${x.slug}`), x.updated_at ?? undefined));
+  }
+  // every country: one page per area (province, state, canton…) and per main town, clinics listed or not
+  for (const cc of live) { if (cc === "FR") continue;
+    for (const r of (REGIONS as unknown as Record<string, { slug: string; cities: string[] }[]>)[cc] ?? []) {
+      out.push(...group("directory", versionsOf([cc], (l, c) => `/${l}/${c}/annuaire/departement/${r.slug}`)));
+      for (const n of r.cities) { const city = slugify(n); if (city && !dirCities.has(`${cc}|${city}`)) { dirCities.add(`${cc}|${city}`); out.push(...group("directory", versionsOf([cc], (l, c) => `/${l}/${c}/annuaire/${city}`))); } }
+    }
+    dirCountries.add(cc);
   }
   for (const cc of dirCountries) out.push(...group("directory", versionsOf([cc], (l, c) => `/${l}/${c}/annuaire`)));
 

@@ -1,3 +1,4 @@
+import { areaCopy, regionName, regionsOf } from "@/lib/regions";
 import { pick } from "@/lib/pick";
 import { faqFor } from "@/lib/faq";
 import { SPECIALTIES_FR } from "./specialties-fr";
@@ -149,6 +150,7 @@ export default async function OwnerHome({ params }: P) {
 
       <section className="tl-sec tl-links" aria-label={LK.dir}><div className="tv-wrap">
         {cc === "FR" && lang === "fr" && <><h2>{LK.byDep}</h2><ul className="link-grid">{DEP_CODES.map((c) => <li key={c}><a href={`${base}/annuaire/departement/${depSlug(c)}`}>Vétérinaire {FR_DEPARTMENTS[c]} ({c})</a></li>)}</ul></>}
+        {cc !== "FR" && regionsOf(cc).length > 0 && <><h2>{areaCopy(lang).byArea}</h2><ul className="link-grid">{regionsOf(cc).map((r) => <li key={r.code}><a href={`${base}/annuaire/departement/${r.slug}`}>{LK.vetIn.replace("{c}", regionName(r, lang))}</a></li>)}</ul></>}
         <h2>{LK.animals}</h2><ul className="link-grid">{[...SPECIES_PAGES].map((c) => <li key={c}><a href={`${base}/${speciesSlug(c, lang)}`}>{pageName(c, lang)}</a></li>)}</ul>
         {latest.length > 0 && <><h2>{LK.latest}</h2><ul className="link-grid two">{latest.map((p) => <li key={p.slug}><a href={`${base}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></li>)}</ul><p><a className="tl-ul" href={`${base}/blog`}>{LK.allGuides}<ArrowRight aria-hidden /></a></p></>}
       </div></section>
