@@ -15,9 +15,15 @@ import { CONSULT, FOCUS, HOME } from "./home-copy";
 import { ABOUT } from "./about-copy";
 import { TV } from "./tv-copy";
 import "./home-brand.css";
+import "./home-light.css";
+import { HOME_LIGHT } from "./home-light-copy";
+import { MENU } from "@/lib/site-copy";
+import { speciesSlug } from "@/lib/species";
 import { SERVICE_SLUGS } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+/** Classic filled paw of the references (four toes and a pad). */
+const Paw = (p: { className?: string }) => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}><ellipse cx="5" cy="10.2" rx="2.1" ry="2.7" transform="rotate(-18 5 10.2)" /><ellipse cx="9.4" cy="5.6" rx="2.2" ry="2.9" transform="rotate(-6 9.4 5.6)" /><ellipse cx="14.6" cy="5.6" rx="2.2" ry="2.9" transform="rotate(6 14.6 5.6)" /><ellipse cx="19" cy="10.2" rx="2.1" ry="2.7" transform="rotate(18 19 10.2)" /><path d="M12 11.2c-3 0-6 3.4-6 6.3 0 1.9 1.4 3 3.200 3 1.100 0 1.900-.5 2.800-.5s1.700.5 2.800.5c1.800 0 3.200-1.100 3.200-3 0-2.900-3-6.300-6-6.300z" /></svg>;
 type P = { params: Promise<{ lang: string; country: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -39,31 +45,51 @@ export default async function OwnerHome({ params }: P) {
   } catch { /* none */ }
   const D = DIR[lang] ?? DIR.en, F = pick(FOCUS, lang, country);
   const A = pick(ABOUT, lang, country), TVc = pick(TV, lang, country);
+  const L = { ...pick(HOME_LIGHT, lang, country), book: pick(MENU, lang, country).book };
   const C = pick(CONSULT, lang, country), CP = { home: "vet-family", video: "vet-white-cat", clinic: "vet-dachshund" } as const;
   const AI = ["dog", "cat", "rabbit", "bird", "turtle", "hamster"], MI = ["stethoscope", "syringe", "bottle", "pill", "thermometer", "bandage", "bone", "pawHeart"], TI = ["shield", "calendar", "chat", "clipboard"], SI = ["magnifier", "calendar", "vet"];
   return (
-    <main className="tv">
+    <main className="tv tl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organizationLd(), breadcrumbLd([{ name: "Televet", url: `${SITE}${base}/` }]), faqLd(A.faq), ...(["home", "video"] as const).map((k) => ({ "@context": "https://schema.org", "@type": "Service", name: (pick(FOCUS, lang, country))[k].h, description: (FOCUS[lang] ?? FOCUS.en)[k].p, serviceType: k === "home" ? "Veterinary home visit" : "Veterinary telemedicine", provider: { "@type": "Organization", name: "Televet", url: SITE }, areaServed: { "@type": "Country", name: COUNTRIES[cc].code }, url: `${SITE}${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}` }))]) }} />
-      <section className="tv-hero" aria-labelledby="tv-h1">
-        <div className="tv-bg" aria-hidden><span className="tv-orb o1" /><span className="tv-orb o2" /><svg className="tv-arc" viewBox="0 0 800 700" preserveAspectRatio="none"><path d="M640 -20C430 90 360 300 400 460C430 590 330 680 190 720" /></svg><svg className="tv-ecg" viewBox="0 0 900 120" preserveAspectRatio="none"><path d="M0 60h250l22-36 26 78 24-60 16 18h120l20-34 24 70 20-52 14 14H900" /></svg>{[1, 2, 3, 4, 5, 6].map((n) => <i key={n} className={`tv-dot d${n}`} />)}</div>
-        <div className="tv-hero-img" aria-hidden><img src="/brand/hero-pets.jpg" alt="" width={1218} height={1411} fetchPriority="high" /></div>
-        <div className="tv-wrap tv-hero-grid">
-          <div className="tv-hero-text">
-            <p className="tv-kicker">{t.h1}</p>
-            <h1 id="tv-h1">{TVc.ha} <span className="tv-acc">{TVc.hb}</span></h1>
-            <p className="tv-lead">{TVc.lead}</p>
-            <div className="tv-cta"><a className="tv-btn tv-btn-light" href={`${base}/recherche`}>{t.book}<ArrowRight aria-hidden /></a><a className="tv-btn tv-btn-ghost" href="#services">{TVc.discover}</a></div>
-          </div>
+      {/* Light design (ChatGPT references): hero, glass strip, telemedicine, services, how it works, why Televet */}
+      <section className="tl-hero" aria-labelledby="tv-h1">
+        <div className="tl-hero-photo" aria-hidden><img src="/brand/hero-light.jpg" alt="" width={1092} height={1076} fetchPriority="high" /></div>
+        <svg className="tl-ecg" viewBox="0 0 420 130" aria-hidden><path d="M0 70h170l14-22 18 62 20-104 20 122 16-76 12 18h150" /></svg>
+        <div className="tv-wrap tl-hero-in">
+          <h1 id="tv-h1"><span>{TVc.ha}</span> <span className="tl-acc">{TVc.hb}</span></h1>
+          <p className="tl-lead">{TVc.lead}</p>
+          <div className="tl-cta"><a className="tl-btn" href={`${base}/recherche`}>{L.book}<ArrowRight aria-hidden /></a><a className="tl-btn tl-btn-line" href="#services">{TVc.discover}</a></div>
         </div>
-        <div className="tv-wrap"><ul className="tv-strip">{TVc.strip.map((x, i) => { const Ic = [Stethoscope, House, PawPrint, Globe][i] ?? Stethoscope; return <li key={x}><Ic aria-hidden /><span>{x}</span></li>; })}</ul></div>
+        <div className="tv-wrap"><ul className="tl-strip">{TVc.strip.map((x, i) => { const Ic = [Stethoscope, House, Paw, Globe][i] ?? Stethoscope; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/${SERVICE_SLUGS.home[lang] ?? SERVICE_SLUGS.home.en}`, `${base}/recherche`, "#why-h"][i]; return <li key={x}><a href={to}><Ic aria-hidden /><span>{x}</span></a></li>; })}</ul></div>
       </section>
 
-      <section className="tv-tm" aria-labelledby="tm-h">
-        <div className="tv-wrap tv-tm-grid">
-          <div><h2 id="tm-h">{TVc.tm[0]}<span className="tv-acc2">{TVc.tm[1]}</span>{TVc.tm[2]}</h2><p>{TVc.tmp}</p><a className="tv-link ul" href="#services">{TVc.discover}<ArrowRight aria-hidden /></a></div>
-          <div className="tv-tm-img" aria-hidden><img src="/brand/sleeping-pets.jpg" alt="" width={1168} height={812} loading="lazy" /></div>
-        </div>
+      <section className="tl-tm" aria-labelledby="tm-h">
+        <div className="tl-tm-img" aria-hidden><img src="/brand/sleeping-pets.jpg" alt="" width={1168} height={812} loading="lazy" /></div>
+        <div className="tv-wrap"><div className="tl-tm-text">
+          <h2 id="tm-h">{TVc.tm[0]}<span className="tl-acc">{TVc.tm[1]}</span>{TVc.tm[2]}</h2><p>{TVc.tmp}</p>
+          <a className="tl-btn tl-btn-line" href="#services">{TVc.discover}<ArrowRight aria-hidden /></a>
+        </div></div>
       </section>
+
+      <section id="services" className="tl-sec tl-svc" aria-labelledby="svc2-h"><div className="tv-wrap tl-svc-grid">
+        <div className="tl-intro"><p className="tl-eye">{L.svcEyebrow}</p><h2 id="svc2-h">{L.svcH}</h2><p>{L.svcP}</p><a className="tl-ul" href={`${base}/recherche`}>{L.explore}<ArrowRight aria-hidden /></a></div>
+        <ul className="tl-cards">{L.cards.map((x, i) => { const img = ["vet-dachshund", "vet-cat", "vet-pomeranian", "vet-family"][i]; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/recherche`, `${base}/recherche?type=video`, `${base}/${speciesSlug("exotic", lang)}`][i]; return <li key={x}><a href={to}><img src={`/photos/${img}.jpg`} alt="" loading="lazy" width={733} height={733} /><span>{x}<ArrowRight aria-hidden /></span></a></li>; })}</ul>
+      </div></section>
+
+      <section id="how" className="tl-sec tl-how" aria-labelledby="how2-h"><div className="tv-wrap tl-how-grid">
+        <figure className="tl-how-img" aria-hidden><img src="/photos/vet-exam.jpg" alt="" loading="lazy" width={1100} height={733} /></figure>
+        <div><p className="tl-eye">{L.howEyebrow}</p><h2 id="how2-h">{L.howH}</h2>
+          <ol className="tl-steps">{L.steps.map((x, i) => <li key={x}><b>{i + 1}</b><span>{x}</span></li>)}</ol>
+          <a className="tl-btn" href={`${base}/faq`}>{L.seeHow}<ArrowRight aria-hidden /></a></div>
+      </div></section>
+
+      <section className="tl-sec tl-why" aria-labelledby="why-h"><div className="tv-wrap tl-why-grid">
+        <div className="tl-intro"><p className="tl-eye">{L.whyEyebrow}</p><h2 id="why-h">{L.whyH}</h2>
+          <ul className="tl-checks">{L.pts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
+          <a className="tl-ul" href="#about-h">{L.more}<ArrowRight aria-hidden /></a></div>
+        <div className="tl-map"><div className="tl-map-img" aria-hidden><img src="/brand/world.svg" alt="" loading="lazy" width={900} height={440} />{[1, 2, 3, 4, 5, 6, 7].map((n) => <i key={n} className={`m${n}`} />)}</div>
+          <p className="tl-count"><Globe aria-hidden /><span>{L.avail}</span><strong>{Object.keys(COUNTRIES).length}</strong><span>{L.countries}</span></p></div>
+      </div></section>
 
       <div className="tv-wrap">
       <section className="tv-search" aria-label={t.go}>
@@ -73,7 +99,7 @@ export default async function OwnerHome({ params }: P) {
         </form>
       </section>
 
-      <section id="services" className="tv-sec" aria-labelledby="svc-h">
+      <section id="consult" className="tv-sec" aria-labelledby="svc-h">
         <header className="tv-head"><h2 id="svc-h">{F.title}</h2><p>{A.specLead}</p></header>
         <div className="tv-focus">{(["home", "video"] as const).map((k) => (
           <article key={k} className={`tv-card tv-focus-card ${k}`}>
@@ -84,21 +110,6 @@ export default async function OwnerHome({ params }: P) {
         <ul className="tv-spec">{A.spec.map((x, i) => { const Ic = [Siren, Salad, Brain, Leaf, Rabbit, Activity][i] ?? Stethoscope; return <li key={x.t} className="tv-card"><span className="tv-ico"><Ic aria-hidden /></span><h3>{x.t}</h3><p>{x.d}</p></li>; })}</ul>
         <p className="tv-more"><a className="tv-link" href={`${base}/${SERVICE_SLUGS.clinic[lang] ?? SERVICE_SLUGS.clinic.en}`}>{F.clinic}<ArrowRight aria-hidden /></a></p>
       </section>
-      </div>
-
-      <section id="how" className="tv-how" aria-labelledby="how-h"><div className="tv-wrap">
-        <header className="tv-head light"><h2 id="how-h">{t.how}</h2></header>
-        <ol className="tv-steps">{t.steps.map((s, i) => { const Ic = [Search, CalendarCheck, Video][i] ?? Search; return <li key={s.t}><span className="tv-num">{i + 1}</span><Ic className="tv-step-ic" aria-hidden /><h3>{s.t}</h3><p>{s.d}</p></li>; })}</ol>
-      </div></section>
-
-      <div className="tv-wrap">
-      <section className="tv-sec tv-pets" aria-labelledby="pets-h">
-        <header className="tv-head"><h2 id="pets-h">{TVc.gallery}</h2><p>{t.animals}</p></header>
-        <div className="tv-gallery" aria-hidden>
-          {["vet-dachshund", "vet-cat", "vet-chihuahua", "vet-white-cat", "girl-cat"].map((n, i) => <figure key={n} className={`g${i + 1}`}><img src={`/photos/${n}.jpg`} alt="" loading="lazy" width={n === "vet-cat" || n === "vet-white-cat" ? 1100 : 733} height={n === "vet-cat" || n === "vet-white-cat" ? 733 : 1100} /></figure>)}
-        </div>
-        <ul className="tv-chips">{t.animalsList.map((a, i) => { const Ic = [Dog, Cat, Rabbit, Bird, Turtle, Rat][i] ?? Dog; return <li key={a}><Ic aria-hidden />{a}</li>; })}</ul>
-      </section>
 
       <section className="tv-sec" aria-labelledby="vets-h">
         <header className="tv-head"><h2 id="vets-h">{t.vets}</h2></header>
@@ -107,20 +118,6 @@ export default async function OwnerHome({ params }: P) {
             <div><h3><a href={`${base}/veterinaire/${v.slug}`}>{v.name}</a></h3><small>{t.kind[v.kind] ?? t.kind.vet}{v.address ? ` · ${v.address}` : ""}</small>{v.headline && <p>{v.headline}</p>}</div>
             <a className="tv-btn tv-btn-outline" href={`${base}/reserver/${v.slug}`}>{t.book}</a></li>))}</ul> : <p className="tv-muted">{t.none}</p>}
         {vets.length > 0 && <p className="tv-more"><a className="tv-link" href={`${base}/recherche`}>{t.all}<ArrowRight aria-hidden /></a></p>}
-      </section>
-
-      <section className="tv-sec tv-why" aria-labelledby="why-h">
-        <div className="tv-why-text">
-          <h2 id="why-h">{A.missionH}</h2>
-          {A.mission.map((x) => <p key={x}>{x}</p>)}
-          <ul>{A.missionPts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
-        </div>
-        <div className="tv-device" aria-hidden>
-          <div className="tv-call"><div className="tv-call-bar"><i /><i /><i /><span>{TVc.call}</span></div>
-            <div className="tv-call-body"><div className="tv-call-main"><span className="tv-call-avatar"><Stethoscope /></span><em>Dr.</em></div><div className="tv-call-self"><Cat /></div></div>
-            <div className="tv-call-ctl"><span><Mic /></span><span><Video /></span><span className="end"><PhoneOff /></span><span><MessageCircle /></span></div></div>
-          <div className="tv-book"><div className="tv-book-h"><CalendarCheck /><b>{t.book}</b></div><div className="tv-slots"><span>09:30</span><span className="on">10:15</span><span>11:00</span><span>16:45</span></div><div className="tv-book-note"><Clock />{F.video.pts[2]}</div></div>
-        </div>
       </section>
 
       {lang === "fr" && <section className="tv-sec tv-spec" aria-labelledby="spec-h">
@@ -145,9 +142,13 @@ export default async function OwnerHome({ params }: P) {
       </section>
       </div>
 
-      <section className="tv-final" aria-labelledby="fin-h"><div className="tv-bg" aria-hidden><span className="tv-orb o1" /><svg className="tv-ecg" viewBox="0 0 900 120" preserveAspectRatio="none"><path d="M0 60h250l22-36 26 78 24-60 16 18h120l20-34 24 70 20-52 14 14H900" /></svg></div>
-        <div className="tv-wrap"><h2 id="fin-h">{TVc.finalH}</h2><p>{TVc.finalP}</p><div className="tv-cta"><a className="tv-btn tv-btn-light" href={`${base}/recherche`}>{t.book}<ArrowRight aria-hidden /></a><a className="tv-btn tv-btn-ghost" href={`mailto:contact@televet.co`}>{A.contactBtn}</a></div>
-          <p className="tv-pro"><a href={`${base}/pro`}>{t.pro} {t.proBtn}</a></p></div></section>
+      <section className="tl-final" aria-labelledby="fin-h">
+        <svg className="tl-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden><path d="M0 90V52C240 8 470 0 720 30s520 44 720-8v68z" /></svg>
+        <Paw className="tl-paw" aria-hidden />
+        <div className="tv-wrap tl-final-in"><div><h2 id="fin-h">{TVc.finalH}</h2><p>{TVc.finalP}</p></div>
+          <a className="tl-btn tl-btn-white" href={`${base}/recherche`}>{L.book}<ArrowRight aria-hidden /></a></div>
+        <p className="tl-pro"><a href={`${base}/pro`}>{t.pro} {t.proBtn}</a> · <a href="mailto:contact@televet.co">{A.contactBtn}</a></p>
+      </section>
     </main>
   );
 }

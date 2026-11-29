@@ -1446,3 +1446,6 @@ body:has(.app)::before, body:has(.app)::after { display: none !important; }
 .species-modes li, .species-reasons li { margin: 6px 0; }
 .species-reasons { columns: 2 220px; }
 .species-page .svc-towns li { break-inside: avoid; }
+
+/* v57 — phone menu button in the header: hidden unless a page turns it on (home-light.css) */
+.site-burger { display: none; }
