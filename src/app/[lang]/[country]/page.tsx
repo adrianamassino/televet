@@ -17,6 +17,10 @@ import { TV } from "./tv-copy";
 import "./home-brand.css";
 import "./home-light.css";
 import { HOME_LIGHT } from "./home-light-copy";
+import { DEP_CODES, FR_DEPARTMENTS, depSlug } from "@/lib/fr-departments";
+import { linkCopy } from "@/lib/site-links";
+import { blogLanguages, listPosts } from "@/lib/blog";
+import { SPECIES_PAGES, SPECIES_LANGS, pageName } from "@/lib/species";
 import { MENU } from "@/lib/site-copy";
 import { speciesSlug } from "@/lib/species";
 import { SERVICE_SLUGS } from "@/lib/seo";
@@ -46,6 +50,7 @@ export default async function OwnerHome({ params }: P) {
   const D = DIR[lang] ?? DIR.en, F = pick(FOCUS, lang, country);
   const A = pick(ABOUT, lang, country), TVc = pick(TV, lang, country);
   const L = { ...pick(HOME_LIGHT, lang, country), book: pick(MENU, lang, country).book };
+  const LK = linkCopy(lang), latest = blogLanguages().includes(lang) ? listPosts(lang).slice(0, 12) : [];
   const C = pick(CONSULT, lang, country), CP = { home: "vet-family", video: "vet-white-cat", clinic: "vet-dachshund" } as const;
   const AI = ["dog", "cat", "rabbit", "bird", "turtle", "hamster"], MI = ["stethoscope", "syringe", "bottle", "pill", "thermometer", "bandage", "bone", "pawHeart"], TI = ["shield", "calendar", "chat", "clipboard"], SI = ["magnifier", "calendar", "vet"];
   return (
@@ -141,6 +146,12 @@ export default async function OwnerHome({ params }: P) {
         <p className="tv-more"><a className="tv-link" href={`${base}/annuaire`}>{D.all ?? D.h1}<ArrowRight aria-hidden /></a></p>
       </section>
       </div>
+
+      <section className="tl-sec tl-links" aria-label={LK.dir}><div className="tv-wrap">
+        {cc === "FR" && lang === "fr" && <><h2>{LK.byDep}</h2><ul className="link-grid">{DEP_CODES.map((c) => <li key={c}><a href={`${base}/annuaire/departement/${depSlug(c)}`}>Vétérinaire {FR_DEPARTMENTS[c]} ({c})</a></li>)}</ul></>}
+        <h2>{LK.animals}</h2><ul className="link-grid">{[...SPECIES_PAGES].map((c) => <li key={c}><a href={`${base}/${speciesSlug(c, lang)}`}>{pageName(c, lang)}</a></li>)}</ul>
+        {latest.length > 0 && <><h2>{LK.latest}</h2><ul className="link-grid two">{latest.map((p) => <li key={p.slug}><a href={`${base}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></li>)}</ul><p><a className="tl-ul" href={`${base}/blog`}>{LK.allGuides}<ArrowRight aria-hidden /></a></p></>}
+      </div></section>
 
       <section className="tl-final" aria-labelledby="fin-h">
         <svg className="tl-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden><path d="M0 90V52C240 8 470 0 720 30s520 44 720-8v68z" /></svg>

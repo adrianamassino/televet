@@ -19,3 +19,9 @@ export function frDepartment(postcode: string | null | undefined): string | null
   if (p.startsWith("20")) return Number(p) < 20200 ? "2A" : "2B";
   return p.slice(0, 2);
 }
+
+/** URL slug of a department page: "75-paris". */
+export const depSlug = (code: string) => `${code.toLowerCase()}-${(FR_DEPARTMENTS[code] ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+const depOrder = (c: string) => (c === "2A" ? 20 : c === "2B" ? 20.5 : Number(c));
+/** Department codes in their usual order (01 … 19, 2A, 2B, 21 … 976). */
+export const DEP_CODES = Object.keys(FR_DEPARTMENTS).sort((a, b) => depOrder(a) - depOrder(b));

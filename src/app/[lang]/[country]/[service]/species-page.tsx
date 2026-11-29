@@ -1,3 +1,5 @@
+import { blogLanguages } from "@/lib/blog";
+import { linkCopy, postsAbout } from "@/lib/site-links";
 import type { Metadata } from "next";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
@@ -83,6 +85,9 @@ export default async function SpeciesPage({ lang, cc, code }: { lang: string; cc
       </section>
 
       <section><h2>FAQ</h2>{faq.map((x) => <details key={x.q} className="svc-faq"><summary>{x.q}</summary><p>{x.a}</p></details>)}</section>
+
+      {(() => { const posts = blogLanguages().includes(lang) ? postsAbout(lang, code === "exotic" ? ["rabbit", "rodent", "bird", "reptile"] : [code, cat ?? code], 6) : []; const L = linkCopy(lang);
+        return posts.length > 0 && <section><h2>{L.guides}</h2><ul className="link-grid one">{posts.map((p) => <li key={p.slug}><a href={`${rel}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></li>)}</ul><p><a href={`${rel}/blog`}>{L.allGuides} →</a></p></section>; })()}
 
       {siblings.length > 0 && <section><h2>{f.members}</h2><ul className="svc-towns">{siblings.map(link)}</ul></section>}
       <section><h2>{f.others}</h2><ul className="svc-towns">{main.map(link)}</ul></section>

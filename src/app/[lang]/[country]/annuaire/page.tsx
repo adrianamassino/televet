@@ -1,3 +1,4 @@
+import { depSlug } from "@/lib/fr-departments";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
@@ -48,6 +49,7 @@ export default async function DirectoryIndex({ params }: P) {
           const list = [...g.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name, lang));
           const n = list.reduce((x, [, c]) => x + c.n, 0);
           return <details key={d}><summary><b>{cc === "FR" ? `${d} · ${FR_DEPARTMENTS[d] ?? d}` : d}</b><small>{t.clinics(n)}</small></summary>
+            {cc === "FR" && FR_DEPARTMENTS[d] && ["fr", "en"].includes(lang) && <p><a href={`${base}/annuaire/departement/${depSlug(d)}`}>{lang === "fr" ? `Vétérinaires ${FR_DEPARTMENTS[d]} (${d})` : `Vets in ${FR_DEPARTMENTS[d]} (${d})`} →</a></p>}
             <ul>{list.map(([slug, c]) => <li key={slug}><a href={`${base}/annuaire/${slug}`}>{c.name}</a> <small>({c.n})</small></li>)}</ul></details>;
         })}
       </section>}

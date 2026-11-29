@@ -1,3 +1,5 @@
+import { linkCopy, relatedPosts, serviceHref, speciesOfPost } from "@/lib/site-links";
+import { pageName, speciesSlug } from "@/lib/species";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { readPost } from "@/lib/blog";
@@ -37,6 +39,12 @@ export default async function BlogPost({ params }: P) {
         <p><small>{post.author} · {new Date(post.published).toLocaleDateString(lang)}</small></p>
         <div dangerouslySetInnerHTML={{ __html: post.html }} />
       </article>
+      {(() => { const L = linkCopy(lang), base = `/${lang}/${country}`, sp = speciesOfPost(post), more = relatedPosts(lang, slug, 5); return (
+        <aside className="see-also">
+          <p className="link-row"><a className="btn" href={serviceHref(base, lang, "video")}>{L.video}</a> <a className="btn btn-quiet" href={serviceHref(base, lang, "home")}>{L.home} →</a>{sp && <a className="btn btn-quiet" href={`${base}/${speciesSlug(sp, lang)}`}>{pageName(sp, lang)} →</a>}</p>
+          {more.length > 0 && <><h2>{L.seeAlso}</h2><ul className="link-grid one">{more.map((p) => <li key={p.slug}><a href={`${base}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></li>)}</ul></>}
+          <p><a href={`${base}/blog`}>{L.allGuides} →</a></p>
+        </aside>); })()}
     </main>
   );
 }

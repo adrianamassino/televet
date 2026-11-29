@@ -6,6 +6,7 @@
 import { COUNTRIES } from "./countries";
 import { SERVICE_SLUGS, SITE, slugify } from "./seo";
 import { SPECIES_LANGS, SPECIES_PAGES, speciesSlug } from "./species";
+import { FR_DEPARTMENTS, depSlug } from "./fr-departments";
 
 export type Kind = "pages" | "services" | "cities" | "clinics" | "vets" | "directory" | "listings" | "blog";
 export const KINDS: Kind[] = ["pages", "services", "cities", "clinics", "vets", "directory", "listings", "blog"];
@@ -93,6 +94,9 @@ export function buildEntries(d: SitemapData): Entry[] {
 
   // one page per animal and per category of animals, in every published version whose language has the texts
   for (const code of SPECIES_PAGES) out.push(...group("services", versionsOf(live, (l, c) => `/${l}/${c}/${speciesSlug(code, l)}`, (l) => (SPECIES_LANGS as readonly string[]).includes(l.slice(0, 2)))));
+
+  // France: one page per department (fr and en)
+  if (live.includes("FR")) for (const code of Object.keys(FR_DEPARTMENTS)) out.push(...group("directory", versionsOf(["FR"], (l, c) => `/${l}/${c}/annuaire/departement/${depSlug(code)}`, (l) => l === "fr" || l === "en")));
 
   // directory: country index + one page per city that has listings
   const dirCountries = new Set<string>();
