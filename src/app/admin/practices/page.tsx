@@ -19,6 +19,7 @@ function List() {
     <>
       <h1>Cliniche e veterinari {data && <small>({data.items.length}{country ? ` · ${countryName(country)}` : ""})</small>}</h1>
       <LegacyStripe />
+      <Calendars />
       <div className="adm-filters">
         <input placeholder="Cerca nome, città, e-mail" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} aria-label="Cerca" />
         <CountrySelect value={country} onChange={setCountry} />
@@ -61,6 +62,25 @@ function LegacyStripe() {
       {data.key && !data.live && <div><small>Attenzione: la chiave Stripe su Netlify è di prova (test). I conti veri delle cliniche si ricollegano solo con la chiave reale.</small></div>}
       {err && <div><small style={{ color: "#b42323" }}>{err}</small></div>}
       {res && <ul style={{ margin: "8px 0 0 18px" }}>{res.map((r) => <li key={r.name}><b>{r.name}</b>: {r.ok ? `✓ ricollegato (${ST[r.status ?? ""] ?? r.status})` : `✖ non ricollegato — ${r.error}`}</li>)}</ul>}
+    </div>
+  );
+}
+
+/** Connected calendars (Google…): state and a button to run the sync now. */
+function Calendars() {
+  const { api } = useAdmin();
+  type S = { total: number; ok: number; never: number; errors: { vet: string; clinic: string; provider: string; error: string }[] };
+  const { data, reload } = useLoad<S>("/api/admin/calendars");
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [done, setDone] = useState(false);
+  if (!data || !data.total) return null;
+  async function go() { setBusy(true); setErr(""); try { await api("/api/admin/calendars", { method: "POST", body: {} }); setDone(true); await reload(); } catch (e) { setErr((e as Error).message); } setBusy(false); }
+  if (!data.never && !data.errors.length && !done) return null;
+  return (
+    <div className="adm-alert" style={{ display: "block" }}>
+      <strong>Calendari collegati:</strong> {data.total} in tutto · {data.ok} sincronizzati{data.never > 0 && ` · ${data.never} mai sincronizzati`}{data.errors.length > 0 && ` · ${data.errors.length} con errore`}.{" "}
+      <button className="adm-btn primary" disabled={busy} onClick={go}>{busy ? "Sincronizzazione…" : "Sincronizza adesso"}</button>
+      {err && <div><small style={{ color: "#b42323" }}>{err}</small></div>}
+      {data.errors.length > 0 && <ul style={{ margin: "8px 0 0 18px" }}>{data.errors.map((e, i) => <li key={i}><b>{e.clinic}</b> · {e.vet}: {e.error}</li>)}</ul>}
     </div>
   );
 }
