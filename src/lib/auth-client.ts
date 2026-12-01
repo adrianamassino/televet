@@ -7,8 +7,18 @@
  */
 import { createClient } from "@supabase/supabase-js";
 
-export const supabaseBrowser = () =>
-  createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
+/**
+ * "Enter as this clinic" (admin): the clinic's session lives only in the browser tab opened for it (sessionStorage),
+ * under its own key. The staff member's own session (localStorage) is never touched, so the admin stays the admin.
+ */
+export const AS_CLINIC = "tv-as-clinic";
+export const actingAsClinic = (): string | null => { try { return typeof window === "undefined" ? null : window.sessionStorage.getItem(AS_CLINIC); } catch { return null; } };
+
+/** Browser client. `own: true` always returns the person's own session (used by the admin area). */
+export const supabaseBrowser = (o?: { own?: boolean }) =>
+  !o?.own && actingAsClinic()
+    ? createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { storage: window.sessionStorage, storageKey: "tv-as-clinic-session", detectSessionInUrl: false } })
+    : createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
 
 export function signInWithProvider(provider: "google" | "apple", next = "/") {
   return supabaseBrowser().auth.signInWithOAuth({

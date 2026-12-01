@@ -22,9 +22,10 @@ export default function Detail() {
   const patch = (body: object, ok?: string) => run(() => api(`/api/admin/practices/${id}`, { method: "PATCH", body }), ok);
   const vet = (vid: string, body: object, ok?: string) => run(() => api(`/api/admin/practitioners/${vid}`, { method: "PATCH", body }), ok);
   async function enter() {
-    if (!confirm(`Entrare nell'area pro come "${p.name}"?\n\nIn questo browser uscirai dall'admin e vedrai il sito come lo vede la clinica. Per tornare all'admin dovrai uscire e rientrare con la tua email. L'accesso viene registrato.`)) return;
-    try { const r = await api<{ token: string; next: string }>(`/api/admin/practices/${id}/enter`, { method: "POST", body: {} }); window.location.href = `/enter#t=${encodeURIComponent(r.token)}&next=${encodeURIComponent(r.next)}`; }
-    catch (e) { setMsg((e as Error).message); }
+    // the tab is opened right away (browsers block tabs opened later) and gets its own, separate session
+    const tab = window.open("about:blank", "_blank");
+    try { const r = await api<{ token: string; next: string }>(`/api/admin/practices/${id}/enter`, { method: "POST", body: {} }); const url = `/enter#t=${encodeURIComponent(r.token)}&next=${encodeURIComponent(r.next)}&n=${encodeURIComponent(p.name)}`; if (tab) { tab.opener = null; tab.location.href = url; } else setMsg("Il browser ha bloccato la nuova scheda: consenti i popup per questo sito e riprova."); }
+    catch (e) { tab?.close(); setMsg((e as Error).message); }
   }
   async function remove() {
     if (prompt(`Per eliminare definitivamente "${p.name}" scrivi il suo nome:`) !== p.name) return;
