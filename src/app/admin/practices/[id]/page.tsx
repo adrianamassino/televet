@@ -21,6 +21,11 @@ export default function Detail() {
   const run = async (fn: () => Promise<unknown>, ok?: string) => { setMsg(""); try { await fn(); if (ok) setMsg(ok); await reload(); } catch (e) { setMsg((e as Error).message); } };
   const patch = (body: object, ok?: string) => run(() => api(`/api/admin/practices/${id}`, { method: "PATCH", body }), ok);
   const vet = (vid: string, body: object, ok?: string) => run(() => api(`/api/admin/practitioners/${vid}`, { method: "PATCH", body }), ok);
+  async function enter() {
+    if (!confirm(`Entrare nell'area pro come "${p.name}"?\n\nIn questo browser uscirai dall'admin e vedrai il sito come lo vede la clinica. Per tornare all'admin dovrai uscire e rientrare con la tua email. L'accesso viene registrato.`)) return;
+    try { const r = await api<{ token: string; next: string }>(`/api/admin/practices/${id}/enter`, { method: "POST", body: {} }); window.location.href = `/enter#t=${encodeURIComponent(r.token)}&next=${encodeURIComponent(r.next)}`; }
+    catch (e) { setMsg((e as Error).message); }
+  }
   async function remove() {
     if (prompt(`Per eliminare definitivamente "${p.name}" scrivi il suo nome:`) !== p.name) return;
     try { await api(`/api/admin/practices/${id}`, { method: "DELETE" }); router.push("/admin/practices"); }
@@ -37,6 +42,7 @@ export default function Detail() {
         {p.review_status === "approved" && <button className="adm-btn" onClick={() => patch({ action: "suspend", note }, "✓ Sospesa e tolta dal sito")}>Sospendi</button>}
         {(p.review_status === "rejected" || p.review_status === "suspended") && <button className="adm-btn" onClick={() => patch({ action: "reopen" }, "✓ Riportata in attesa")}>Riporta in attesa</button>}
         <button className="adm-btn" onClick={() => patch({ booking_enabled: !p.booking_enabled })}>{p.booking_enabled ? "Disattiva prenotazioni" : "Riattiva prenotazioni"}</button>
+        <button className="adm-btn primary" onClick={enter}>Entra come questa clinica</button>
         <button className="adm-btn danger" onClick={remove}>Elimina</button>
       </div>
       <label className="adm-note">Nota interna / motivo (opzionale, salvata con l&apos;azione)<input value={note} onChange={(e) => setNote(e.target.value)} placeholder={p.review_note ?? ""} /></label>
