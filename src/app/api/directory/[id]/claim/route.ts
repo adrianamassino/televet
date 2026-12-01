@@ -7,6 +7,7 @@ import { sendEmail } from "@/lib/notify";
 const Body = z.discriminatedUnion("method", [
   z.object({ method: z.literal("email_domain"), email: z.string().email().max(200) }),
   z.object({ method: z.literal("document"), documentPath: z.string().max(300) }),
+  z.object({ method: z.literal("manual"), orderNumber: z.string().trim().max(60).optional() }),
 ]);
 
 /**
@@ -23,6 +24,17 @@ export const POST = handle(async (req, ctx) => {
   const db = adminClient();
   const { data: l } = await db.from("directory_listings").select("id, name, address, postal_code, city, country, website, google_place_id, status").eq("id", id).single();
   if (!l || l.status === "claimed" || l.status === "removed") throw new HttpError(409, "listing not claimable");
+
+  // default path: the request waits for the Televet team, who check the account e-mail against public sources
+  if (body.method === "manual") {
+    const { data: claim, error } = await db.from("listing_claims").insert({ listing_id: id, user_id: user.id, method: "manual", email: (user.email ?? "").toLowerCase(), order_number: body.orderNumber || null }).select("id").single();
+    if (error) throw new HttpError(409, "a claim is already open");
+    await db.from("directory_listings").update({ status: "claim_pending" }).eq("id", id).eq("status", "unclaimed");
+    const admins = (process.env.ADMIN_EMAILS ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+    const esc = (x: string) => x.replace(/[<>&]/g, "");
+    await Promise.all(admins.map((to) => sendEmail(to, `Televet · richiesta di attivazione: ${esc(l.name)}`, `<p><b>${esc(user.email ?? "")}</b> chiede di attivare la scheda <b>${esc(l.name)}</b> (${esc([l.postal_code, l.city, l.country].filter(Boolean).join(" "))}).</p><p>Approva o rifiuta dall'admin, pagina "Attivazioni".</p>`).catch(() => null)));
+    return json({ claimId: claim.id, next: "wait_review" });
+  }
 
   if (body.method === "document") {
     const { data: claim, error } = await db.from("listing_claims").insert({ listing_id: id, user_id: user.id, method: "document", document_path: body.documentPath }).select("id").single();
