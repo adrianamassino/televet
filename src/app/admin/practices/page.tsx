@@ -18,6 +18,7 @@ function List() {
   return (
     <>
       <h1>Cliniche e veterinari {data && <small>({data.items.length}{country ? ` · ${countryName(country)}` : ""})</small>}</h1>
+      <LegacyStripe />
       <div className="adm-filters">
         <input placeholder="Cerca nome, città, e-mail" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} aria-label="Cerca" />
         <CountrySelect value={country} onChange={setCountry} />
@@ -44,3 +45,22 @@ function List() {
   );
 }
 export default function Page() { return <Suspense><List /></Suspense>; }
+
+const ST: Record<string, string> = { active: "attivo, può incassare", verifying: "in verifica da Stripe", restricted: "limitato: Stripe chiede documenti", onboarding: "iscrizione Stripe non completata" };
+/** Clinics imported from the old site: reconnect the Stripe account they already had (Stripe is only read). */
+function LegacyStripe() {
+  const { api } = useAdmin();
+  const { data, reload } = useLoad<{ waiting: number; linked: number; key: boolean; live: boolean }>("/api/admin/stripe/legacy");
+  const [busy, setBusy] = useState(false), [res, setRes] = useState<{ name: string; ok: boolean; status?: string; error?: string }[] | null>(null), [err, setErr] = useState("");
+  if (!data || (!data.waiting && !res)) return null;
+  async function go() { setBusy(true); setErr(""); try { const r = await api<{ results: NonNullable<typeof res> }>("/api/admin/stripe/legacy", { method: "POST", body: {} }); setRes(r.results); await reload(); } catch (e) { setErr((e as Error).message); } setBusy(false); }
+  return (
+    <div className="adm-alert" style={{ display: "block" }}>
+      <strong>Stripe dal vecchio sito:</strong> {data.waiting} {data.waiting === 1 ? "clinica importata ha" : "cliniche importate hanno"} un conto Stripe già collegato sul vecchio sito, da ricollegare qui.{" "}
+      {!data.key ? <em>Manca la chiave Stripe su Netlify.</em> : <button className="adm-btn primary" disabled={busy || !data.waiting} onClick={go}>{busy ? "Controllo con Stripe…" : "Ricollega i conti Stripe"}</button>}
+      {data.key && !data.live && <div><small>Attenzione: la chiave Stripe su Netlify è di prova (test). I conti veri delle cliniche si ricollegano solo con la chiave reale.</small></div>}
+      {err && <div><small style={{ color: "#b42323" }}>{err}</small></div>}
+      {res && <ul style={{ margin: "8px 0 0 18px" }}>{res.map((r) => <li key={r.name}><b>{r.name}</b>: {r.ok ? `✓ ricollegato (${ST[r.status ?? ""] ?? r.status})` : `✖ non ricollegato — ${r.error}`}</li>)}</ul>}
+    </div>
+  );
+}
