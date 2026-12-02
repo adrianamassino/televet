@@ -31,12 +31,12 @@ export const G = {
   brandStops: [0, 0.28, 0.58, 0.82, 1] as const,
   pro: ["#102B46", "#145B9C", "#1677D2", "#278FD8"] as const,
   proStops: [0, 0.42, 0.76, 1] as const,
-  button: ["#145B9C", "#1677D2", "#1E6BFF"] as const,
+  button: ["#145B9C", "#1677D2", "#42C6D5"] as const,
   light: ["#FFFFFF", "#EEF6FF", "#DDEFFF"] as const,
 };
 /** Colours used to tint a headline's accent words from blue to turquoise, letter by letter. */
-export const ACCENT_ON_LIGHT = ["#1677D2", "#278FD8", "#42C6D5", "#1FC3BC"] as const;
-export const ACCENT_ON_DEEP = ["#7FE9FF", "#5FF0E0", "#8CF5D8"] as const;
+export const ACCENT_ON_LIGHT = ["#145B9C", "#1677D2", "#42C6D5", "#BDEAFF"] as const;
+export const ACCENT_ON_DEEP = ["#BDEAFF", "#75DCE5", "#FFFFFF"] as const;
 
 export const F = { regular: "Manrope_400Regular", medium: "Manrope_500Medium", semi: "Manrope_600SemiBold", bold: "Manrope_700Bold" } as const;
 
