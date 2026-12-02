@@ -5,7 +5,7 @@ import { VI } from "@/components/VI";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
 import { pageMetadata } from "@/lib/seo";
-import { nextSlot } from "@/lib/next-slot";
+import { slotPreview, type SlotPreview } from "@/lib/slot-preview";
 import { clientPricer } from "@/lib/client-price";
 import { extractPostalCode, locate, matchZones, type ServiceZone } from "@/lib/zones";
 import { HOME } from "../home-copy";
@@ -51,16 +51,16 @@ export default async function Results({ params, searchParams }: P) {
   });
 
   const pricer = await clientPricer(db, { country: cc });
-  type Card = { p: Row; from?: { c: number; cur: string }; next: { start: string } | null; kinds: string[]; goesHome: boolean };
+  type Card = { p: Row; from?: { c: number; cur: string }; next: SlotPreview | null; kinds: string[]; goesHome: boolean };
   const build = async (ps: Row[], k: string, max: number): Promise<Card[]> => {
     const out = await Promise.all(ps.slice(0, max).map(async (p) => {
       const prc = await clientPricer(db, p).catch(() => pricer);
       const svcs = (p.services ?? []).filter((x) => x.active && (!k || x.type === k));
       const prices = svcs.map((x) => ({ c: x.online_payment ? prc(x.price_cents) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
-      const next = p.booking_enabled !== false ? await nextSlot(p.id, p.timezone, k || undefined).catch(() => null) : null;
+      const next = p.booking_enabled !== false ? await slotPreview(p.id, p.timezone, k || undefined).catch(() => null) : null;
       return { p, from: prices[0], next, kinds: TYPES.filter((t2) => offers(p, t2)), goesHome: !!q && offers(p, "home") && covers(p) };
     }));
-    return out.sort((a, b) => (a.next ? Date.parse(a.next.start) : Infinity) - (b.next ? Date.parse(b.next.start) : Infinity));
+    return out.sort((a, b) => (a.next ? Date.parse(a.next.first) : Infinity) - (b.next ? Date.parse(b.next.first) : Infinity));
   };
   // no service chosen: telemedicine first, then home visits near the place, then clinics (only for a place)
   const inPlace = (p: Row) => !q || textHit(p);
@@ -81,6 +81,12 @@ export default async function Results({ params, searchParams }: P) {
     const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(loc, { timeZone: tz, ...o }).format(d);
     const label = diff >= 0 && diff <= 1 ? new Intl.RelativeTimeFormat(lang, { numeric: "auto" }).format(diff, "day") : f({ weekday: "short", day: "numeric", month: "short" });
     return `${label.charAt(0).toUpperCase()}${label.slice(1)} · ${f({ hour: "2-digit", minute: "2-digit" })}`;
+  };
+  const hm = (iso: string, tz: string) => new Intl.DateTimeFormat(loc, { timeZone: tz, hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const dayHead = (day: string, tz: string) => {
+    const d = new Date(`${day}T12:00:00Z`), diff = Math.round((Date.parse(day) - Date.parse(ymd(new Date(), tz))) / 86400000);
+    const wd = diff === 0 || diff === 1 ? new Intl.RelativeTimeFormat(lang, { numeric: "auto" }).format(diff, "day") : new Intl.DateTimeFormat(loc, { timeZone: "UTC", weekday: "short" }).format(d);
+    return <><b>{wd.charAt(0).toUpperCase() + wd.slice(1).replace(".", "")}</b><small>{new Intl.DateTimeFormat(loc, { timeZone: "UTC", day: "numeric", month: "short" }).format(d)}</small></>;
   };
   const langNames = (l: string[]) => l.map((x) => { try { return new Intl.DisplayNames([lang], { type: "language" }).of(x) ?? x; } catch { return x; } }).join(", ");
   const link = (k: string) => `${base}/recherche?${new URLSearchParams({ ...(raw ? { q: raw } : {}), ...(k ? { type: k } : {}) })}`;
@@ -104,9 +110,24 @@ export default async function Results({ params, searchParams }: P) {
       </div>
       <div className="sr-side">
         {from && <p className="sr-price"><small>{s.from}</small> {money(from.c, from.cur)}</p>}
-        {next ? <a className="sr-slot" href={`${base}/reserver/${p.slug}`}><small><i className="sr-live" aria-hidden />{s.next}</small><b>{when(next.start, p.timezone)}</b></a> : <p className="sr-noslot">{s.noSlot}</p>}
         {p.booking_enabled !== false ? <a className="sr-book" href={`${base}/reserver/${p.slug}`}>{s.book} <span aria-hidden>→</span></a> : <a className="sr-book ghost" href={`${base}/veterinaire/${p.slug}`}>{s.profile}</a>}
       </div>
+      {next ? (
+        <div className="sr-avail" role="group" aria-label={s.next}>
+          <p className="sr-avail-next"><i className="sr-live" aria-hidden />{s.next} : <b>{when(next.first, p.timezone)}</b></p>
+          <ol className="sr-days">
+            {next.days.map((d) => (
+              <li key={d.day}>
+                <span className="sr-day">{dayHead(d.day, p.timezone)}</span>
+                {d.slots.slice(0, 3).map((iso) => <a key={iso} className="sr-time" href={`${base}/reserver/${p.slug}?${new URLSearchParams({ service: next.serviceId, at: iso })}`}>{hm(iso, p.timezone)}</a>)}
+                {d.slots.length === 0 && <span className="sr-time none" aria-label={s.noDay}>—</span>}
+                {d.slots.length > 3 && <a className="sr-time more" href={`${base}/reserver/${p.slug}?service=${next.serviceId}`} aria-label={s.moreTimes}>+{d.slots.length - 3}</a>}
+              </li>
+            ))}
+          </ol>
+          <a className="sr-more" href={`${base}/reserver/${p.slug}?service=${next.serviceId}`}>{s.moreTimes} →</a>
+        </div>
+      ) : p.booking_enabled !== false ? <p className="sr-avail sr-noslot">{s.noSlot}</p> : null}
     </li>
   );
 

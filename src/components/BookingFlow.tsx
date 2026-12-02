@@ -9,7 +9,7 @@ import { ZERO_DECIMAL } from "@/lib/countries";
 
 /** Owner booking: service → time → account → pet & reason → payment. Server re-checks availability, zone and payment (/api/bookings). */
 export interface SvcIn { id: string; type: "video" | "home" | "clinic" | "expertise"; name: string | null; duration: number; price: number; currency: string; onlinePayment: boolean }
-interface Props { lang: string; country: string; slug: string; practiceName: string; practitionerId: string; timezone: string; services: SvcIn[]; preselect?: string; stripeKey?: string }
+interface Props { lang: string; country: string; slug: string; practiceName: string; practitionerId: string; timezone: string; services: SvcIn[]; preselect?: string; stripeKey?: string; preslot?: string; logo?: string | null; place?: string | null }
 type Slot = { start: string; end: string; day: string };
 type Pet = { id: string; name: string; species: string };
 
@@ -37,6 +37,15 @@ const T = {
 } as const;
 
 
+/** Texts of the page frame (steps and summary); the form texts are in T. */
+const X: Record<string, { steps: [string, string, string, string]; sum: string; change: string; pick: string; week: string; all: string }> = {
+  fr: { steps: ["Horaire", "Compte", "Votre animal", "Confirmation"], sum: "Votre rendez-vous", change: "Changer d'horaire", pick: "Choisissez un horaire pour continuer", week: "Semaine précédente", all: "Voir plus d'horaires" },
+  it: { steps: ["Orario", "Account", "Il tuo animale", "Conferma"], sum: "Il tuo appuntamento", change: "Cambia orario", pick: "Scegli un orario per continuare", week: "Settimana precedente", all: "Vedi altri orari" },
+  en: { steps: ["Time", "Account", "Your pet", "Confirmation"], sum: "Your appointment", change: "Change time", pick: "Pick a time to continue", week: "Previous week", all: "See more times" },
+  es: { steps: ["Horario", "Cuenta", "Tu mascota", "Confirmación"], sum: "Tu cita", change: "Cambiar horario", pick: "Elige un horario para continuar", week: "Semana anterior", all: "Ver más horarios" },
+  pl: { steps: ["Termin", "Konto", "Twoje zwierzę", "Potwierdzenie"], sum: "Twoja wizyta", change: "Zmień termin", pick: "Wybierz termin, aby kontynuować", week: "Poprzedni tydzień", all: "Pokaż więcej godzin" },
+};
+
 function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void; onErr: (m: string) => void }) {
   const stripe = useStripe(), elements = useElements(); const [busy, setBusy] = useState(false);
   return <form onSubmit={async (e) => { e.preventDefault(); if (!stripe || !elements) return; setBusy(true);
@@ -46,11 +55,16 @@ function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void
     <button className="btn" disabled={busy || !stripe}>{busy ? t.paying : t.pay}</button></form>;
 }
 
-export default function BookingFlow({ lang, country, practiceName, practitionerId, timezone, services, preselect, stripeKey }: Props) {
+export default function BookingFlow({ lang, country, practiceName, practitionerId, timezone, services, preselect, stripeKey, preslot, logo, place }: Props) {
   const t = (T[lang as keyof typeof T] ?? T.en) as (typeof T)["en"];
-  const [step, setStep] = useState<"svc" | "slot" | "auth" | "details" | "pay" | "done">(services.length === 1 || preselect ? "slot" : "svc");
-  const [svc, setSvc] = useState<SvcIn | undefined>(services.length === 1 ? services[0] : services.find((s) => s.id === preselect));
-  const [slots, setSlots] = useState<Slot[] | null>(null), [slot, setSlot] = useState<Slot | null>(null), [offset, setOffset] = useState(0);
+  const x = X[lang] ?? X.en;
+  const svc0 = services.length === 1 ? services[0] : services.find((s) => s.id === preselect);
+  // a time picked on the results page: the slot step is skipped (the server checks again that it is still free)
+  const slot0: Slot | null = svc0 && preslot && !Number.isNaN(Date.parse(preslot)) && Date.parse(preslot) > Date.now()
+    ? { start: new Date(preslot).toISOString(), end: new Date(Date.parse(preslot) + svc0.duration * 60000).toISOString(), day: new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(preslot)) } : null;
+  const [step, setStep] = useState<"svc" | "slot" | "auth" | "details" | "pay" | "done">(slot0 ? "auth" : svc0 ? "slot" : "svc");
+  const [svc, setSvc] = useState<SvcIn | undefined>(svc0);
+  const [slots, setSlots] = useState<Slot[] | null>(null), [slot, setSlot] = useState<Slot | null>(slot0), [offset, setOffset] = useState(0), [allTimes, setAllTimes] = useState(false);
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [signedIn, setSignedIn] = useState(false);
   const [login, setLogin] = useState(false), [name, setName] = useState(""), [email, setEmail] = useState(""), [pass, setPass] = useState("");
   const [pets, setPets] = useState<Pet[]>([]), [petId, setPetId] = useState(""), [petName, setPetName] = useState(""), [species, setSpecies] = useState("dog");
@@ -60,7 +74,8 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   const err = (m: string) => setMsg(t.err + m);
   const here = typeof window === "undefined" ? "" : window.location.pathname + window.location.search;
 
-  useEffect(() => { supabaseBrowser().auth.getSession().then(({ data }) => setSignedIn(!!data.session)); }, []);
+  useEffect(() => { supabaseBrowser().auth.getSession().then(async ({ data }) => { setSignedIn(!!data.session); if (data.session && slot0) { await ensureOwnerAndPets(data.session.user.id); setStep("details"); } }); /* once */ // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     if (step !== "slot" || !svc) return;
     setSlots(null);
@@ -69,6 +84,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   }, [step, svc, offset, practitionerId]);
 
   const money = (c: number, cur: string) => new Intl.NumberFormat(lang, { style: "currency", currency: cur }).format(ZERO_DECIMAL.has(cur) ? c : c / 100);
+  const dayShort = (iso: string) => { const d = new Date(iso); return [new Intl.DateTimeFormat(lang, { weekday: "short", timeZone: timezone }).format(d).replace(".", ""), new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", timeZone: timezone }).format(d)]; };
   const dayLabel = (iso: string) => new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", timeZone: timezone }).format(new Date(iso));
   const hour = (iso: string) => new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit", timeZone: timezone }).format(new Date(iso));
   const grouped = useMemo(() => { const m = new Map<string, Slot[]>(); (slots ?? []).forEach((s) => m.set(s.day, [...(m.get(s.day) ?? []), s])); return [...m.entries()]; }, [slots]);
@@ -118,16 +134,19 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   const needsPay = !!svc?.onlinePayment;
   const detailsOk = !!svc && (petId && petId !== "new" ? true : petName.trim().length > 0) && (svc.type !== "home" || address.trim().length > 5);
   return (
-    <div>
-      <p style={{ margin: 0 }}><small>{practiceName}</small></p>
-      {svc && step !== "svc" && step !== "done" && <p><strong>{svc.name ?? t.types[svc.type]}</strong> · {svc.duration} min · {money(svc.price, svc.currency)}{slot && <> · {dayLabel(slot.start)} {hour(slot.start)}</>}</p>}
+    <div className="bk">
+      <div className="bk-main">
+      {step !== "done" && <ol className="bk-steps" aria-label={x.sum}>{x.steps.map((label, i) => { const at = ({ svc: 0, slot: 0, auth: 1, details: 2, pay: 3, done: 4 } as const)[step]; return <li key={label} className={i < at ? "done" : i === at ? "on" : ""} aria-current={i === at ? "step" : undefined}><i aria-hidden>{i < at ? "✓" : i + 1}</i><span>{label}</span></li>; })}</ol>}
       {step === "svc" && <section><h2>{t.svc}</h2>{services.map((s) => <button key={s.id} className="btn btn-ghost choice" style={{ gap: 14, padding: "10px 16px", height: "auto" }} onClick={() => { setSvc(s); setStep("slot"); }}>
         <span className={`ico sm ${({ video: "t-coral", home: "t-mint", clinic: "t-sky", expertise: "t-lilac" } as const)[s.type]}`} aria-hidden><VI n={({ video: "monitor", home: "housePaw", clinic: "clinic", expertise: "stethoscope" } as const)[s.type]} size={30} /></span><span><strong>{s.name ?? t.types[s.type]}</strong><br /><small>{t.types[s.type]} · {s.duration} min · {money(s.price, s.currency)}</small></span></button>)}</section>}
       {step === "slot" && <section><h2>{t.slot}</h2>
-        {slots === null ? <p>…</p> : grouped.length === 0 ? <p>{t.none}</p> : grouped.map(([day, list]) => <div key={day} style={{ margin: "10px 0" }}>
-          <strong style={{ textTransform: "capitalize" }}>{dayLabel(list[0].start)}</strong>
-          <div className="slots">{list.map((s) => <button key={s.start} className="btn btn-ghost" onClick={async () => { setSlot(s); const { data } = await supabaseBrowser().auth.getUser(); if (data.user) { await ensureOwnerAndPets(data.user.id); setStep("details"); } else setStep("auth"); }}>{hour(s.start)}</button>)}</div></div>)}
-        <p>{offset > 0 && <button className="btn btn-ghost" onClick={() => setOffset(offset - 1)}>{t.back}</button>} <button className="btn btn-ghost" onClick={() => setOffset(offset + 1)}>{t.more}</button>
+        {slots === null ? <div className="bk-week loading" aria-busy="true">{[0, 1, 2, 3, 4].map((i) => <div key={i} className="bk-col"><span className="bk-dayh" /><span className="bk-t ghost" /><span className="bk-t ghost" /></div>)}</div>
+          : grouped.length === 0 ? <p className="bk-none">{t.none}</p>
+          : <div className="bk-week">{grouped.map(([day, list]) => { const [wd, dm] = dayShort(list[0].start); return <div key={day} className="bk-col">
+            <span className="bk-dayh"><b>{wd}</b><small>{dm}</small></span>
+            {(allTimes ? list : list.slice(0, 5)).map((s) => <button key={s.start} className="bk-t" aria-label={`${dayLabel(s.start)} ${hour(s.start)}`} onClick={async () => { setSlot(s); const { data } = await supabaseBrowser().auth.getUser(); if (data.user) { await ensureOwnerAndPets(data.user.id); setStep("details"); } else setStep("auth"); }}>{hour(s.start)}</button>)}</div>; })}</div>}
+        {!allTimes && grouped.some(([, l]) => l.length > 5) && <button className="bk-all" onClick={() => setAllTimes(true)}>{x.all} ↓</button>}
+        <p className="bk-nav">{offset > 0 && <button className="btn btn-ghost" onClick={() => setOffset(offset - 1)}>← {x.week}</button>} <button className="btn btn-ghost" onClick={() => setOffset(offset + 1)}>{t.more} →</button>
           {services.length > 1 && <> <button className="btn btn-quiet" onClick={() => { setSvc(undefined); setStep("svc"); }}>{t.svc}</button></>}</p></section>}
       {step === "auth" && <section><h2>{t.account}</h2>
         <div className="oauth"><button className="btn btn-ghost oauth-btn" onClick={() => signInWithProvider("google", here)}><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>{t.google}</button>
@@ -152,6 +171,18 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
       {step === "done" && <section><h2>{t.doneT}</h2><p>{t.done}</p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
       {msg && <p role="alert" className="alert">{msg}</p>}
       {signedIn && step === "svc" && null}
+      </div>
+      {step !== "done" && <aside className="bk-sum" aria-label={x.sum}>
+        <div className="bk-who">{logo ? <img src={logo} alt="" /> : <span className="bk-mono" aria-hidden>{practiceName.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>}<div><b>{practiceName}</b>{place && <small>{place}</small>}</div></div>
+        <h2>{x.sum}</h2>
+        {svc ? <dl>
+          <div><dt><VI n={({ video: "monitor", home: "housePaw", clinic: "clinic", expertise: "stethoscope" } as const)[svc.type]} size={20} /></dt><dd><b>{svc.name ?? t.types[svc.type]}</b><small>{svc.duration} min</small></dd></div>
+          <div><dt><VI n="calendar" size={20} /></dt><dd>{slot ? <><b className="bk-cap">{dayLabel(slot.start)}</b><small>{hour(slot.start)}</small></> : <small>{x.pick}</small>}</dd></div>
+          <div className="bk-total"><dt>{t.total}</dt><dd><b>{money(svc.price, svc.currency)}</b></dd></div>
+        </dl> : <p><small>{t.svc}</small></p>}
+        {slot && step !== "pay" && step !== "slot" && <button className="bk-change" onClick={() => { setSlot(null); setStep("slot"); }}>{x.change}</button>}
+        {needsPay && <p className="bk-note">{t.notCharged}</p>}
+      </aside>}
     </div>
   );
 }
