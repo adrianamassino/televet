@@ -1384,3 +1384,73 @@ body:has(.app)::before, body:has(.app)::after { display: none !important; }
 .sr-search:has(input[name="type"][value="video"]:checked) .sr-go, .sr-search:not(:has(input[name="type"]:checked)) .sr-go { flex: 1; }
 @supports not selector(:has(*)) { .sr-search .sr-field { max-width: 100%; flex: 1 1 220px; padding: 0 14px; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sr-search .sr-field { transition: none; } }
+
+
+/* ===== Televet Ocean Premium — shared palette across the web platform ===== */
+:root {
+  --cobalt: #1677D2;
+  --cobalt-deep: #102B46;
+  --ink: #173B5E;
+  --ink-soft: #58728C;
+  --mist: #EAF6FF;
+  --paper: #FFFFFF;
+  --line: #DCEAF5;
+  --coat: #42C6D5;
+  --meadow: #168EA3;
+  --azure: #1677D2;
+  --sky: #BDEAFF;
+  --sky-bg: #EAF6FF;
+  --mint: #42C6D5;
+  --mint-bg: #DDF7FA;
+  --sun-bg: #EAF6FF;
+  --coral: #42C6D5;
+  --coral-bg: #DDF7FA;
+  --lilac: #77BDEB;
+  --lilac-bg: #EAF6FF;
+  --grad-brand: linear-gradient(125deg, #102B46 0%, #1677D2 58%, #42C6D5 100%);
+  --grad-soft: linear-gradient(145deg, #FFFFFF 0%, #EAF6FF 58%, #DDF7FA 100%);
+  --grad-sun: linear-gradient(120deg, #1677D2, #42C6D5);
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 24px;
+}
+:focus-visible { outline-color: #42C6D5; }
+body {
+  background:
+    radial-gradient(900px 500px at 100% -80px, rgba(189,234,255,.52) 0%, transparent 62%),
+    radial-gradient(800px 460px at -10% 8%, rgba(234,246,255,.9) 0%, transparent 58%),
+    #FFFFFF;
+}
+.site-header { border-bottom-color: #DCEAF5; }
+.site-nav a:hover, .btn-ghost:hover, .btn-quiet:hover { background: #EAF6FF; }
+.btn, .btn-sun {
+  background: linear-gradient(120deg, #1677D2 0%, #278FD8 52%, #42C6D5 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -14px rgba(22,119,210,.62);
+}
+.btn:hover, .btn-sun:hover { background: linear-gradient(120deg, #102B46, #1677D2); color: #FFFFFF; }
+.btn-ghost { color: #1677D2; box-shadow: inset 0 0 0 1.5px #9CCFF0; }
+.btn-ghost:hover { color: #102B46; }
+.chip, .steps li::before { background: #EAF6FF; color: #1677D2; }
+.chip.ok { background: #DDF7FA; color: #126B7A; }
+.chip.wait { background: #EAF6FF; color: #315F83; }
+.ok-text { color: #168092; }
+.paw-dot { background: linear-gradient(135deg, #1677D2, #42C6D5); color: #FFFFFF; }
+.band, .site-footer { background: linear-gradient(125deg, #102B46 0%, #145B9C 55%, #1677D2 100%); }
+.band::after { background: radial-gradient(circle, rgba(189,234,255,.38), transparent 68%); }
+.facts li:nth-child(n) { --tile: #EAF6FF; }
+.facts li:nth-child(2n) { --tile: #DDF7FA; }
+.facts li:nth-child(3n) { --tile: #F3FAFF; }
+.facts li:nth-child(5) { grid-column: span 2; }
+.t-sky, .t-mint, .t-sun, .t-coral, .t-lilac {
+  --ic: #1677D2;
+  --ic-bg: #EAF6FF;
+}
+.ticket .top { background: linear-gradient(125deg, #102B46, #1677D2 70%, #42C6D5); }
+.side { background: linear-gradient(180deg, #102B46 0%, #145B9C 58%, #1677D2 100%); }
+.side .brand svg { color: #BDEAFF; }
+.vetcard { background: linear-gradient(145deg, #145B9C, #1677D2); }
+.fab { background: linear-gradient(135deg, #1677D2, #42C6D5); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
