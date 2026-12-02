@@ -7,7 +7,7 @@ type Api = <T = any>(path: string, init?: { method?: string; body?: unknown }) =
 const Ctx = createContext<{ api: Api; email: string }>({ api: async () => { throw new Error("no auth"); }, email: "" });
 export const useAdmin = () => useContext(Ctx);
 
-const NAV: [string, string][] = [["/admin", "Panoramica"], ["/admin/practices", "Cliniche e veterinari"], ["/admin/vets", "Veterinari"], ["/admin/claims", "Attivazioni"], ["/admin/bookings", "Appuntamenti"], ["/admin/reviews", "Valutazioni"], ["/admin/users", "Iscritti"], ["/admin/chats", "Chat"], ["/admin/settings", "Commissioni e registro"]];
+const NAV: [string, string][] = [["/admin", "Panoramica"], ["/admin/practices", "Cliniche e veterinari"], ["/admin/vets", "Veterinari"], ["/admin/claims", "Attivazioni"], ["/admin/crm", "Contatti e campagne"], ["/admin/bookings", "Appuntamenti"], ["/admin/reviews", "Valutazioni"], ["/admin/users", "Iscritti"], ["/admin/chats", "Chat"], ["/admin/settings", "Commissioni e registro"]];
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null), [email, setEmail] = useState(""), [ready, setReady] = useState(false);
