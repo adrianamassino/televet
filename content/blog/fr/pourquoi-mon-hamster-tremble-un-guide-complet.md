@@ -6,7 +6,7 @@ slug: "pourquoi-mon-hamster-tremble-un-guide-complet"
 published: 2025-12-28T02:51:53.693Z
 modified: 2025-12-28T02:51:53.693Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-hamster-tremble-un-guide-complet/img-1.webp"
 ---
 Que vous soyez propriétaire d’un **hamster syrien**, d’un **hamster nain**, ou d’un **hamster russe**, voir votre petit compagnon trembler peut provoquer inquiétude et questionnements. Les tremblements chez le hamster ne sont pas toujours simples à interpréter : parfois bénins, parfois signes d’un trouble sérieux, ils exigent une lecture attentive du contexte et, dans de nombreux cas, une **téléconsultation vétérinaire** ou un avis professionnel via **téléconseil vétérinaire**.

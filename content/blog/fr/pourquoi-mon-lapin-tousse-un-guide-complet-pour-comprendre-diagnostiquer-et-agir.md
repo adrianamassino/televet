@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-tousse-un-guide-complet-pour-comprendre-diagnostiquer-
 published: 2025-12-27T01:40:28.342Z
 modified: 2025-12-27T01:40:28.342Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-tousse-un-guide-complet-pour-comprendre-diagnostiquer-et-agir/img-1.webp"
 ---
 Un lapin qui tousse est un signe clinique que tout propriétaire responsable doit prendre au sérieux. Chez les petits mammifères comme les lapins et les lapins nains, les affections respiratoires sont fréquentes mais parfois sous-estimées. Contrairement à ce que l’on pourrait penser, la toux chez le lapin n’est pas banale : elle traduit souvent une irritation ou une infection des voies respiratoires supérieures ou inférieures. D’où l’importance de savoir reconnaître les symptômes, d’identifier les causes possibles, et de connaître les options de prise en charge, y compris les services modernes comme la **téléconsultation vétérinaire**, le **téléconseil vétérinaire** ou la **télémédecine vétérinaire**.

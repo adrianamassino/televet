@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-ne-mange-plus-comprendre-anticiper-et-agir-grâce-aux-
 published: 2025-12-11T20:01:21.471Z
 modified: 2025-12-11T20:01:21.471Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-ne-mange-plus-comprendre-anticiper-et-agir-gr%C3%A2ce-aux-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp"
 ---
 ## **Quand un lapin cesse de manger, chaque minute compte**

@@ -6,7 +6,7 @@ slug: "quels-vaccins-sont-nécessaires-pour-un-chat-le-guide-complet"
 published: 2025-12-10T18:25:51.156Z
 modified: 2025-12-10T18:25:51.156Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/quels-vaccins-sont-n%C3%A9cessaires-pour-un-chat-le-guide-complet/img-1.webp"
 ---
 ## **Pourquoi parler des vaccins du chat aujourd’hui ?**

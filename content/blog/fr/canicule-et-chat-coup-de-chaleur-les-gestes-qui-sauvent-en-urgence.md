@@ -6,7 +6,7 @@ slug: "canicule-et-chat-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence"
 published: 2026-07-02T15:30:41.000Z
 modified: 2026-07-02T15:30:41.000Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/canicule-et-chat-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence/img-1.webp"
 ---
 _🔴_ **_VOTRE CHAT RESPIRE LA BOUCHE OUVERTE, SALIVE OU SEMBLE PROSTRÉ EN CE MOMENT ?_**_N'ATTENDEZ PAS — chez le chat, ces signes ne trompent jamais._

@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-ne-boit-pas-comprendre-prévenir-et-agir-grâce-aux-co
 published: 2025-12-11T21:11:33.000Z
 modified: 2025-12-11T21:11:33.000Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-ne-boit-pas-comprendre-pr%C3%A9venir-et-agir-gr%C3%A2ce-aux-conseils-d-experts-en-t%C3%A9l%C3%A9/img-1.webp"
 ---
 ## 🌿 **Quand l’absence d’hydratation devient un signal d’alarme chez le lapin**

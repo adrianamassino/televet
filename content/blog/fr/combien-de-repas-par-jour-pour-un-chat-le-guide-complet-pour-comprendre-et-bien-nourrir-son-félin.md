@@ -6,7 +6,7 @@ slug: "combien-de-repas-par-jour-pour-un-chat-le-guide-complet-pour-comprendre-e
 published: 2025-12-09T18:42:21.520Z
 modified: 2025-12-09T18:42:21.520Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/combien-de-repas-par-jour-pour-un-chat-le-guide-complet-pour-comprendre-et-bien-nourrir-son-f%C3%A9lin/img-1.webp"
 ---
 Nourrir un chat peut sembler simple. Pourtant, dès que l’on cherche à savoir _combien de repas un chat doit recevoir chaque jour_, on découvre un ensemble de nuances passionnantes : ses instincts naturels, son métabolisme, sa psychologie alimentaire, son âge, son activité, et même son mode de vie influencent profondément sa manière de manger. Loin d’être anodin, le rythme des repas constitue un fondement de la santé du chat, au même titre que la qualité de ses croquettes ou l’équilibre de ses rations.

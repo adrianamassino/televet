@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-gratte-la-couverture"
 published: 2025-12-15T01:38:47.341Z
 modified: 2025-12-15T01:38:47.341Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-gratte-la-couverture/img-1.webp"
 ---
 Lorsqu’un lapin gratte une couverture, cela peut sembler anodin à première vue. Pourtant, c’est un comportement riche d’informations si on prend le temps de l’observer et de le comprendre. Que vous soyez propriétaire d’un **lapin nain**, d’un jeune lapin ou d’un adulte un peu expressif, ce comportement ne doit pas être ignoré. Il peut être **comportemental**, **émotionnel**, ou même **médical**. Dans cet article, nous analyserons en profondeur les raisons possibles, comment les reconnaître, quelles solutions proposer à votre compagnon, et surtout **quand il est important de consulter un professionnel**, notamment via une **téléconsultation vétérinaire**, un **téléconseil vétérinaire**, une **télémédecine vétérinaire** ou une visite d’un **vétérinaire à domicile**.

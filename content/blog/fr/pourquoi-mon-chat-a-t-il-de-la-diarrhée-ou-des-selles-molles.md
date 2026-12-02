@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-a-t-il-de-la-diarrhée-ou-des-selles-molles"
 published: 2025-12-08T20:53:44.948Z
 modified: 2025-12-08T20:56:11.124Z
 author: "Adriana de Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-a-t-il-de-la-diarrh%C3%A9e-ou-des-selles-molles/img-1.webp"
 ---
 La diarrhée chez le chat est l’un des motifs de consultation les plus fréquents en médecine vétérinaire. Ce symptôme, aussi banal puisse-t-il paraître, cache en réalité une multitude de causes possibles, allant de l'anecdotique à l’urgent. Lorsqu’un propriétaire découvre des selles liquides dans la litière, une inquiétude légitime apparaît : est-ce grave ? Est-ce passager ? Faut-il consulter immédiatement ? Et surtout, comment aider le chat à aller mieux ?

@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-me-lèche"
 published: 2025-12-15T03:49:54.737Z
 modified: 2025-12-15T03:49:54.737Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-me-l%C3%A8che/img-1.webp"
 ---
 ## Comprendre un comportement tendre, complexe et parfois révélateur

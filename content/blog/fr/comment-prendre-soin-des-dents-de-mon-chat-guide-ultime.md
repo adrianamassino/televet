@@ -6,7 +6,7 @@ slug: "comment-prendre-soin-des-dents-de-mon-chat-guide-ultime"
 published: 2025-12-10T16:30:48.784Z
 modified: 2025-12-10T16:30:48.784Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/comment-prendre-soin-des-dents-de-mon-chat-guide-ultime/img-1.webp"
 ---
 ## **Pourquoi les dents de votre chat méritent votre attention ?**

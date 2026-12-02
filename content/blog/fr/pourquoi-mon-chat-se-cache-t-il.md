@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-se-cache-t-il"
 published: 2025-12-10T18:51:32.389Z
 modified: 2025-12-10T18:51:32.389Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-se-cache-t-il/img-1.webp"
 ---
 ## **Un comportement mystérieux, mais rarement anodin**

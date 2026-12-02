@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-éternue-un-guide-complet-argumenté-et-détaillé-sur-
 published: 2025-11-30T06:44:55.658Z
 modified: 2025-11-30T06:52:55.300Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-%C3%A9ternue-un-guide-complet-argument%C3%A9-et-d%C3%A9taill%C3%A9-sur-les-causes-risques-et-solut/img-1.webp"
 ---
 Les propriétaires de chats le savent : nos félins sont des créatures expressives, dont chaque petit comportement attire l’attention. Ils ronronnent, miaulent, clignent des yeux, se frottent contre les meubles… et parfois, ils éternuent. Si un éternuement ponctuel reste généralement anodin, des épisodes répétés ou associés à d’autres symptômes peuvent inquiéter. Pourquoi un chat éternue-t-il ? Quand faut-il s’alarmer ? Comment distinguer un simple chat sensible à la poussière d’un chat atteint d’une maladie infectieuse ? Et surtout, à quel moment la **téléconsultation vétérinaire** ou la **télémédecine vétérinaire** peut-elle vous aider à agir rapidement, intelligemment et sans stress pour votre compagnon ?

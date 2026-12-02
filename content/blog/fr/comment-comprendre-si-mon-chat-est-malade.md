@@ -6,7 +6,7 @@ slug: "comment-comprendre-si-mon-chat-est-malade"
 published: 2025-11-29T04:59:04.277Z
 modified: 2025-11-29T05:05:55.011Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/comment-comprendre-si-mon-chat-est-malade/img-1.webp"
 ---
 Comprendre si un chat est malade est l’un des défis les plus courants, mais aussi l’un des plus déroutants pour les propriétaires. Contrairement aux chiens, qui expriment volontiers leur malaise, les chats ont évolué pour **cacher leurs faiblesses**, un héritage de leur instinct de survie. Ainsi, un chat peut sembler aller bien alors qu’il est en réalité en souffrance. C’est pourquoi il est essentiel d’apprendre à reconnaître **les manifestations subtiles**, parfois presque invisibles, qui révèlent un problème de santé.

@@ -6,7 +6,7 @@ slug: "comment-faire-maigrir-un-chat-en-sécurité"
 published: 2025-12-10T15:48:09.581Z
 modified: 2025-12-10T15:48:09.581Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/comment-faire-maigrir-un-chat-en-s%C3%A9curit%C3%A9/img-1.webp"
 ---
 ## **Comprendre les enjeux avant d’agir**

@@ -6,7 +6,7 @@ slug: "comment-prendre-soin-d-un-chat-âgé-guide-complet-pour-accompagner-son-c
 published: 2025-12-10T19:12:31.967Z
 modified: 2025-12-10T19:12:31.967Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/comment-prendre-soin-d-un-chat-%C3%A2g%C3%A9-guide-complet-pour-accompagner-son-chat-senior-avec-douceur-co/img-1.webp"
 ---
 ## **QUAND UN CHAT DEVIENT-IL “ÂGÉ” ?**

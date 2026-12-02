@@ -6,7 +6,7 @@ slug: "quels-sont-les-symptômes-d-une-maladie-rénale-chez-le-chat"
 published: 2025-12-10T17:29:06.617Z
 modified: 2025-12-10T17:29:06.617Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/quels-sont-les-sympt%C3%B4mes-d-une-maladie-r%C3%A9nale-chez-le-chat/img-1.webp"
 ---
 ## **Pourquoi les maladies rénales du chat nécessitent une attention particulière ?**

@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-me-mordille"
 published: 2025-12-15T04:20:45.421Z
 modified: 2025-12-15T04:21:50.979Z
 author: "Adriana de Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-me-mordille/img-1.webp"
 ---
 Le lapin, et particulièrement le _lapin nain_, figure parmi les animaux de compagnie les plus affectueux, curieux et expressifs. Pourtant, il arrive fréquemment que les propriétaires s’interrogent : _« Pourquoi mon lapin me mordille ? »_ Ce comportement, souvent déconcertant, peut trouver des origines très variées : de la simple exploration à un signe de douleur ou de malaise. Comprendre ces motivations est essentiel pour renforcer la relation entre l’animal et son humain, tout en veillant à son bien-être.

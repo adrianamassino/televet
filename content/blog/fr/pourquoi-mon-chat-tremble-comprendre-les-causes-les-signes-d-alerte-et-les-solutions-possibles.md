@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-tremble-comprendre-les-causes-les-signes-d-alerte-et-le
 published: 2025-12-01T02:12:51.000Z
 modified: 2025-12-01T02:12:51.000Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-tremble-comprendre-les-causes-les-signes-d-alerte-et-les-solutions-possibles/img-1.webp"
 ---
 ## **Quand le tremblement félin devient un signal d’alerte**

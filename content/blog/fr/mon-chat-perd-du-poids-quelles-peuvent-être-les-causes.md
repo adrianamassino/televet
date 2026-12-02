@@ -6,7 +6,7 @@ slug: "mon-chat-perd-du-poids-quelles-peuvent-être-les-causes"
 published: 2025-12-08T20:06:58.000Z
 modified: 2026-06-25T11:36:34.518Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/mon-chat-perd-du-poids-quelles-peuvent-%C3%AAtre-les-causes/img-1.webp"
 ---
 La perte de poids chez le chat est un motif de préoccupation fréquent pour les propriétaires, mais aussi l’un des symptômes les plus délicats à interpréter. En effet, un chat peut maigrir pour des dizaines de raisons différentes, allant de simples changements environnementaux à des maladies graves comme l’hyperthyroïdie, le diabète ou l’insuffisance rénale chronique. Ce large éventail de possibilités rend le diagnostic parfois complexe, surtout que les chats sont des experts pour masquer leur inconfort ou leur douleur. Ainsi, lorsque l’on constate que son chat « fond » progressivement ou brutalement, il est essentiel d’agir tôt et de ne jamais banaliser ce signe.

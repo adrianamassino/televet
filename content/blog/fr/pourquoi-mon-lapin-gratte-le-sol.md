@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-gratte-le-sol"
 published: 2025-12-27T02:55:40.886Z
 modified: 2025-12-27T02:55:40.886Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-gratte-le-sol/img-1.webp"
 ---
 Si vous observez votre lapin ou lapin nain gratter le sol, vous n’êtes pas seul. Ce comportement, aussi étrange ou parfois exaspérant qu’il puisse paraître, est très courant chez ces petits mammifères. Mais pourquoi un lapin gratte-t-il le sol ? Est-ce simplement un jeu ? Est-ce un appel à l’attention ? Est-ce un signe de mal-être ou un problème de santé ?

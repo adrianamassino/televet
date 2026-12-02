@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-tremble-un-guide-complet-pour-comprendre-identifier-et
 published: 2025-12-12T21:19:49.000Z
 modified: 2025-12-12T21:19:49.000Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-tremble-un-guide-complet-pour-comprendre-identifier-et-r%C3%A9agir-face-aux-tremble/img-1.webp"
 ---
 Voir son lapin trembler ou frissonner provoque souvent une réaction immédiate : on s’inquiète, on observe, on cherche une explication. Et cette inquiétude n’est pas injustifiée. Les lapins sont des animaux particulièrement sensibles, parfois fragiles, et surtout experts pour masquer leurs douleurs ou inconforts. Lorsqu’un lapin montre un signe visible comme des tremblements, cela signifie presque toujours qu’il se passe quelque chose de notable dans son organisme.

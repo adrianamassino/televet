@@ -6,7 +6,7 @@ slug: "mon-chat-a-mauvaise-haleine-est-ce-normal-causes-solutions-et-rôle-de-la
 published: 2025-12-08T20:17:55.078Z
 modified: 2025-12-08T20:17:55.078Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/mon-chat-a-mauvaise-haleine-est-ce-normal-causes-solutions-et-r%C3%B4le-de-la-t%C3%A9l%C3%A9consultation-v%C3%A9t%C3%A9r/img-1.webp"
 ---
 La mauvaise haleine du chat — appelée **halitose** — est un problème bien plus courant qu’on ne l’imagine, et pourtant souvent sous-estimé. Il n’est pas rare que les propriétaires pensent que « tous les chats sentent mauvais de la bouche », ou considèrent cette odeur comme un simple désagrément. Mais en réalité, **l’halitose n’est jamais totalement normale**, même chez les animaux de compagnie. Elle représente généralement un signal d’alarme que le corps de votre chat tente d’envoyer : quelque chose ne tourne pas rond, souvent au niveau bucco-dentaire, parfois ailleurs dans l’organisme.

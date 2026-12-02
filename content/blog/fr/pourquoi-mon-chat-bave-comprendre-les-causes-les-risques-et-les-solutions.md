@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-bave-comprendre-les-causes-les-risques-et-les-solutions
 published: 2025-12-01T05:30:29.079Z
 modified: 2025-12-01T05:30:29.079Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-bave-comprendre-les-causes-les-risques-et-les-solutions/img-1.webp"
 ---
 La bave chez le chat est un phénomène qui intrigue et inquiète beaucoup de propriétaires. Contrairement au chien, qui salive volontiers devant une gamelle appétissante ou lorsqu’il est excité, **le chat est normalement un animal qui bave très peu**. Lorsqu’un propriétaire découvre de la salive coulant du menton de son félin, sur ses pattes, ou humidifiant le sol, il a souvent l’impression immédiate qu’un problème grave se profile. Pourtant, toutes les causes de salivation ne sont pas inquiétantes.

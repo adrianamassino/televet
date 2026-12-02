@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-est-il-léthargique-ou-dort-il-plus-que-d-habitude"
 published: 2025-12-08T19:25:18.000Z
 modified: 2026-06-25T11:40:02.317Z
 author: "Adriana de Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-est-il-l%C3%A9thargique-ou-dort-il-plus-que-d-habitude/img-1.webp"
 ---
 💬 **Votre chat semble apathique, difficile à réveiller ou moins vif que d'habitude ?** La léthargie peut être bénigne — ou le signe d'une maladie qui progresse en silence.

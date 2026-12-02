@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-se-gratte-comprendre-en-profondeur-les-causes-les-méca
 published: 2025-12-01T04:52:11.944Z
 modified: 2025-12-01T04:52:11.944Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-se-gratte-comprendre-en-profondeur-les-causes-les-m%C3%A9canismes-et-les-solutions/img-1.webp"
 ---
 Les propriétaires de chats sont souvent confrontés à un comportement déroutant : leur chat se gratte, se mordille ou se lèche excessivement. Cela peut sembler anodin au premier abord, mais derrière ce geste simple se cachent parfois des causes multiples, complexes et parfois sérieuses. Les démangeaisons chez le chat – appelées **prurit** – sont un motif extrêmement fréquent de consultation vétérinaire, tant en clinique que par **téléconsultation vétérinaire** sur Televet.

@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-grogne-comprendre-analyser-et-agir"
 published: 2025-12-13T22:11:31.290Z
 modified: 2025-12-13T22:11:31.290Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-grogne-comprendre-analyser-et-agir/img-1.webp"
 ---
 Les lapins, qu’ils soient domestiques, lapins nains ou de plus grande taille, emploient tout un éventail de comportements vocaux et non vocaux pour communiquer. Parmi ces comportements, le **grogne­ment** est l’un des moins bien compris, car il peut signifier des choses très différentes selon le contexte, l’état de santé de l’animal ou son environnement. Cet article vise à expliquer en profondeur **pourquoi un lapin grogne**, quelles en sont les causes possibles, comment vous pouvez analyser ce comportement, et surtout comment répondre de manière adaptée — avec des conseils pratiques à la clé.

@@ -6,7 +6,7 @@ slug: "urgences-chat"
 published: 2026-07-06T13:48:54.000Z
 modified: 2026-07-06T13:48:54.000Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/urgences-chat/img-1.webp"
 ---
 ## Le chat, expert de la dissimulation, maître du silence

@@ -6,7 +6,7 @@ slug: "quels-signes-montrent-qu-un-chat-senior-a-besoin-d-une-visite-vétérinai
 published: 2025-12-11T18:37:22.132Z
 modified: 2025-12-11T18:37:22.132Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/quels-signes-montrent-qu-un-chat-senior-a-besoin-d-une-visite-v%C3%A9t%C3%A9rinaire/img-1.webp"
 ---
 ## **Comprendre les besoins du chat senior**

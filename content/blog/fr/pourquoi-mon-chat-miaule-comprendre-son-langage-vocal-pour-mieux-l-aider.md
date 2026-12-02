@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-miaule-comprendre-son-langage-vocal-pour-mieux-l-aider"
 published: 2025-12-01T06:08:25.000Z
 modified: 2026-06-03T16:14:01.041Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-miaule-comprendre-son-langage-vocal-pour-mieux-l-aider/img-1.webp"
 ---
 Pour beaucoup de propriétaires, le miaulement du chat est un son familier, parfois attendrissant, parfois agaçant, parfois inquiétant. Beaucoup se demandent : _est-ce normal ? dois-je m’inquiéter ? mon chat souffre-t-il ? exprime-t-il un besoin particulier ?_

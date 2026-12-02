@@ -6,7 +6,7 @@ slug: "quels-aliments-sont-dangereux-ou-toxiques-pour-les-chats"
 published: 2025-12-09T18:06:32.057Z
 modified: 2025-12-09T18:06:32.057Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/quels-aliments-sont-dangereux-ou-toxiques-pour-les-chats/img-1.webp"
 ---
 Nos amis les chats sont souvent l’objet de beaucoup de tendresse et de tentations culinaires : qui n’a jamais eu envie de partager un peu de repas, un biscuit ou un morceau de chocolat avec son félin ? Pourtant, ce que nous considérons comme « bon pour l’homme » peut parfois se révéler dangereux, voire toxique pour un chat. Contrairement à nous, les chats ont un métabolisme, une physiologie et des besoins nutritionnels très différents. Leur système digestif, leur foie, leurs reins, leur sang — tout réagit différemment. Ce qui peut sembler anodin pour un humain peut provoquer chez un chat des troubles graves, voire mortels.

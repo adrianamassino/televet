@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-ne-fait-pas-caca"
 published: 2025-12-11T20:46:15.921Z
 modified: 2025-12-11T20:46:15.921Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-ne-fait-pas-caca/img-1.webp"
 ---
 Un lapin qui ne fait plus caca : pour certains cela peut paraître anodin, pour d’autres une inquiétude passagère… mais pour un vétérinaire spécialisé lapins, c’est immédiatement une **urgence absolue**.Le transit du lapin n’est pas seulement important : **il conditionne sa survie**.

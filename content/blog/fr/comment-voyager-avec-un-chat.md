@@ -6,7 +6,7 @@ slug: "comment-voyager-avec-un-chat"
 published: 2025-12-11T14:32:56.863Z
 modified: 2025-12-11T14:32:56.863Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/comment-voyager-avec-un-chat/img-1.webp"
 ---
 Voyager avec un chat est une aventure qui suscite souvent un mélange d’enthousiasme et d’appréhension. Contrairement au chien, qui accompagne volontiers son humain dans diverses situations, le chat est un animal territorial, attaché à ses routines, à ses espaces familiers et à son environnement olfactif. Pourtant, de nombreuses raisons peuvent amener un propriétaire à voyager avec son félin : déménagement, vacances, obligations familiales, séjour de longue durée, ou tout simplement l’envie de ne pas se séparer de son compagnon.

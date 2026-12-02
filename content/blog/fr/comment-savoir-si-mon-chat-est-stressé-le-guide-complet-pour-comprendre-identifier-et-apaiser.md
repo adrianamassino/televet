@@ -6,7 +6,7 @@ slug: "comment-savoir-si-mon-chat-est-stressé-le-guide-complet-pour-comprendre-
 published: 2025-12-10T18:37:53.069Z
 modified: 2025-12-10T18:37:53.069Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/comment-savoir-si-mon-chat-est-stress%C3%A9-le-guide-complet-pour-comprendre-identifier-et-apaiser/img-1.webp"
 ---
 Le chat est un animal sensible, territorial, doté d’une perception fine de l’environnement et d’un besoin de stabilité remarquable. Contrairement à ce que l’on pourrait penser, il n’est pas seulement un animal indépendant, mais également un être émotionnel complexe qui peut être profondément affecté par les changements de son quotidien, les interactions sociales, les bruits, les odeurs, ou même l’état émotionnel de son humain. Le stress est donc une réalité fréquente dans la vie des chats, mais il est malheureusement sous-diagnostiqué. Non pas parce qu’il serait rare, mais parce qu’il se manifeste souvent de manière subtile, progressive et parfois déroutante.

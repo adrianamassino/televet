@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-perd-ses-poils-comprendre-diagnostiquer-et-agir"
 published: 2025-12-12T23:23:50.000Z
 modified: 2025-12-12T23:23:50.000Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-perd-ses-poils-comprendre-diagnostiquer-et-agir/img-1.webp"
 ---
 La perte de poils chez le lapin est l’un des motifs de consultation les plus fréquents dans les cliniques NAC et lors des services de _téléconsultation vétérinaire_. On peut comprendre pourquoi : un lapin qui perd ses poils attire immédiatement l’attention, que la mue soit normale ou que le pelage se disperse en touffes inquiétantes. Chez un animal aussi sensible au stress, à l’alimentation et aux conditions de vie que le lapin, il est logique que tout changement visible suscite une certaine appréhension chez les propriétaires.

@@ -6,7 +6,7 @@ slug: "mon-chat-boit-beaucoup-très-peu-est-ce-inquiétant-analyse-complète"
 published: 2025-12-08T22:31:20.409Z
 modified: 2025-12-08T22:31:20.409Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/mon-chat-boit-beaucoup-tr%C3%A8s-peu-est-ce-inqui%C3%A9tant-analyse-compl%C3%A8te/img-1.webp"
 ---
 La consommation d’eau d’un chat est un sujet bien plus complexe qu’il n’y paraît. Beaucoup de gardiens de chats se posent tôt ou tard la question : _« Mon chat boit vraiment beaucoup en ce moment, est-ce normal ? »_ ou au contraire _« Mon chat ne boit presque jamais, est-ce dangereux ? »_.Ces interrogations sont légitimes, car l’hydratation est un pilier fondamental de la santé féline, et toute modification peut être le signe d’un bouleversement profond : physiologique, comportemental, alimentaire, environnemental, ou parfois même pathologique.

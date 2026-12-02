@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-éternue"
 published: 2025-12-27T02:35:27.921Z
 modified: 2025-12-27T02:35:27.921Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-%C3%A9ternue/img-1.webp"
 ---
 L’éternuement chez le lapin est un symptôme courant qui peut inquiéter de nombreux propriétaires. Que ce soit un **lapin nain** ou un lapin de grande taille, un éternuement occasionnel peut être bénin, mais lorsqu’il devient fréquent ou s’accompagne d’autres signes, il peut révéler un problème de santé sous-jacent. Dans ce contexte, comprendre pourquoi votre lapin éternue, comment évaluer la situation et quand solliciter une expertise – y compris via **téléconsultation vétérinaire**, **téléconseil vétérinaire**, **télémédecine vétérinaire** ou l’intervention d’un **vétérinaire à domicile** – est crucial pour préserver la santé de votre compagnon.

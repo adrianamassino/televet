@@ -6,7 +6,7 @@ slug: "consultation-vétérinaires-à-domicile-urgences-tout-savoir"
 published: 2026-07-03T22:00:00.000Z
 modified: 2026-07-05T16:34:31.400Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Conseils vétérinaires"
 cover: "/blog/consultation-v%C3%A9t%C3%A9rinaires-%C3%A0-domicile-urgences-tout-savoir/img-1.webp"
 ---
 _🔴_ **_VOTRE ANIMAL A BESOIN D'UN VÉTÉRINAIRE MAINTENANT ?_**

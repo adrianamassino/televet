@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-ne-mange-pas-comprendre-analyser-agir-le-guide-le-plus-
 published: 2025-12-03T20:06:06.000Z
 modified: 2025-12-03T20:06:06.000Z
 author: "Adriana de Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-ne-mange-pas-comprendre-analyser-agir-le-guide-le-plus-complet-pour-propri%C3%A9t/img-1.webp"
 ---
 ## **Quand la gamelle pleine reste intacte, que se passe-t-il ?**

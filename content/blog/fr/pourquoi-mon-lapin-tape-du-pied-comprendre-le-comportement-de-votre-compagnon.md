@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-tape-du-pied-comprendre-le-comportement-de-votre-compa
 published: 2025-12-12T20:01:05.917Z
 modified: 2025-12-12T20:54:18.428Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-tape-du-pied-comprendre-le-comportement-de-votre-compagnon/img-1.webp"
 ---
 Le tapement du pied chez le lapin est un comportement expressif pouvant révéler des émotions, des besoins ou des problèmes de santé. Pour les propriétaires, il est essentiel de comprendre ce signal afin d’améliorer le bien-être de leur compagnon. Ce guide détaillé, soutenu par des conseils pratiques et des exemples concrets, explique les causes possibles, les signes associés et les solutions, tout en mettant en lumière les services de Televet, experts en téléconsultation vétérinaire, téléconseil et visites à domicile.

@@ -6,7 +6,7 @@ slug: "comment-reconnaître-l-hyperthyroïdie-ou-le-diabète-chez-le-chat"
 published: 2025-12-11T14:08:16.733Z
 modified: 2025-12-11T14:08:16.733Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/comment-reconna%C3%AEtre-l-hyperthyro%C3%AFdie-ou-le-diab%C3%A8te-chez-le-chat/img-1.webp"
 ---
 Les maladies endocriniennes comme l’hyperthyroïdie et le diabète sucré figurent parmi les affections les plus fréquentes chez le chat âgé. Elles ont un impact direct sur la qualité de vie, l’espérance de vie et le bien-être du compagnon. Pourtant, leurs signes précoces peuvent être discrets, progressifs et confondus avec le vieillissement "normal". Pour un propriétaire informé, connaître ces signes permet d’agir tôt — réduire la douleur, éviter les complications et améliorer le pronostic. De plus, les nouvelles modalités d’accès au soin (téléconsultation vétérinaire, téléconseil vétérinaire, télémédecine vétérinaire et visites de vétérinaire à domicile) rendent le dépistage plus accessible et le suivi plus pratique. Cet article vous guide pas à pas pour reconnaître, distinguer et agir.

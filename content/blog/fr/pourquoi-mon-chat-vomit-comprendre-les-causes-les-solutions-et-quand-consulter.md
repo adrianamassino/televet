@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-vomit-comprendre-les-causes-les-solutions-et-quand-cons
 published: 2025-11-29T04:17:52.000Z
 modified: 2025-11-29T04:17:52.000Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-vomit-comprendre-les-causes-les-solutions-et-quand-consulter/img-1.webp"
 ---
 ## **Un comportement inquiétant mais fréquent**

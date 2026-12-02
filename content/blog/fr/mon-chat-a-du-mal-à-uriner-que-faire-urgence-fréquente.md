@@ -6,7 +6,7 @@ slug: "mon-chat-a-du-mal-à-uriner-que-faire-urgence-fréquente"
 published: 2025-12-08T20:41:19.163Z
 modified: 2025-12-08T20:41:19.163Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/mon-chat-a-du-mal-%C3%A0-uriner-que-faire-urgence-fr%C3%A9quente/img-1.webp"
 ---
 ## **Pourquoi les troubles urinaires du chat sont-ils une urgence fréquente et grave ?**

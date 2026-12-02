@@ -6,7 +6,7 @@ slug: "pourquoi-mon-lapin-ne-sort-pas-de-sa-cage-comprendre-analyser-et-agir-pou
 published: 2025-12-11T19:08:02.614Z
 modified: 2025-12-11T19:23:35.426Z
 author: "Adriana de Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/pourquoi-mon-lapin-ne-sort-pas-de-sa-cage-comprendre-analyser-et-agir-pour-son-bien-%C3%AAtre/img-1.webp"
 ---
 ## **UN COMPORTEMENT QUI INQUIÈTE BEAUCOUP DE PROPRIÉTAIRES**

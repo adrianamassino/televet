@@ -6,7 +6,7 @@ slug: "comment-savoir-si-mon-chat-est-en-surpoids"
 published: 2025-12-10T16:10:22.022Z
 modified: 2025-12-10T16:10:22.022Z
 author: "Adriana de Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/comment-savoir-si-mon-chat-est-en-surpoids/img-1.webp"
 ---
 Le lien entre l’être humain et le chat s’est renforcé au fil des décennies, au point que la majorité d’entre nous considère son félin comme un véritable membre de la famille. Avec ce rapprochement affectif vient naturellement une envie de faire plaisir à son compagnon : friandises, portions généreuses, un mode de vie plus sédentaire… autant d’éléments qui, sans qu’on le remarque, contribuent au surpoids chez le chat. Pourtant, un chat en surpoids n’est pas seulement un chat « un peu rond » : il s’agit d’un animal exposé à des risques médicaux sérieux, souvent insidieux, qui réduisent sa qualité et son espérance de vie.

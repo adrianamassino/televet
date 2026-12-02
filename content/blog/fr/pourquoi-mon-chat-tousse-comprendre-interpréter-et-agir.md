@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-tousse-comprendre-interpréter-et-agir"
 published: 2025-11-30T07:09:50.012Z
 modified: 2025-11-30T07:23:41.239Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-tousse-comprendre-interpr%C3%A9ter-et-agir/img-1.webp"
 ---
 ### La toux du chat, un symptôme fréquent, souvent déroutant

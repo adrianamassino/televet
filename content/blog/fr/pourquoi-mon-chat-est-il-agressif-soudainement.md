@@ -6,7 +6,7 @@ slug: "pourquoi-mon-chat-est-il-agressif-soudainement"
 published: 2025-12-08T21:41:17.042Z
 modified: 2025-12-08T21:41:17.042Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "Santé chat"
 cover: "/blog/pourquoi-mon-chat-est-il-agressif-soudainement/img-1.webp"
 ---
 Lorsqu’un chat habituellement calme, affectueux ou simplement neutre se met soudainement à montrer les crocs, à grogner, à mordre ou à griffer, la surprise peut rapidement laisser place à l’inquiétude. L’agressivité soudaine du chat est un phénomène relativement fréquent, mais souvent mal compris. Les propriétaires cherchent alors, parfois en urgence, à interpréter un comportement qui semble surgir de nulle part.

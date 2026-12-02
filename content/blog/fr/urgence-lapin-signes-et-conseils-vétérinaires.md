@@ -6,7 +6,7 @@ slug: "urgence-lapin-signes-et-conseils-vétérinaires"
 published: 2026-07-06T14:51:15.000Z
 modified: 2026-07-06T14:51:15.000Z
 author: "Dr. Televet"
-category: "Santé chien"
+category: "NAC"
 cover: "/blog/urgence-lapin-signes-et-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp"
 ---
 ## Le lapin, cet animal fragile que personne ne comprend vraiment
