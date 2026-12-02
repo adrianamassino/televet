@@ -10,12 +10,14 @@ import { clientPricer } from "@/lib/client-price";
 import { extractPostalCode, locate, matchZones, type ServiceZone } from "@/lib/zones";
 import { HOME } from "../home-copy";
 import { sr } from "./copy";
+import ResultsMap, { type MapPoint } from "@/components/ResultsMap";
+import { COMMON, speciesName, treats } from "@/lib/species";
 
 export const dynamic = "force-dynamic";
-type P = { params: Promise<{ lang: string; country: string }>; searchParams: Promise<{ q?: string; type?: string }> };
+type P = { params: Promise<{ lang: string; country: string }>; searchParams: Promise<{ q?: string; type?: string; when?: string; lang?: string; sp?: string }> };
 type Svc = { type: string; active: boolean; price_cents: number; currency: string; online_payment: boolean };
 type Row = { id: string; name: string; slug: string; kind: string; headline: string | null; address: string | null; postal_code: string | null; city: string | null; timezone: string; country: string;
-  logo_url: string | null; cover_url: string | null; languages: string[] | null; booking_enabled: boolean | null; commission_pct: number | null; commission_fixed_cents: number | null; services: Svc[]; service_zones: ServiceZone[] };
+  logo_url: string | null; cover_url: string | null; languages: string[] | null; species: string[] | null; lat: number | null; lng: number | null; booking_enabled: boolean | null; commission_pct: number | null; commission_fixed_cents: number | null; services: Svc[]; service_zones: ServiceZone[] };
 const TYPES = ["home", "video", "clinic"] as const;
 const ICON: Record<string, string> = { home: "housePaw", video: "monitor", clinic: "clinic" };
 
@@ -32,9 +34,16 @@ export default async function Results({ params, searchParams }: P) {
   const db = adminClient();
   let list: Row[] = [];
   try {
-    const { data } = await db.from("practices").select("id, name, slug, kind, headline, address, postal_code, city, timezone, country, logo_url, cover_url, languages, booking_enabled, commission_pct, commission_fixed_cents, services(type, active, price_cents, currency, online_payment), service_zones(*)").eq("country", cc).eq("published", true).limit(500);
+    const { data } = await db.from("practices").select("id, name, slug, kind, headline, address, postal_code, city, timezone, country, logo_url, cover_url, languages, species, lat, lng, booking_enabled, commission_pct, commission_fixed_cents, services(type, active, price_cents, currency, online_payment), service_zones(*)").eq("country", cc).eq("published", true).limit(500);
     list = (data ?? []) as unknown as Row[];
   } catch { /* none */ }
+  // filters: language spoken and animal treated narrow the list; "available today / within 3 days" is applied once the free times are known
+  const SP = [...COMMON, "rodent", "bird", "reptile", "equine"] as const;
+  const fWhen = sp.when === "today" || sp.when === "3d" ? sp.when : "", fSp = (SP as readonly string[]).includes(sp.sp ?? "") ? sp.sp! : "";
+  const spoken = [...new Set(list.flatMap((p) => p.languages ?? []))].sort();
+  const fLang = spoken.includes(sp.lang ?? "") ? sp.lang! : "";
+  if (fLang) list = list.filter((p) => (p.languages ?? []).includes(fLang));
+  if (fSp) list = list.filter((p) => treats(p.species ?? [], fSp));
 
   // where: a home visit counts when the vet travels to the searched place (postal code or distance), not only when the clinic is there
   const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -50,6 +59,7 @@ export default async function Results({ params, searchParams }: P) {
     return textHit(p) || (offers(p, "home") && covers(p));
   });
 
+  const ymdTz = (d: Date, tz = COUNTRIES[cc].timezone ?? "Europe/Paris") => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
   const pricer = await clientPricer(db, { country: cc });
   type Card = { p: Row; from?: { c: number; cur: string }; next: SlotPreview | null; kinds: string[]; goesHome: boolean };
   const build = async (ps: Row[], k: string, max: number): Promise<Card[]> => {
@@ -60,7 +70,8 @@ export default async function Results({ params, searchParams }: P) {
       const next = p.booking_enabled !== false ? await slotPreview(p.id, p.timezone, k || undefined).catch(() => null) : null;
       return { p, from: prices[0], next, kinds: TYPES.filter((t2) => offers(p, t2)), goesHome: !!q && offers(p, "home") && covers(p) };
     }));
-    return out.sort((a, b) => (a.next ? Date.parse(a.next.first) : Infinity) - (b.next ? Date.parse(b.next.first) : Infinity));
+    const lastDay = fWhen ? ymdTz(new Date(Date.now() + (fWhen === "today" ? 0 : 2) * 86400000)) : "";
+    return out.filter((c) => !fWhen || (c.next && ymdTz(new Date(c.next.first), c.p.timezone) <= lastDay)).sort((a, b) => (a.next ? Date.parse(a.next.first) : Infinity) - (b.next ? Date.parse(b.next.first) : Infinity));
   };
   // no service chosen: telemedicine first, then home visits near the place, then clinics (only for a place)
   const inPlace = (p: Row) => !q || textHit(p);
@@ -90,11 +101,20 @@ export default async function Results({ params, searchParams }: P) {
   };
   const langNames = (l: string[]) => l.map((x) => { try { return new Intl.DisplayNames([lang], { type: "language" }).of(x) ?? x; } catch { return x; } }).join(", ");
   const link = (k: string) => `${base}/recherche?${new URLSearchParams({ ...(raw ? { q: raw } : {}), ...(k ? { type: k } : {}) })}`;
+  const cur = { q: raw, type, when: fWhen, lang: fLang, sp: fSp };
+  const withF = (over: Partial<typeof cur>) => `${base}/recherche?${new URLSearchParams(Object.entries({ ...cur, ...over }).filter(([, v]) => v) as [string, string][])}`;
+  const filtered = !!(fWhen || fLang || fSp);
+  const langName = (c: string) => { try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(c) ?? c; return n.charAt(0).toUpperCase() + n.slice(1); } catch { return c; } };
+  // map: clinics only (a place the owner goes to); numbers follow the order of the cards
+  const pins: MapPoint[] = groups.filter((g) => g.k === "clinic").flatMap((g) => g.cards).filter((c) => c.p.lat != null && c.p.lng != null)
+    .map((c, i) => ({ id: `r-${c.p.slug}`, n: i + 1, name: c.p.name, lat: c.p.lat!, lng: c.p.lng!, href: `${base}/veterinaire/${c.p.slug}`, sub: [c.p.postal_code, c.p.city].filter(Boolean).join(" ") }));
+  const pinOf = new Map(pins.map((x) => [x.id, x.n]));
   const city = raw.replace(/\d+/g, "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
   const SEC: Record<string, [string, string]> = { video: [s.secV, s.secVd], home: [s.secH, s.secHd], clinic: [s.secC, ""] };
 
   const card = ({ p, from, next, kinds, goesHome }: Card, i: number, k: string) => (
-    <li key={p.id} className={`sr-card${k === "clinic" ? " compact" : ""}`} style={{ ["--i" as string]: i }}>
+    <li key={p.id} id={k === "clinic" ? `r-${p.slug}` : undefined} className={`sr-card${k === "clinic" ? " compact" : ""}`} style={{ ["--i" as string]: i }}>
+      {k === "clinic" && pinOf.has(`r-${p.slug}`) && <span className="sr-num" aria-hidden>{pinOf.get(`r-${p.slug}`)}</span>}
       <a className="sr-media" href={`${base}/veterinaire/${p.slug}`} tabIndex={-1} aria-hidden>
         {p.logo_url || p.cover_url ? <img src={(p.logo_url || p.cover_url)!} alt="" loading="lazy" /> : <span className="sr-mono">{p.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>}
       </a>
@@ -159,7 +179,17 @@ export default async function Results({ params, searchParams }: P) {
 
       <div className="sr-in sr-body">
         <div className="sr-results">
-          {total === 0 && <div className="sr-empty"><VI n="magnifier" size={56} /><h2>{s.emptyTitle}</h2><p>{s.emptyText}</p>
+          <nav className="sr-filters" aria-label={s.filters}>
+            <a className={fWhen === "today" ? "on" : ""} aria-current={fWhen === "today" ? "true" : undefined} href={withF({ when: fWhen === "today" ? "" : "today" })}><i className="sr-live" aria-hidden />{s.fToday}</a>
+            <a className={fWhen === "3d" ? "on" : ""} aria-current={fWhen === "3d" ? "true" : undefined} href={withF({ when: fWhen === "3d" ? "" : "3d" })}>{s.fSoon}</a>
+            <details className={fSp ? "on" : ""}><summary>{fSp ? speciesName(fSp, lang, true) : s.fAnimal}</summary><div>
+              {fSp && <a href={withF({ sp: "" })}>{s.fAll}</a>}{SP.map((c) => <a key={c} className={fSp === c ? "on" : ""} href={withF({ sp: c })}>{speciesName(c, lang, true)}</a>)}</div></details>
+            {spoken.length > 1 && <details className={fLang ? "on" : ""}><summary>{fLang ? langName(fLang) : s.fLang}</summary><div>
+              {fLang && <a href={withF({ lang: "" })}>{s.fAll}</a>}{spoken.map((c) => <a key={c} className={fLang === c ? "on" : ""} href={withF({ lang: c })}>{langName(c)}</a>)}</div></details>}
+            {filtered && <a className="clear" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a>}
+            {pins.length > 0 && <a className="tomap" href="#sr-map">{s.seeMap}</a>}
+          </nav>
+          {total === 0 && <div className="sr-empty"><VI n="magnifier" size={56} /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="sr-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
             <p className="sr-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}>{t.tabs[k]}</a>)}</p></div>}
           {groups.map((g) => {
             if (!type && g.k === "clinic" && !g.cards.length) return null;
@@ -174,6 +204,7 @@ export default async function Results({ params, searchParams }: P) {
           })}
         </div>
         <aside className="sr-aside">
+          {pins.length > 0 && <div id="sr-map" className="sr-mapbox"><h3>{s.mapTitle}</h3><ResultsMap points={pins} label={s.mapTitle} /></div>}
           {type && type !== "video" && <div className="sr-promo"><VI n="monitor" size={40} tone="white" /><h3>{s.videoTitle}</h3><p>{s.videoText}</p><a href={link("video")}>{s.videoBtn} <span aria-hidden>→</span></a></div>}
           {city && <div className="sr-note"><h3>{s.dirTitle}</h3><p>{s.dirText}</p><a href={`${base}/annuaire/${city}`}>{s.dirBtn} →</a></div>}
           <p className="sr-urgent"><VI n="cross" size={20} />{s.urgent}</p>
