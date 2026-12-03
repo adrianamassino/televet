@@ -155,6 +155,8 @@ Voici les recommandations vétérinaires, adaptées et explicitées de façon pr
 
 ## 3.1. Les chatons : un protocole strict et primordial
 
+![Chaton roux dans l'herbe : les chatons doivent être vermifugés plus souvent que les chats adultes](https://images.unsplash.com/photo-1560114928-40f1f1eb26a0?ixlib=rb-4.1.0#ar=6000x4000 "unsplash:andriyko:Andriyko Podilnyk")
+
 Les chatons sont extrêmement vulnérables. Leur système immunitaire est immature, leur organisme en pleine croissance, et la contamination par la mère est quasi systématique.
 
 Le protocole recommandé est :
@@ -234,6 +236,8 @@ C’est un sujet récurrent en **téléconsultation vétérinaire**, car de nomb
 > _⚠️ Votre chat a des puces ? Le risque de ténia est immédiat._ [](http://immédiat.Ne)_Ne traitez pas que les puces — la vermifugation doit suivre dans la foulée→_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour le bon protocole combiné antipuce + vermifuge_
 
 ## **4\. Choisir le bon vermifuge : formes, substances et conseils pratiques**
+
+![Chaton blanc examiné par une vétérinaire avant le choix d'un vermifuge](https://images.unsplash.com/photo-1725409796872-8b41e8eca929?ixlib=rb-4.1.0#ar=4088x2725 "unsplash:judy_beth_morris_idaho:Judy Beth Morris")
 
 Les vermifuges existent en différentes formes : comprimés, pâtes, pipettes, solutions liquides.Le choix dépend des préférences du chat, de la facilité d’administration et du type de parasites ciblés.
 

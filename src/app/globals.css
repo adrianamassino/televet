@@ -1610,3 +1610,9 @@ main.bk-page { background: none !important; box-shadow: none !important; border:
 .sr-card.lit { box-shadow: 0 0 0 3px #77d9ff, 0 18px 40px -24px rgba(11,31,92,.5); }
 .sr-body:has(.sr-mapbox) { grid-template-columns: minmax(0, 1fr) 400px; }
 @media (max-width: 900px) { .sr-filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; } .sr-filters:has(details[open]) { overflow: visible; flex-wrap: wrap; } .sr-filters > a.tomap { display: inline-flex; } .sr-map { height: 300px; } .sr-body:has(.sr-mapbox) { grid-template-columns: minmax(0, 1fr); } }
+
+/* v64 — blog pictures: figures with credit, no layout shift */
+.prose .post-fig { margin: 1.6em 0; }
+.prose .post-fig img { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--surface-2, #eef2f7); }
+.prose .post-fig figcaption { margin-top: .45em; font-size: .8rem; color: var(--muted, #6b7280); }
+.prose .post-fig figcaption a { color: inherit; }

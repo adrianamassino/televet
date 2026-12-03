@@ -306,6 +306,8 @@ Un chien qui vomit et ne mange plus depuis plus de 24 heures doit être examiné
 
 ## 7. Quand consulter : les signes qui ne trompent pas
 
+![Chien couché sur une couverture, fatigué après avoir vomi](https://images.unsplash.com/photo-1667657705828-81f122acfa3c?ixlib=rb-4.1.0#ar=7008x4672 "unsplash:chelsea777:Kojirou Sasaki")
+
 ### Consultez en urgence, sans attendre
 
 - efforts pour vomir sans rien rejeter, ventre gonflé et dur ;
@@ -446,6 +448,8 @@ Rappelez en revanche la clinique si les vomissements se répètent, si votre chi
 
 ## Choisir un aliment pour un chien à l'estomac sensible
 
+![Shih Tzu qui mange dans une gamelle en métal : aliment adapté à un estomac sensible](https://images.unsplash.com/photo-1695023267262-7f4ab64152b2?ixlib=rb-4.1.0#ar=7008x4672 "unsplash:gmalhotra:Gayatri Malhotra")
+
 Certains chiens vomissent facilement sans qu'aucune maladie ne soit trouvée. Pour eux, le choix et la présentation de l'aliment comptent beaucoup.
 
 - **Privilégiez un aliment très digestible**, avec une teneur modérée en matières grasses. Les gammes « digestion » ou « sensibilité digestive » sont formulées pour cela.
@@ -487,6 +491,8 @@ Les cliniques vétérinaires le constatent chaque année : certaines saisons con
 Anticiper ces risques saisonniers est l'une des préventions les plus simples et les plus efficaces.
 
 ## Combien d'eau un chien doit-il boire quand il a vomi ?
+
+![Bouledogue français qui boit de l'eau : réhydrater son chien après des vomissements](https://images.unsplash.com/photo-1598134493136-7b63ebbd7b64?ixlib=rb-4.1.0#ar=4240x2832 "unsplash:_karsten:Karsten Winegeart")
 
 Un chien en bonne santé boit en moyenne cinquante à soixante millilitres d'eau par kilo et par jour, soit environ un litre pour un chien de vingt kilos. Lorsqu'il vomit, il perd de l'eau et des sels minéraux, et ses besoins augmentent, mais son estomac ne tolère que de très petites quantités à la fois.
 

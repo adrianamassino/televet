@@ -14,7 +14,7 @@ export const KINDS: Kind[] = ["pages", "services", "cities", "clinics", "vets", 
 /** Below Google's limit of 50,000 URLs per file, with room for the hreflang links. */
 export const PER_FILE = 45000;
 
-export interface Entry { kind: Kind; lang: string; country: string; path: string; lastmod?: string; alternates: Record<string, string> }
+export interface Entry { kind: Kind; lang: string; country: string; path: string; lastmod?: string; alternates: Record<string, string>; images?: string[] }
 /** "fr-FR" style code for hreflang; the file key is lower-case "fr-fr". */
 export const hreflang = (lang: string, country: string) => `${lang}-${country.toUpperCase()}`;
 export const localeKey = (lang: string, country: string) => `${lang}-${country.toLowerCase()}`;
@@ -42,7 +42,7 @@ export function versionsOf(countries: string[], path: (l: string, c: string) => 
 export interface SitemapData {
   countries: string[];
   faqLangs: string[];
-  blog: { lang: string; posts: { slug: string; modified?: string }[] }[];
+  blog: { lang: string; posts: { slug: string; modified?: string; images?: string[] }[] }[];
   practices: { id: string; slug: string; country: string; city: string | null; updated_at?: string | null;
     services: { type: string; active: boolean }[]; practitioners: { slug: string | null; active: boolean; approved: boolean }[] }[];
   directoryCities: { country: string; city: string; slug?: string | null; address?: string | null; postal_code?: string | null; status?: string; updated_at?: string | null }[];
@@ -63,7 +63,7 @@ export function buildEntries(d: SitemapData): Entry[] {
     for (const cc of where) {
       const c = cc.toLowerCase();
       out.push({ kind: "blog", lang: b.lang, country: cc, path: `/${b.lang}/${c}/blog`, alternates: { [hreflang(b.lang, cc)]: `${SITE}/${b.lang}/${c}/blog` } });
-      for (const p of b.posts) out.push({ kind: "blog", lang: b.lang, country: cc, path: `/${b.lang}/${c}/blog/${encodeURI(p.slug)}`, lastmod: p.modified || undefined, alternates: { [hreflang(b.lang, cc)]: `${SITE}/${b.lang}/${c}/blog/${encodeURI(p.slug)}` } });
+      for (const p of b.posts) out.push({ kind: "blog", lang: b.lang, country: cc, path: `/${b.lang}/${c}/blog/${encodeURI(p.slug)}`, lastmod: p.modified || undefined, alternates: { [hreflang(b.lang, cc)]: `${SITE}/${b.lang}/${c}/blog/${encodeURI(p.slug)}` }, images: p.images });
     }
   }
 
@@ -148,9 +148,10 @@ export function urlsetXml(entries: Entry[]): string {
   const rows = entries.map((e) => {
     const alt = Object.entries(e.alternates).sort(([a], [b]) => a.localeCompare(b))
       .map(([h, u]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${xmlEsc(u)}"/>`).join("");
-    return `<url><loc>${xmlEsc(SITE + e.path)}</loc>${e.lastmod ? `<lastmod>${new Date(e.lastmod).toISOString()}</lastmod>` : ""}${alt}</url>`;
+    const img = (e.images ?? []).slice(0, 1000).map((u) => `<image:image><image:loc>${xmlEsc(u.startsWith("http") ? u : SITE + u)}</image:loc></image:image>`).join("");
+    return `<url><loc>${xmlEsc(SITE + e.path)}</loc>${e.lastmod ? `<lastmod>${new Date(e.lastmod).toISOString()}</lastmod>` : ""}${alt}${img}</url>`;
   });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.join("\n")}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${rows.join("\n")}\n</urlset>\n`;
 }
 
 export function indexXml(files: Map<string, Entry[]>): string {

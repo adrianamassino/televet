@@ -34,6 +34,14 @@ export const COUNTRIES: Record<string, CountryConfig> = {
   UY: C("UY", "UYU", ["es"], "America/Montevideo", "mercadopago", /\b(\d{5})\b/),
   CL: C("CL", "CLP", ["es"], "America/Santiago", "mercadopago", /\b(\d{7})\b/),
   BR: C("BR", "BRL", ["pt"], "America/Sao_Paulo", "mercadopago", /\b(\d{5})-?\d{3}\b/),
+  CO: C("CO", "COP", ["es"], "America/Bogota", "mercadopago", /\b(\d{6})\b/),
+  // Opened Dec 2026 for vets who asked to join from these countries. AE and RO have Stripe Connect;
+  // IL, MG and BM are not Stripe Connect countries: a vet there can sign up, but payouts need a separate setup.
+  AE: C("AE", "AED", ["en"], "Asia/Dubai", "stripe", /(?!)/),
+  RO: C("RO", "RON", ["en"], "Europe/Bucharest", "stripe", /\b(\d{6})\b/),
+  IL: C("IL", "ILS", ["en"], "Asia/Jerusalem", "stripe", /\b(\d{7})\b/),
+  MG: C("MG", "MGA", ["fr", "en"], "Indian/Antananarivo", "stripe", /\b(\d{3})\b/),
+  BM: C("BM", "BMD", ["en"], "Atlantic/Bermuda", "stripe", /\b([A-Z]{2}\s?(?:\d{2}|[A-Z]{2}))\b/i),
 };
 
 export function getCountry(code: string): CountryConfig {
@@ -43,7 +51,7 @@ export function getCountry(code: string): CountryConfig {
 }
 
 /** Currencies without minor units in Stripe/MP amounts. */
-export const ZERO_DECIMAL = new Set(["CLP", "JPY", "KRW"]);
+export const ZERO_DECIMAL = new Set(["CLP", "JPY", "KRW", "MGA"]);
 
 export function formatMoney(cents: number, currency: string, locale: string): string {
   const amount = ZERO_DECIMAL.has(currency) ? cents : cents / 100;

@@ -58,7 +58,7 @@ const FOOT: Record<string, [string, string]> = {
   es: ["Recibes este mensaje porque tu dirección profesional es pública. Para no recibir nada más:", "darse de baja"],
   en: ["You receive this message because your professional address is public. To stop receiving these e-mails:", "unsubscribe"],
 };
-const footLang = (c: string | null) => (["FR", "BE", "CH"].includes(c ?? "") ? "fr" : c === "IT" ? "it" : ["ES", "MX", "AR", "UY", "CL"].includes(c ?? "") ? "es" : c ? "en" : "fr");
+const footLang = (c: string | null) => (["FR", "BE", "CH", "MG"].includes(c ?? "") ? "fr" : c === "IT" ? "it" : ["ES", "MX", "AR", "UY", "CL", "CO"].includes(c ?? "") ? "es" : c ? "en" : "fr");
 export const appUrl = () => (process.env.APP_URL || "https://televet.co").replace(/\/$/, "");
 export const unsubUrl = (token: string) => `${appUrl()}/api/crm/unsubscribe?t=${token}`;
 

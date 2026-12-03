@@ -182,6 +182,8 @@ La solution n’est pas d’ignorer complètement, mais de structurer les repas,
 
 ## **3.2 La recherche d’attention**
 
+![Gros plan sur le visage d'un chat qui miaule pour attirer l'attention](https://images.unsplash.com/photo-1638947693941-669835e07b4c?ixlib=rb-4.1.0#ar=6000x4000 "unsplash:yangshuo:Yang")
+
 Le chat n’est pas un animal distant comme on le croit souvent. Il peut être profondément attaché à son humain, au point de rechercher sa présence de façon active. Certains chats miaulent lorsqu’ils veulent :
 
 -   être caressés ;
@@ -421,6 +423,8 @@ Dans cette section, nous allons décortiquer les différents contextes et leurs 
   
 
 ## **5.1 Les miaulements la nuit : un phénomène courant mais souvent déroutant**
+
+![Chat tigré aux yeux bleus dans la pénombre : les miaulements nocturnes sont fréquents](https://images.unsplash.com/photo-1478098711619-5ab0b478d6e6?ixlib=rb-4.1.0#ar=6000x4000 "unsplash:pactovisual:Pacto Visual")
 
 Le miaulement nocturne est probablement l’un des comportements qui génère le plus de frustration chez les propriétaires… Ce moment où tout le monde dort, où la maison est silencieuse, et où soudain les couloirs résonnent d’une longue plainte féline. Pourquoi ?
 

@@ -113,6 +113,8 @@ Toutes les vomissures ne sont pas synonymes de danger. Certaines situations prov
 
 ## **2.1 Ingestion trop rapide de nourriture**
 
+![Chat tigré gris près d'une gamelle blanche : manger trop vite peut faire vomir un chat](https://images.unsplash.com/photo-1580238169544-86bf7cd8c84c?ixlib=rb-4.1.0#ar=4608x3456 "unsplash:laurachouette:Laura Chouette")
+
 Il est fréquent de voir un chat qui « engloutit » son repas pour ensuite tout régurgiter quelques minutes plus tard. Ce phénomène tient aussi bien à des facteurs comportementaux (compétition alimentaire, anxiété, gourmandise) qu’à des caractéristiques physiologiques. La régurgitation immédiate de croquettes entières est typique.
 
 Un repas pris trop rapidement surcharge l’estomac et peut déclencher un vomissement réflexe. Bien que le spectacle soit impressionnant, l’origine est généralement bénigne. Toutefois, des solutions simples peuvent prévenir ce problème : gamelles anti-glouton, fractionnement des repas, contrôle des sources de stress.
@@ -479,6 +481,8 @@ Aliment hyperdigestible sur 24 à 48 h : bouillon, croquettes vétérinaires dig
   
 
 ## **9.4 Surveillance étroite**
+
+![Propriétaire qui tient son chat tigré pour surveiller son état après des vomissements](https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?ixlib=rb-4.1.0#ar=6000x4000 "unsplash:berzk:Werzk Luuuuuuu")
 
 Température, appétit, comportement, fréquence des vomissements.
 
