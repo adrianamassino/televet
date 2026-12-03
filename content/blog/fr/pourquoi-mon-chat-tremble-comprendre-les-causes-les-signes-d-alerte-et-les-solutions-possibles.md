@@ -104,6 +104,8 @@ Offrir un environnement douillet, réchauffer le chat doucement, vérifier l’a
 
 ## **2.2. Le rêve et le sommeil paradoxal**
 
+![Chat tigré endormi : de petits tremblements pendant le sommeil paradoxal sont normaux](https://images.unsplash.com/photo-1543201245-c9031909fe6f?ixlib=rb-4.1.0#ar=5593x3729 "unsplash:badashphotos:Ash Edmonds")
+
 Les chats rêvent, et parfois très intensément ! Durant le sommeil paradoxal, il est courant d’observer :
 
 -   des tremblements des pattes,

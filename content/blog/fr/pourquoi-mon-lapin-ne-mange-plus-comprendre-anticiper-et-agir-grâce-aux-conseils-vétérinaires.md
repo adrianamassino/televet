@@ -53,6 +53,8 @@ Ce cercle vicieux est extrêmement dangereux.L’une des raisons pour lesquelles
 
 ## **2\. La flore cæcale : un équilibre fragile**
 
+![Deux lapins côte à côte : le foin est la base de l'alimentation et du transit du lapin](https://images.unsplash.com/photo-1686733847349-a5436853d823?ixlib=rb-4.1.0#ar=6000x3368 "unsplash:ajaylakshman:Ajay Lakshman")
+
 Dans le cæcum, véritable cœur du système digestif du lapin, vit une population bactérienne très complexe. Elle est d’une sensibilité redoutable aux variations alimentaires, au stress, à la douleur et aux médicaments.
 
 Une flore déséquilibrée peut produire :

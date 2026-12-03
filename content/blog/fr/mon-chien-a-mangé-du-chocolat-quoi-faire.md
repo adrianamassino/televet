@@ -296,6 +296,8 @@ La dose toxique est généralement considérée comme :
 
 ## 4\. SYMPTÔMES D'INTOXICATION AU CHOCOLAT
 
+![Labrador chocolat assis : surveiller les symptômes après une ingestion de chocolat](https://images.unsplash.com/photo-1562317305-58a17fe2c09e?ixlib=rb-4.1.0#ar=6240x4160 "unsplash:ciabattespugnose:Lucrezia Carnelos")
+
 ## **Des signes parfois tardifs mais sérieux**
 
 Les signes apparaissent entre **2 et 12 heures** après ingestion.

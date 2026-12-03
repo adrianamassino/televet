@@ -51,6 +51,8 @@ Dans de nombreux cas, les tremblements sont totalement normaux et sans gravité.
 
 #### 2.1. Le froid
 
+![Beagle blotti sous une couette : le froid fait souvent trembler les chiens](https://images.unsplash.com/photo-1575325174646-c572dfdc5357?ixlib=rb-4.1.0#ar=4288x2848 "unsplash:rthiemann:Robert Thiemann")
+
 Comme chez l'être humain, le chien frissonne pour produire de la chaleur corporelle lorsque la température extérieure est trop basse. Ce mécanisme de thermorégulation est parfaitement physiologique. Les races à poil court (Whippet, Chihuahua, Dobermann, Boxer) sont particulièrement sensibles au froid, tout comme les chiots dont le système de régulation thermique n'est pas encore mature, et les chiens âgés dont les muscles ont perdu une partie de leur masse.
 
 Si votre chien tremble par temps froid, en rentrant d'une promenade hivernale ou au contact d'une surface fraîche, la solution est simple : un manteau adapté, une couverture moelleuse ou un couchage surélevé peuvent suffire à stopper les frissons en quelques minutes. Si malgré le réchauffement les tremblements persistent, il faut alors envisager une autre cause.

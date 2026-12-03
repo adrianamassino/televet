@@ -76,6 +76,8 @@ Un chat au poids idéal n’a pas les côtes visibles, mais celles-ci dessinent 
 
 ## **2.2. Les signes à la palpation : indispensables pour un diagnostic précis**
 
+![Chat en surpoids assis sur un tapis : repérer l'excès de poids chez le chat](https://images.unsplash.com/photo-1712502527564-1614b2e98b69?ixlib=rb-4.1.0#ar=4744x3163 "unsplash:shermankcm:Sherman Kwan")
+
 La palpation est parfois encore plus révélatrice que l’observation visuelle, car elle permet de s’affranchir des illusions dues au pelage.
 
   
