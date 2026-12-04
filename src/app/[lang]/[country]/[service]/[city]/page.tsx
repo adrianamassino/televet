@@ -4,6 +4,8 @@ import { adminClient } from "@/lib/supabase";
 import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
 import { clientPricer } from "@/lib/client-price";
 import { nextSlot } from "@/lib/next-slot";
+import { idfArea } from "@/lib/idf";
+import IdfPage, { idfMetadata, idfVets } from "./idf-page";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUGS, SITE, serviceFromSlug, slugify, veterinaryCareLd } from "@/lib/seo";
 
 /**
@@ -52,8 +54,13 @@ async function load(lang: string, country: string, service: string, city: string
   return { cc, svc, list, cityName: named ?? city.replace(/-/g, " ").replace(/\b\p{L}/gu, (m) => m.toUpperCase()) };
 }
 
+/** Paris and Île-de-France home-visit pages have their own local layout (French only). */
+const idfOf = (lang: string, country: string, service: string, city: string) => (lang === "fr" && country === "fr" && service === SERVICE_SLUGS.home.fr ? idfArea(city) : undefined);
+
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country, service, city } = await params;
+  const area = idfOf(lang, country, service, city);
+  if (area) return idfMetadata(area, (await idfVets(area)).length);
   const d = await load(lang, country, service, city);
   if (!d) return {};
   const h1 = (H1[base(lang)] ?? H1.en)[d.svc].replace("{c}", d.cityName), m = META[base(lang)] ?? META.en;
@@ -79,6 +86,8 @@ const UI: Record<string, { from: string; next: string; book: string; profile: st
 
 export default async function CityPage({ params }: P) {
   const { lang, country, service, city } = await params;
+  const area = idfOf(lang, country, service, city);
+  if (area) return <IdfPage area={area} />;
   const d = await load(lang, country, service, city);
   if (!d || !d.list.length) notFound();
   const h1 = (H1[base(lang)] ?? H1.en)[d.svc].replace("{c}", d.cityName), u = UI[base(lang)] ?? UI.en;

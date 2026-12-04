@@ -50,7 +50,9 @@ const nextConfig = {
       { source: "/services-veterinaires-:n(.*)", destination: "/fr/fr/", permanent: true },
       { source: "/teleconsultation-veterinaire", destination: "/fr/fr/teleconsultation-veterinaire", permanent: true },
       { source: "/teleconsultation-veterinaire-:n(.*)", destination: "/fr/fr/teleconsultation-veterinaire", permanent: true },
-      { source: "/veterinaire-a-domicile-paris", destination: "/fr/fr/veterinaire-a-domicile", permanent: true },
+      { source: "/veterinaire-a-domicile-paris", destination: "/fr/fr/veterinaire-a-domicile/paris", permanent: true },
+      { source: "/ur/veterinaire-a-domicile", destination: "/fr/fr/veterinaire-a-domicile", permanent: true },
+      { source: "/fr/fr/veterinaire-a-domicile/paris-1", destination: "/fr/fr/veterinaire-a-domicile/paris-1er", permanent: true },
       { source: "/blog/hashtags/:path*", destination: "/fr/fr/blog", permanent: true },
       ...Object.entries(HOME).filter(([l]) => l !== "fr").flatMap(([l, cc]) => [
         { source: `/${l}/services-veterinaires-:n(.*)`, destination: `/${l}/${cc}/`, permanent: true },

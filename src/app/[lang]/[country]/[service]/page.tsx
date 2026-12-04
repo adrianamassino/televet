@@ -6,6 +6,7 @@ import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUGS, serviceFromSlug, SITE, slugify, veterinaryCareLd } from "@/lib/seo";
 import { GUIDE_FR } from "./guide-fr";
+import { AREAS } from "@/lib/idf";
 import SpeciesPage, { speciesMetadata, speciesPageFor } from "./species-page";
 
 /**
@@ -88,6 +89,9 @@ export default async function ServicePage({ params }: P) {
         <h2>Comment ça marche</h2>
         <ol className="svc-steps">{g.steps.map((x) => <li key={x}>{x}</li>)}</ol>
         {g.sections.map((sec) => <section key={sec.h}><h2>{sec.h}</h2>{sec.p && <p>{sec.p}</p>}{sec.li && <ul>{sec.li.map((x) => <li key={x}>{x}</li>)}</ul>}</section>)}
+        {d.svc === "home" && <section><h2>Vétérinaire à domicile à Paris et en Île-de-France</h2>
+          <p><a href={`${rel}/${service}/paris`}>Vétérinaire à domicile à Paris</a> · <a href={`${rel}/${service}/ile-de-france`}>en Île-de-France</a></p>
+          <ul className="svc-towns">{AREAS.filter((a) => a.kind === "arr" || a.kind === "dep").map((a) => <li key={a.slug}><a href={`${rel}/${service}/${a.slug}`}>{a.name}</a></li>)}</ul></section>}
         {towns.length > 0 && <section><h2>Cliniques et vétérinaires par ville</h2>
           <ul className="svc-towns">{towns.map((x) => <li key={x.slug}><a href={`${rel}/annuaire/${x.slug}`}>{x.name}</a></li>)}</ul></section>}
         <h2>Questions fréquentes</h2>

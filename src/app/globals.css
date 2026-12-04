@@ -1616,3 +1616,8 @@ main.bk-page { background: none !important; box-shadow: none !important; border:
 .prose .post-fig img { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--surface-2, #eef2f7); }
 .prose .post-fig figcaption { margin-top: .45em; font-size: .8rem; color: var(--muted, #6b7280); }
 .prose .post-fig figcaption a { color: inherit; }
+
+/* v65 — Paris / Île-de-France home-visit pages */
+.idf-page .link-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.idf-page .idf-empty { margin: 24px 0; padding: 18px 20px; border-radius: var(--r-md); background: var(--surface-2, #eef4ff); }
+.idf-page nav[aria-label="breadcrumb"] { font-size: .85rem; overflow-wrap: anywhere; }

@@ -8,6 +8,7 @@ import { COUNTRIES } from "./countries";
 import { SERVICE_SLUGS, SITE, slugify } from "./seo";
 import { SPECIES_LANGS, SPECIES_PAGES, speciesSlug } from "./species";
 import { FR_DEPARTMENTS, depSlug } from "./fr-departments";
+import { AREAS } from "./idf";
 
 export type Kind = "pages" | "services" | "cities" | "clinics" | "vets" | "directory" | "listings" | "blog";
 export const KINDS: Kind[] = ["pages", "services", "cities", "clinics", "vets", "directory", "listings", "blog"];
@@ -91,6 +92,8 @@ export function buildEntries(d: SitemapData): Entry[] {
     const [cc, svc] = k.split("|") as [string, "home" | "video" | "clinic"];
     out.push(...group("services", versionsOf([cc], (l, c) => (SERVICE_SLUGS[svc][l] ? `/${l}/${c}/${SERVICE_SLUGS[svc][l]}` : null))));
   }
+  // Paris and Île-de-France home-visit pages (French): local guides, listed even before a vet covers the area
+  if (live.includes("FR")) for (const a of AREAS) { cityServices.delete(`FR|home|${a.slug}`); out.push(...group("cities", [["fr", "FR", `/fr/fr/${SERVICE_SLUGS.home.fr}/${a.slug}`]])); }
   for (const x of cityServices.values()) out.push(...group("cities", versionsOf([x.cc], (l, c) => (SERVICE_SLUGS[x.svc][l] ? `/${l}/${c}/${SERVICE_SLUGS[x.svc][l]}/${x.city}` : null)), x.lastmod));
 
   // one page per animal and per category of animals, in every published version whose language has the texts
