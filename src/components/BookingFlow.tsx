@@ -6,6 +6,7 @@ import { VI } from "@/components/VI";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { errText, signInWithEmail, signInWithProvider, signUpWithEmail, supabaseBrowser } from "@/lib/auth-client";
 import { ZERO_DECIMAL } from "@/lib/countries";
+import { track } from "@/lib/track";
 
 /** Owner booking: service → time → account → pet & reason → payment. Server re-checks availability, zone and payment (/api/bookings). */
 export interface SvcIn { id: string; type: "video" | "home" | "clinic" | "expertise"; name: string | null; duration: number; price: number; currency: string; onlinePayment: boolean }
@@ -62,6 +63,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   // a time picked on the results page: the slot step is skipped (the server checks again that it is still free)
   const slot0: Slot | null = svc0 && preslot && !Number.isNaN(Date.parse(preslot)) && Date.parse(preslot) > Date.now()
     ? { start: new Date(preslot).toISOString(), end: new Date(Date.parse(preslot) + svc0.duration * 60000).toISOString(), day: new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(preslot)) } : null;
+  useEffect(() => { track("booking_start", { service: svc0?.type }); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once per booking page
   const [step, setStep] = useState<"svc" | "slot" | "auth" | "details" | "pay" | "done">(slot0 ? "auth" : svc0 ? "slot" : "svc");
   const [svc, setSvc] = useState<SvcIn | undefined>(svc0);
   const [slots, setSlots] = useState<Slot[] | null>(null), [slot, setSlot] = useState<Slot | null>(slot0), [offset, setOffset] = useState(0), [allTimes, setAllTimes] = useState(false);
@@ -124,6 +126,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
         body: JSON.stringify({ serviceId: svc.id, practitionerId, start: slot.start, petId: pid, motive: motive || undefined, address: svc.type === "home" ? address : undefined, accessNotes: access || undefined, transcriptConsent: svc.type === "video" ? consent : undefined }) });
       const j = await r.json();
       if (!r.ok) { setBusy(false); return setMsg(j.error === "slot_unavailable" ? t.taken : j.error === "out_of_zone" ? t.zone : j.error === "payments_not_enabled" ? t.nopay : t.err + (j.error ?? r.status)); }
+      track("booking_sent", { service: svc.type }); // request created (the payment, if any, comes next)
       if (!j.payment) setStep("done");
       else if (j.payment.provider === "stripe") { setSecret(j.payment.clientSecret); setPrice(typeof j.total === "number" ? j.total : svc.price); setStep("pay"); }
       else window.location.href = j.payment.redirectUrl;
@@ -166,7 +169,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
         {needsPay && <p style={{ fontSize: 14 }}>{t.notCharged}</p>}
         <p><button className="btn btn-ghost" onClick={() => setStep("slot")}>{t.back}</button> <button className="btn" disabled={busy || !detailsOk} onClick={submit}>{busy ? t.paying : needsPay ? t.go : t.send}</button></p></section>}
       {step === "pay" && stripePromise && secret && <section><h2>{t.total}: {money(price, svc!.currency)}</h2>
-        <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={() => setStep("done")} onErr={err} /></Elements></section>}
+        <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={() => { track("booking_paid", { service: svc?.type }); setStep("done"); }} onErr={err} /></Elements></section>}
       {step === "pay" && !stripePromise && <p role="alert">{t.err}NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</p>}
       {step === "done" && <section><h2>{t.doneT}</h2><p>{t.done}</p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
       {msg && <p role="alert" className="alert">{msg}</p>}

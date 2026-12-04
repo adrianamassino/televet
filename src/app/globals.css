@@ -1621,3 +1621,20 @@ main.bk-page { background: none !important; box-shadow: none !important; border:
 .idf-page .link-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .idf-page .idf-empty { margin: 24px 0; padding: 18px 20px; border-radius: var(--r-md); background: var(--surface-2, #eef4ff); }
 .idf-page nav[aria-label="breadcrumb"] { font-size: .85rem; overflow-wrap: anywhere; }
+
+/* v66 — conversion buttons: fixed phone button, "available now" box in articles */
+.sticky-cta { display: none; }
+@media (max-width: 760px) {
+  .sticky-cta { display: flex; align-items: center; justify-content: center; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2147482999;
+    min-height: 52px; padding: 12px 18px; border-radius: 999px; background: linear-gradient(135deg, var(--brand, #0d4fe6), var(--brand-2, #17a9ff)); color: #fff; font-weight: 700; font-size: 16px; text-align: center; text-decoration: none; box-shadow: 0 8px 24px rgba(13, 79, 230, .35); }
+  .sticky-cta:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+  body:has(.sticky-cta) { padding-bottom: 84px; }
+  body:has(.sticky-cta) .tvc-fab { bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+.avail-now { margin: 28px 0; padding: 18px 20px; border-radius: var(--r-md); border: 2px solid color-mix(in srgb, var(--brand, #0d4fe6) 35%, transparent); background: color-mix(in srgb, var(--brand, #0d4fe6) 6%, #fff); }
+.avail-now p { margin: 0 0 10px; }
+.avail-now .avail-t { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.avail-now .avail-dot { width: 10px; height: 10px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 4px rgba(22, 163, 74, .18); }
+.avail-now .avail-note { margin: 12px 0 0; font-size: .8rem; color: var(--muted, #6b7280); }
+.avail-now.is-loading { min-height: 132px; }
+@media (prefers-reduced-motion: no-preference) { .avail-now .avail-dot { animation: avail-pulse 2s ease-in-out infinite; } @keyframes avail-pulse { 50% { box-shadow: 0 0 0 7px rgba(22, 163, 74, .08); } } }

@@ -3,6 +3,7 @@ import { pageName, speciesSlug } from "@/lib/species";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { readPost } from "@/lib/blog";
+import { ArticleTracker, AvailableNow } from "@/components/ConversionCtas";
 import { SITE, ldJson, breadcrumbLd } from "@/lib/seo";
 
 const abs = (u: string) => (u.startsWith("http") ? u : `${SITE}${u}`);
@@ -39,7 +40,10 @@ export default async function BlogPost({ params }: P) {
       <article>
         <h1>{post.title}</h1>
         <p><small>{post.author} · {new Date(post.published).toLocaleDateString(lang)}</small></p>
-        <div dangerouslySetInnerHTML={{ __html: post.html }} />
+        {/* the "available now" box goes after the introduction, before the first section */}
+        {(() => { const i = post.html.indexOf("<h2"); return i > 0 ? <><div dangerouslySetInnerHTML={{ __html: post.html.slice(0, i) }} /><AvailableNow lang={lang} country={country} /><div dangerouslySetInnerHTML={{ __html: post.html.slice(i) }} /></>
+          : <><div dangerouslySetInnerHTML={{ __html: post.html }} /><AvailableNow lang={lang} country={country} /></>; })()}
+        <ArticleTracker slug={post.slug} />
       </article>
       {(() => { const L = linkCopy(lang), base = `/${lang}/${country}`, sp = speciesOfPost(post), more = relatedPosts(lang, slug, 5); return (
         <aside className="see-also">
