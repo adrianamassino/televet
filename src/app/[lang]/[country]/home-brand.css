@@ -378,3 +378,31 @@ body:has(.tv) .site-nav a.cta:hover{background:#eaf6ff!important}
 .tv-rv-done{display:grid;gap:16px;justify-items:center;text-align:center}.tv-rv-big{font-size:1.2rem;line-height:1.5;color:var(--tv-navy);margin:0}
 .tv-rv-copy{background:none;border:1px solid #bfcde6;border-radius:999px;padding:9px 16px;cursor:pointer;font:inherit;font-weight:600;color:var(--tv-deep)}
 @media(prefers-reduced-motion:reduce){.tv-rv-stars button{transition:none}}
+
+
+/* Tech & Soft Pastel — approved cobalt / blush direction */
+:root{--tv-blue:#1043bd;--tv-deep:#103ba5;--tv-navy:#101d44;--tv-ink:#17274d;--tv-muted:#465779;--tv-ice:#edf4ff;--tv-sky:#c5dcf5;--tv-line:#dce4f1;--tv-cyan:#8ab9ed;--tv-pink:#fce7ef;--tv-rose:#a52c59;--tv-g-primary:linear-gradient(120deg,#1043bd,#2469d4);--tv-g-innov:linear-gradient(135deg,#102b70,#1043bd 75%,#3979d4);--tv-g-deep:linear-gradient(120deg,#102b70,#1043bd)}
+html:has(.tv){background:#f7f9fd!important}
+body:has(.tv) .site-header{background:rgba(248,250,255,.96)!important;border-bottom:1px solid var(--tv-line)!important}
+body:has(.tv) .brand img{filter:none}
+body:has(.tv) .site-nav a{color:var(--tv-navy)}
+body:has(.tv) .site-nav a:hover{background:var(--tv-pink)!important}
+.tv-hero{background:radial-gradient(ellipse at 85% 50%,#fce5ee 0%,transparent 42%),linear-gradient(120deg,#f8faff,#e5effc);color:var(--tv-navy);animation:none;overflow:visible}
+.tv-hero h1{color:var(--tv-navy)}
+.tv-lead{color:var(--tv-muted)}
+.tv-hero .tv-bg{display:none}
+.tv-hero .tv-btn-light{background:var(--tv-blue);color:#fff;box-shadow:none}
+.tv-hero .tv-btn-ghost{background:transparent;color:var(--tv-deep);border-color:var(--tv-blue)}
+.tv-hero .tv-btn-ghost:hover{background:#fff}
+.tv-strip{background:#fff;border:1px solid var(--tv-line);box-shadow:0 12px 30px -22px #405d92;border-radius:22px}
+.tv-strip li{color:var(--tv-navy);border-color:var(--tv-line)}
+.tv-strip svg{color:var(--tv-blue)}
+.tv-strip li:nth-child(even) svg{color:var(--tv-rose)}
+.tv-ph{border:3px solid #fff;box-shadow:0 12px 28px -20px #334e80}
+.tv-card{box-shadow:none}
+.tv-spec li:nth-child(3n+2) .tv-ico{background:var(--tv-pink);color:var(--tv-rose)}
+.tv-how{background:linear-gradient(120deg,#e9f2ff,#fcebf2);color:var(--tv-navy)}
+.tv-how .tv-head h2,.tv-steps h3{color:var(--tv-navy)}
+.tv-steps p{color:var(--tv-muted)}
+.tv-steps li{background:rgba(255,255,255,.75);border-color:var(--tv-line)}
+.tv-step-ic{color:var(--tv-rose)}
