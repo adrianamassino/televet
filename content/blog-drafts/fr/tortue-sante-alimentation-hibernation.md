@@ -442,7 +442,7 @@ Tous les vétérinaires ne soignent pas les reptiles au quotidien. La médecine 
 
 ### Le téléconseil pour savoir si c'est urgent
 
-Beaucoup de questions sur les tortues concernent l'installation, l'alimentation ou la préparation de l'hibernation. Un [vétérinaire en ligne](/fr/fr/veterinaire-en-ligne) peut vous aider à **évaluer l'urgence** d'un symptôme, à vérifier vos températures et votre éclairage grâce à des photos ou une vidéo, et à préparer la consultation. Le téléconseil ne remplace pas l'examen : si votre tortue doit être examinée, radiographiée ou soignée, le vétérinaire vous oriente vers une consultation. En savoir plus sur la [téléconsultation vétérinaire](/fr/fr/teleconsultation-veterinaire).
+Beaucoup de questions sur les tortues concernent l'installation, l'alimentation ou la préparation de l'hibernation. Un [vétérinaire en ligne](/fr/fr/teleconsultation-veterinaire) peut vous aider à **évaluer l'urgence** d'un symptôme, à vérifier vos températures et votre éclairage grâce à des photos ou une vidéo, et à préparer la consultation. Le téléconseil ne remplace pas l'examen : si votre tortue doit être examinée, radiographiée ou soignée, le vétérinaire vous oriente vers une consultation. En savoir plus sur la [téléconsultation vétérinaire](/fr/fr/teleconsultation-veterinaire).
 
 ### La visite à domicile
 
@@ -578,6 +578,6 @@ Oui, pour savoir rapidement si un symptôme est urgent, vérifier l'installation
 
 Bien installée et bien suivie, une tortue est une compagne étonnante, qui peut partager votre vie pendant des dizaines d'années.
 
-> 🐾 **Un doute sur la santé de votre tortue ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🐾 **Un doute sur la santé de votre tortue ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

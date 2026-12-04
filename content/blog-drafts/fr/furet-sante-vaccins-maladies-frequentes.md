@@ -365,7 +365,7 @@ Le furet a une médecine particulière : anesthésie, maladies hormonales, tumeu
 
 ### Le téléconseil pour évaluer l'urgence
 
-Votre furet a fait un malaise qui s'est arrêté ? Il perd ses poils, a la diarrhée, éternue ? Un **téléconseil vétérinaire**, en vidéo ou par message, permet de montrer votre furet, de décrire ce que vous voyez et de savoir s'il faut consulter immédiatement, dans la journée ou si une surveillance suffit. C'est aussi un bon moyen de poser vos questions sur l'alimentation, la stérilisation ou l'aménagement. Le téléconseil donne des informations et une orientation ; il ne remplace pas un examen quand celui-ci est nécessaire. [Parler à un vétérinaire en ligne](/fr/fr/veterinaire-en-ligne).
+Votre furet a fait un malaise qui s'est arrêté ? Il perd ses poils, a la diarrhée, éternue ? Un **téléconseil vétérinaire**, en vidéo ou par message, permet de montrer votre furet, de décrire ce que vous voyez et de savoir s'il faut consulter immédiatement, dans la journée ou si une surveillance suffit. C'est aussi un bon moyen de poser vos questions sur l'alimentation, la stérilisation ou l'aménagement. Le téléconseil donne des informations et une orientation ; il ne remplace pas un examen quand celui-ci est nécessaire. [Parler à un vétérinaire en ligne](/fr/fr/teleconsultation-veterinaire).
 
 ### La visite à domicile
 
@@ -517,6 +517,6 @@ Oui, pour savoir si un symptôme est urgent, comprendre ce qui peut l'expliquer 
 
 Le furet est un compagnon exigeant mais généreux. Avec une alimentation adaptée, une maison sûre et un suivi régulier, il vous accompagnera de longues années.
 
-> 🐾 **Un doute sur la santé de votre furet ?** Un vétérinaire vous répond en vidéo ou par message et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🐾 **Un doute sur la santé de votre furet ?** Un vétérinaire vous répond en vidéo ou par message et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

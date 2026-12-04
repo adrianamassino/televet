@@ -429,7 +429,7 @@ Les petits rongeurs demandent des connaissances et un matériel adaptés : manip
 
 ### Le téléconseil pour savoir si c'est urgent
 
-Un [vétérinaire en ligne](/fr/fr/veterinaire-en-ligne) peut vous aider à évaluer rapidement un symptôme à partir d'une vidéo de votre gerbille, de photos de son nez, de sa queue, de ses crottes ou de son logement, et vous dire s'il faut consulter en urgence. C'est aussi utile pour améliorer l'installation, l'alimentation ou gérer un conflit dans le groupe. Si un examen est nécessaire, le vétérinaire vous oriente vers une consultation. Découvrez la [téléconsultation vétérinaire](/fr/fr/teleconsultation-veterinaire).
+Un [vétérinaire en ligne](/fr/fr/teleconsultation-veterinaire) peut vous aider à évaluer rapidement un symptôme à partir d'une vidéo de votre gerbille, de photos de son nez, de sa queue, de ses crottes ou de son logement, et vous dire s'il faut consulter en urgence. C'est aussi utile pour améliorer l'installation, l'alimentation ou gérer un conflit dans le groupe. Si un examen est nécessaire, le vétérinaire vous oriente vers une consultation. Découvrez la [téléconsultation vétérinaire](/fr/fr/teleconsultation-veterinaire).
 
 ### La visite à domicile
 
@@ -607,6 +607,6 @@ Oui, pour savoir rapidement si un symptôme est urgent, ou pour améliorer son l
 
 Bien installées et bien observées, vos gerbilles vous offriront des heures de spectacle et de complicité.
 
-> 🐾 **Un doute sur la santé de vos gerbilles ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🐾 **Un doute sur la santé de vos gerbilles ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

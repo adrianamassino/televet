@@ -450,7 +450,7 @@ Une visite par an est recommandée, et plus souvent pour les oiseaux âgés ou f
 
 ### Le téléconseil
 
-Un [vétérinaire en ligne](/fr/fr/veterinaire-en-ligne) peut vous aider à évaluer rapidement l'urgence d'un symptôme, à partir d'une vidéo de votre oiseau, de photos de ses fientes et de sa cage. C'est aussi utile pour préparer une transition alimentaire, comprendre un comportement ou organiser son environnement. Si un examen ou des soins sont nécessaires, le vétérinaire vous oriente vers une consultation. Découvrez aussi la [téléconsultation vétérinaire](/fr/fr/teleconsultation-veterinaire).
+Un [vétérinaire en ligne](/fr/fr/teleconsultation-veterinaire) peut vous aider à évaluer rapidement l'urgence d'un symptôme, à partir d'une vidéo de votre oiseau, de photos de ses fientes et de sa cage. C'est aussi utile pour préparer une transition alimentaire, comprendre un comportement ou organiser son environnement. Si un examen ou des soins sont nécessaires, le vétérinaire vous oriente vers une consultation. Découvrez aussi la [téléconsultation vétérinaire](/fr/fr/teleconsultation-veterinaire).
 
 ### La visite à domicile
 
@@ -567,6 +567,6 @@ Oui, pour savoir rapidement si un symptôme est urgent, faire le point sur l'ali
 
 Bien nourri, bien occupé et bien suivi, votre perroquet partagera votre vie pendant de longues années, avec toute son intelligence et sa personnalité.
 
-> 🐾 **Un doute sur la santé de votre perroquet ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🐾 **Un doute sur la santé de votre perroquet ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

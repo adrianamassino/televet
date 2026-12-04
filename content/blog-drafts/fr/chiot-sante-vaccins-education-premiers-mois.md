@@ -514,7 +514,7 @@ Certains chiens, dits de 1re et 2e catégories, sont soumis à des obligations p
 - **Vers 1 an** : premier rappel de vaccins et bilan de fin de croissance pour les petites races.
 - **Ensuite** : au moins une visite par an.
 
-Entre deux visites, beaucoup de questions trouvent une réponse rapide avec un [vétérinaire en ligne](/fr/fr/veterinaire-en-ligne) : une diarrhée qui débute, une piqûre d'insecte, un doute sur l'alimentation ou la propreté. Le vétérinaire vous dit s'il faut consulter rapidement ou si l'on peut surveiller. Pour en savoir plus, consultez notre page sur la [téléconsultation vétérinaire](/fr/fr/teleconsultation-veterinaire) et nos vétérinaires pour [chiens](/fr/fr/veterinaire-chiens).
+Entre deux visites, beaucoup de questions trouvent une réponse rapide avec un [vétérinaire en ligne](/fr/fr/teleconsultation-veterinaire) : une diarrhée qui débute, une piqûre d'insecte, un doute sur l'alimentation ou la propreté. Le vétérinaire vous dit s'il faut consulter rapidement ou si l'on peut surveiller. Pour en savoir plus, consultez notre page sur la [téléconsultation vétérinaire](/fr/fr/teleconsultation-veterinaire) et nos vétérinaires pour [chiens](/fr/fr/veterinaire-chiens).
 
 ## 20. Idées reçues sur le chiot
 
@@ -617,6 +617,6 @@ Oui. La visite à domicile évite le transport et la salle d'attente, ce qui est
 
 Avec de la patience, de la cohérence et un bon suivi vétérinaire, votre chiot deviendra un adulte équilibré et en bonne santé.
 
-> 🐾 **Les vaccins et le bilan de votre chiot, sans stress.** Un vétérinaire se déplace chez vous pour la première visite et les vaccins, ou vous répond en vidéo pour toutes vos questions sur sa santé. → [**Réserver une visite à domicile**](/fr/fr/veterinaire-a-domicile) · [Téléconseil à partir de 20 €](/fr/fr/veterinaire-en-ligne)
+> 🐾 **Les vaccins et le bilan de votre chiot, sans stress.** Un vétérinaire se déplace chez vous pour la première visite et les vaccins, ou vous répond en vidéo pour toutes vos questions sur sa santé. → [**Réserver une visite à domicile**](/fr/fr/veterinaire-a-domicile) · [Téléconseil à partir de 20 €](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

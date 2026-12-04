@@ -407,7 +407,7 @@ Le cochon d'Inde a des particularités médicales importantes : anesthésie, exa
 
 ### Le téléconseil pour savoir si c'est urgent
 
-Votre cochon d'Inde mange un peu moins, éternue, se gratte beaucoup ? Un **téléconseil vétérinaire** en vidéo permet de le montrer, de décrire ce que vous observez et de savoir s'il faut consulter tout de suite ou si une surveillance suffit. C'est aussi l'occasion de faire le point sur son alimentation et sa vitamine C. Le téléconseil donne des informations et une orientation ; il ne remplace pas un examen quand celui-ci est nécessaire. [Parler à un vétérinaire en ligne](/fr/fr/veterinaire-en-ligne).
+Votre cochon d'Inde mange un peu moins, éternue, se gratte beaucoup ? Un **téléconseil vétérinaire** en vidéo permet de le montrer, de décrire ce que vous observez et de savoir s'il faut consulter tout de suite ou si une surveillance suffit. C'est aussi l'occasion de faire le point sur son alimentation et sa vitamine C. Le téléconseil donne des informations et une orientation ; il ne remplace pas un examen quand celui-ci est nécessaire. [Parler à un vétérinaire en ligne](/fr/fr/teleconsultation-veterinaire).
 
 ### La visite à domicile
 
@@ -563,6 +563,6 @@ Oui, pour savoir rapidement si un symptôme est urgent, et pour ajuster l'alimen
 
 Avec un peu d'attention chaque jour, vos cochons d'Inde vous le rendront par leurs sifflements de joie, leurs petits bonds et leur présence douce pendant de nombreuses années.
 
-> 🐾 **Un doute sur la santé de votre cochon d'Inde ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🐾 **Un doute sur la santé de votre cochon d'Inde ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

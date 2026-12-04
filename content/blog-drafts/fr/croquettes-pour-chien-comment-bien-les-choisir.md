@@ -478,7 +478,7 @@ Un avis vétérinaire est précieux pour choisir l'alimentation de votre chien :
 - en cas de **maladie** : reins, foie, cœur, diabète, calculs, articulations ;
 - si vous envisagez une **ration ménagère** ou crue.
 
-Beaucoup de ces questions peuvent être abordées en **téléconseil** : un [vétérinaire en ligne](/fr/fr/veterinaire-en-ligne) regarde avec vous l'étiquette des croquettes, la ration, des photos de votre chien vu de dessus et de profil, et vous aide à choisir et à ajuster. Si un examen ou des analyses sont nécessaires, il vous oriente vers une consultation. En savoir plus sur la [téléconsultation vétérinaire](/fr/fr/teleconsultation-veterinaire) et nos [vétérinaires pour chiens](/fr/fr/veterinaire-chiens).
+Beaucoup de ces questions peuvent être abordées en **téléconseil** : un [vétérinaire en ligne](/fr/fr/teleconsultation-veterinaire) regarde avec vous l'étiquette des croquettes, la ration, des photos de votre chien vu de dessus et de profil, et vous aide à choisir et à ajuster. Si un examen ou des analyses sont nécessaires, il vous oriente vers une consultation. En savoir plus sur la [téléconsultation vétérinaire](/fr/fr/teleconsultation-veterinaire) et nos [vétérinaires pour chiens](/fr/fr/veterinaire-chiens).
 
 ## 31. Idées reçues sur les croquettes
 
@@ -588,6 +588,6 @@ Oui. En téléconseil, le vétérinaire analyse avec vous l'étiquette, la ratio
 
 Une alimentation bien choisie et bien dosée est l'un des plus beaux cadeaux que vous puissiez faire à votre chien : elle l'accompagnera tout au long de sa vie.
 
-> 🐾 **Besoin d'aide pour choisir l'alimentation de votre chien ?** Un vétérinaire analyse avec vous ses croquettes, sa ration et sa silhouette, en vidéo. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🐾 **Besoin d'aide pour choisir l'alimentation de votre chien ?** Un vétérinaire analyse avec vous ses croquettes, sa ration et sa silhouette, en vidéo. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

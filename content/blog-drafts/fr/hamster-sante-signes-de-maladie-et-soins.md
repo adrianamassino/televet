@@ -449,7 +449,7 @@ Tous les vétérinaires n'ont pas la même habitude des rongeurs. Les hamsters f
 
 ### Le téléconseil pour savoir s'il faut se déplacer
 
-Face à un symptôme, la première question est souvent : est-ce urgent ? Un **téléconseil vétérinaire**, en vidéo ou par message, permet de décrire la situation, de montrer votre hamster, sa cage, ses crottes ou sa façon de respirer, et de savoir s'il faut consulter tout de suite, dans la journée ou si une surveillance suffit. Le vétérinaire vous aide aussi à corriger l'environnement ou l'alimentation. Le téléconseil donne des informations et des conseils ; il ne remplace pas l'examen clinique quand celui-ci est nécessaire. [Parler à un vétérinaire en ligne](/fr/fr/veterinaire-en-ligne).
+Face à un symptôme, la première question est souvent : est-ce urgent ? Un **téléconseil vétérinaire**, en vidéo ou par message, permet de décrire la situation, de montrer votre hamster, sa cage, ses crottes ou sa façon de respirer, et de savoir s'il faut consulter tout de suite, dans la journée ou si une surveillance suffit. Le vétérinaire vous aide aussi à corriger l'environnement ou l'alimentation. Le téléconseil donne des informations et des conseils ; il ne remplace pas l'examen clinique quand celui-ci est nécessaire. [Parler à un vétérinaire en ligne](/fr/fr/teleconsultation-veterinaire).
 
 ### La visite à domicile, moins de stress pour le hamster
 
@@ -579,6 +579,6 @@ Oui, pour savoir si un symptôme est urgent, comprendre ce qui peut l'expliquer 
 
 Votre hamster est petit, mais ses besoins sont réels. En l'observant chaque soir, vous apprendrez vite à reconnaître ce qui est normal pour lui, et donc ce qui ne l'est pas.
 
-> 🐾 **Un doute sur la santé de votre hamster ?** Un vétérinaire vous répond en vidéo ou par message, sans déplacement, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🐾 **Un doute sur la santé de votre hamster ?** Un vétérinaire vous répond en vidéo ou par message, sans déplacement, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

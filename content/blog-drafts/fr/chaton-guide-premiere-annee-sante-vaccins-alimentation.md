@@ -364,7 +364,7 @@ Un chaton a peu de réserves. Ce qui peut attendre le lendemain chez un adulte e
 | Grattage des oreilles, dépôt brun | Dans la semaine | Consultation |
 | Zone sans poils, croûtes | Dans la semaine | Consultation, hygiène des mains |
 
-Si vous hésitez, un [téléconseil vétérinaire](/fr/fr/veterinaire-en-ligne) permet de décrire la situation, de montrer votre chaton en vidéo et de savoir s'il faut partir aux urgences ou si une consultation dans la journée suffit. Pour les situations les plus graves, n'attendez pas : rendez-vous directement chez le vétérinaire le plus proche. Notre page [urgences chat](/fr/fr/blog/urgences-chat) résume les bons réflexes.
+Si vous hésitez, un [téléconseil vétérinaire](/fr/fr/teleconsultation-veterinaire) permet de décrire la situation, de montrer votre chaton en vidéo et de savoir s'il faut partir aux urgences ou si une consultation dans la journée suffit. Pour les situations les plus graves, n'attendez pas : rendez-vous directement chez le vétérinaire le plus proche. Notre page [urgences chat](/fr/fr/blog/urgences-chat) résume les bons réflexes.
 
 ## 12. Les accidents domestiques les plus fréquents
 
@@ -486,6 +486,6 @@ Oui, pour savoir si un symptôme est urgent, poser vos questions sur l'alimentat
 
 Cette première année demande de l'attention, mais elle pose les bases de toute la vie de votre chat. Un chaton bien suivi, bien nourri et bien socialisé a toutes les chances de devenir un adulte en bonne santé et équilibré.
 
-> 🐾 **Les vaccins et le bilan de votre chaton, sans le stresser.** Un vétérinaire se déplace chez vous, ou vous répond en vidéo pour toutes vos questions sur sa santé. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/veterinaire-en-ligne) · [Vétérinaire à domicile](/fr/fr/veterinaire-a-domicile)
+> 🐾 **Les vaccins et le bilan de votre chaton, sans le stresser.** Un vétérinaire se déplace chez vous, ou vous répond en vidéo pour toutes vos questions sur sa santé. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Vétérinaire à domicile](/fr/fr/veterinaire-a-domicile)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

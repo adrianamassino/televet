@@ -413,7 +413,7 @@ Le chinchilla demande des connaissances particulières : anesthésie, examen den
 
 ### Le téléconseil pour évaluer l'urgence
 
-Votre chinchilla mange un peu moins ? Ses crottes ont changé ? Il a le menton mouillé ou un œil qui coule ? Un **téléconseil vétérinaire** en vidéo permet de montrer votre chinchilla, sa cage et ses crottes, et de savoir s'il faut consulter tout de suite ou si une surveillance attentive suffit. C'est aussi l'occasion de faire le point sur son alimentation et son environnement. Le téléconseil donne des informations et une orientation ; il ne remplace pas un examen quand celui-ci est nécessaire. [Parler à un vétérinaire en ligne](/fr/fr/veterinaire-en-ligne).
+Votre chinchilla mange un peu moins ? Ses crottes ont changé ? Il a le menton mouillé ou un œil qui coule ? Un **téléconseil vétérinaire** en vidéo permet de montrer votre chinchilla, sa cage et ses crottes, et de savoir s'il faut consulter tout de suite ou si une surveillance attentive suffit. C'est aussi l'occasion de faire le point sur son alimentation et son environnement. Le téléconseil donne des informations et une orientation ; il ne remplace pas un examen quand celui-ci est nécessaire. [Parler à un vétérinaire en ligne](/fr/fr/teleconsultation-veterinaire).
 
 ### La visite à domicile
 
@@ -561,6 +561,6 @@ Oui, pour savoir rapidement si un changement d'appétit, de crottes ou de compor
 
 Le chinchilla est un compagnon fascinant et attachant. Avec un environnement adapté et une attention quotidienne à son appétit et à ses crottes, il vous accompagnera de longues années.
 
-> 🐾 **Un doute sur la santé de votre chinchilla ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🐾 **Un doute sur la santé de votre chinchilla ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*
