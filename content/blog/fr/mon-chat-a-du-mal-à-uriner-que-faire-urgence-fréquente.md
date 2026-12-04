@@ -23,7 +23,7 @@ L’objectif n’est pas seulement d’informer, mais aussi d’accompagner les 
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

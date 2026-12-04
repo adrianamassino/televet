@@ -17,7 +17,7 @@ C'est l'une des questions les plus posées en **téléconsultation vétérinaire
 
 ➡️ _Pourquoi un chien, même actif et en pleine forme, doit-il être vermifugé régulièrement ?_ ➡️ _Comment adapter la fréquence selon son âge, son mode de vie et son environnement ?_
 
-> _💬_ **_Vous ne savez pas à quelle fréquence vermifuger votre chien selon son mode de vie ?_** **_→_** [**_Demander un avis personnalisé — Téléconseil vétérinaire 20€_**](/fr/fr/veterinaire-en-ligne) _Réponse en 5 minutes · Un vétérinaire calcule le bon rythme selon l'âge, l'activité et l'environnement de votre chien_
+> _💬_ **_Vous ne savez pas à quelle fréquence vermifuger votre chien selon son mode de vie ?_** **_→_** [**_Demander un avis personnalisé — Téléconseil vétérinaire 20€_**](/fr/fr/teleconsultation-veterinaire) _Réponse en 5 minutes · Un vétérinaire calcule le bon rythme selon l'âge, l'activité et l'environnement de votre chien_
 
 ![À quelle fréquence faut-il vermifuger un chien ? Guide complet](/blog/%C3%A0-quelle-fr%C3%A9quence-faut-il-vermifuger-un-chien-guide-complet/img-1.webp)
 
@@ -40,7 +40,7 @@ _Découvrez à quelle fréquence vermifuger un chien selon son âge et son mode 
 -   **Le ver du cœur (Dirofilaria immitis) — spécifique au chien** Transmis par piqûre de moustique, ce parasite s'installe dans le cœur et les artères pulmonaires. C'est l'un des parasites les plus dangereux chez le chien, en particulier dans certaines régions de France où les moustiques sont présents une grande partie de l'année.
     
 
-> _🏠_ **_Votre chien sort tous les jours et vous pensiez que le risque était minime ?_** _C'est l'erreur la plus fréquente. Un vétérinaire Televet peut établir un calendrier de vermifugation adapté à votre chien, qu'il soit citadin ou campagnard._ **_→_** [**_Téléconseil vétérinaire — 20€_**](/fr/fr/veterinaire-en-ligne)
+> _🏠_ **_Votre chien sort tous les jours et vous pensiez que le risque était minime ?_** _C'est l'erreur la plus fréquente. Un vétérinaire Televet peut établir un calendrier de vermifugation adapté à votre chien, qu'il soit citadin ou campagnard._ **_→_** [**_Téléconseil vétérinaire — 20€_**](/fr/fr/teleconsultation-veterinaire)
 
 ### 1.2. Comment un chien attrape-t-il des vers ? Une contamination souvent sous-estimée
 
@@ -98,7 +98,7 @@ Signes à surveiller :
 
 🟢 **Aucun symptôme, vermifugation à jour selon le protocole** → Continuez le suivi régulier · Notez la prochaine date dans un calendrier
 
-> **_🟡 Poil terne, légère perte de poids, "traîneau", grains de riz autour de l'anus_** _→_ [_Téléconseil vétérinaire — 20€ →_](/fr/fr/veterinaire-en-ligne)_Un vétérinaire confirme le diagnostic et prescrit le bon traitement_
+> **_🟡 Poil terne, légère perte de poids, "traîneau", grains de riz autour de l'anus_** _→_ [_Téléconseil vétérinaire — 20€ →_](/fr/fr/teleconsultation-veterinaire)_Un vétérinaire confirme le diagnostic et prescrit le bon traitement_
 
   
 
@@ -155,13 +155,13 @@ Le contact avec le gibier, les rongeurs et les eaux stagnantes augmente fortemen
 -   **vermifugation mensuelle**, quel que soit le mode de vie du chien — pour limiter le risque de transmission de Toxocara canis.
     
 
-> _⚠️_ **_Votre chien a des puces ? Le risque de ténia est immédiat._** _Ne traitez pas que les puces — la vermifugation doit suivre dans la foulée._ **_→_** [**_Téléconseil — 20€_**](/fr/fr/veterinaire-en-ligne) _pour le bon protocole combiné antipuce + vermifuge_
+> _⚠️_ **_Votre chien a des puces ? Le risque de ténia est immédiat._** _Ne traitez pas que les puces — la vermifugation doit suivre dans la foulée._ **_→_** [**_Téléconseil — 20€_**](/fr/fr/teleconsultation-veterinaire) _pour le bon protocole combiné antipuce + vermifuge_
 
 ## **4\. Choisir le bon vermifuge : formes, substances et conseils pratiques**
 
 Les vermifuges existent en comprimés, pâtes, pipettes ou solutions liquides. Le choix dépend du poids du chien, de ses préférences alimentaires, et du type de parasites ciblés — notamment la nécessité ou non d'une protection contre le ver du cœur, propre au chien.
 
-> _💊_ **_Comprimé, pipette ou pâte — lequel choisir pour votre chien ?_** _Le bon produit dépend de l'âge, du poids, du mode de vie et de la zone géographique de votre chien._ **_→_** [**_Demander une recommandation personnalisée — 20€_**](/fr/fr/veterinaire-en-ligne)
+> _💊_ **_Comprimé, pipette ou pâte — lequel choisir pour votre chien ?_** _Le bon produit dépend de l'âge, du poids, du mode de vie et de la zone géographique de votre chien._ **_→_** [**_Demander une recommandation personnalisée — 20€_**](/fr/fr/teleconsultation-veterinaire)
 
 ## **5\. Pourquoi est-il dangereux de ne pas vermifuger régulièrement ?**
 
@@ -326,43 +326,43 @@ Les services de **télémédecine vétérinaire** comme Televet se basent largem
 
 **Q1. Peut-on vermifuger un chien trop souvent ?** Non, si les produits sont utilisés selon les recommandations vétérinaires et le poids exact du chien.
 
-> _👉 Un doute sur la fréquence adaptée à votre chien ? →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+> _👉 Un doute sur la fréquence adaptée à votre chien ? →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
 **Q2. Les pipettes sont-elles aussi efficaces que les comprimés ?** Oui, à condition d'être correctement appliquées sur peau sèche, sans bain les jours suivants.
 
-> _👉 Vous hésitez entre les deux formats ? →_ [_Demandez conseil — 20€_](/fr/fr/veterinaire-en-ligne)
+> _👉 Vous hésitez entre les deux formats ? →_ [_Demandez conseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
 **Q3. Pourquoi mon chien vomit-il après un vermifuge ?** Parfois, les vers mourant irritent l'intestin — ce n'est pas anormal si c'est ponctuel.
 
-> _🟡 Si les vomissements persistent plus de 24h →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Si votre chien est très affaibli →_ [_Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile)
+> _🟡 Si les vomissements persistent plus de 24h →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Si votre chien est très affaibli →_ [_Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile)
 
 **Q4. Combien coûte un vermifuge pour chien ?** Entre 8€ et 35€ selon le poids du chien, la marque et la forme. Les produits prescrits par un vétérinaire couvrent généralement un spectre plus large, incluant le ver du cœur.
 
-> _🟡 Vous voulez être sûr(e) d'acheter le bon produit, au bon dosage ? →_ [_Téléconseil vétérinaire — 20€_](/fr/fr/veterinaire-en-ligne)
+> _🟡 Vous voulez être sûr(e) d'acheter le bon produit, au bon dosage ? →_ [_Téléconseil vétérinaire — 20€_](/fr/fr/teleconsultation-veterinaire)
 
 **Q5. Mon chien a vomi un vers entier, dois-je m'inquiéter ?** Cela signifie généralement que le vermifuge agit, mais révèle une infestation déjà installée qui mérite un suivi.
 
-> _🔴 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour confirmer que le traitement est complet · →_ [_Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile) _si votre chien vomit plusieurs fois ou semble affaibli_
+> _🔴 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour confirmer que le traitement est complet · →_ [_Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile) _si votre chien vomit plusieurs fois ou semble affaibli_
 
 **Q6. Peut-on vermifuger une chienne gestante ou allaitante ?** Oui, mais uniquement avec des produits adaptés et sous contrôle vétérinaire — certains vermifuges sont contre-indiqués pendant la gestation.
 
-> _🔴 →_ [_Téléconseil vétérinaire — 20€_](/fr/fr/veterinaire-en-ligne) _pour valider le produit adapté à sa situation_
+> _🔴 →_ [_Téléconseil vétérinaire — 20€_](/fr/fr/teleconsultation-veterinaire) _pour valider le produit adapté à sa situation_
 
 **Q7. Le vermifuge protège-t-il contre le ver du cœur ?** Pas systématiquement — tous les vermifuges classiques ne couvrent pas le ver du cœur (dirofilariose). Une protection spécifique est recommandée dans les zones à risque, surtout en saison de moustiques.
 
-> _💬 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour vérifier que votre chien est bien protégé contre tous les parasites pertinents_
+> _💬 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour vérifier que votre chien est bien protégé contre tous les parasites pertinents_
 
 **Q8. Mon chiot n'a jamais été vermifugé, est-ce grave ?** Cela peut l'être — la contamination par la mère est quasi systématique. Sans traitement, le risque de retard de croissance ou d'anémie augmente fortement avant 8 semaines.
 
-> _🔴 →_ [_Téléconseil vétérinaire — 20€_](/fr/fr/veterinaire-en-ligne) _pour démarrer le protocole adapté · →_ [_Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile) _si le chiot a le ventre gonflé ou semble affaibli_
+> _🔴 →_ [_Téléconseil vétérinaire — 20€_](/fr/fr/teleconsultation-veterinaire) _pour démarrer le protocole adapté · →_ [_Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile) _si le chiot a le ventre gonflé ou semble affaibli_
 
 **Q9. Mon chien mange des excréments (coprophagie), est-ce lié aux parasites ?** Cela augmente fortement le risque de contamination. La coprophagie nécessite à la fois une vermifugation rigoureuse et un travail comportemental pour réduire ce comportement.
 
-> _💬 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour adapter le protocole et discuter du comportement_
+> _💬 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour adapter le protocole et discuter du comportement_
 
 **Q10. Comment savoir si le vermifuge a vraiment fonctionné ?** Souvent, aucun symptôme visible ne confirme l'efficacité. Un avis vétérinaire après traitement permet de s'assurer que l'infestation est bien éliminée.
 
-> _🟡 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour évaluer la situation et ajuster si besoin_
+> _🟡 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour évaluer la situation et ajuster si besoin_
 
   
 
@@ -380,6 +380,6 @@ La vermifugation n'est pas un geste ponctuel — c'est un suivi qui doit s'adapt
 
 Deux façons d'être accompagné(e) :
 
-> _📱 Téléconseil vétérinaire — 20€ Vous voulez établir le bon calendrier de vermifugation, choisir le bon produit, ou vous avez un doute après un traitement. Un vétérinaire vous répond en vidéo en quelques minutes et personnalise les recommandations selon votre chien. →_ [_Prendre rendez-vous — 20€_](/fr/fr/veterinaire-en-ligne)
+> _📱 Téléconseil vétérinaire — 20€ Vous voulez établir le bon calendrier de vermifugation, choisir le bon produit, ou vous avez un doute après un traitement. Un vétérinaire vous répond en vidéo en quelques minutes et personnalise les recommandations selon votre chien. →_ [_Prendre rendez-vous — 20€_](/fr/fr/teleconsultation-veterinaire)
 
 > _🏠 Vétérinaire à domicile — 70€ Votre chien présente des symptômes (vomissements avec vers, diarrhée importante, ventre gonflé, toux persistante) ou vous préférez un examen complet incluant un bilan parasitaire. Un vétérinaire diplômé se déplace chez vous en moins de 2h. →_ [_Réserver une visite à domicile — 70€_](/fr/fr/veterinaire-a-domicile)

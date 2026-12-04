@@ -27,7 +27,7 @@ Ce guide complet vous aide à comprendre **pourquoi votre chien vomit**, à inte
 | Toxique ou objet avalé | Vital | Appeler tout de suite, ne pas faire vomir seul |
 | Chiot, chien âgé, diabétique, insuffisant rénal | Élevé | Avis vétérinaire le jour même |
 
-> 🩺 **Vous hésitez entre attendre et consulter ?** Décrivez les symptômes à un vétérinaire en ligne : il vous dit en quelques minutes si la situation peut attendre. → [**Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🩺 **Vous hésitez entre attendre et consulter ?** Décrivez les symptômes à un vétérinaire en ligne : il vous dit en quelques minutes si la situation peut attendre. → [**Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 ## 1. Vomissement, régurgitation ou toux : bien identifier ce que fait votre chien
 
@@ -220,7 +220,7 @@ Par temps chaud, ou dans une voiture au soleil, un chien qui halète bruyamment,
 
 Le syndrome vestibulaire, fréquent chez le vieux chien, donne un vertige intense : tête penchée, perte d'équilibre, yeux qui bougent tout seuls et vomissements. Un traumatisme crânien, une tumeur cérébrale ou une intoxication peuvent aussi provoquer des vomissements d'origine nerveuse.
 
-> ⚠️ **Votre chien vomit et vous reconnaissez l'un de ces tableaux ?** Ne restez pas seul avec le doute : un vétérinaire vous aide à évaluer l'urgence. → [**Parler à un vétérinaire en ligne — à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> ⚠️ **Votre chien vomit et vous reconnaissez l'un de ces tableaux ?** Ne restez pas seul avec le doute : un vétérinaire vous aide à évaluer l'urgence. → [**Parler à un vétérinaire en ligne — à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 ## 5. Selon l'âge et le profil de votre chien
 
@@ -397,7 +397,7 @@ Un chien déshydraté a besoin d'une perfusion : la boisson ne suffit plus.
 
 Portez des gants, ramassez avec du papier absorbant, lavez à l'eau chaude savonneuse. Si une cause infectieuse est possible, en particulier chez un chiot, désinfectez les sols à l'eau de Javel diluée, rincez bien, et lavez-vous les mains. Isolez le chien malade des autres animaux du foyer jusqu'à avis vétérinaire.
 
-> 🍚 **Vous ne savez pas quoi lui donner à manger ni en quelle quantité ?** Un vétérinaire vous guide pour la reprise alimentaire, selon le poids et l'âge de votre chien. → [**Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🍚 **Vous ne savez pas quoi lui donner à manger ni en quelle quantité ?** Un vétérinaire vous guide pour la reprise alimentaire, selon le poids et l'âge de votre chien. → [**Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 ## 9. Ce que fera le vétérinaire
 
@@ -669,6 +669,6 @@ Oui, pour évaluer l'urgence, savoir quoi surveiller et comment gérer l'eau et 
 
 Vous connaissez votre chien mieux que personne. Si quelque chose vous semble inhabituel, faites confiance à cette impression et demandez un avis : il vaut toujours mieux une question de trop qu'une urgence prise trop tard.
 
-> 🐾 **Un vétérinaire disponible aujourd'hui, sans vous déplacer.** Posez votre question en vidéo ou par message, ou faites venir un vétérinaire à domicile. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🐾 **Un vétérinaire disponible aujourd'hui, sans vous déplacer.** Posez votre question en vidéo ou par message, ou faites venir un vétérinaire à domicile. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

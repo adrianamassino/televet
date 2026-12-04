@@ -692,4 +692,4 @@ La stérilisation est la solution la plus efficace pour stopper ce comportement.
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

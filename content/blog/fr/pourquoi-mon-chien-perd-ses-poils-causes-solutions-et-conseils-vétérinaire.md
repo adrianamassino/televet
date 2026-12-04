@@ -35,7 +35,7 @@ Dans cet article, nous allons voir :
 
 Conseil Vétérinaire en-ligne
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

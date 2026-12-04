@@ -15,7 +15,7 @@ La toux n'est pas une maladie, c'est un **symptôme**. Ses causes vont du banal 
 
 On vous aide à comprendre d'où vient la toux de votre chien — et à savoir quand agir.
 
-> **_💬 Votre chien tousse en ce moment et vous ne savez pas si c'est grave ? Un vétérinaire Televet vous répond en quelques minutes, sans déplacement. →_** [**Téléconseil vétérinaire - 20€**](/fr/fr/veterinaire-en-ligne)
+> **_💬 Votre chien tousse en ce moment et vous ne savez pas si c'est grave ? Un vétérinaire Televet vous répond en quelques minutes, sans déplacement. →_** [**Téléconseil vétérinaire - 20€**](/fr/fr/teleconsultation-veterinaire)
 
 Un chien qui tousse inquiète immédiatement son maître. La scène est familière : vous observez votre compagnon s’arrêter brusquement, incliner la tête, puis produire un bruit rauque ou humide qui évoque une irritation, une quinte, ou parfois même un étouffement. Les propriétaires décrivent souvent la toux comme « un bruit de klaxon », « une gorge encombrée » ou encore « un éternuement inversé ».
 
@@ -41,7 +41,7 @@ Dans cet article détaillé, nous allons explorer toutes les facettes de la toux
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -238,7 +238,7 @@ Les vers pulmonaires s’installent dans les poumons et provoquent une toux pers
 
 > **_🟢 Toux isolée, chien alerte, mange et boit normalement → Observer 24h à la maison_**
 
-> **_🟡 Toux depuis 2–3 jours, légère fatigue, pas d'autres symptômes →_** [**_Téléconseil vétérinaire - 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_🟡 Toux depuis 2–3 jours, légère fatigue, pas d'autres symptômes →_** [**_Téléconseil vétérinaire - 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
 > **_🔴 Toux + sang, difficultés respiratoires, fièvre ou abattement →_** [**_Consulter maintenant en urgence →_**](/fr/fr/veterinaire-a-domicile) 🏠**_Vétérinaire à domicile, intervention rapide dès 70€_**
 
@@ -287,13 +287,13 @@ Consultez sans attendre si votre chien présente :
 
 > ⚖️ Perte de poids inexpliquée → consulter
 
-> 📅 Toux qui dure plus de 10 jours → [Téléconseil →](/fr/fr/veterinaire-en-ligne)
+> 📅 Toux qui dure plus de 10 jours → [Téléconseil →](/fr/fr/teleconsultation-veterinaire)
 
-> 🐶 Chiot, chien âgé ou animal avec maladie chronique → [Téléconseil →](/fr/fr/veterinaire-en-ligne)
+> 🐶 Chiot, chien âgé ou animal avec maladie chronique → [Téléconseil →](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Bonne nouvelle :** avec Televet, pas besoin de se déplacer. Un vétérinaire évalue la situation en vidéo en quelques minutes — **à partir de 20€.** **→** [**Prendre rendez-vous maintenant**](/fr/fr/veterinaire-en-ligne)
+**Bonne nouvelle :** avec Televet, pas besoin de se déplacer. Un vétérinaire évalue la situation en vidéo en quelques minutes — **à partir de 20€.** **→** [**Prendre rendez-vous maintenant**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -427,7 +427,7 @@ Nous allons répondre aux questions que se posent le plus souvent les maîtres i
 
 Lorsqu’un chien tousse en permanence, de manière quasi continue tout au long de la journée, il s’agit très probablement d’un problème chronique. Les causes possibles sont nombreuses : **bronchite chronique, insuffisance cardiaque, infections respiratoires persistantes** ou encore **collapsus trachéal**. Dans tous les cas, une toux constante ne doit jamais être considérée comme [normale.La](http://normale.La) meilleure chose à faire est de recourir sans attendre à une **téléconsultation vétérinaire**. Le praticien pourra poser des questions précises, analyser les antécédents médicaux de l’animal et décider si un examen physique est nécessaire. Si la situation l’exige, il peut également vous orienter vers un **vétérinaire à domicile** pour une prise en charge rapide et confortable.\`
 
-> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -435,7 +435,7 @@ Lorsqu’un chien tousse en permanence, de manière quasi continue tout au long 
 
 Une toux récurrente, qui revient plusieurs fois par jour mais sans être permanente, est souvent liée à des **facteurs environnementaux**. La poussière, la fumée de cigarette, les produits ménagers parfumés ou même les pollens peuvent irriter les voies respiratoires sensibles de votre compagnon. Dans d’autres cas, il peut s’agir d’**allergies chroniques**, qui apparaissent selon les saisons ou persistent toute l’année.Si vous ne parvenez pas à identifier une cause claire et que la toux revient chaque jour, il est fortement recommandé de demander un **téléconseil vétérinaire**. Grâce à la **télémédecine vétérinaire**, le professionnel peut vous aider à identifier les déclencheurs, proposer des changements dans l’environnement et, si nécessaire, prescrire un traitement adapté.
 
-> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -443,7 +443,7 @@ Une toux récurrente, qui revient plusieurs fois par jour mais sans être perman
 
 Il arrive que certains chiens toussent uniquement lorsqu’ils courent, jouent ou s’excitent. Cette toux à l’effort peut être le signe d’un **problème cardiaque, trachéal ou pulmonaire**. Le cœur, lorsqu’il est affaibli, peut provoquer une accumulation de liquide dans les poumons, rendant la respiration plus difficile lors des moments d’excitation.Dans ce cas, il est essentiel de demander rapidement une **téléconsultation vétérinaire** afin de ne pas retarder le diagnostic. Le vétérinaire pourra vous orienter et, si nécessaire, recommander une visite urgente en clinique.
 
-> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -451,7 +451,7 @@ Il arrive que certains chiens toussent uniquement lorsqu’ils courent, jouent o
 
 Une toux nocturne chez le chien est particulièrement préoccupante, car elle est souvent associée à des **affections cardiaques** ou à des **maladies respiratoires chroniques**. Lorsque le chien est allongé, la circulation de l’air dans les poumons peut être perturbée, ce qui déclenche la toux.Grâce à la **télémédecine vétérinaire**, vous pouvez partager ces symptômes rapidement avec un professionnel et obtenir des conseils immédiats sur la conduite à tenir, plutôt que d’attendre que la situation s’aggrave.
 
-> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -459,7 +459,7 @@ Une toux nocturne chez le chien est particulièrement préoccupante, car elle es
 
 Certains chiens toussent principalement au réveil. Cela peut être dû à un **accumulation de mucus** durant la nuit ou à une inflammation des voies respiratoires supérieures comme une **trachéite**.Même si cette toux matinale peut sembler bénigne, il est conseillé de consulter en ligne un vétérinaire. Avec une **consultation vétérinaire à distance**, il est possible d’évaluer la gravité du problème et de déterminer si un traitement est nécessaire.
 
-> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -475,7 +475,7 @@ Si un chien se met à tousser chaque fois qu’il boit de l’eau, cela peut ind
 
 La combinaison de toux et de vomissements de mousse blanche est un symptôme courant mais préoccupant. Elle peut être causée par une **trachéite, une toux du chenil, une gastrite ou un reflux gastro-œsophagien**. La mousse blanche correspond souvent à un mélange de salive et de mucus accumulés.Dans ce cas, la solution la plus rapide est de recourir à un **téléconseil vétérinaire** afin de comprendre l’origine du problème et d’agir sans délai.
 
-> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -483,7 +483,7 @@ La combinaison de toux et de vomissements de mousse blanche est un symptôme cou
 
 Lorsque la toux s’accompagne de vomissements, cela peut indiquer soit un trouble gastro-intestinal, soit un problème respiratoire sévère avec forte irritation. Ce type de symptôme ne doit pas être pris à la légère. La **télémédecine vétérinaire** est idéale dans ce contexte : elle vous permet d’expliquer en détail les épisodes observés et de recevoir immédiatement un avis médical.
 
-> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -499,7 +499,7 @@ La présence de sang dans la toux est toujours un **signe d’alerte majeur**. L
 
 Si le chien tousse et donne l’impression de s’étouffer, cela peut être lié à un **collapsus trachéal** ou à une obstruction des voies respiratoires. Cette situation est potentiellement grave et doit être traitée rapidement.Un **téléconseil vétérinaire** vous permet d’agir sans attendre et de recevoir des conseils clairs pour sécuriser votre chien avant une éventuelle consultation physique.
 
-> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -507,7 +507,7 @@ Si le chien tousse et donne l’impression de s’étouffer, cela peut être li�
 
 Les chiens peuvent eux aussi souffrir de **laryngite ou pharyngite**, souvent causées par des infections virales ou des changements brusques de température. La toux est généralement sèche et douloureuse.Un vétérinaire consulté en ligne peut recommander des soins simples, des anti-inflammatoires adaptés ou des mesures de confort pour aider le chien à récupérer plus rapidement.
 
-> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -515,4 +515,4 @@ Les chiens peuvent eux aussi souffrir de **laryngite ou pharyngite**, souvent ca
 
 La combinaison toux + éternuements est fréquente en cas d’**allergies saisonnières**, d’**infections respiratoires** ou lorsqu’un **corps étranger** irrite les voies respiratoires.Un **téléconseil vétérinaire** est particulièrement utile pour différencier un simple rhume d’un problème nécessitant un traitement plus poussé.
 
-> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chien a ce symptôme en ce moment ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire)

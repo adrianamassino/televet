@@ -17,7 +17,7 @@ Twój pies często Cię liże i zastanawiasz się, co to oznacza? To zachowanie,
 
 Wizyta u weterynarza
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

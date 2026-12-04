@@ -21,7 +21,7 @@ L’objectif de cet article n’est pas de vous transformer en vétérinaire, ma
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -273,7 +273,7 @@ Comprendre si un chat est malade demande du temps, de l’observation et une cer
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

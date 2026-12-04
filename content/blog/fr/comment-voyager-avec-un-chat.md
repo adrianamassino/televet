@@ -21,7 +21,7 @@ Dans cet article, nous allons explorer en profondeur chaque aspect du voyage fé
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -624,4 +624,4 @@ Le voyage n’est pas seulement un déplacement physique : c’est aussi un mome
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

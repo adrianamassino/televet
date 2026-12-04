@@ -31,7 +31,7 @@ Dans cet article, nous explorerons en profondeur tous les aspects de la dentitio
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

@@ -19,7 +19,7 @@ Cet article se veut volontairement discursif, c’est-à-dire qu’il explore ch
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -324,4 +324,4 @@ Grâce à [Televet.co](http://Televet.co), vous pouvez obtenir un accompagnement
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

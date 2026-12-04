@@ -274,7 +274,7 @@ Une consultation physique reste parfois nécessaire, mais la **télémédecine v
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -772,4 +772,4 @@ L’objectif n’est pas seulement de faire maigrir votre chat, mais de lui offr
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

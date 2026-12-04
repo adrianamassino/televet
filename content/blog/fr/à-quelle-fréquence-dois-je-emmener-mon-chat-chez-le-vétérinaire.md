@@ -30,7 +30,7 @@ Dans cet article exhaustif, nous allons explorer en profondeur :
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -730,4 +730,4 @@ Les services de **téléconsultation vétérinaire**, **téléconseil vétérina
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

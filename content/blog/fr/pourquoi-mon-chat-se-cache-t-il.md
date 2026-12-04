@@ -23,7 +23,7 @@ Dans cet article, nous allons explorer minutieusement les raisons derrière ce c
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -455,4 +455,4 @@ Grâce à la **télémédecine vétérinaire**, la **téléconsultation vétéri
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

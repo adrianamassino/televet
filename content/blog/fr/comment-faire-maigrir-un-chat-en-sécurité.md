@@ -23,7 +23,7 @@ L’objectif de cet article est de proposer une exploration très approfondie du
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -420,4 +420,4 @@ Faire maigrir un chat en sécurité, c’est combiner empathie, science et const
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

@@ -19,7 +19,7 @@ Dans cet article, nous allons non seulement détailler les causes possibles du g
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -573,7 +573,7 @@ Votre compagnon mérite d’être soulagé — et vous pouvez obtenir des répon
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

@@ -25,7 +25,7 @@ Ce guide vous donne **le protocole exact** — ce qu'il faut observer, ce qu'il 
 
 _💬 Vous avez un doute sur l'état de votre chien en ce moment ?_
 
-_→_ [_Téléconseil vétérinaire — 20€_](/fr/fr/veterinaire-en-ligne)
+_→_ [_Téléconseil vétérinaire — 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _Un vétérinaire Televet vous guide en vidéo immédiatement, 7j/7_
 
@@ -61,7 +61,7 @@ Une étude démontre qu'il suffit de 10 minutes pour atteindre 39°C à l'intér
 
 _→_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· Intervention en moins de 2h_
 
-_→_ [_Téléconseil immédiat — 20€_](/fr/fr/veterinaire-en-ligne) _pour les premiers gestes pendant que vous patientez_
+_→_ [_Téléconseil immédiat — 20€_](/fr/fr/teleconsultation-veterinaire) _pour les premiers gestes pendant que vous patientez_
 
   
 
@@ -145,13 +145,13 @@ _🟢 Halète un peu plus que d'habitude, reste actif, cherche l'ombre spontané
 
 _🟡 Halètement fort et continu, bave qui s'épaissit, recherche insistante de fraîcheur → Commencez le refroidissement immédiatement (voir protocole ci-dessous)_
 
-_→_ [_Téléconseil vétérinaire — 20€ →_](/fr/fr/veterinaire-en-ligne) _pour être guidé en temps réel_
+_→_ [_Téléconseil vétérinaire — 20€ →_](/fr/fr/teleconsultation-veterinaire) _pour être guidé en temps réel_
 
 _🔴 Vomissements, diarrhée, titubation, gencives très rouges ou pâles, effondrement →_ **_URGENCE VITALE ABSOLUE_**
 
 _→_ [_Vétérinaire à domicile — 80€ →_](/fr/fr/veterinaire-a-domicile) _· Intervention en moins de 2h_
 
-_→_ [_Téléconseil — 20€ →_](/fr/fr/veterinaire-en-ligne) _pour les gestes immédiats pendant l'attente_
+_→_ [_Téléconseil — 20€ →_](/fr/fr/teleconsultation-veterinaire) _pour les gestes immédiats pendant l'attente_
 
   
 
@@ -200,7 +200,7 @@ En voiture vers la clinique, gardez la climatisation au maximum et continuez à 
 
   
 
-_💬 Vous êtes en train d'appliquer ces gestes et vous avez besoin d'être guidé(e) en direct ? →_ [_Téléconseil vétérinaire immédiat — 20€_](/fr/fr/veterinaire-en-ligne)
+_💬 Vous êtes en train d'appliquer ces gestes et vous avez besoin d'être guidé(e) en direct ? →_ [_Téléconseil vétérinaire immédiat — 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _Un vétérinaire Televet vous accompagne en vidéo pendant que vous agissez_
 
@@ -324,13 +324,13 @@ Si ce guide est centré sur le chien, sachez que le chat peut également être t
 
 **Q1. À partir de quelle température extérieure dois-je m'inquiéter pour mon chien ?** Dès 25-28°C pour les races à risque (brachycéphales, chiens âgés, en surpoids), et dès 30°C pour un chien standard, surtout en cas d'exercice physique ou d'absence d'ombr
 
-_👉 Doute sur le niveau de risque pour votre chien ? →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+_👉 Doute sur le niveau de risque pour votre chien ? →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
 **Q2. Mon chien halète beaucoup mais semble actif, est-ce déjà un coup de chaleur ?** Pas nécessairement — le halètement est le mécanisme normal de régulation. C'est l'intensité, la durée, et l'association avec d'autres signes (bave épaisse, titubation, gencives très colorées) qui signent l'urgence.
 
-_👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour évaluer la situation précisément_
+_👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour évaluer la situation précisément_
 
   
 
@@ -344,13 +344,13 @@ _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour évalu
 
 **Q5. Combien de temps après les premiers signes le coup de chaleur devient-il mortel ?** Le basculement peut survenir en moins de 15 minutes. Sans soins immédiats, l'évolution vers la mort peut survenir en moins d'une heure dans les cas sévères.
 
-_👉 →_ [_Téléconseil immédiat — 20€_](/fr/fr/veterinaire-en-ligne) _dès les premiers signes_
+_👉 →_ [_Téléconseil immédiat — 20€_](/fr/fr/teleconsultation-veterinaire) _dès les premiers signes_
 
   
 
 **Q6. Mon chien va mieux après la douche, dois-je quand même consulter un vétérinaire ?** Oui, toujours. Un chien abattu après un épisode de chaleur peut présenter des lésions internes invisibles. Une consultation est fortement recommandée même après amélioration apparente.
 
-_👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _ou →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
+_👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _ou →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -362,7 +362,7 @@ _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _ou →_ [_V
 
 _👉 →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _·_
 
-_→_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pendant le trajet_
+_→_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pendant le trajet_
 
   
 
@@ -372,7 +372,7 @@ _→_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pendant le traje
 
 **Q10. Un chien peut-il avoir un coup de chaleur même en restant à l'intérieur ?** Oui, dans un appartement mal ventilé, sans climatisation, en pleine canicule — particulièrement chez les chiens âgés, malades ou à risque. La vigilance ne doit pas se limiter aux sorties.
 
-_👉 →_ [_Téléconseil préventif — 20€_](/fr/fr/veterinaire-en-ligne)
+_👉 →_ [_Téléconseil préventif — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -405,7 +405,7 @@ Deux options selon votre situation :
 
 Votre chien halète fort, semble fatigué par la chaleur, ou vous voulez être guidé(e) en temps réel pendant les gestes de refroidissement. Un vétérinaire Televet vous répond en vidéo en quelques minutes — disponible 24h/24, 7j/7.
 
-**→** [**Prendre rendez-vous — 20€**](/fr/fr/veterinaire-en-ligne)
+**→** [**Prendre rendez-vous — 20€**](/fr/fr/teleconsultation-veterinaire)
 
   
 

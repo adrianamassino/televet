@@ -17,7 +17,7 @@ Votre chien vous lèche souvent et vous vous demandez ce que cela signifie ? Ce 
 
 RDV Vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

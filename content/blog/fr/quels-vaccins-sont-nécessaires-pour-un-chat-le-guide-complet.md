@@ -25,7 +25,7 @@ Dans cet article, nous allons explorer **tout ce qu’il faut savoir sur les vac
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -922,4 +922,4 @@ Un chat vacciné est un chat :
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

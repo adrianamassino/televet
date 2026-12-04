@@ -17,7 +17,7 @@ Les maladies endocriniennes comme l’hyperthyroïdie et le diabète sucré figu
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -479,4 +479,4 @@ Si vous avez observé un ou plusieurs signes décrits ici, n’attendez pas : no
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

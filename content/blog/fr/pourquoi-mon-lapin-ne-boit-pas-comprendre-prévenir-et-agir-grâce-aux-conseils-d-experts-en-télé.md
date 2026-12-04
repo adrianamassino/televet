@@ -32,7 +32,7 @@ Dans cet article très complet — pensé à la fois pour informer, rassurer et 
 
 L’objectif est de t’aider à comprendre ton lapin, à décoder ses signaux discrets, et surtout, à réagir efficacement sans tarder. Chez Televet, les services de **téléconseil vétérinaire** et de **télémédecine vétérinaire** permettent d’obtenir rapidement un avis professionnel, même en dehors des horaires traditionnels, ce qui est particulièrement précieux face à un animal fragile comme le lapin.
 
-> _🐰 Votre lapin ne boit plus ? Ne prenez pas de risque. Chez Televet, nos vétérinaires spécialistes en lapin (NAC) répondent à vos questions en quelques minutes — sans déplacement, sans stress pour votre animal. ✅_ [_Téléconseil vétérinaire — à partir de 20€_](/fr/fr/veterinaire-en-ligne) _🏠_ [_Vétérinaire à domicile — à partir de 80€_](/fr/fr/veterinaire-a-domicile) _Un expert lapin disponible rapidement, même le soir ou le week-end._
+> _🐰 Votre lapin ne boit plus ? Ne prenez pas de risque. Chez Televet, nos vétérinaires spécialistes en lapin (NAC) répondent à vos questions en quelques minutes — sans déplacement, sans stress pour votre animal. ✅_ [_Téléconseil vétérinaire — à partir de 20€_](/fr/fr/teleconsultation-veterinaire) _🏠_ [_Vétérinaire à domicile — à partir de 80€_](/fr/fr/veterinaire-a-domicile) _Un expert lapin disponible rapidement, même le soir ou le week-end._
 
 [
 
@@ -273,7 +273,7 @@ Les problèmes dentaires représentent l’une des maladies les plus courantes c
 
 Ce type de douleur peut mener un lapin à **éviter de boire**, surtout si l’eau est fournie via un biberon ou si l’acte de baisser la tête est douloureux.
 
-> _⚠️ Douleur dentaire, stase digestive, refus de boire… vous avez un doute ? Ne perdez pas de temps précieux : le lapin cache ses douleurs, et chaque heure compte. Nos vétérinaires NAC spécialisés en lapin évaluent la situation à distance et vous guident immédiatement. 💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne) _— Obtenez un avis professionnel en quelques minutes🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile) _— Un spécialiste se déplace chez vous, sans stress pour votre lapin_
+> _⚠️ Douleur dentaire, stase digestive, refus de boire… vous avez un doute ? Ne perdez pas de temps précieux : le lapin cache ses douleurs, et chaque heure compte. Nos vétérinaires NAC spécialisés en lapin évaluent la situation à distance et vous guident immédiatement. 💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire) _— Obtenez un avis professionnel en quelques minutes🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile) _— Un spécialiste se déplace chez vous, sans stress pour votre lapin_
 
 ## 1.1. Pourquoi la douleur dentaire réduit-elle la consommation d’eau ?
 
@@ -349,7 +349,7 @@ Le système digestif du lapin est extrêmement sensible. Un lapin qui ne boit pl
 -   ou déséquilibre de la flore digestive.
     
 
-> **_🚨 Signes d'urgence détectés ? Agissez maintenant. Absence de crottes, refus de boire, posture anormale… ce sont des signaux critiques chez le lapin._** _Nos vétérinaires spécialistes lapin de Televet sont formés pour évaluer ces situations à distance — et envoyer un vétérinaire chez vous si nécessaire. 🔴_ [_Téléconsultation vétérinaire — à partir de 20€_](/fr/fr/veterinaire-en-ligne) _🏠_ [_Vétérinaire à domicile — à partir de 80€_](/fr/fr/veterinaire-a-domicile) _Pas besoin de transporter votre lapin sous stress. On vient à vous, ou on vous guide à distance._
+> **_🚨 Signes d'urgence détectés ? Agissez maintenant. Absence de crottes, refus de boire, posture anormale… ce sont des signaux critiques chez le lapin._** _Nos vétérinaires spécialistes lapin de Televet sont formés pour évaluer ces situations à distance — et envoyer un vétérinaire chez vous si nécessaire. 🔴_ [_Téléconsultation vétérinaire — à partir de 20€_](/fr/fr/teleconsultation-veterinaire) _🏠_ [_Vétérinaire à domicile — à partir de 80€_](/fr/fr/veterinaire-a-domicile) _Pas besoin de transporter votre lapin sous stress. On vient à vous, ou on vous guide à distance._
 
 ## 2.1. Pourquoi les troubles digestifs font-ils diminuer la soif ?
 
@@ -1220,7 +1220,7 @@ Beaucoup de situations se résolvent plus vite lorsque les décisions sont guid�
 
 # 🔹 **4\. Comment savoir si tu peux gérer la situation à la maison ?**
 
-> _💚 Votre lapin mérite des soins adaptés à sa nature. Le lapin est un animal discret et fragile. Pour que vous ne soyez jamais seul face à l'inquiétude, Televet met à votre disposition des vétérinaires experts en lapin, disponibles en téléconseil ou à domicile. →_ [_Téléconseil vétérinaire lapin — dès 20€_](/fr/fr/veterinaire-en-ligne) _| Réponse rapide, sans déplacement→_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile) _| Un spécialiste se déplace chez vous_
+> _💚 Votre lapin mérite des soins adaptés à sa nature. Le lapin est un animal discret et fragile. Pour que vous ne soyez jamais seul face à l'inquiétude, Televet met à votre disposition des vétérinaires experts en lapin, disponibles en téléconseil ou à domicile. →_ [_Téléconseil vétérinaire lapin — dès 20€_](/fr/fr/teleconsultation-veterinaire) _| Réponse rapide, sans déplacement→_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile) _| Un spécialiste se déplace chez vous_
 
 Voici des critères simples — mais expliqués — pour décider si les mesures maison sont suffisantes :
 

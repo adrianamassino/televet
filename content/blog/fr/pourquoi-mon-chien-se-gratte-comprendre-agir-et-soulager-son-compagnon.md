@@ -21,7 +21,7 @@ Dans cet article, nous allons explorer en détail les causes les plus fréquente
 
 Parler avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -327,7 +327,7 @@ Grâce aux nouvelles solutions de **télémédecine vétérinaire** comme [**Te
 
 Parler avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

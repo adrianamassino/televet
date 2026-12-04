@@ -19,7 +19,7 @@ Cet article a pour objectif d’explorer **en profondeur**, avec rigueur et nuan
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

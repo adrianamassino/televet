@@ -19,7 +19,7 @@ Cet article exhaustif vise à répondre à toutes ces questions, en vous offrant
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

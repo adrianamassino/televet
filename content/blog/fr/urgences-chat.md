@@ -19,7 +19,7 @@ Il est souvent difficile pour un propriétaire d'évaluer si un animal est grave
 
 Ce guide a été conçu pour **casser cette barrière invisible**. Pour vous donner les indicateurs précis que les vétérinaires urgentistes utilisent — ceux qui permettent de détecter une urgence féline avant qu'il ne soit trop tard. Quinze urgences absolues, leurs signes spécifiques, les gestes à appliquer, et les situations où chaque heure perdue réduit les chances de survie.
 
-> 🔴 **VOTRE CHAT PRÉSENTE UN SIGNE D'URGENCE EN CE MOMENT ?** Ne perdez pas de temps — chaque heure peut changer le pronostic. [**→ Téléconseil vétérinaire d'urgence — 20€**](/fr/fr/veterinaire-en-ligne) Réponse en moins de 5 minutes · 24h/24 · 7j/7 [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) Intervention en moins de 2h · Sans stresser votre chat avec un transport
+> 🔴 **VOTRE CHAT PRÉSENTE UN SIGNE D'URGENCE EN CE MOMENT ?** Ne perdez pas de temps — chaque heure peut changer le pronostic. [**→ Téléconseil vétérinaire d'urgence — 20€**](/fr/fr/teleconsultation-veterinaire) Réponse en moins de 5 minutes · 24h/24 · 7j/7 [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) Intervention en moins de 2h · Sans stresser votre chat avec un transport
 
 ![Urgences absolues chat : 15 signes vitaux et gestes](/blog/urgences-chat/img-1.webp)
 
@@ -77,7 +77,7 @@ Un chat qui ne peut plus se lever, qui refuse de poser une patte, qui reste pros
 
 Un chat qui se cache dans un endroit inhabituel, qui fuit le contact alors qu'il était sociable, ou qui ne répond plus à ses stimuli favoris (bruit de la gamelle, jouets) : c'est souvent le premier signe visible d'une urgence qui couvait depuis plusieurs heures.
 
-> 💬 **Vous avez observé ces signes et quelque chose vous inquiète ?** [**→ Téléconseil vétérinaire — 20€**](/fr/fr/veterinaire-en-ligne) Décrivez ce que vous voyez — un vétérinaire Televet évalue la situation immédiatement
+> 💬 **Vous avez observé ces signes et quelque chose vous inquiète ?** [**→ Téléconseil vétérinaire — 20€**](/fr/fr/teleconsultation-veterinaire) Décrivez ce que vous voyez — un vétérinaire Televet évalue la situation immédiatement
 
 ## 2\. Les 15 urgences absolues du chat — guide complet
 
@@ -112,7 +112,7 @@ Le syndrome du chat bouché correspond à une obstruction complète de l'urètre
 
 **Que faire :** ne donnez rien à boire ou à manger. Ne tentez jamais de masser la zone abdominale. Consultez immédiatement.
 
-> 🔴 **Chat mâle qui fait des allers-retours à la litière sans uriner depuis plusieurs heures** C'est l'une des urgences les plus fréquentes et les plus mortelles. [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) · Intervention en moins de 2h [**→ Téléconseil immédiat — 20€**](/fr/fr/veterinaire-en-ligne) pour confirmer l'urgence
+> 🔴 **Chat mâle qui fait des allers-retours à la litière sans uriner depuis plusieurs heures** C'est l'une des urgences les plus fréquentes et les plus mortelles. [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) · Intervention en moins de 2h [**→ Téléconseil immédiat — 20€**](/fr/fr/teleconsultation-veterinaire) pour confirmer l'urgence
 
   
 
@@ -145,7 +145,7 @@ Chez le chat, la respiration bouche ouverte est toujours un signal d'alarme — 
 
 **Que faire :** ne couchez pas votre chat sur le flanc — cela comprime les poumons. Laissez-le dans la position spontanée qu'il adopte (souvent assis, cou tendu). Déplacez-le le moins possible. Consultez immédiatement.
 
-> 🔴 **Respiration bouche ouverte, même brève, chez un chat = urgence absolue** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) · Évaluation en vidéo immédiate
+> 🔴 **Respiration bouche ouverte, même brève, chez un chat = urgence absolue** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) · Évaluation en vidéo immédiate
 
   
 
@@ -178,7 +178,7 @@ Les signes cliniques sont une paralysie soudaine des membres postérieurs, des m
 
 **Que faire :** ne tentez pas de masser les membres paralysés. Enveloppez votre chat dans une couverture chaude (hypothermie fréquente) et foncez en urgence.
 
-> 🔴 **Chat paralysé des pattes arrière soudainement + cris de douleur + pattes froides** Thromboembolie aortique — urgence vitale absolue. [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) · Guidage immédiat pendant le trajet en urgence[**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
+> 🔴 **Chat paralysé des pattes arrière soudainement + cris de douleur + pattes froides** Thromboembolie aortique — urgence vitale absolue. [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) · Guidage immédiat pendant le trajet en urgence[**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -204,7 +204,7 @@ Le chat est physiologiquement différent du chien dans sa capacité à métaboli
 
 **Que faire :** emportez toujours l'emballage ou la plante incriminée. Ne donnez jamais de lait. N'induisez pas de vomissements sans instruction vétérinaire.
 
-> 🔴 **Ingestion suspecte confirmée ou probable** N'attendez aucun symptôme — agissez immédiatement. [**→ Téléconseil vétérinaire — 20€**](/fr/fr/veterinaire-en-ligne) Décrivez la substance, la quantité estimée, le poids de votre chat
+> 🔴 **Ingestion suspecte confirmée ou probable** N'attendez aucun symptôme — agissez immédiatement. [**→ Téléconseil vétérinaire — 20€**](/fr/fr/teleconsultation-veterinaire) Décrivez la substance, la quantité estimée, le poids de votre chat
 
   
 
@@ -231,7 +231,7 @@ Une perte de poids dépassant 10% du poids corporel ou un arrêt alimentaire de 
 
 **La règle à retenir :** un arrêt alimentaire de 24 heures peut déclencher une lipidose hépatique mortelle chez un chat en surpoids. Ne minimisez jamais l'"anorexie de quelques jours" chez un chat obèse ou en surpoids.
 
-> 🔴 **Chat en surpoids qui n'a pas mangé depuis 24h ou plus** [**→ Téléconseil vétérinaire — 20€**](/fr/fr/veterinaire-en-ligne) · Évaluation immédiate [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) · Examen clinique sans transport
+> 🔴 **Chat en surpoids qui n'a pas mangé depuis 24h ou plus** [**→ Téléconseil vétérinaire — 20€**](/fr/fr/teleconsultation-veterinaire) · Évaluation immédiate [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) · Examen clinique sans transport
 
   
 
@@ -258,7 +258,7 @@ Le chat souffre fréquemment de cardiomyopathies (maladies du muscle cardiaque) 
 
 **Particularité :** de nombreux chats cardiomyopathiques sont diagnostiqués pour la première fois lors d'un épisode aigu — leur propriétaire pensait avoir un chat sain.
 
-> 🔴 **Respiration rapide + gencives pâles + extrémités froides chez un chat** Urgence cardiologique absolue.[**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Respiration rapide + gencives pâles + extrémités froides chez un chat** Urgence cardiologique absolue.[**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -285,7 +285,7 @@ Si votre chat a ingéré un objet (fil, jouet, aiguille), cela peut entraîner d
 
 **Règle absolue :** si vous voyez un fil dépasser de la gueule ou de l'anus de votre chat — ne tirez jamais dessus. Cela peut lacérer les intestins. Consultez immédiatement.
 
-> 🔴 **Vous avez vu votre chat avaler un fil, un élastique ou tout objet allongé** [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) · Évaluation de l'urgence [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
+> 🔴 **Vous avez vu votre chat avaler un fil, un élastique ou tout objet allongé** [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) · Évaluation de l'urgence [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -323,7 +323,7 @@ Contrairement au chien, l'épilepsie idiopathique est rare chez le chat. Une cri
 
 **Que faire :** ne mettez jamais les mains dans la gueule. Sécurisez l'environnement. Chronométrez. Au-delà de 5 minutes : clinique d'urgence immédiatement.
 
-> 🔴 **Convulsion de plus de 5 minutes ou plusieurs crises enchaînées** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) · Guidage en temps réel
+> 🔴 **Convulsion de plus de 5 minutes ou plusieurs crises enchaînées** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) · Guidage en temps réel
 
   
 
@@ -348,7 +348,7 @@ Le "syndrome du chat parachutiste" (chutes de grande hauteur) est un paradoxe co
 -   Maintenez-le au chaud
     
 
-> 🔴 **Votre chat a eu un accident ou a chuté d'une hauteur** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) · Examen complet chez vous, sans transport aggravant [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) · Premiers gestes guidés en vidéo
+> 🔴 **Votre chat a eu un accident ou a chuté d'une hauteur** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) · Examen complet chez vous, sans transport aggravant [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) · Premiers gestes guidés en vidéo
 
   
 
@@ -375,7 +375,7 @@ L'hypertension artérielle est très fréquente chez le chat âgé, souvent seco
 
 **Particularité :** la cécité hypertensive peut être réversible si prise en charge dans les premières heures. Après 24h, les lésions rétiniennes deviennent souvent permanentes.
 
-> 🔴 **Chat qui semble soudainement aveugle ou qui se cogne aux meubles** Urgence hypertensive — chaque heure compte pour la vision. [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) · Évaluation immédiate [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
+> 🔴 **Chat qui semble soudainement aveugle ou qui se cogne aux meubles** Urgence hypertensive — chaque heure compte pour la vision. [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) · Évaluation immédiate [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -400,7 +400,7 @@ Un abcès rompu non traité peut évoluer en cellulite nécrosante. Une morsure 
 
 **Particularité :** les chats porteurs du virus FIV (immunodéprimés) développent des infections secondaires bien plus graves après morsure.
 
-> 🟡 **Morsure profonde au thorax ou infection visible et extensible** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) · Pour évaluer la gravité
+> 🟡 **Morsure profonde au thorax ou infection visible et extensible** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) · Pour évaluer la gravité
 
   
 
@@ -427,7 +427,7 @@ Le pyomètre est une infection utérine grave qui peut toucher toutes les chatte
 
 **Pourquoi c'est si grave :** la rupture utérine provoque une péritonite foudroyante. Même sans rupture, le sepsis peut être fatal en moins de 48h.
 
-> 🔴 **Chatte non stérilisée + abattement + ventre douloureux dans les semaines après les chaleurs** [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) · Évaluation urgente [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
+> 🔴 **Chatte non stérilisée + abattement + ventre douloureux dans les semaines après les chaleurs** [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) · Évaluation urgente [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -450,7 +450,7 @@ Chez une chatte en gestation, des complications peuvent survenir pendant la mise
 -   Plus de 4 heures entre deux naissances alors que la portée n'est pas terminée
     
 
-> 🔴 **Mise bas difficile = urgence pour la chatte ET les chatons** [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
+> 🔴 **Mise bas difficile = urgence pour la chatte ET les chatons** [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -481,7 +481,7 @@ Les défaillances cardiaques, rénales et hépatiques représentent les principa
 
 **Premiers gestes :** eau tempérée (20-21°C) sur le ventre et les pattes, jamais glacée. Pièce fraîche immédiatement. Consultation vétérinaire même après amélioration apparente.
 
-> 🔴 **Chat qui respire bouche ouverte par chaleur ou dans une pièce confinée** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) · Guidage en temps réel pendant le refroidissement
+> 🔴 **Chat qui respire bouche ouverte par chaleur ou dans une pièce confinée** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) · Guidage en temps réel pendant le refroidissement
 
   
 
@@ -506,7 +506,7 @@ Comme chez le chien, l'hémorragie interne féline est invisible et peut faire b
 
 **Que faire :** ne manipulez pas l'abdomen. Maintenez le chat au chaud. Déplacez-le sur une surface rigide. Clinique d'urgence immédiatement.
 
-> 🔴 **Gencives pâles + faiblesse soudaine + abdomen gonflé** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne) · Évaluation immédiate
+> 🔴 **Gencives pâles + faiblesse soudaine + abdomen gonflé** [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire) · Évaluation immédiate
 
 ## 3\. Le tableau de décision rapide — à imprimer et garder visible
 
@@ -636,7 +636,7 @@ Téléconseil immédiat
 -   **"Il s'est caché et ne veut plus être touché"** → comportement de dissimulation de la douleur → consulter rapidement.
     
 
-> 💬 **Vous n'êtes pas sûr(e) si c'est une urgence ou non ?** Avec le chat, le doute mérite toujours d'être levé rapidement. [**→ Téléconseil vétérinaire — 20€**](/fr/fr/veterinaire-en-ligne) Un vétérinaire Televet évalue la situation en 5 minutes, à distance
+> 💬 **Vous n'êtes pas sûr(e) si c'est une urgence ou non ?** Avec le chat, le doute mérite toujours d'être levé rapidement. [**→ Téléconseil vétérinaire — 20€**](/fr/fr/teleconsultation-veterinaire) Un vétérinaire Televet évalue la situation en 5 minutes, à distance
 
 ## 5\. Urgences spécifiques selon l'âge du chat
 
@@ -680,7 +680,7 @@ Les chats seniors (11-14 ans) et gériatriques requièrent une surveillance renf
 -   Thromboembolie aortique
     
 
-> 💬 **Votre chat est âgé et vous observez un changement soudain de comportement ?** Avec le chat senior, ne patientez jamais. [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) · Examen complet sans transport stressant [**→ Téléconseil — 20€**](/fr/fr/veterinaire-en-ligne)
+> 💬 **Votre chat est âgé et vous observez un changement soudain de comportement ?** Avec le chat senior, ne patientez jamais. [**→ Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) · Examen complet sans transport stressant [**→ Téléconseil — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 ## 6\. Les races à risque particulier
 
@@ -770,23 +770,23 @@ Pour les urgences nécessitant une chirurgie ou des soins intensifs, le vétéri
 
 ## 10\. FAQ sur les urgences du chat
 
-**Q1. Comment savoir si mon chat est en urgence vitale ou juste malade ?** Les 3 signes qui ne trompent jamais : gencives pâles ou bleutées, respiration bouche ouverte au repos, paralysie soudaine d'un ou plusieurs membres. Si vous en observez un : urgence absolue. En cas de doute : téléconseil en 5 minutes. _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q1. Comment savoir si mon chat est en urgence vitale ou juste malade ?** Les 3 signes qui ne trompent jamais : gencives pâles ou bleutées, respiration bouche ouverte au repos, paralysie soudaine d'un ou plusieurs membres. Si vous en observez un : urgence absolue. En cas de doute : téléconseil en 5 minutes. _👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q2. Mon chat mâle fait des allers-retours à la litière, est-ce toujours urgent ?** Si vous n'avez pas vu d'urine produite depuis plus de 4-6 heures : oui, urgence. L'obstruction urinaire tue un chat en 24-48h. Ne patientez pas. _👉 🔴 →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q2. Mon chat mâle fait des allers-retours à la litière, est-ce toujours urgent ?** Si vous n'avez pas vu d'urine produite depuis plus de 4-6 heures : oui, urgence. L'obstruction urinaire tue un chat en 24-48h. Ne patientez pas. _👉 🔴 →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q3. Mon chat a avalé un peu de paracétamol ou a léché une aspirine — est-ce grave ?** Oui, extrêmement grave. Le paracétamol est mortel pour le chat à des doses infimes. N'attendez aucun symptôme — consultez immédiatement. _👉 🔴 →_ [_Téléconseil d'urgence — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q3. Mon chat a avalé un peu de paracétamol ou a léché une aspirine — est-ce grave ?** Oui, extrêmement grave. Le paracétamol est mortel pour le chat à des doses infimes. N'attendez aucun symptôme — consultez immédiatement. _👉 🔴 →_ [_Téléconseil d'urgence — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q4. Mon chat a mangé une fleur de lys il y a quelques heures, il va bien — dois-je consulter ?** Oui, immédiatement. Les liliacées provoquent une insuffisance rénale dont les signes n'apparaissent que 24-72h après ingestion. Un traitement précoce peut sauver les reins. _👉 🔴 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q4. Mon chat a mangé une fleur de lys il y a quelques heures, il va bien — dois-je consulter ?** Oui, immédiatement. Les liliacées provoquent une insuffisance rénale dont les signes n'apparaissent que 24-72h après ingestion. Un traitement précoce peut sauver les reins. _👉 🔴 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q5. Mon chat n'a pas mangé depuis 2 jours, il est en surpoids — dois-je m'inquiéter ?** Oui. La lipidose hépatique peut s'installer en 24-72h chez un chat obèse en anorexie. C'est une urgence, même sans autre symptôme visible. _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
+**Q5. Mon chat n'a pas mangé depuis 2 jours, il est en surpoids — dois-je m'inquiéter ?** Oui. La lipidose hépatique peut s'installer en 24-72h chez un chat obèse en anorexie. C'est une urgence, même sans autre symptôme visible. _👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -798,7 +798,7 @@ Pour les urgences nécessitant une chirurgie ou des soins intensifs, le vétéri
 
   
 
-**Q8. Mon chat respire un peu vite mais mange normalement — est-ce urgent ?** Une respiration supérieure à 30 respirations par minute au repos constitue une urgence vitale. Comptez les mouvements du thorax pendant 30 secondes × 2. Si le résultat est supérieur à 30 : consultez dans la journée minimum, urgence si > 40. _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q8. Mon chat respire un peu vite mais mange normalement — est-ce urgent ?** Une respiration supérieure à 30 respirations par minute au repos constitue une urgence vitale. Comptez les mouvements du thorax pendant 30 secondes × 2. Si le résultat est supérieur à 30 : consultez dans la journée minimum, urgence si > 40. _👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -806,11 +806,11 @@ Pour les urgences nécessitant une chirurgie ou des soins intensifs, le vétéri
 
   
 
-**Q10. Mon chat convulse — puis-je lui donner du valium humain ?** Non, sans prescription vétérinaire explicite. Le dosage, la voie d'administration et la formulation doivent être validés par un vétérinaire avant tout geste. _👉 🔴 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q10. Mon chat convulse — puis-je lui donner du valium humain ?** Non, sans prescription vétérinaire explicite. Le dosage, la voie d'administration et la formulation doivent être validés par un vétérinaire avant tout geste. _👉 🔴 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q11. Mon chat est âgé et s'effondre — est-ce forcément la fin ?** Pas nécessairement. Un effondrement brutal peut avoir des causes traitables (arythmie, crise hypertensive, thromboembolie partiellement récupérable). La rapidité de prise en charge est le facteur le plus déterminant. _👉 →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q11. Mon chat est âgé et s'effondre — est-ce forcément la fin ?** Pas nécessairement. Un effondrement brutal peut avoir des causes traitables (arythmie, crise hypertensive, thromboembolie partiellement récupérable). La rapidité de prise en charge est le facteur le plus déterminant. _👉 →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -843,7 +843,7 @@ Deux options selon la situation :
 
   
 
-📱 **Téléconseil vétérinaire — 20€** Vous n'êtes pas sûr(e) de la gravité, vous voulez être guidé(e) immédiatement, ou vous avez besoin des bons gestes à appliquer en attendant le vétérinaire. Un vétérinaire Televet vous répond en vidéo en moins de 5 minutes — disponible 24h/24, 7j/7. **→** [**Prendre rendez-vous**](/fr/fr/veterinaire-en-ligne)
+📱 **Téléconseil vétérinaire — 20€** Vous n'êtes pas sûr(e) de la gravité, vous voulez être guidé(e) immédiatement, ou vous avez besoin des bons gestes à appliquer en attendant le vétérinaire. Un vétérinaire Televet vous répond en vidéo en moins de 5 minutes — disponible 24h/24, 7j/7. **→** [**Prendre rendez-vous**](/fr/fr/teleconsultation-veterinaire)
 
   
 

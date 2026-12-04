@@ -19,7 +19,7 @@ L’image du chien broutant de l’herbe comme une vache intrigue depuis longtem
 
 Téléconseil vétérinaire en-ligne
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -199,7 +199,7 @@ Heureusement, grâce aux solutions modernes comme la **téléconsultation vété
 
 Téléconseil vétérinaire en-ligne
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

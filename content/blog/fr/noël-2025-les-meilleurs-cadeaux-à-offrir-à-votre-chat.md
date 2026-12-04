@@ -23,7 +23,7 @@ De plus, les fêtes représentent une périodeoù les consultations vétérinair
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -470,4 +470,4 @@ Grâce aux services de Televet — _téléconsultation vétérinaire_, _téléco
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

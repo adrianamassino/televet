@@ -25,7 +25,7 @@ Cet article a donc pour objectif d’aider les propriétaires à reconnaître le
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -802,4 +802,4 @@ Les maladies rénales chez le chat ne sont pas une fatalité.Avec une détection
 
 Téleconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

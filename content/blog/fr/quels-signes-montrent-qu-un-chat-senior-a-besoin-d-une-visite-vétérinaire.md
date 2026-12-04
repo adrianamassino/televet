@@ -44,7 +44,7 @@ Chaque section est accompagnée d’explications approfondies et d’analyses, a
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -634,4 +634,4 @@ Prendre soin d’un chat senior, c’est lui offrir une vieillesse sereine, conf
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

@@ -21,7 +21,7 @@ Dans cet article long et discursif, nous allons explorer **les causes profondes 
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -507,7 +507,7 @@ En comprenant mieux ce comportement et en utilisant des outils modernes comme la
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

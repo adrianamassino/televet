@@ -19,7 +19,7 @@ Cet article a pour objectif de devenir une référence complète pour tout propr
 
 **_🐰_** _Un vétérinaire spécialisé NAC peut vous dire en quelques minutes si c'est une mue normale ou un vrai problème._
 
-[**_📱 Téléconseil vétérinaire — dès 20 €_**](/fr/fr/veterinaire-en-ligne)
+[**_📱 Téléconseil vétérinaire — dès 20 €_**](/fr/fr/teleconsultation-veterinaire)
 
 _Envoyez une photo, décrivez les symptômes — réponse rapide d'un expert lapin et NAC._
 
@@ -120,7 +120,7 @@ Nous allons maintenant explorer les causes majeures de perte de poils anormale c
 
 _Pellicules, plaques, grattage intense, peau visible… Inutile d'attendre. Un vétérinaire spécialisé NAC peut vous dire en quelques minutes si c'est une mue normale ou un vrai problème._
 
-[**_📱 Téléconseil vétérinaire — dès 20 €_**](/fr/fr/veterinaire-en-ligne)
+[**_📱 Téléconseil vétérinaire — dès 20 €_**](/fr/fr/teleconsultation-veterinaire)
 
 _Envoyez une photo, décrivez les symptômes — réponse rapide d'un expert lapin et NAC._
 
@@ -163,7 +163,7 @@ _Ces signes évoquent la gale ou la Cheyletiella — contagieux et à traiter ra
 
 _Nos vétérinaires spécialisés NAC identifient la cause à distance :_
 
-_→_ [**_Téléconseil vétérinaire dès 20 €_**](/fr/fr/veterinaire-en-ligne)
+_→_ [**_Téléconseil vétérinaire dès 20 €_**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [**_Vétérinaire à domicile dès 80 €_**](/fr/fr/veterinaire-a-domicile)
 
@@ -505,7 +505,7 @@ Grâce à [Televet.co](http://Televet.co), les propriétaires de lapins bénéfi
 
 Chez Televet, nos vétérinaires sont formés aux spécificités des lapins et NAC — des animaux qui masquent leurs symptômes et réagissent différemment aux traitements classiques. Ne prenez pas de risque avec un produit inadapté.
 
-[**📱 Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+[**📱 Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 Un premier avis expert, rapide, sans vous déplacer.
 
@@ -991,7 +991,7 @@ Un _téléconseil vétérinaire_ permet d’éviter des erreurs dangereuses et d
 
 _Un vétérinaire spécialisé lapin reste le seul à pouvoir prescrire un traitement adapté et sans risque._
 
-_→_ [**_Téléconseil vétérinaire dès 20 €_**](/fr/fr/veterinaire-en-ligne)
+_→_ [**_Téléconseil vétérinaire dès 20 €_**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [**_Vétérinaire à domicile dès 80 €_**](/fr/fr/veterinaire-a-domicile)
 

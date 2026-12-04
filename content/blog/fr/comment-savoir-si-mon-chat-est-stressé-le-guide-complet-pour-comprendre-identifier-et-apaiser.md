@@ -26,7 +26,7 @@ L’enjeu est considérable : un chat stressé est un chat qui souffre. Non seul
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -512,4 +512,4 @@ Votre chat compte sur vous pour maintenir son équilibre. Le stress n’est pas 
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

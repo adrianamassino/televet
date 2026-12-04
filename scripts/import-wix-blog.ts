@@ -27,7 +27,7 @@ function postOf(pathname: string): { lang: string; slug: string } | null {
 
 /** Old absolute links inside the articles → new URLs (adjust once the new pages exist). */
 const LINK_MAP: Record<string, string> = {
-  "/teleconsultation-veterinaire": "/fr/fr/veterinaire-en-ligne",
+  "/teleconsultation-veterinaire": "/fr/fr/teleconsultation-veterinaire",
   "/veterinaire-a-domicile": "/fr/fr/veterinaire-a-domicile",
   "/veterinaire": "/fr/fr/pro",
   "/services-veterinaires-1-2": "/fr/fr/",

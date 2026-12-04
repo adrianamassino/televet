@@ -38,7 +38,7 @@ Notre objectif est de vous donner non seulement des informations fiables, mais a
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

@@ -13,7 +13,7 @@ cover: "/blog/pourquoi-mon-chat-tremble-comprendre-les-causes-les-signes-d-alert
 
 Voir son chat trembler peut être très inquiétant. Parfois, il s’agit d’un simple frisson passager, lié au froid ou à une émotion. Mais dans d’autres cas, ces tremblements sont le signe d’un problème de santé plus sérieux : douleur, stress intense, hypothermie, intoxication, maladie métabolique ou trouble neurologique.
 
-> _🐱 Votre chat tremble et vous ne savez pas pourquoi ? Ne laissez pas le doute s'installer. Un vétérinaire Televet vous répond en ligne dès aujourd'hui à partir de 20€ — sans déplacement, sans stress pour votre chat. 👉_ [_Obtenir un téléconseil vétérinaire maintenant →_](/fr/fr/veterinaire-en-ligne)
+> _🐱 Votre chat tremble et vous ne savez pas pourquoi ? Ne laissez pas le doute s'installer. Un vétérinaire Televet vous répond en ligne dès aujourd'hui à partir de 20€ — sans déplacement, sans stress pour votre chat. 👉_ [_Obtenir un téléconseil vétérinaire maintenant →_](/fr/fr/teleconsultation-veterinaire)
 
 Dans cet article extrêmement détaillé et exhaustif, nous allons explorer en profondeur toutes les causes possibles des tremblements chez le chat, depuis les plus bénignes jusqu’aux plus préoccupantes. Vous découvrirez aussi **les symptômes qui doivent pousser à consulter rapidement**, ainsi que les situations où **une téléconsultation vétérinaire** peut vous aider à obtenir un avis rapide grâce aux services de [**Televet.co**](http://Televet.co), plateforme de **téléconseil vétérinaire**, de **télémédecine vétérinaire** et d’assistance en ligne.
 
@@ -25,7 +25,7 @@ L’objectif est simple : vous permettre de comprendre **pourquoi votre chat tre
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -659,7 +659,7 @@ Protéger son compagnon, c’est avant tout savoir reconnaître les signes… et
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

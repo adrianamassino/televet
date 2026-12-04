@@ -17,7 +17,7 @@ Les tremblements chez le chien peuvent inquiéter tout propriétaire attentif. Q
 
 RDV Vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -39,7 +39,7 @@ Il faut également distinguer les tremblements des convulsions. Une convulsion e
 
 _🐶 Votre chien tremble et vous ne savez pas quoi penser ?Nos vétérinaires répondent en quelques minutes par téléconseil — sans déplacement, sans stress pour votre animal._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -90,7 +90,7 @@ Chez le chien âgé, une légère fonte musculaire (sarcopénie) est naturelle. 
 
 _🥶 Froid, stress, excitation ou vieillissement ? Pas toujours facile de faire la différence. Nos vétérinaires vous expliquent en quelques minutes si les tremblements de votre chien sont bénins ou nécessitent un suivi._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -198,7 +198,7 @@ Après une vaccination ou une intervention chirurgicale, un chien peut trembler 
 
 _⚠️ Tremblements soudains, violents ou accompagnés d'autres symptômes ?Ne laissez pas passer du temps. Nos vétérinaires évaluent la situation immédiatement et vous disent si c'est une urgence._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -230,7 +230,7 @@ Chez le chien senior (à partir de 7-8 ans selon la race), les tremblements sont
 
 _🐾 Chiot, adulte ou chien âgé — les tremblements n'ont pas la même signification selon l'âge.Nos vétérinaires vous aident à interpréter les tremblements de votre chien selon son profil._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -254,7 +254,7 @@ Certaines races de chiens sont génétiquement prédisposées à certaines forme
 
 _🦴 Votre chien appartient à une race prédisposée ? N'attendez pas les premiers signes.Nos vétérinaires connaissent les spécificités de chaque race et vous conseillent sur la prévention et la surveillance._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -291,7 +291,7 @@ Dans toutes ces situations, chaque minute compte. Un **téléconseil vétérinai
 
 _🚨 Tremblements + autres signes d'alerte =_ [_urgence.Ne_](http://urgence.Ne) _perdez pas de temps à chercher sur internet. Nos vétérinaires sont disponibles maintenant pour évaluer la gravité._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -321,7 +321,7 @@ Ces informations permettent au vétérinaire de réaliser une première évaluat
 
 _📋 Vous avez observé les tremblements mais ne savez pas comment les interpréter ?Décrivez ce que vous voyez à nos vétérinaires — ils font l'analyse en temps réel par téléconseil._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -359,7 +359,7 @@ En cas de suspicion d'encéphalite ou de méningite, une ponction lombaire peut 
 
 _🔬 Votre vétérinaire a prescrit des examens mais vous avez des questions sur les résultats ?Nos vétérinaires Televet vous aident à comprendre les analyses et à décider de la suite à donner._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -391,7 +391,7 @@ Le traitement des tremblements dépend entièrement de leur cause. Il n'existe p
 
 _💊 Traitement en cours et vous avez un doute sur les effets ou le dosage ?Nos vétérinaires font le point avec vous sur le traitement de votre chien — rapidement et à distance._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -417,7 +417,7 @@ Si certaines causes de tremblements ne peuvent pas être évitées (prédisposit
 
 _✅ Un suivi régulier, c'est la meilleure prévention contre les maladies qui tremblent.Televet vous accompagne tout au long de la vie de votre chien, à distance et à domicile._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -446,7 +446,7 @@ Cette accessibilité immédiate est précieuse pour les propriétaires qui font 
 
 _📞 Un vétérinaire disponible maintenant, même le soir et le week-end. Ne restez pas seul face à l'inquiétude. Téléconseil en quelques minutes ou vétérinaire chez vous — vous choisissez._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -464,7 +464,7 @@ L'association tremblements et halètement intense est un signal d'alarme. Chez l
 
 _😮‍💨 Tremblements + halètement inhabituel : ne tardez pas._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -478,7 +478,7 @@ Des tremblements qui surviennent juste après le repas peuvent avoir plusieurs e
 
 _🍽️ Tremblements après les repas ? Cause bénigne ou intoxication ?_
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -490,7 +490,7 @@ Dans la grande majorité des cas, les tremblements pendant le sommeil sont liés
 
   
 
-_😴 Tremblements nocturnes fréquents ou intenses ? Épilepsie ou rêve ?💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_😴 Tremblements nocturnes fréquents ou intenses ? Épilepsie ou rêve ?💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -504,7 +504,7 @@ Non, il n'est pas normal de laisser un chien âgé trembler sans chercher à en 
 
 _🐕‍🦺 Chien âgé qui tremble de plus en plus : bilan de santé indispensable.Nos vétérinaires assurent un suivi personnalisé des chiens seniors, à distance ou à domicile._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -518,7 +518,7 @@ Des tremblements localisés aux membres postérieurs sont souvent associés à u
 
 _🦵 Tremblements des pattes arrière uniquement ? Arthrose, hernie ou problème nerveux ?Nos vétérinaires analysent le tableau clinique et vous orientent vers les examens adaptés_
 
-_.💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_.💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -532,7 +532,7 @@ Des tremblements légers dans les heures qui suivent une vaccination sont relati
 
 _💉 Tremblements après vaccination : réaction normale ou allergie ?Nos vétérinaires vous rassurent ou vous orientent en urgence selon les symptômes observés._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -548,7 +548,7 @@ _🍖 Votre chien tremble et refuse de manger ? C'est un signe qui ne trompe pas
 
 [_Ne_](http://pas.Ne) _laissez pas la situation s'aggraver. Nos vétérinaires évaluent la situation maintenant._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -564,7 +564,7 @@ Ne laissez jamais votre chien trembler sans chercher à comprendre pourquoi. Vot
 
 _💚 Votre chien compte sur vous. Nos vétérinaires sont là pour vous aider à prendre la bonne décision.Téléconseil dès 20€ ou vétérinaire à domicile dès 80€ — disponible soir, week-end et jours fériés._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/veterinaire-en-ligne)
+_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
 
 _🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
 

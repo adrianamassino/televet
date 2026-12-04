@@ -11,7 +11,7 @@ cover: "/blog/pourquoi-mon-chat-est-il-l%C3%A9thargique-ou-dort-il-plus-que-d-ha
 ---
 💬 **Votre chat semble apathique, difficile à réveiller ou moins vif que d'habitude ?** La léthargie peut être bénigne — ou le signe d'une maladie qui progresse en silence.
 
-> 📱 [Téléconseil vétérinaire — 20€ →](/fr/fr/veterinaire-en-ligne) (réponse rapide) 🏠 [Vétérinaire à domicile — 80€ →](/fr/fr/veterinaire-a-domicile) (sans stresser votre chat)
+> 📱 [Téléconseil vétérinaire — 20€ →](/fr/fr/teleconsultation-veterinaire) (réponse rapide) 🏠 [Vétérinaire à domicile — 80€ →](/fr/fr/veterinaire-a-domicile) (sans stresser votre chat)
 
 ### Quand le calme du chat devient inquiétude
 
@@ -27,7 +27,7 @@ Cet article propose une **analyse détaillée**, **discursive**, **argumentée**
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -148,7 +148,7 @@ Une nourriture trop riche, une digestion difficile, ou un nouvel aliment peuvent
 
 ####   
 
-> **_💬 Vous n'êtes pas sûr(e) si c'est bénin ou sérieux ? C'est exactement pour ça qu'existe le téléconseil. →_** [**_Poser la question à un vétérinaire - 20€ →_**](/fr/fr/veterinaire-en-ligne) **_Réponse en 5 minutes · Sans déplacer votre chat_**
+> **_💬 Vous n'êtes pas sûr(e) si c'est bénin ou sérieux ? C'est exactement pour ça qu'existe le téléconseil. →_** [**_Poser la question à un vétérinaire - 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_Réponse en 5 minutes · Sans déplacer votre chat_**
 
   
 
@@ -326,7 +326,7 @@ Dans tous ces cas, **une téléconsultation vétérinaire** via [Televet.co](htt
 
   
 
-> **_🟡 Apathique depuis plus de 24h, mange moins, regard moins vif → Ne pas attendre ·_** [**_Téléconseil — 20€ →_**](/fr/fr/veterinaire-en-ligne) **_Un vétérinaire évalue votre chat en vidéo et vous dit quoi faire_**
+> **_🟡 Apathique depuis plus de 24h, mange moins, regard moins vif → Ne pas attendre ·_** [**_Téléconseil — 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_Un vétérinaire évalue votre chat en vidéo et vous dit quoi faire_**
 
 > **_🔴 Ne mange plus, difficile à réveiller, respire mal, gencives pâles ou jaunes → Urgence. Ne tardez pas._**[**_Vétérinaire à domicile — intervention rapide — 80€ →_**](/fr/fr/veterinaire-a-domicile) **_Sans transporter votre chat — il reste dans son environnement_**
 
@@ -397,7 +397,7 @@ La télémédecine vétérinaire permet :
 
 🟡 Gencives jaunes ou pâles → urgence absolue
 
-🌡️ Fièvre ou corps froid au toucher → [Téléconseil - 20€ →](/fr/fr/veterinaire-en-ligne)
+🌡️ Fièvre ou corps froid au toucher → [Téléconseil - 20€ →](/fr/fr/teleconsultation-veterinaire)
 
 🤢 Vomissements + léthargie combinés → [Domicile - 80€ →](/fr/fr/veterinaire-a-domicile)
 
@@ -498,7 +498,7 @@ Le chat est un expert pour cacher sa douleur. Quand la léthargie devient visibl
 
 Deux options selon la situation de votre animal :
 
-> _📱_ **_Téléconseil vétérinaire_** _- Votre chat est apathique depuis moins de 48h, mange encore un peu, pas d'autres symptômes graves. Un vétérinaire l'évalue en vidéo en quelques minutes et vous dit exactement quoi faire — sans le stresser avec un transport. →_ [_Prendre rendez-vous — 20€_](/fr/fr/veterinaire-en-ligne)
+> _📱_ **_Téléconseil vétérinaire_** _- Votre chat est apathique depuis moins de 48h, mange encore un peu, pas d'autres symptômes graves. Un vétérinaire l'évalue en vidéo en quelques minutes et vous dit exactement quoi faire — sans le stresser avec un transport. →_ [_Prendre rendez-vous — 20€_](/fr/fr/teleconsultation-veterinaire)
 
 > **_🏠 Vétérinaire à domicile -_** _Votre chat est très apathique, ne mange plus, difficile à réveiller ou présente d'autres symptômes. Un vétérinaire diplômé se déplace chez vous en moins de 2h. Votre chat reste dans son coin préféré — pas de cage, pas de transport, pas de stress supplémentaire. →_ [_Réserver une visite à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -557,7 +557,7 @@ Un chat peut naturellement dormir entre 12 et 16 heures par jour, mais **une aug
 
 Lorsque ce changement dure plus de 24–48h ou s’accompagne d’autres signes (perte d’appétit, isolement, faiblesse), il est conseillé de demander rapidement un **téléconseil vétérinaire** via [_Televet.co_](http://Televet.co) afin d’obtenir une évaluation initiale.
 
-> **_👉 Votre chat dort bien au-delà de 16h et semble difficile à réveiller ? →_** [**_Téléconseil - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Votre chat dort bien au-delà de 16h et semble difficile à réveiller ? →_** [**_Téléconseil - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -578,7 +578,7 @@ La diminution de l’appétit accompagnée d’une hausse du sommeil est l’un 
 
 Comme le chat ne peut rester à jeun longtemps sans risque de **lipidose hépatique**, il est impératif de consulter rapidement.
 
-> **_💬 Votre chat mange moins et dort plus depuis 24h ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/veterinaire-en-ligne) **_· Réponse rapide · Sans transporter votre chat_**
+> **_💬 Votre chat mange moins et dort plus depuis 24h ? →_** [**_Téléconseil vétérinaire - 20€_**](/fr/fr/teleconsultation-veterinaire) **_· Réponse rapide · Sans transporter votre chat_**
 
   
 
@@ -597,7 +597,7 @@ Oui, cela peut l’être. Un chat qui **ne mange pas du tout** pendant 24h doit 
 
 Le sommeil excessif est un mécanisme de repli face à un malaise. Il ne faut jamais attendre dans ce cas. Une consultation via [_Televet.co_](http://Televet.co) peut vous guider vers les gestes immédiats et déterminer si une urgence vétérinaire physique est nécessaire.
 
-> _🔴_ **_Ne pas attendre. Un chat qui ne mange pas depuis 24h est une urgence._** **_→_** [**_Téléconseil - 20€_**](/fr/fr/veterinaire-en-ligne) _pour évaluer l'urgence immédiatement_ **_→_** [**_Vétérinaire à domicile - 80€_**](/fr/fr/veterinaire-a-domicile) _si votre chat est très faible_
+> _🔴_ **_Ne pas attendre. Un chat qui ne mange pas depuis 24h est une urgence._** **_→_** [**_Téléconseil - 20€_**](/fr/fr/teleconsultation-veterinaire) _pour évaluer l'urgence immédiatement_ **_→_** [**_Vétérinaire à domicile - 80€_**](/fr/fr/veterinaire-a-domicile) _si votre chat est très faible_
 
   
 
@@ -618,7 +618,7 @@ Si votre chat sort habituellement et cesse soudain de le faire, c’est souvent 
 
 Un chat qui ne sort plus par peur peut aussi manifester de la dépression féline. Le sommeil accru accompagne cette inhibition comportementale.Un vétérinaire en **télémédecine vétérinaire** peut vous aider à évaluer la situation sans avoir à transporter un chat fragilisé.
 
-> **_💬 Ce changement de comportement vous inquiète ? Un vétérinaire peut évaluer la situation à distance — sans avoir à transporter un chat fragilisé. →_** [**_Téléconseil - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_💬 Ce changement de comportement vous inquiète ? Un vétérinaire peut évaluer la situation à distance — sans avoir à transporter un chat fragilisé. →_** [**_Téléconseil - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -637,7 +637,7 @@ C’est normal **si le chat garde son comportement habituel** : mange bien, joue
 
 Il faut se fier à l’évolution individuelle plutôt qu’à des chiffres théoriques.
 
-> _💬 Vous n'êtes pas sûr(e) si c'est normal pour votre chat ? →_ [_Posez la question à un vétérinaire - 20€_](/fr/fr/veterinaire-en-ligne) _· Réponse rapide_
+> _💬 Vous n'êtes pas sûr(e) si c'est normal pour votre chat ? →_ [_Posez la question à un vétérinaire - 20€_](/fr/fr/teleconsultation-veterinaire) _· Réponse rapide_
 
   
 
@@ -645,7 +645,7 @@ Il faut se fier à l’évolution individuelle plutôt qu’à des chiffres thé
 
 Oui, parfois. Les chats peuvent devenir plus somnolents avec l’arrivée du froid ou la baisse de luminosité. Leur métabolisme s’adapte, et certains réduisent leur activité comme un mécanisme économique d’énergie.Cependant, si la somnolence s’accompagne de perte d’appétit, toux, éternuements ou isolement, il peut s’agir d’un début d’infection.
 
-> _💬_ **_Somnolence + autre symptôme depuis l'automne ?_** **_→_** [**_Téléconseil - 20€_**](/fr/fr/veterinaire-en-ligne) _pour faire la différence entre saisonnier et maladie_
+> _💬_ **_Somnolence + autre symptôme depuis l'automne ?_** **_→_** [**_Téléconseil - 20€_**](/fr/fr/teleconsultation-veterinaire) _pour faire la différence entre saisonnier et maladie_
 
   
 
@@ -666,7 +666,7 @@ Un chat qui arrête de jouer exprime souvent :
 
 Le jeu est un excellent indicateur de santé féline. Une baisse d’intérêt mérite une évaluation, même en **téléconsultation vétérinaire**.
 
-> **_💬 Votre chat a arrêté de jouer depuis plusieurs jours ? →_** [**_Téléconseil - 20€_**](/fr/fr/veterinaire-en-ligne) **_· Une évaluation rapide peut faire toute la différence_**
+> **_💬 Votre chat a arrêté de jouer depuis plusieurs jours ? →_** [**_Téléconseil - 20€_**](/fr/fr/teleconsultation-veterinaire) **_· Une évaluation rapide peut faire toute la différence_**
 
   
 
@@ -698,7 +698,7 @@ Oui, si cela dure 24 à 48h après l’opération :
 
 peuvent induire un sommeil accru.Mais si cela dépasse deux jours, ou si le chat mange peu, halète, tremble ou reste prostré, il faut consulter. Une téléconsultation vétérinaire peut aider à interpréter les signes post-opératoires.
 
-> _💬 Stérilisation il y a plus de 48h et votre chat dort encore beaucoup ? →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Un vétérinaire interprète les signes post-opératoires_
+> _💬 Stérilisation il y a plus de 48h et votre chat dort encore beaucoup ? →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Un vétérinaire interprète les signes post-opératoires_
 
   
 
@@ -717,7 +717,7 @@ Dormir sur vous indique généralement :
 
 Cependant, si votre chat s’impose soudainement sur vous alors qu’il ne le faisait pas, cela peut signifier qu’il se sent vulnérable et recherche du réconfort face à une douleur ou un malaise.
 
-> _💬 Ce comportement est nouveau et soudain ? →_ [_Téléconseil - 20€_](/fr/fr/veterinaire-en-ligne) _· Parfois ce changement cache un malaise_
+> _💬 Ce comportement est nouveau et soudain ? →_ [_Téléconseil - 20€_](/fr/fr/teleconsultation-veterinaire) _· Parfois ce changement cache un malaise_
 
   
 
@@ -754,7 +754,7 @@ Oui. Le ventre exposé est la position la plus vulnérable pour un chat. Dormir 
 
 Vos jambes offrent chaleur, stabilité et proximité affective. Le chat choisit souvent cette position en hiver ou lorsqu’il cherche du confort.S’il devient plus collant qu’à l’accoutumée, cela peut refléter un malaise.
 
-> _💬 Votre chat est soudainement très collant ? →_ [_Téléconseil - 20€_](/fr/fr/veterinaire-en-ligne) _· Parfois un besoin accru de contact cache une douleur_
+> _💬 Votre chat est soudainement très collant ? →_ [_Téléconseil - 20€_](/fr/fr/teleconsultation-veterinaire) _· Parfois un besoin accru de contact cache une douleur_
 
   
 
@@ -796,7 +796,7 @@ Non. C’est un signe **très inhabituel** qui peut révéler :
 -   ou une maladie grave (insuffisance rénale, infection).
     
 
-> _🔴_ **_Dormir dans la litière est un motif d'urgence._** **_→_** [**_Vétérinaire à domicile - 80€_**](/fr/fr/veterinaire-a-domicile) _· Intervention en moins de 2h_ **_→_** [**_Téléconseil - 20€_**](/fr/fr/veterinaire-en-ligne) _· Pour évaluer l'urgence immédiatement_
+> _🔴_ **_Dormir dans la litière est un motif d'urgence._** **_→_** [**_Vétérinaire à domicile - 80€_**](/fr/fr/veterinaire-a-domicile) _· Intervention en moins de 2h_ **_→_** [**_Téléconseil - 20€_**](/fr/fr/teleconsultation-veterinaire) _· Pour évaluer l'urgence immédiatement_
 
   
 
@@ -804,7 +804,7 @@ Non. C’est un signe **très inhabituel** qui peut révéler :
 
 Oui, souvent.Le ronronnement peut accompagner l’endormissement et joue un rôle d’auto-apaisement.Cependant, un ronronnement trop intense ou accompagné de tremblements peut être un mécanisme de gestion de la douleur.
 
-> **_💬 Ronronnement intense + tremblement + léthargie ? →_** [**_Téléconseil - 20€_**](/fr/fr/veterinaire-en-ligne)
+> **_💬 Ronronnement intense + tremblement + léthargie ? →_** [**_Téléconseil - 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -821,7 +821,7 @@ Le tremblement léger pendant le sommeil peut être normal (phase de sommeil par
 
 Cela peut être un signe de fièvre, douleur ou problème neurologique.Une évaluation en télémédecine vétérinaire est utile.
 
-> _🟡_ **_Tremblements + léthargie = ne pas attendre._** **_→_** [**_Téléconseil - 20€_**](https://app.televet.co/fr/schedule?userId=66902) **_→_** [**_Vétérinaire à domicile - 80€_**](/fr/fr/veterinaire-en-ligne) _si votre chat semble très faible_
+> _🟡_ **_Tremblements + léthargie = ne pas attendre._** **_→_** [**_Téléconseil - 20€_**](https://app.televet.co/fr/schedule?userId=66902) **_→_** [**_Vétérinaire à domicile - 80€_**](/fr/fr/teleconsultation-veterinaire) _si votre chat semble très faible_
 
   
 
@@ -859,7 +859,7 @@ Vomissements + léthargie est un duo qui doit alerter.Cela peut indiquer :
 
 Dans ce cas, **ne pas attendre** : demandez une téléconsultation vétérinaire dès que possible.
 
-> _🔴 Vomissements + sommeil excessif = urgence. →_ [_Vétérinaire à domicile - 70€_](/fr/fr/veterinaire-a-domicile) _· Sans stresser votre chat avec un transport →_ [_Téléconseil - 20€_](/fr/fr/veterinaire-en-ligne) _· Pour évaluer l'urgence en 5 min_
+> _🔴 Vomissements + sommeil excessif = urgence. →_ [_Vétérinaire à domicile - 70€_](/fr/fr/veterinaire-a-domicile) _· Sans stresser votre chat avec un transport →_ [_Téléconseil - 20€_](/fr/fr/teleconsultation-veterinaire) _· Pour évaluer l'urgence en 5 min_
 
   
 
@@ -880,7 +880,7 @@ La perte de poids associée à un sommeil excessif est souvent le signe de malad
 
 Un chat ne maigrit jamais sans raison.L’évaluation à distance via Televet peut orienter les examens nécessaires.
 
-> _🔴_ **_Maigrir + dormir trop = bilan vétérinaire urgent._** **_→_** [**_Téléconseil - 20€_**](/fr/fr/veterinaire-en-ligne) _· Pour orienter les examens nécessaires_ **_→_** [**_Vétérinaire à domicile - 80€_**](/fr/fr/veterinaire-a-domicile) _· Examen complet chez vous_
+> _🔴_ **_Maigrir + dormir trop = bilan vétérinaire urgent._** **_→_** [**_Téléconseil - 20€_**](/fr/fr/teleconsultation-veterinaire) _· Pour orienter les examens nécessaires_ **_→_** [**_Vétérinaire à domicile - 80€_**](/fr/fr/veterinaire-a-domicile) _· Examen complet chez vous_
 
   
 
@@ -889,7 +889,7 @@ Un chat ne maigrit jamais sans raison.L’évaluation à distance via Televet pe
 
 Oui. C’est une position naturelle permettant de conserver la chaleur et de protéger les organes.Ce n’est inquiétant que si le chat adopte cette position en permanence, refuse d’être touché ou semble crispé — signe possible de douleur abdominale.
 
-> _💬 Votre chat reste en boule, crispé et refuse d'être touché ? →_ [_Téléconseil - 20€_](/fr/fr/veterinaire-en-ligne)
+> _💬 Votre chat reste en boule, crispé et refuse d'être touché ? →_ [_Téléconseil - 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -923,7 +923,7 @@ C’est un comportement normal et positif.
 27.  ## Mon chat est léthargique après le vaccin, est-ce normal ?"
      
 
-> 👉 Si la léthargie dure plus de 48h après le vaccin → [Téléconseil — 20€ →](/fr/fr/veterinaire-en-ligne)
+> 👉 Si la léthargie dure plus de 48h après le vaccin → [Téléconseil — 20€ →](/fr/fr/teleconsultation-veterinaire)
 
 28.  ## Comment savoir si mon chat est léthargique ou juste fatigué ?"
      

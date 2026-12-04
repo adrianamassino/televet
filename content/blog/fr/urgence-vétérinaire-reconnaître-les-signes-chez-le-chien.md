@@ -11,7 +11,7 @@ cover: "/blog/urgence-v%C3%A9t%C3%A9rinaire-reconna%C3%AEtre-les-signes-chez-le-
 ---
 _🔴 VOTRE CHIEN PRÉSENTE UN SIGNE D'URGENCE EN CE MOMENT ? Ne perdez pas de temps — chaque minute peut faire la différence._
 
-[_→ Téléconseil vétérinaire d'urgence — 20€_](/fr/fr/veterinaire-en-ligne) _Réponse en moins de 5 minutes · 24h/24 · 7j/7_
+[_→ Téléconseil vétérinaire d'urgence — 20€_](/fr/fr/teleconsultation-veterinaire) _Réponse en moins de 5 minutes · 24h/24 · 7j/7_
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _Intervention en moins de 2h · Examen complet chez vous_
 
@@ -31,7 +31,7 @@ Ce guide a été conçu pour vous donner **les clés de lecture que les vétéri
 
   
 
-_💬_ **_Vous avez un doute sur l'état de votre chien en ce moment ?_** _Ne patientez pas — un doute en urgence se lève en 5 minutes._ [**_→ Téléconseil vétérinaire — 20€_**](/fr/fr/veterinaire-en-ligne)
+_💬_ **_Vous avez un doute sur l'état de votre chien en ce moment ?_** _Ne patientez pas — un doute en urgence se lève en 5 minutes._ [**_→ Téléconseil vétérinaire — 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -131,7 +131,7 @@ La torsion gastrique est l'une des urgences les plus terrifiantes en médecine v
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _pour stabilisation immédiate_
 
-[_→ Téléconseil en ligne — 20€_](/fr/fr/veterinaire-en-ligne) _pour orientation urgente pendant en attendant_
+[_→ Téléconseil en ligne — 20€_](/fr/fr/teleconsultation-veterinaire) _pour orientation urgente pendant en attendant_
 
   
 
@@ -166,7 +166,7 @@ Un essoufflement sévère, une respiration anormalement rapide (tachypnée) ou d
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
-[_→ Téléconseil immédiat — 20€_](/fr/fr/veterinaire-en-ligne)
+[_→ Téléconseil immédiat — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -206,7 +206,7 @@ L'hémorragie interne est terrifiante précisément parce qu'elle est invisible.
 
 **_🔴 Gencives pâles + faiblesse soudaine = hémorragie interne possible_**
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Évaluation immédiate_
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Évaluation immédiate_
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· Stabilisation d'urgence chez vous_
 
@@ -245,7 +245,7 @@ Les intoxications sont parmi les urgences les plus fréquentes — et les plus i
 
 **_🔴 Vous avez vu votre chien ingérer quelque chose de suspect ? N'attendez aucun symptôme — agissez immédiatement._**
 
-[_→ Téléconseil vétérinaire — 20€_](/fr/fr/veterinaire-en-ligne) _· Décrivez la substance, la quantité, le poids du chien_
+[_→ Téléconseil vétérinaire — 20€_](/fr/fr/teleconsultation-veterinaire) _· Décrivez la substance, la quantité, le poids du chien_
 
   
 
@@ -272,7 +272,7 @@ Une crise convulsive isolée de moins de 2 minutes est effrayante mais pas immé
 
 **_🔴 Crise de plus de 5 minutes = urgence vitale_**
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour être guidé pendant le trajet en urgence_
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour être guidé pendant le trajet en urgence_
 
   
 
@@ -312,7 +312,7 @@ Le coup de chaleur survient lorsque le chien ne parvient plus à réguler sa tem
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· Examen d'urgence chez vous_
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Guidage en temps réel pendant le refroidissement_
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Guidage en temps réel pendant le refroidissement_
 
   
 
@@ -343,7 +343,7 @@ _Même s'il semble "à peu près normal" — consultation vétérinaire obligato
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· Examen complet sans transport supplémentaire traumatisant_
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Premiers gestes guidés immédiatement_
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Premiers gestes guidés immédiatement_
 
   
 
@@ -372,7 +372,7 @@ Un caillot sanguin ou une hémorragie cérébrale empêchent une bonne irrigatio
 
 **_🔴 Chute soudaine + désorientation + signes neurologiques = urgence neurologique_**
 
-[_→ Téléconseil vétérinaire — 20€_](/fr/fr/veterinaire-en-ligne) _· Évaluation en vidéo immédiate_
+[_→ Téléconseil vétérinaire — 20€_](/fr/fr/teleconsultation-veterinaire) _· Évaluation en vidéo immédiate_
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -403,7 +403,7 @@ Certains chiens se réveillent un matin incapables de marcher. Ou perdent l'usag
 
 [_→ Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile) _· Ne tentez pas de le transporter sans guidance — risque d'aggravation_
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Évaluation et gestes de transport sécurisés_
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Évaluation et gestes de transport sécurisés_
 
   
 
@@ -432,7 +432,7 @@ La pyomètre touche les chiennes non stérilisées, généralement quelques sema
 
 **_🔴 Chienne non stérilisée + abattement + ventre douloureux dans les semaines après les chaleurs_**
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Évaluation urgente_
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Évaluation urgente_
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -461,7 +461,7 @@ La mise bas de la chienne est un moment critique de la gestation, au cours duque
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -486,7 +486,7 @@ Moins connue que chez le chat, l'obstruction urinaire existe aussi chez le chien
 
 _🔴 Chien qui essaie d'uriner sans résultat depuis plusieurs heures_
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Évaluation immédiate_
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Évaluation immédiate_
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -515,7 +515,7 @@ _🟡 Chien qui tremble et semble confus, surtout petit chiot ou chien diabétiq
 
 _→ Appliquez du miel sur les gencives_
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Guidage immédiat_
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Guidage immédiat_
 
   
 
@@ -533,7 +533,7 @@ Dès le mois de mai, les cas de noyade se multiplient aux urgences vétérinaire
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -560,7 +560,7 @@ Les morsures de chien sur chien paraissent souvent bénignes à l'extérieur —
 
 [_→ Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· Examen complet chez vous, sans transport aggravant_
 
-[_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Évaluation de la gravité immédiatement_
+[_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Évaluation de la gravité immédiatement_
 
   
 
@@ -722,7 +722,7 @@ Votre stress se transmet à votre chien. Un chien déjà fragilisé peut aggrave
 
 **_💬 Vous n'êtes pas sûr(e) si la situation de votre chien est une urgence ou non ? C'est exactement pour ça qu'existe le téléconseil vétérinaire. Un vétérinaire évalue la situation en 5 minutes — sans déplacement pour votre chien._**
 
-[**_→ Téléconseil vétérinaire — 20€_**](/fr/fr/veterinaire-en-ligne)
+[**_→ Téléconseil vétérinaire — 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -762,7 +762,7 @@ Urgences spécifiques aux seniors :
 
 **_💬 Votre chien est senior et vous observez un changement soudain de comportement ?_**
 
-[_→ Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile) _· Examen complet sans le stresser avec un transport_ [_→ Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Premier avis rapide_
+[_→ Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile) _· Examen complet sans le stresser avec un transport_ [_→ Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Premier avis rapide_
 
   
 
@@ -851,15 +851,15 @@ Chez Televet, vous choisissez votre vétérinaire parmi notre équipe — le seu
 
 ## 10\. FAQ ultra- sur les urgences du chien
 
-**Q1. Comment savoir si mon chien est en urgence absolue ou non ?** Les 3 signes qui ne trompent jamais : gencives pâles/bleutées, respiration anormale au repos, ventre gonflé avec vomissements non productifs. Si vous avez un doute, le téléconseil vétérinaire permet de lever ce doute en 5 minutes. _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q1. Comment savoir si mon chien est en urgence absolue ou non ?** Les 3 signes qui ne trompent jamais : gencives pâles/bleutées, respiration anormale au repos, ventre gonflé avec vomissements non productifs. Si vous avez un doute, le téléconseil vétérinaire permet de lever ce doute en 5 minutes. _👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q2. Mon chien a eu un accident de voiture, il marche, est-ce grave ?** Oui, potentiellement. Les lésions internes (hémorragie, contusion pulmonaire) ne sont pas visibles immédiatement. Tout chien renversé doit être examiné, même s'il semble normal. _👉 →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q2. Mon chien a eu un accident de voiture, il marche, est-ce grave ?** Oui, potentiellement. Les lésions internes (hémorragie, contusion pulmonaire) ne sont pas visibles immédiatement. Tout chien renversé doit être examiné, même s'il semble normal. _👉 →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q3. Mon chien a mangé des raticides il y a 3 jours, il va bien — dois-je quand même consulter ?** Oui, absolument. Les raticides anticoagulants agissent avec un délai de 3 à 7 jours. Un antidote (vitamine K) est disponible mais doit être administré avant l'apparition des saignements. _👉 🔴 →_ [_Téléconseil d'urgence — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q3. Mon chien a mangé des raticides il y a 3 jours, il va bien — dois-je quand même consulter ?** Oui, absolument. Les raticides anticoagulants agissent avec un délai de 3 à 7 jours. Un antidote (vitamine K) est disponible mais doit être administré avant l'apparition des saignements. _👉 🔴 →_ [_Téléconseil d'urgence — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -871,11 +871,11 @@ Chez Televet, vous choisissez votre vétérinaire parmi notre équipe — le seu
 
   
 
-**Q6. Mon chien vomit du sang, est-ce toujours une urgence ?** Du sang rouge vif = probable plaie de la sphère digestive haute. Du sang noirâtre (aspect "marc de café") = saignement plus profond, souvent plus grave. Dans les deux cas, consultation vétérinaire dans les heures qui suivent. _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour évaluer la gravité_
+**Q6. Mon chien vomit du sang, est-ce toujours une urgence ?** Du sang rouge vif = probable plaie de la sphère digestive haute. Du sang noirâtre (aspect "marc de café") = saignement plus profond, souvent plus grave. Dans les deux cas, consultation vétérinaire dans les heures qui suivent. _👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour évaluer la gravité_
 
   
 
-**Q7. Mon chien a les gencives pâles mais mange normalement, est-ce urgent ?** Des gencives pâles avec un chien qui mange normalement méritent une consultation rapide mais pas nécessairement une urgence absolue. Surveillez de près et consultez dans la journée. _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q7. Mon chien a les gencives pâles mais mange normalement, est-ce urgent ?** Des gencives pâles avec un chien qui mange normalement méritent une consultation rapide mais pas nécessairement une urgence absolue. Surveillez de près et consultez dans la journée. _👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -887,11 +887,11 @@ Chez Televet, vous choisissez votre vétérinaire parmi notre équipe — le seu
 
   
 
-**Q10. Mon chien est âgé et s'effondre soudainement, c'est forcément la fin ?** Pas nécessairement. Un effondrement brutal peut avoir des causes traitables (hémorragie splénique, trouble du rythme cardiaque, hypoglycémie). La rapidité de prise en charge est le facteur le plus déterminant. _👉 →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q10. Mon chien est âgé et s'effondre soudainement, c'est forcément la fin ?** Pas nécessairement. Un effondrement brutal peut avoir des causes traitables (hémorragie splénique, trouble du rythme cardiaque, hypoglycémie). La rapidité de prise en charge est le facteur le plus déterminant. _👉 →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q11. Mon chien ne mange pas depuis 2 jours, est-ce une urgence ?** Chez un chiot : oui, urgence dans les 12-24h. Chez un adulte : consultation dans les 24-48h si aucun autre symptôme. Si associé à abattement, vomissements ou gencives pâles : urgence. _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q11. Mon chien ne mange pas depuis 2 jours, est-ce une urgence ?** Chez un chiot : oui, urgence dans les 12-24h. Chez un adulte : consultation dans les 24-48h si aucun autre symptôme. Si associé à abattement, vomissements ou gencives pâles : urgence. _👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -926,7 +926,7 @@ Deux options selon la situation :
 
   
 
-📱 **Téléconseil vétérinaire — 20€** Vous n'êtes pas sûr(e) de la gravité, vous voulez être guidé(e) immédiatement, ou vous avez besoin des bons gestes à appliquer en attendant le vétérinaire. Un vétérinaire Televet vous répond en vidéo en moins de 5 minutes — disponible 24h/24, 7j/7. **→** [**Prendre rendez-vous — 20€**](/fr/fr/veterinaire-en-ligne)
+📱 **Téléconseil vétérinaire — 20€** Vous n'êtes pas sûr(e) de la gravité, vous voulez être guidé(e) immédiatement, ou vous avez besoin des bons gestes à appliquer en attendant le vétérinaire. Un vétérinaire Televet vous répond en vidéo en moins de 5 minutes — disponible 24h/24, 7j/7. **→** [**Prendre rendez-vous — 20€**](/fr/fr/teleconsultation-veterinaire)
 
   
 

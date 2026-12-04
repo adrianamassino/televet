@@ -19,7 +19,7 @@ Dans cet article, nous allons explorer en détail les dangers du chocolat pour l
 
 Echanger avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

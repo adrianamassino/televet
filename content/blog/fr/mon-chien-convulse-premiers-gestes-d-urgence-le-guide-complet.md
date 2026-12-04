@@ -11,7 +11,7 @@ cover: "/blog/mon-chien-convulse-premiers-gestes-d-urgence-le-guide-complet/img-
 ---
 _🔴 Votre chien convulse EN CE MOMENT ? Ne perdez pas de temps — appelez un vétérinaire immédiatement._
 
-[_Téléconseil vétérinaire d'urgence — 20€ →_](/fr/fr/veterinaire-en-ligne) _Réponse rapide_
+[_Téléconseil vétérinaire d'urgence — 20€ →_](/fr/fr/teleconsultation-veterinaire) _Réponse rapide_
 
 [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
@@ -97,11 +97,11 @@ Cette phase peut durer de quelques minutes à plusieurs heures. Elle est souvent
 
 **_🚦 Mon chien vient de convulser — que faire maintenant ?_**
 
-**_🟢 Crise de moins de 2 minutes_**_, chien qui récupère normalement → Restez calme · Observez la phase post-ictale · Consultez dans les 24-48h →_ [_Téléconseil vétérinaire — 20€_](/fr/fr/veterinaire-en-ligne) _pour évaluer la situation à distance_
+**_🟢 Crise de moins de 2 minutes_**_, chien qui récupère normalement → Restez calme · Observez la phase post-ictale · Consultez dans les 24-48h →_ [_Téléconseil vétérinaire — 20€_](/fr/fr/teleconsultation-veterinaire) _pour évaluer la situation à distance_
 
 **_🟡 Première crise de votre chien, même courte_** _→ Consultation vétérinaire obligatoire dans les 24h pour identifier la cause →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· Examen complet chez vous sans stress supplémentaire_
 
-**_🔴 Crise qui dure plus de 5 minutes OU plusieurs crises en moins de 24h_** _→_ **_URGENCE ABSOLUE_** _— partez immédiatement en clinique d'urgence ou prenez rendez-vous à domicile→_ [_Téléconseil 24h/24 — 20€_](/fr/fr/veterinaire-en-ligne) _pour être guidé pendant le trajet_
+**_🔴 Crise qui dure plus de 5 minutes OU plusieurs crises en moins de 24h_** _→_ **_URGENCE ABSOLUE_** _— partez immédiatement en clinique d'urgence ou prenez rendez-vous à domicile→_ [_Téléconseil 24h/24 — 20€_](/fr/fr/teleconsultation-veterinaire) _pour être guidé pendant le trajet_
 
   
 
@@ -203,7 +203,7 @@ La crise est terminée. Votre chien respire. Mais il n'est pas encore "lui-même
 
 _→_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· Intervention en moins de 2h_
 
-_→_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour être guidé pendant l'attente_
+_→_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour être guidé pendant l'attente_
 
   
 
@@ -238,7 +238,7 @@ Pendant une crise prolongée, le cerveau consomme une quantité massive d'oxygè
 
 **_🔴 URGENCE ABSOLUE — Crise de plus de 5 minutes_**
 
-_Partez en clinique d'urgence immédiatement. En route : →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour être guidé pendant le trajet_
+_Partez en clinique d'urgence immédiatement. En route : →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour être guidé pendant le trajet_
 
   
 
@@ -419,7 +419,7 @@ Le suivi comprend :
 
 _💬 Votre chien est déjà sous traitement antiépileptique et vous avez des questions sur les effets secondaires ou la posologie ?_
 
-_→_ [_Téléconseil vétérinaire — 20€_](/fr/fr/veterinaire-en-ligne) _Vous choisissez votre vétérinaire chez Televet — le seul service en France à vous offrir ce choix_
+_→_ [_Téléconseil vétérinaire — 20€_](/fr/fr/teleconsultation-veterinaire) _Vous choisissez votre vétérinaire chez Televet — le seul service en France à vous offrir ce choix_
 
   
 
@@ -502,7 +502,7 @@ Les crises chez les chiots de moins de 6 mois méritent une attention particuli�
 
 _→_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _· Intervention rapide_
 
-_→_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Pour être guidé immédiatement_
+_→_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Pour être guidé immédiatement_
 
   
 
@@ -556,29 +556,29 @@ La **téléconsultation vétérinaire** via Televet permet de gérer une grande
 
 ## 14\. FAQ ultra-complète sur les convulsions du chien
 
-**Q1. Mon chien a convulsé une seule fois, dois-je aller chez le vétérinaire ?** Oui, toujours. Une première crise, même courte, nécessite un bilan pour en identifier la cause. Elle peut être isolée — ou annoncer quelque chose de plus sérieux. _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour évaluer l'urgence · →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _pour l'examen complet_
+**Q1. Mon chien a convulsé une seule fois, dois-je aller chez le vétérinaire ?** Oui, toujours. Une première crise, même courte, nécessite un bilan pour en identifier la cause. Elle peut être isolée — ou annoncer quelque chose de plus sérieux. _👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour évaluer l'urgence · →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile) _pour l'examen complet_
 
 **Q2. Est-ce que mon chien souffre pendant une crise ?** Non. Pendant la crise elle-même, le chien est inconscient et ne ressent pas de douleur. C'est le propriétaire qui souffre de l'observer. La phase post-ictale peut être inconfortable (confusion, désorientation), mais elle n'est pas douloureuse.
 
 **Q3. Peut-on "attraper" l'épilepsie de son chien ?** Non, absolument pas. L'épilepsie idiopathique canine n'est pas contagieuse et ne se transmet pas à l'humain.
 
-**Q4. Mon chien convulse la nuit, que faire ?** Même protocole que le jour. Chronométrez, sécurisez l'environnement, filmez si possible, n'intervenez pas directement. Si la crise dépasse 5 minutes ou se répète, c'est une urgence nocturne. _👉 →_ [_Téléconseil 24h/24 — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q4. Mon chien convulse la nuit, que faire ?** Même protocole que le jour. Chronométrez, sécurisez l'environnement, filmez si possible, n'intervenez pas directement. Si la crise dépasse 5 minutes ou se répète, c'est une urgence nocturne. _👉 →_ [_Téléconseil 24h/24 — 20€_](/fr/fr/teleconsultation-veterinaire)
 
-**Q5. Mon chien a convulsé après avoir mangé du chocolat, est-ce lié ?** Très probablement oui. La théobromine contenue dans le chocolat est toxique pour le chien et peut provoquer des convulsions à haute dose. C'est une urgence — informez immédiatement votre vétérinaire de la quantité et du type de chocolat ingéré. _👉 →_ [_Téléconseil d'urgence — 20€_](/fr/fr/veterinaire-en-ligne) _· →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
+**Q5. Mon chien a convulsé après avoir mangé du chocolat, est-ce lié ?** Très probablement oui. La théobromine contenue dans le chocolat est toxique pour le chien et peut provoquer des convulsions à haute dose. C'est une urgence — informez immédiatement votre vétérinaire de la quantité et du type de chocolat ingéré. _👉 →_ [_Téléconseil d'urgence — 20€_](/fr/fr/teleconsultation-veterinaire) _· →_ [_Vétérinaire à domicile — 80€_](/fr/fr/veterinaire-a-domicile)
 
 **Q6. Mon chien épileptique peut-il vivre normalement ?** Oui, dans la très grande majorité des cas. Avec un traitement adapté et un suivi régulier, la plupart des chiens épileptiques ont une excellente qualité de vie et une espérance de vie normale.
 
 **Q7. Combien de temps dure en général une crise ?** Entre 30 secondes et 2 minutes pour une crise classique. Au-delà de 5 minutes, c'est une urgence. Toujours chronométrer.
 
-**Q8. Mon chien peut-il mourir d'une crise d'épilepsie ?** Une crise isolée et brève ne met généralement pas la vie en danger. En revanche, un état de mal épileptique (crise de plus de 5 minutes) peut être fatal sans prise en charge rapide. _👉 →_ [_Urgence — Téléconseil 24h/24_](/fr/fr/veterinaire-en-ligne)
+**Q8. Mon chien peut-il mourir d'une crise d'épilepsie ?** Une crise isolée et brève ne met généralement pas la vie en danger. En revanche, un état de mal épileptique (crise de plus de 5 minutes) peut être fatal sans prise en charge rapide. _👉 →_ [_Urgence — Téléconseil 24h/24_](/fr/fr/teleconsultation-veterinaire)
 
-**Q9. Faut-il changer l'alimentation d'un chien épileptique ?** Pas systématiquement. Certaines études suggèrent qu'une alimentation cétogène ou riche en TCM peut aider. Discutez-en avec votre vétérinaire avant tout changement. _👉 →_ [_Téléconseil nutrition — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q9. Faut-il changer l'alimentation d'un chien épileptique ?** Pas systématiquement. Certaines études suggèrent qu'une alimentation cétogène ou riche en TCM peut aider. Discutez-en avec votre vétérinaire avant tout changement. _👉 →_ [_Téléconseil nutrition — 20€_](/fr/fr/teleconsultation-veterinaire)
 
-**Q10. Mon chien prend du phénobarbital, il boit et mange beaucoup plus — est-ce normal ?** Oui, c'est un effet secondaire classique du phénobarbital. À surveiller mais généralement bénin. Mentionnez-le lors du prochain suivi. _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _si cela vous inquiète_
+**Q10. Mon chien prend du phénobarbital, il boit et mange beaucoup plus — est-ce normal ?** Oui, c'est un effet secondaire classique du phénobarbital. À surveiller mais généralement bénin. Mentionnez-le lors du prochain suivi. _👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _si cela vous inquiète_
 
 **Q11. Peut-on arrêter le traitement antiépileptique si mon chien n'a plus de crises ?** Jamais sans avis vétérinaire. L'arrêt brutal peut déclencher un état de mal épileptique sévère.
 
-**Q12. Mon chien convulse après un vaccin — est-ce lié ?** C'est extrêmement rare. Les convulsions post-vaccinales peuvent survenir mais restent exceptionnelles. Consultez votre vétérinaire rapidement. _👉 →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q12. Mon chien convulse après un vaccin — est-ce lié ?** C'est extrêmement rare. Les convulsions post-vaccinales peuvent survenir mais restent exceptionnelles. Consultez votre vétérinaire rapidement. _👉 →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -611,7 +611,7 @@ Deux options selon votre situation :
 
 📱 **Téléconseil vétérinaire — 20€**
 
-Crise terminée, chien en phase de récupération, vous avez besoin d'un avis professionnel immédiat pour savoir quoi faire et si c'est urgent. Un vétérinaire Televet vous répond en vidéo en quelques minutes — disponible 24h/24, 7j/7. **→** [**Prendre rendez-vous — 20€**](/fr/fr/veterinaire-en-ligne)
+Crise terminée, chien en phase de récupération, vous avez besoin d'un avis professionnel immédiat pour savoir quoi faire et si c'est urgent. Un vétérinaire Televet vous répond en vidéo en quelques minutes — disponible 24h/24, 7j/7. **→** [**Prendre rendez-vous — 20€**](/fr/fr/teleconsultation-veterinaire)
 
   
 

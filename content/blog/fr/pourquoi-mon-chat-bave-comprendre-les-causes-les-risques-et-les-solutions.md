@@ -21,7 +21,7 @@ Cet article vise également à offrir des explications structurées, argumentée
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -369,7 +369,7 @@ La bave chez le chat peut être bénigne ou refléter un problème très grave. 
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

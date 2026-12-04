@@ -407,4 +407,4 @@ En cas de doute, les services de **téléconsultation vétérinaire**, de **tél
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

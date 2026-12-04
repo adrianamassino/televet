@@ -25,7 +25,7 @@ Dans cet article très complet, nous allons explorer toutes les dimensions du so
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -792,4 +792,4 @@ Vieillir aux côtés d’un chat, c’est apprendre à ralentir, à observer, à
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

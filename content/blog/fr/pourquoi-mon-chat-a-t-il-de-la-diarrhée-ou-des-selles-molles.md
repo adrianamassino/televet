@@ -21,7 +21,7 @@ Cette analyse n’a pas vocation à remplacer une consultation physique lorsque 
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -337,4 +337,4 @@ Les équipes de [**Televet.co**](http://Televet.co) sont là pour accompagner ch
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

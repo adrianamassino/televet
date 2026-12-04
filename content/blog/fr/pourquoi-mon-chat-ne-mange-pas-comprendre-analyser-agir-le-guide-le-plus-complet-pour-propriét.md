@@ -19,7 +19,7 @@ Ainsi, la perte d’appétit n’est jamais anodine, surtout lorsque l’on sait
 
 > **_💬 Votre chat refuse de manger depuis plus de 24h ? C'est le signe qu'il faut agir — le chat ne peut pas jeûner longtemps sans risque grave pour son foie._**
 
-> **_📱_** [**_Téléconseil — 20€ →_**](/fr/fr/veterinaire-en-ligne) **_(réponse rapide)_**
+> **_📱_** [**_Téléconseil — 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_(réponse rapide)_**
 
 > **_🏠_** [**_Vétérinaire à domicile — 70€ →_**](/fr/fr/veterinaire-a-domicile) **_(intervention dans la journée)_**
 
@@ -54,7 +54,7 @@ Ce guide est volontairement long, exhaustif et discursif. Il ne liste pas simple
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -253,7 +253,7 @@ Une téléconsultation vétérinaire peut aider à suspecter le problème, mais 
 
 Les troubles digestifs sont une autre cause fréquente de perte d’appétit. Parfois, ils s’accompagnent de vomissements ou de diarrhées ; d’autres fois, le seul signe visible est l’absence d’appétit.
 
-> **_⚠️ Ces symptômes ressemblent à ceux de votre chat ? Ne tardez pas — 48h sans manger peut suffire à déclencher une lipidose hépatique. 📱_** [**_Téléconseil - 20€_**](/fr/fr/veterinaire-en-ligne) **_· 🏠_** [**_Domicile - 70€_**](/fr/fr/veterinaire-a-domicile)
+> **_⚠️ Ces symptômes ressemblent à ceux de votre chat ? Ne tardez pas — 48h sans manger peut suffire à déclencher une lipidose hépatique. 📱_** [**_Téléconseil - 20€_**](/fr/fr/teleconsultation-veterinaire) **_· 🏠_** [**_Domicile - 70€_**](/fr/fr/veterinaire-a-domicile)
 
 ## **2.2.1. Les gastrites : inflammation de l’estomac**
 
@@ -662,7 +662,7 @@ Chez le chat, **48h sans manger peuvent suffire à déclencher une lipidose hép
 
 Avec Televet, deux options selon votre situation :
 
-📱 **Téléconseil vétérinaire - 20€** Votre chat refuse de manger depuis moins de 48h, pas d'autres symptômes graves. Un vétérinaire vous répond en vidéo en quelques minutes et vous dit exactement quoi faire. **→** [**Prendre rendez-vous — 20€**](/fr/fr/veterinaire-en-ligne)
+📱 **Téléconseil vétérinaire - 20€** Votre chat refuse de manger depuis moins de 48h, pas d'autres symptômes graves. Un vétérinaire vous répond en vidéo en quelques minutes et vous dit exactement quoi faire. **→** [**Prendre rendez-vous — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 🏠 **Vétérinaire à domicile - 70€** Votre chat ne mange plus depuis plus de 48h, vomit, se cache ou semble très abattu. Un vétérinaire diplômé se déplace chez vous dans la journée — sans cage, sans transport, sans stress supplémentaire pour votre animal. **→** [**Réserver une visite à domicile - 70€**](/fr/fr/veterinaire-a-domicile)
 
@@ -703,7 +703,7 @@ Comprendre, observer, et agir : voilà les trois piliers pour accompagner son ch
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -730,7 +730,7 @@ Les causes possibles incluent :
 
 Si votre chat mange la pâtée mais refuse les croquettes, cela indique souvent un inconfort physique ou une sensibilité alimentaire. Une **téléconsultation vétérinaire Televet** peut orienter rapidement vers les causes les plus probables selon l’âge et les symptômes.
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -751,7 +751,7 @@ Refuser la pâtée est généralement plus préoccupant, car c’est souvent l�
 
 Il faut toujours surveiller si le refus s’accompagne d’autres signes : salivation, retrait, vomissements, abattement.
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
 # ⭐ **Pourquoi mon chat ne mange pas depuis deux jours ?**
 
@@ -772,7 +772,7 @@ Les causes les plus fréquentes sont :
 
 Après 48 heures sans manger, **il est essentiel de consulter**, même en téléconseil vétérinaire pour un premier avis, afin de déterminer s’il s’agit d’une urgence.
 
-> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
+> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
 
 # ⭐ **Pourquoi mon chat ne mange pas depuis 3 jours ?**
 
@@ -791,7 +791,7 @@ Trois jours sans manger constitue une urgence vétérinaire. À ce stade, le cha
 
 Si se déplacer est difficile, un **vétérinaire à domicile** (réservable via Televet) est essentiel.
 
-> 🔴**_Urgence 👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
+> 🔴**_Urgence 👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
 
 # ⭐ **Pourquoi mon chat ne mange pas beaucoup ?**
 
@@ -812,7 +812,7 @@ Un chat qui mange moins mais toujours un peu peut présenter :
 
 Il est utile de noter l’évolution : diminution progressive ou fluctuante ? Votre vétérinaire en téléconsultation peut vous aider à faire cette analyse.
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
 # ⭐ **Pourquoi mon chat ne mange pas et vomit ?**
 
@@ -833,7 +833,7 @@ La combinaison “ne mange pas + vomit” est un signal clair de dysfonction dig
 
 Un diagnostic précoce est crucial pour éviter une déshydratation rapide.
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
 # ⭐ **Pourquoi mon chat ne mange pas après un déménagement ?**
 
@@ -850,7 +850,7 @@ Pour aider votre chat :
 
 Si la perte d’appétit dépasse 24–48 h, un **téléconseil vétérinaire** est recommandé.
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
 # ⭐ **Pourquoi mon chat ne mange pas après anesthésie ?**
 
@@ -863,7 +863,7 @@ Après une anesthésie, il est normal que le chat soit somnolent, nauséeux ou e
 -   une complication postopératoire.
     
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
 # ⭐ **Pourquoi mon chat ne mange plus après vaccin ?**
 
@@ -878,7 +878,7 @@ Après un vaccin, certains chats présentent une baisse d’appétit transitoire
 
 Cela ne dure généralement pas plus de 24 heures. Sinon, il faut consulter.
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
 # ⭐ **Pourquoi mon chat ne mange pas et vomit de la bile ?**
 
@@ -897,7 +897,7 @@ Vomir de la bile indique souvent un estomac vide depuis longtemps ou une irritat
 
 Le refus alimentaire aggrave le phénomène, créant un cercle vicieux.
 
-> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
+> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -916,13 +916,13 @@ Un chat qui ne mange pas **et** dort excessivement est probablement malade. Les 
 -   insuffisance rénale.
     
 
-> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
+> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
 
 # ⭐ **Pourquoi mon chat ne mange pas et ne boit pas ?**
 
 Perte d’appétit **et** refus de boire = **urgence** [**vétérinaire**](http://vétérinaire.La)[.La](http://vétérinaire.La) déshydratation évolue vite chez le chat et peut devenir critique.
 
-> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire - 20€ →_**](/fr/fr/veterinaire-en-ligne) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
+> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire - 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
 
 # ⭐ **Pourquoi mon chat ne mange pas et se cache ?**
 
@@ -941,7 +941,7 @@ Un chat qui se cache se sent vulnérable ou souffrant.Cela peut être dû à :
 -   peur d’un changement environnemental.
     
 
-> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire - 20€ →_**](/fr/fr/veterinaire-en-ligne) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
+> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire - 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
 
 # ⭐ **Pourquoi mon chat ne mange pas et bave ?**
 
@@ -960,7 +960,7 @@ La salivation est souvent liée à des problèmes buccaux :
 
 Cela nécessite une consultation rapide.
 
-> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire - 20€ →_**](/fr/fr/veterinaire-en-ligne) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
+> **_👉 À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire - 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
 
 # ⭐ **Pourquoi mon chat ne mange pas quand il est seul ?**
 
@@ -975,7 +975,7 @@ Certains chats développent une anxiété de séparation. Moins connue que chez 
 
 Des stratégies comportementales peuvent être mises en place.
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -983,7 +983,7 @@ Des stratégies comportementales peuvent être mises en place.
 
 Comme les humains, les chats mangent moins lors des fortes chaleurs pour limiter la production de chaleur corporelle.Mais il doit continuer à boire.
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
 # ⭐ **Pourquoi mon chat ne mange pas ses nouvelles croquettes ?**
 
@@ -1019,7 +1019,7 @@ Cela peut indiquer :
 
 Si cela dure plus de 24–48 h, il faut consulter.
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
 # ⭐ **Pourquoi mon chat ne mange plus, ne boit plus et ne bouge plus ?**
 
@@ -1038,7 +1038,7 @@ C’est une **urgence vitale**.Les causes possibles incluent :
 
 Une consultation immédiate est indispensable. Contactez un vétérinaire en urgence ou utilisez Televet pour un **triage immédiat**.
 
-> 🔴**_Urgence absolue. À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire - 20€ →_**](/fr/fr/veterinaire-en-ligne) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
+> 🔴**_Urgence absolue. À ce stade, ne tardez pas :_** [**_Téléconseil vétérinaire - 20€ →_**](/fr/fr/teleconsultation-veterinaire) **_ou_** [**_Vétérinaire à domicile - 70€ →_**](/fr/fr/veterinaire-a-domicile)
 
 # ⭐ **Pourquoi mon chat ne mange pas après opération ?**
 
@@ -1055,7 +1055,7 @@ Le refus de s’alimenter après une chirurgie peut être lié à :
 
 Il est essentiel de surveiller la prise alimentaire dans les 24 heures suivant l’intervention.
 
-> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)
+> **_👉 Si le refus dure plus de 24h :_** [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)
 
 Qu’il s’agisse d’un simple refus alimentaire lié au stress ou d’un signe d’urgence médicale, chaque situation mérite d’être évaluée avec attention. Grâce à la **téléconsultation vétérinaire**, au **téléconseil vétérinaire** et aux services de **télémédecine vétérinaire**, Televet offre une solution rapide pour comprendre l’origine du problème, éviter les complications graves et savoir quand agir.
 

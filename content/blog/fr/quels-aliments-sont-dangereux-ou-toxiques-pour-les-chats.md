@@ -19,7 +19,7 @@ Dans cet article, nous allons passer en revue **tous les principaux aliments** q
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -386,7 +386,7 @@ Le meilleur moyen d’éviter les accidents est de **prévenir** : éduquer vo
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 

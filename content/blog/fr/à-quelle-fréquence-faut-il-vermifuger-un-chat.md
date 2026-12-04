@@ -23,7 +23,7 @@ cover: "/blog/%C3%A0-quelle-fr%C3%A9quence-faut-il-vermifuger-un-chat/img-1.webp
 
 Ces rythmes sont des repères généraux, pas une prescription : le produit et la dose se choisissent selon le poids, l'âge et l'état de santé de votre chat.
 
-> 🩺 **Un doute sur le rythme adapté à votre chat ?** Un vétérinaire vous répond en ligne et vous aide à établir son calendrier. → [**Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🩺 **Un doute sur le rythme adapté à votre chat ?** Un vétérinaire vous répond en ligne et vous aide à établir son calendrier. → [**Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 ## **Pourquoi la question de la vermifugation est-elle si cruciale ?**
 
@@ -31,7 +31,7 @@ Lorsqu’on adopte un chat — qu’il soit chaton ou adulte, d’intérieur ou 
 
 C’est d’ailleurs l’une des problématiques les plus fréquemment abordées en **téléconsultation vétérinaire** ou en **téléconseil vétérinaire**, notamment sur [Televet.co](http://Televet.co) : la plupart des humains de chats veulent bien faire, mais ne savent pas toujours **quand**, **comment** ni **à quelle fréquence** vermifuger.
 
-> _💬_ **_Vous ne savez pas à quelle fréquence vermifuger votre chat selon son mode de vie ?_**_C'est exactement la question la plus posée en téléconseil vétérinaire chez Televet._**_→_** [**_Demander un avis personnalisé — Téléconseil vétérinaire 20€_**](/fr/fr/veterinaire-en-ligne) _Réponse rapide · Un vétérinaire calcule le bon rythme selon l'âge, le mode de vie et l'environnement de votre chat_
+> _💬_ **_Vous ne savez pas à quelle fréquence vermifuger votre chat selon son mode de vie ?_**_C'est exactement la question la plus posée en téléconseil vétérinaire chez Televet._**_→_** [**_Demander un avis personnalisé — Téléconseil vétérinaire 20€_**](/fr/fr/teleconsultation-veterinaire) _Réponse rapide · Un vétérinaire calcule le bon rythme selon l'âge, le mode de vie et l'environnement de votre chat_
 
 Se pose alors une question essentielle :➡️ _Pourquoi un chat, même en apparente bonne santé, doit-il être vermifugé régulièrement ?_➡️ _Comment adapter la fréquence du vermifuge selon l’âge, le mode de vie ou l’environnement du chat ?_
 
@@ -43,7 +43,7 @@ Parce qu’un chat en bonne santé, c’est aussi un foyer protégé, une relati
 
 Discuter avec un vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -108,7 +108,7 @@ On croit parfois, à tort, qu’un chat d’intérieur n’a aucun risque. Pourt
 
 C’est pourquoi les vétérinaires, qu’ils interviennent en présentiel ou via **télémédecine vétérinaire**, recommandent une vermifugation même pour les chats vivant exclusivement en appartement.
 
-> _🏠 Votre chat vit en appartement et vous pensiez qu'il ne risquait rien ? C'est l'erreur la plus fréquente. Un vétérinaire Televet peut établir un calendrier de vermifugation adapté à votre chat — même s'il ne sort jamais→_ [_Téléconseil vétérinaire — 20€_](/fr/fr/veterinaire-en-ligne)
+> _🏠 Votre chat vit en appartement et vous pensiez qu'il ne risquait rien ? C'est l'erreur la plus fréquente. Un vétérinaire Televet peut établir un calendrier de vermifugation adapté à votre chat — même s'il ne sort jamais→_ [_Téléconseil vétérinaire — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -139,7 +139,7 @@ Mais le plus important reste ceci :➡️ _L’absence de symptômes n’équiva
 
 > _🟢_ **_Aucun symptôme, vermifugation à jour selon le protocole_**_→ Continuez le suivi régulier · Notez la prochaine date dans un calendrier_
 
-> _🟡_ **_Poil terne, légère perte de poids, "grains de riz" autour de l'anus_**_→_ [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/veterinaire-en-ligne)_Un vétérinaire confirme le diagnostic et vous donne des conseils pour soigner votre animal_
+> _🟡_ **_Poil terne, légère perte de poids, "grains de riz" autour de l'anus_**_→_ [**_Téléconseil vétérinaire — 20€ →_**](/fr/fr/teleconsultation-veterinaire)_Un vétérinaire confirme le diagnostic et vous donne des conseils pour soigner votre animal_
 
 > _🔴_ **_Vomissements avec vers visibles, diarrhée importante, ventre gonflé chez un chaton_**_→_ [**_Vétérinaire à domicile — 70€ →_**](/fr/fr/veterinaire-a-domicile)_Intervention rapide, sans stresser votre chat avec un transport_
 
@@ -233,7 +233,7 @@ Donc :
 
 C’est un sujet récurrent en **téléconsultation vétérinaire**, car de nombreux propriétaires se contentent de traiter les puces sans vermifuger.
 
-> _⚠️ Votre chat a des puces ? Le risque de ténia est immédiat._ [](http://immédiat.Ne)_Ne traitez pas que les puces — la vermifugation doit suivre dans la foulée→_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _pour le bon protocole combiné antipuce + vermifuge_
+> _⚠️ Votre chat a des puces ? Le risque de ténia est immédiat._ [](http://immédiat.Ne)_Ne traitez pas que les puces — la vermifugation doit suivre dans la foulée→_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _pour le bon protocole combiné antipuce + vermifuge_
 
 ## **4\. Choisir le bon vermifuge : formes, substances et conseils pratiques**
 
@@ -243,7 +243,7 @@ Les vermifuges existent en différentes formes : comprimés, pâtes, pipettes, s
 
 Les pipettes représentent aujourd’hui une solution très pratique, notamment pour les chats qui refusent les comprimés. Les vétérinaires en **télémédecine** peuvent conseiller le produit le plus adapté selon l’âge, le poids et la situation du chat.
 
-> _💊_ **_Comprimé, pipette ou pâte — lequel choisir pour votre chat ?_**_Le bon produit dépend de l'âge, du poids et du mode de vie de votre chat._**_→_** [**_Demander une recommandation personnalisée — 20€_**](/fr/fr/veterinaire-en-ligne)
+> _💊_ **_Comprimé, pipette ou pâte — lequel choisir pour votre chat ?_**_Le bon produit dépend de l'âge, du poids et du mode de vie de votre chat._**_→_** [**_Demander une recommandation personnalisée — 20€_**](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -554,7 +554,7 @@ Un chaton adopté dont on ne connaît pas l'historique doit être considéré co
 
 Un chat âgé n'a pas moins besoin d'être vermifugé qu'un adulte : ses défenses immunitaires sont souvent moins efficaces, et une infestation qu'un jeune chat supporterait bien peut contribuer à un amaigrissement ou à des troubles digestifs chez un senior. En revanche, le choix du produit demande plus d'attention s'il a une maladie rénale, hépatique ou s'il prend d'autres médicaments. Dans ce cas, ne changez jamais de vermifuge sans avis vétérinaire.
 
-> 📅 **Envie d'un calendrier fait pour votre chat ?** Décrivez son âge, son poids et ses habitudes : un vétérinaire vous indique le rythme adapté. → [**Poser ma question à un vétérinaire — à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 📅 **Envie d'un calendrier fait pour votre chat ?** Décrivez son âge, son poids et ses habitudes : un vétérinaire vous indique le rythme adapté. → [**Poser ma question à un vétérinaire — à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 ## Comment donner un vermifuge à un chat, pas à pas
 
@@ -603,7 +603,7 @@ En revanche, contactez un vétérinaire sans attendre si vous observez des vomis
 
 Si votre chat vomit dans l'heure qui suit la prise d'un comprimé, il est possible que le traitement n'ait pas eu le temps d'agir. Ne redonnez pas une dose de vous-même : demandez d'abord conseil.
 
-> ⚠️ **Votre chat réagit bizarrement après son vermifuge ?** Décrivez ce que vous observez à un vétérinaire, sans vous déplacer. → [**Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> ⚠️ **Votre chat réagit bizarrement après son vermifuge ?** Décrivez ce que vous observez à un vétérinaire, sans vous déplacer. → [**Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 ## Vermifuge et antipuces : peut-on les donner en même temps ?
 
@@ -712,7 +712,7 @@ Le calendrier d'un chat n'est pas figé. Trois situations justifient de le revoi
 
 Dans tous ces cas, le principe reste le même : plus le chat est exposé, plus les vermifugations doivent être rapprochées. À l'inverse, un chat dont le mode de vie devient plus calme (chat âgé qui ne sort plus, par exemple) peut voir son rythme allégé.
 
-> 🧳 **Vous partez avec votre chat ou changez son alimentation ?** Faites le point avec un vétérinaire en quelques minutes. → [**Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/veterinaire-en-ligne)
+> 🧳 **Vous partez avec votre chat ou changez son alimentation ?** Faites le point avec un vétérinaire en quelques minutes. → [**Téléconseil vétérinaire — à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
 
 ## 14\. FAQ sur la vermifugation du chat
 
@@ -724,67 +724,67 @@ Dans tous ces cas, le principe reste le même : plus le chat est exposé, plus l
 
 Non, si les produits sont utilisés selon les recommandations vétérinaires.Certains vermifuges sont faits pour une utilisation mensuelle.
 
-> _👉 Un doute sur la fréquence adaptée à votre chat ? →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne)
+> _👉 Un doute sur la fréquence adaptée à votre chat ? →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
 ### **Q2. Les pipettes sont-elles aussi efficaces que les comprimés ?**
 
 Oui, à condition d’être correctement administrées.
 
-> _👉 Vous hésitez entre les deux formats ? →_ [_Demandez conseil — 20€_](/fr/fr/veterinaire-en-ligne)
+> _👉 Vous hésitez entre les deux formats ? →_ [_Demandez conseil — 20€_](/fr/fr/teleconsultation-veterinaire)
 
 ### **Q3. Pourquoi mon chat vomit-il après un vermifuge ?**
 
 Parfois, les vers mourant irritent l’intestin. Ce n’est pas [anormal.Si](http://anormal.Si) les symptômes persistent, la **téléconsultation vétérinaire** est recommandée.
 
-> _🟡 Si les vomissements persistent plus de 24h →_ [_Téléconseil — 20€_](/fr/fr/veterinaire-en-ligne) _· Si votre chat est très affaibli →_ [_Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile)
+> _🟡 Si les vomissements persistent plus de 24h →_ [_Téléconseil — 20€_](/fr/fr/teleconsultation-veterinaire) _· Si votre chat est très affaibli →_ [_Vétérinaire à domicile — 70€_](/fr/fr/veterinaire-a-domicile)
 
 ### Q4. Combien coûte un vermifuge pour chat ?
 
 Le prix varie entre 8€ et 25€ selon la marque, la forme (comprimé, pipette, pâte) et le poids du chat. Les vermifuges vendus en pharmacie ou en ligne sans ordonnance sont souvent moins efficaces que ceux prescrits par un vétérinaire — notamment contre le ténia et la giardia.
 
-> _🟡_ **_Vous voulez être sûr(e) d'acheter le bon produit, au bon dosage ?→_** [**_Téléconseil vétérinaire — 20€_**](/fr/fr/veterinaire-en-ligne) _· Un vétérinaire vous prescrit le produit adapté au poids exact de votre chat_
+> _🟡_ **_Vous voulez être sûr(e) d'acheter le bon produit, au bon dosage ?→_** [**_Téléconseil vétérinaire — 20€_**](/fr/fr/teleconsultation-veterinaire) _· Un vétérinaire vous prescrit le produit adapté au poids exact de votre chat_
 
 ### Q5. Mon chat a vomi un vers entier, dois-je m'inquiéter ?
 
 Voir un vers entier — souvent un ascaris — est impressionnant mais signifie généralement que le vermifuge agit correctement. Cependant, cela révèle aussi une infestation déjà installée, qui mérite un suivi pour s'assurer qu'elle est complètement éliminée.
 
-> _🔴_ **_Un seul vers visible peut cacher une infestation plus large.→_** [**_Téléconseil — 20€_**](/fr/fr/veterinaire-en-ligne) _pour confirmer que le traitement est complet_**_→_** [**_Vétérinaire à domicile — 70€_**](/fr/fr/veterinaire-a-domicile) _si votre chat vomit plusieurs fois ou semble affaibli_
+> _🔴_ **_Un seul vers visible peut cacher une infestation plus large.→_** [**_Téléconseil — 20€_**](/fr/fr/teleconsultation-veterinaire) _pour confirmer que le traitement est complet_**_→_** [**_Vétérinaire à domicile — 70€_**](/fr/fr/veterinaire-a-domicile) _si votre chat vomit plusieurs fois ou semble affaibli_
 
 ### Q6. Peut-on vermifuger une chatte gestante ou allaitante ?
 
 Oui, mais uniquement avec des produits spécifiquement adaptés et sous contrôle vétérinaire. Certains vermifuges sont contre-indiqués pendant la gestation. C'est l'une des questions les plus délicates en santé féline — l'automédication est fortement déconseillée ici.
 
-> _🔴_ **_Ne jamais vermifuger une chatte gestante sans avis vétérinaire.→_** [**_Téléconseil vétérinaire — 20€_**](/fr/fr/veterinaire-en-ligne) _· Un vétérinaire valide le produit et le dosage adaptés à sa situation_
+> _🔴_ **_Ne jamais vermifuger une chatte gestante sans avis vétérinaire.→_** [**_Téléconseil vétérinaire — 20€_**](/fr/fr/teleconsultation-veterinaire) _· Un vétérinaire valide le produit et le dosage adaptés à sa situation_
 
 **Q7. Le vermifuge protège-t-il aussi contre les puces et les tiques ?**
 
 Non. Le vermifuge agit uniquement contre les parasites internes (vers). Les puces et tiques nécessitent un traitement antiparasitaire externe distinct. Beaucoup de propriétaires pensent à tort qu'un seul produit suffit pour tout.
 
-> _💬_ **_Vous ne savez pas si votre chat est protégé contre tout ?→_** [**_Téléconseil — 20€_**](/fr/fr/veterinaire-en-ligne) _· Un vétérinaire fait le point sur l'ensemble de votre protocole antiparasitaire_
+> _💬_ **_Vous ne savez pas si votre chat est protégé contre tout ?→_** [**_Téléconseil — 20€_**](/fr/fr/teleconsultation-veterinaire) _· Un vétérinaire fait le point sur l'ensemble de votre protocole antiparasitaire_
 
 **Q8. Mon chaton n'a jamais été vermifugé, est-ce grave ?**
 
 Cela peut l'être. Les chatons sont contaminés quasi systématiquement par leur mère dès la naissance. Sans vermifugation, le risque de retard de croissance, d'anémie ou de diarrhée sévère augmente fortement — surtout avant 8 semaines.
 
-> _🔴_ **_Chaton jamais vermifugé = à traiter rapidement.→_** [**_Téléconseil vétérinaire — 20€_**](/fr/fr/veterinaire-en-ligne) _pour démarrer le protocole adapté à son âge_**_→_** [**_Vétérinaire à domicile — 70€_**](/fr/fr/veterinaire-a-domicile) _si le chaton a le ventre gonflé ou semble affaibli_
+> _🔴_ **_Chaton jamais vermifugé = à traiter rapidement.→_** [**_Téléconseil vétérinaire — 20€_**](/fr/fr/teleconsultation-veterinaire) _pour démarrer le protocole adapté à son âge_**_→_** [**_Vétérinaire à domicile — 70€_**](/fr/fr/veterinaire-a-domicile) _si le chaton a le ventre gonflé ou semble affaibli_
 
 **Q9. Existe-t-il un risque de résistance aux vermifuges ?**
 
 Oui, comme pour les antibiotiques, une utilisation incorrecte (sous-dosage, produits non adaptés, fréquence aléatoire) peut favoriser des résistances parasitaires. C'est pourquoi les vétérinaires recommandent de respecter un protocole précis plutôt que de vermifuger "au hasard".
 
-> _💬_ **_Vous voulez un protocole fiable, pas approximatif ?→_** [**_Téléconseil — 20€_**](/fr/fr/veterinaire-en-ligne) _· Un vétérinaire établit un calendrier précis pour votre chat_
+> _💬_ **_Vous voulez un protocole fiable, pas approximatif ?→_** [**_Téléconseil — 20€_**](/fr/fr/teleconsultation-veterinaire) _· Un vétérinaire établit un calendrier précis pour votre chat_
 
 **Q10. Comment savoir si le vermifuge a fonctionné ?**
 
 Dans la majorité des cas, aucun symptôme visible ne confirme l'efficacité — c'est justement le piège. Un contrôle des selles ou un avis vétérinaire après traitement permet de vérifier que l'infestation est bien éliminée, surtout en cas de charge parasitaire importante au départ.
 
-> _🟡_ **_Vous voulez vous assurer que le traitement a vraiment fonctionné ?→_** [**_Téléconseil — 20€_**](/fr/fr/veterinaire-en-ligne) _· Un vétérinaire évalue la situation et vous rassure ou ajuste le traitement_
+> _🟡_ **_Vous voulez vous assurer que le traitement a vraiment fonctionné ?→_** [**_Téléconseil — 20€_**](/fr/fr/teleconsultation-veterinaire) _· Un vétérinaire évalue la situation et vous rassure ou ajuste le traitement_
 
 **Q11. Mon chat refuse systématiquement le comprimé, que faire ?**
 
 C'est l'un des problèmes les plus fréquents. Cacher le comprimé dans la nourriture ne fonctionne pas toujours — certains chats le détectent et refusent de manger. Les pipettes (spot-on) représentent souvent la meilleure alternative, à condition d'être bien appliquées.
 
-> _💬_ **_Votre chat recrache tout ce que vous essayez ?→_** [**_Téléconseil — 20€_**](/fr/fr/veterinaire-en-ligne) _· Un vétérinaire vous recommande la forme la plus adaptée à votre chat_
+> _💬_ **_Votre chat recrache tout ce que vous essayez ?→_** [**_Téléconseil — 20€_**](/fr/fr/teleconsultation-veterinaire) _· Un vétérinaire vous recommande la forme la plus adaptée à votre chat_
 
   
 
@@ -865,7 +865,7 @@ La vermifugation n'est pas un geste ponctuel — c'est un suivi qui doit s'adapt
 
 Deux façons d'être accompagné(e) :
 
-> _📱 Téléconseil vétérinaire — 20€Vous voulez établir le bon calendrier de vermifugation, choisir le bon produit, ou vous avez un doute après un traitement.Un vétérinaire vous répond en vidéo en quelques minutes et personnalise les recommandations selon votre chat.→_ [_Prendre rendez-vous — 20€_](/fr/fr/veterinaire-en-ligne)
+> _📱 Téléconseil vétérinaire — 20€Vous voulez établir le bon calendrier de vermifugation, choisir le bon produit, ou vous avez un doute après un traitement.Un vétérinaire vous répond en vidéo en quelques minutes et personnalise les recommandations selon votre chat.→_ [_Prendre rendez-vous — 20€_](/fr/fr/teleconsultation-veterinaire)
 
 > _🏠 Vétérinaire à domicile — 70€Votre chat présente des symptômes (vomissements avec vers, diarrhée importante, ventre gonflé) ou vous préférez un examen complet incluant un bilan parasitaire.Un vétérinaire diplômé se déplace chez vous en moins de 2h.→_ [_Réserver une visite à domicile — 70€_](/fr/fr/veterinaire-a-domicile)
 
@@ -906,4 +906,4 @@ La prévention est toujours plus simple, plus économique et plus efficace que l
 
 Téléconseil vétérinaire
 
-](/fr/fr/veterinaire-en-ligne)
+](/fr/fr/teleconsultation-veterinaire)

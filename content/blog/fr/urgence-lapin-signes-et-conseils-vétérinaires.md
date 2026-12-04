@@ -21,7 +21,7 @@ Mais la stase digestive n'est pas la seule urgence. Un torticolis soudain, une p
 
 Ce guide complet vous donne **les 15 urgences absolues du lapin**, leurs signes spécifiques, les gestes à appliquer, et la liste des situations où chaque heure perdue peut faire la différence entre la vie et la mort.
 
-> 🔴 **VOTRE LAPIN PRÉSENTE UN SIGNE D'URGENCE EN CE MOMENT ?** Avec le lapin, chaque heure compte — parfois chaque minute. [**→ Téléconseil vétérinaire NAC — 20€**](/fr/fr/veterinaire-en-ligne) Vétérinaires spécialisés en lapins · Réponse en moins de 5 minutes · 24h/24 · 7j/7
+> 🔴 **VOTRE LAPIN PRÉSENTE UN SIGNE D'URGENCE EN CE MOMENT ?** Avec le lapin, chaque heure compte — parfois chaque minute. [**→ Téléconseil vétérinaire NAC — 20€**](/fr/fr/teleconsultation-veterinaire) Vétérinaires spécialisés en lapins · Réponse en moins de 5 minutes · 24h/24 · 7j/7
 
 _→_ [_Vétérinaire spécialisé NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -116,7 +116,7 @@ Passez délicatement la main sur les flancs de votre lapin. Un ventre mou et lé
 
 Un léger grincement de dents (bruxisme léger) peut être un signe de bien-être chez le lapin relaxé. Un grincement intense, fort et répété est un signe de douleur vive — urgence.
 
-> 💬 **Vous avez observé un ou plusieurs de ces signes ?** [**→ Téléconseil vétérinaire NAC — 20€**](/fr/fr/veterinaire-en-ligne) Un vétérinaire spécialisé lapin évalue la situation immédiatement · Réponse en 5 min
+> 💬 **Vous avez observé un ou plusieurs de ces signes ?** [**→ Téléconseil vétérinaire NAC — 20€**](/fr/fr/teleconsultation-veterinaire) Un vétérinaire spécialisé lapin évalue la situation immédiatement · Réponse en 5 min
 
 ## 3\. Les 15 urgences absolues du lapin — guide complet
 
@@ -169,7 +169,7 @@ Phase 3 (12-24h) — urgence vitale :
 
 **Geste d'urgence immédiat :** Administrez 1 à 2 cc de siméthicone pour bébés (20mg/ml) toutes les heures pour les trois premières doses — ce médicament aide à éliminer les gaz accumulés. Puis consultez immédiatement. N'essayez jamais de forcer l'hydratation à la seringue sans l'avis d'un professionnel : en cas d'obstruction, cela peut faire plus de mal que de bien.
 
-> 🔴 **Lapin qui n'a pas mangé depuis plus de 6-8h ou absence de crottes** [**→ Téléconseil vétérinaire NAC — 20€**](/fr/fr/veterinaire-en-ligne) Vétérinaires spécialisés lapins · Réponse immédiate · 24h/24
+> 🔴 **Lapin qui n'a pas mangé depuis plus de 6-8h ou absence de crottes** [**→ Téléconseil vétérinaire NAC — 20€**](/fr/fr/teleconsultation-veterinaire) Vétérinaires spécialisés lapins · Réponse immédiate · 24h/24
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -202,7 +202,7 @@ Les signes d'appel sont similaires lors d'occlusion digestive haute, mais l'évo
 
 **Que faire :** ne donnez rien par voie orale sans avis vétérinaire — en cas d'obstruction, cela peut aggraver la situation. Consultez en urgence absolue.
 
-> 🔴 **Lapin dont le ventre gonfle très rapidement + grincement intense + prostration rapide** [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin dont le ventre gonfle très rapidement + grincement intense + prostration rapide** [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -246,7 +246,7 @@ Le torticolis peut être particulièrement impressionnant chez le lapin, qui peu
 -   Ne tentez pas de maintenir sa tête droite de force
     
 
-> 🔴 **Lapin avec tête penchée soudainement ou qui tourne en cercle** [**→ Téléconseil vétérinaire NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin avec tête penchée soudainement ou qui tourne en cercle** [**→ Téléconseil vétérinaire NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -273,7 +273,7 @@ Votre lapin traîne les pattes arrière, ne peut plus sauter, reste allongé inc
 
 **Que faire :** ne bougez pas votre lapin brutalement. Glissez-le délicatement sur une surface rigide plate pour le déplacer. Consultez immédiatement — chaque heure compte pour le pronostic de récupération neurologique.
 
-> 🔴 **Lapin qui ne peut plus se lever ou qui traîne les pattes arrière** [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin qui ne peut plus se lever ou qui traîne les pattes arrière** [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -306,7 +306,7 @@ Un lapin ne doit jamais respirer par la bouche. Comme le chat, il est respirateu
 
 **Que faire :** ne stressez pas votre lapin. Placez-le dans un endroit calme, frais et aéré. Évitez de le manipuler. Consultez immédiatement.
 
-> 🔴 **Lapin qui respire fort au repos, naseaux dilatés ou qui respire la bouche ouverte** [**→ Téléconseil vétérinaire NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin qui respire fort au repos, naseaux dilatés ou qui respire la bouche ouverte** [**→ Téléconseil vétérinaire NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -340,7 +340,7 @@ Les premiers signes de maladie peuvent être une diarrhée avec des selles molle
 
 **Test de déshydratation :** pincez délicatement la peau du cou. Si elle reste soulevée plus d'une seconde, c'est un signe de déshydratation significative → urgence.
 
-> 🔴 **Lapin avec diarrhée profuse, surtout chez un jeune lapin** [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin avec diarrhée profuse, surtout chez un jeune lapin** [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -379,7 +379,7 @@ Le lapin est herbivore, mais son instinct alimentaire peut le conduire à ingér
 
 **Que faire :** emportez l'emballage ou la plante incriminée. N'induisez jamais de vomissements (le lapin ne peut pas vomir). Consultez immédiatement.
 
-> 🔴 **Lapin ayant ingéré une substance ou une plante suspecte** N'attendez aucun symptôme — agissez immédiatement. [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin ayant ingéré une substance ou une plante suspecte** N'attendez aucun symptôme — agissez immédiatement. [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -419,7 +419,7 @@ Le lapin peut mourir de peur. Ce n'est pas une figure de style : un stress inten
 
 **Que faire :** placez votre lapin dans un environnement calme, chaud (bouillote tiède enveloppée dans un tissu, jamais directement en contact), dans le noir partiel. Évitez tout bruit ou stimulus. Consultez immédiatement — même si votre lapin semble récupérer, des lésions internes peuvent exister.
 
-> 🔴 **Lapin prostré suite à une chute, une morsure ou une grande frayeur** [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin prostré suite à une chute, une morsure ou une grande frayeur** [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -450,7 +450,7 @@ Du sang dans les urines du lapin peut avoir deux origines très différentes —
 
 **Rétention urinaire :** si votre lapin ne produit aucune urine depuis plus de 8h, c'est une urgence absolue (risque de rupture vésicale).
 
-> 🔴 **Lapin qui urine du sang ou qui n'urine plus depuis plusieurs heures** [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin qui urine du sang ou qui n'urine plus depuis plusieurs heures** [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -492,7 +492,7 @@ Les convulsions chez le lapin sont toujours un signal grave — à la différenc
 
 **Que faire :** retirez les objets dangereux à proximité. Ne maintenez pas la tête de force. Chronométrez. Consultez immédiatement.
 
-> 🔴 **Lapin en convulsions ou qui tourne sans arrêt sur lui-même** [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin en convulsions ou qui tourne sans arrêt sur lui-même** [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -541,7 +541,7 @@ Le lapin est extrêmement sensible à la chaleur. Sa fourrure dense, son impossi
 -   Ne l'immergez jamais dans l'eau froide (risque de choc)
     
 
-> 🔴 **Lapin prostré par la chaleur, oreilles très rouges, respiration rapide** [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin prostré par la chaleur, oreilles très rouges, respiration rapide** [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -570,7 +570,7 @@ Les problèmes dentaires sont extrêmement fréquents chez le lapin domestique �
 
 **Pourquoi c'est urgent :** les abcès dentaires du lapin sont différents de ceux du chien et du chat — ils ne se drainent pas spontanément et peuvent progresser vers l'os (ostéomyélite) ou vers le cerveau. Une prise en charge rapide améliore considérablement le pronostic.
 
-> 🟠 **Lapin qui ne mange plus + gonflement de la mâchoire ou larmoiement unilatéral** [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🟠 **Lapin qui ne mange plus + gonflement de la mâchoire ou larmoiement unilatéral** [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -606,7 +606,7 @@ Ces deux maladies virales sont les principales causes de mort rapide du lapin do
 
 **La vaccination protège contre les deux · Elle est vivement recommandée pour tout lapin domestique, même d'intérieur.**
 
-> 🔴 **Lapin non vacciné + yeux gonflés ou prostration brutale sans raison apparente** [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin non vacciné + yeux gonflés ou prostration brutale sans raison apparente** [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -631,7 +631,7 @@ Moins connue, la dystocie chez la lapine est une urgence réelle, surtout lors d
 
 **Ne jamais essayer de "tirer" sur un lapereau bloqué sans guidance vétérinaire.**
 
-> 🔴 **Lapine en mise bas depuis plus de 30 minutes sans résultat** [**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapine en mise bas depuis plus de 30 minutes sans résultat** [**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -662,7 +662,7 @@ Parfois, votre lapin s'effondre sans signe d'alerte préalable identifiable. Pro
 
 **Geste immédiat :** maintenez votre lapin au chaud (bouillote à 38°C dans un tissu), dans le calme absolu. Consultez immédiatement.
 
-> 🔴 **Lapin soudainement prostré, froid et ne répondant plus** C'est une urgence absolue — ne patientez pas.[**→ Téléconseil NAC — 20€**](/fr/fr/veterinaire-en-ligne)
+> 🔴 **Lapin soudainement prostré, froid et ne répondant plus** C'est une urgence absolue — ne patientez pas.[**→ Téléconseil NAC — 20€**](/fr/fr/teleconsultation-veterinaire)
 
 _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterinaire-a-domicile)
 
@@ -904,23 +904,23 @@ Le **vétérinaire à domicile** est particulièrement adapté au lapin pour une
 
   
 
-**Q1. Mon lapin n'a pas mangé depuis 6h, dois-je m'inquiéter ?** Oui. Six heures sans manger chez un lapin qui ne présentait pas de signe avant, c'est le premier signal d'alarme de la stase digestive. Donnez de la siméthicone et contactez immédiatement un vétérinaire NAC. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q1. Mon lapin n'a pas mangé depuis 6h, dois-je m'inquiéter ?** Oui. Six heures sans manger chez un lapin qui ne présentait pas de signe avant, c'est le premier signal d'alarme de la stase digestive. Donnez de la siméthicone et contactez immédiatement un vétérinaire NAC. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q2. Mon lapin a la tête penchée depuis ce matin — est-ce que ça peut "partir tout seul" ?** Non. Un torticolis chez le lapin ne se résorbe jamais spontanément. Plus la prise en charge est rapide, meilleur sera le pronostic. Consultez dans les heures qui suivent la découverte. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q2. Mon lapin a la tête penchée depuis ce matin — est-ce que ça peut "partir tout seul" ?** Non. Un torticolis chez le lapin ne se résorbe jamais spontanément. Plus la prise en charge est rapide, meilleur sera le pronostic. Consultez dans les heures qui suivent la découverte. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q3. Mon lapin a des urines orange-rouges — est-ce du sang ?** Pas forcément. Les urines orange-brique peuvent être normales chez le lapin nourri avec certains végétaux. Pour distinguer : si votre lapin est actif, mange normalement et que les urines reviennent à la normale sous 24h avec un changement alimentaire — pas d'urgence. Si le lapin est abattu ou que les urines restent rouges plus de 24h — consultez. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q3. Mon lapin a des urines orange-rouges — est-ce du sang ?** Pas forcément. Les urines orange-brique peuvent être normales chez le lapin nourri avec certains végétaux. Pour distinguer : si votre lapin est actif, mange normalement et que les urines reviennent à la normale sous 24h avec un changement alimentaire — pas d'urgence. Si le lapin est abattu ou que les urines restent rouges plus de 24h — consultez. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q4. Mon lapin a mangé une feuille de pothos — est-ce dangereux ?** Le pothos (Epipremnum) est toxique pour le lapin : il contient des oxalates de calcium qui provoquent une irritation intense des muqueuses, de l'hypersalivation et des douleurs. Consultez immédiatement. _👉 🔴 →_ [_Téléconseil NAC — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q4. Mon lapin a mangé une feuille de pothos — est-ce dangereux ?** Le pothos (Epipremnum) est toxique pour le lapin : il contient des oxalates de calcium qui provoquent une irritation intense des muqueuses, de l'hypersalivation et des douleurs. Consultez immédiatement. _👉 🔴 →_ [_Téléconseil NAC — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q5. Mon lapin peut-il mourir de peur ?** Oui, c'est malheureusement possible. Un choc vagal intense (frayeur brutale, attaque de prédateur) peut provoquer un arrêt cardiaque chez un lapin fragilisé. Si votre lapin a eu une grande frayeur et semble prostré — consultez même sans blessure visible. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q5. Mon lapin peut-il mourir de peur ?** Oui, c'est malheureusement possible. Un choc vagal intense (frayeur brutale, attaque de prédateur) peut provoquer un arrêt cardiaque chez un lapin fragilisé. Si votre lapin a eu une grande frayeur et semble prostré — consultez même sans blessure visible. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -928,15 +928,15 @@ Le **vétérinaire à domicile** est particulièrement adapté au lapin pour une
 
   
 
-**Q7. Mon lapin n'est pas vacciné — est-ce vraiment grave ?** Oui. La myxomatose et la RHDV2 sont deux maladies virales souvent mortelles pour lesquelles il n'existe aucun traitement curatif. La vaccination est la seule protection efficace. Un lapin non vacciné peut être contaminé même sans sortir — par les moustiques, les insectes, voire les vêtements du propriétaire. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/veterinaire-en-ligne) _pour organiser la vaccination_
+**Q7. Mon lapin n'est pas vacciné — est-ce vraiment grave ?** Oui. La myxomatose et la RHDV2 sont deux maladies virales souvent mortelles pour lesquelles il n'existe aucun traitement curatif. La vaccination est la seule protection efficace. Un lapin non vacciné peut être contaminé même sans sortir — par les moustiques, les insectes, voire les vêtements du propriétaire. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/teleconsultation-veterinaire) _pour organiser la vaccination_
 
   
 
-**Q8. Mon lapin n'a plus de crottes depuis ce matin mais mange encore un peu — dois-je attendre ?** Non. L'absence de crottes même chez un lapin qui mange encore un peu est un signe de ralentissement du transit. Donnez de la siméthicone et consultez dans les 2-4 heures si les crottes ne reprennent pas. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q8. Mon lapin n'a plus de crottes depuis ce matin mais mange encore un peu — dois-je attendre ?** Non. L'absence de crottes même chez un lapin qui mange encore un peu est un signe de ralentissement du transit. Donnez de la siméthicone et consultez dans les 2-4 heures si les crottes ne reprennent pas. _👉 →_ [_Téléconseil NAC — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
-**Q9. Mon lapin a été mordu par mon chat — il n'a pas l'air blessé, dois-je consulter ?** Oui, toujours. Les bactéries de la salive des carnivores (notamment Pasteurella et Capnocytophaga) sont extrêmement dangereuses pour le lapin, même via une morsure apparemment superficielle. Un traitement antibiotique adapté est nécessaire dans les heures suivant la morsure. _👉 🔴 →_ [_Téléconseil NAC — 20€_](/fr/fr/veterinaire-en-ligne)
+**Q9. Mon lapin a été mordu par mon chat — il n'a pas l'air blessé, dois-je consulter ?** Oui, toujours. Les bactéries de la salive des carnivores (notamment Pasteurella et Capnocytophaga) sont extrêmement dangereuses pour le lapin, même via une morsure apparemment superficielle. Un traitement antibiotique adapté est nécessaire dans les heures suivant la morsure. _👉 🔴 →_ [_Téléconseil NAC — 20€_](/fr/fr/teleconsultation-veterinaire)
 
   
 
@@ -975,7 +975,7 @@ Le lapin est l'un des animaux de compagnie les plus attachants — et l'un des p
 
   
 
-📱 **Téléconseil vétérinaire NAC — 20€** Vous n'êtes pas sûr(e) de la gravité, vous voulez être guidé(e) immédiatement par un vétérinaire spécialisé en lapins, ou vous avez besoin des bons gestes à appliquer maintenant. Un vétérinaire Televet spécialisé NAC vous répond en vidéo en moins de 5 minutes — disponible 24h/24, 7j/7. **→** [**Prendre rendez-vous**](/fr/fr/veterinaire-en-ligne)
+📱 **Téléconseil vétérinaire NAC — 20€** Vous n'êtes pas sûr(e) de la gravité, vous voulez être guidé(e) immédiatement par un vétérinaire spécialisé en lapins, ou vous avez besoin des bons gestes à appliquer maintenant. Un vétérinaire Televet spécialisé NAC vous répond en vidéo en moins de 5 minutes — disponible 24h/24, 7j/7. **→** [**Prendre rendez-vous**](/fr/fr/teleconsultation-veterinaire)
 
   
 
