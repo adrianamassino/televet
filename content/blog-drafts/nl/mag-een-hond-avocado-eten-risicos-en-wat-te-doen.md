@@ -490,7 +490,7 @@ Omgekeerd: heeft uw hond een klein hapje puur vruchtvlees gegeten, dan is er gee
 
 ### Veiligere lekkernijen
 
-Deelt u graag een kleine extraatje met uw hond, kies dan liever eenvoudige, vetarme voedingsmiddelen, in kleine stukjes en zonder kruiden: enkele schijfjes **wortel**, **komkommer** of **courgette**, in water gekookte **sperziebonen**, een stukje **appel** zonder klokhuis en pitjes. Lekkernijen blijven best een klein deel van de dagelijkse portie. Heeft uw hond een gezondheidsprobleem, een speciaal dieet of een gevoelige maag, vraag dan eerst raad aan uw dierenarts.
+Deelt u graag een klein extraatje met uw hond, kies dan liever eenvoudige, vetarme voedingsmiddelen, in kleine stukjes en zonder kruiden: enkele schijfjes **wortel**, **komkommer** of **courgette**, in water gekookte **sperziebonen**, een stukje **appel** zonder klokhuis en pitjes. Lekkernijen blijven best een klein deel van de dagelijkse portie. Heeft uw hond een gezondheidsprobleem, een speciaal dieet of een gevoelige maag, vraag dan eerst raad aan uw dierenarts.
 
 ## 18. Andere voedingsmiddelen die gevaarlijk zijn voor honden
 
