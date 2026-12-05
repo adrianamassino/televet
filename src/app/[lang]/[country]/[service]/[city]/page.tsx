@@ -6,6 +6,7 @@ import { clientPricer } from "@/lib/client-price";
 import { nextSlot } from "@/lib/next-slot";
 import { idfArea } from "@/lib/idf";
 import IdfPage, { idfMetadata, idfVets } from "./idf-page";
+import PageHero from "@/components/PageHero";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUGS, SITE, serviceFromSlug, slugify, veterinaryCareLd } from "@/lib/seo";
 
 /**
@@ -110,9 +111,11 @@ export default async function CityPage({ params }: P) {
   return (
     <main className="wrap narrow">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${service}`}>{(H1[base(lang)] ?? H1.en)[d.svc].replace(/(?:\s+(?:à|a|in|en|em))?\s*:?\s*\{c\}$/, "")}</a> › {d.cityName}</nav>
-      <h1>{h1}</h1>
-      <p className="lead-p">{u.count(d.list.length)}</p>
+      <PageHero photo={d.svc}>
+        <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${service}`}>{(H1[base(lang)] ?? H1.en)[d.svc].replace(/(?:\s+(?:à|a|in|en|em))?\s*:?\s*\{c\}$/, "")}</a> › {d.cityName}</nav>
+        <h1>{h1}</h1>
+        <p className="lead-p">{u.count(d.list.length)}</p>
+      </PageHero>
       <ul className="vet-list">{rows.map(({ p, from, next }) => (
         <li key={p.id} className="is-online">
           <div><h2 style={{ fontSize: 20, margin: 0 }}><a href={`${rel}/veterinaire/${p.slug}`}>{p.name}</a></h2>

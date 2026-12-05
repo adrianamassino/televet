@@ -185,3 +185,32 @@ body:has(.tl) .site-header{box-shadow:none!important}
   .tl-ecg{top:186px}
   .tl-strip{margin-top:22px}
 }
+
+/* v70 — ChatGPT's approved Tech & Soft Pastel palette (PR #1): cobalt instead of teal, a blush glow in the hero,
+   rose for a few small accents. Layout unchanged. */
+:root{--tl-navy:#101d44;--tl-ink:#17274d;--tl-blue:#1043bd;--tl-cta:#1043bd;--tl-teal:#3979d4;--tl-line:#dce4f1;--tl-soft:#edf4ff}
+.tl-acc{background:linear-gradient(95deg,#1043bd 0%,#2a5fd0 55%,#4c86dc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tl-btn:hover{background:#10358e;border-color:#10358e}
+.tl-btn-line{border-color:#1043bd;color:#1043bd}
+.tl-btn-line:hover{color:#10358e}
+.tl-btn:focus-visible,.tl-ul:focus-visible,.tl a:focus-visible{outline-color:#1043bd}
+body:has(.tl) .site-nav a.cta:hover{background:#10358e!important}
+.tl-hero{background:
+  radial-gradient(46% 62% at 4% 34%,#fff 0,rgba(255,255,255,.92) 38%,rgba(255,255,255,0) 72%),
+  radial-gradient(36% 46% at 100% 0%,rgba(252,231,239,.95) 0,rgba(252,231,239,0) 70%),
+  radial-gradient(58% 74% at 70% 40%,rgba(112,156,232,.75) 0,rgba(112,156,232,0) 70%),
+  radial-gradient(40% 50% at 30% 100%,rgba(197,220,245,.85) 0,rgba(197,220,245,0) 70%),
+  linear-gradient(180deg,#f1f6fe 0%,#e8f0fc 100%)}
+.tl-ecg path{filter:drop-shadow(0 0 5px rgba(120,160,240,.95))}
+.tl-strip li+li::before{background:#9db7e6}
+.tl-strip li:nth-child(even) svg{color:#a52c59}
+.tl-tm{background:radial-gradient(50% 80% at 0% 40%,#fff 0,rgba(255,255,255,0) 70%),radial-gradient(40% 60% at 100% 100%,rgba(252,231,239,.8) 0,rgba(252,231,239,0) 70%),linear-gradient(180deg,#e8f0fc 0%,#f1f6fe 40%,#f8faff 100%)}
+.tl-sec{background:#f8faff}
+.tl-eye::after{background:#a52c59}
+.tl-steps b{box-shadow:0 0 0 5px rgba(16,67,189,.12)}
+.tl-steps li:first-child b{background:#a52c59;box-shadow:0 0 0 5px #fce7ef}
+.tl-checks svg{color:#1043bd}
+.tl-map{background:linear-gradient(120deg,#e3edfb 0%,#c5dcf5 55%,#f6dce7 100%)}
+.tl-map-img i{box-shadow:0 0 0 4px rgba(255,255,255,.35),0 0 14px 5px rgba(80,130,230,.85)}
+.tl-final{background:radial-gradient(60% 120% at 100% 0%,rgba(252,231,239,.28) 0,rgba(252,231,239,0) 60%),linear-gradient(105deg,#101d44 0%,#10358e 45%,#1043bd 100%)}
+.tl-wave{fill:#f8faff}

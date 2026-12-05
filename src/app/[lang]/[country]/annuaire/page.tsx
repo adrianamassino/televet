@@ -7,6 +7,7 @@ import { fetchAll } from "@/lib/fetch-all";
 import { COUNTRIES } from "@/lib/countries";
 import { VI } from "@/components/VI";
 import { PhotoStrip } from "@/components/PhotoStrip";
+import PageHero from "@/components/PageHero";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SITE, slugify } from "@/lib/seo";
 import { DIR } from "./copy";
 import { FR_DEPARTMENTS, frDepartment } from "@/lib/fr-departments";
@@ -38,8 +39,10 @@ export default async function DirectoryIndex({ params }: P) {
   return (
     <main className="wrap narrow">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organizationLd(), breadcrumbLd([{ name: "Televet", url: `${SITE}${base}/` }, { name: t.back, url: `${SITE}${base}/annuaire` }])]) }} />
-      <nav aria-label="breadcrumb"><a href={`${base}/`}>Televet</a> › {t.back}</nav>
-      <h1>{t.h1}</h1><p className="lead-p">{t.lead}</p>
+      <PageHero>
+        <nav aria-label="breadcrumb"><a href={`${base}/`}>Televet</a> › {t.back}</nav>
+        <h1>{t.h1}</h1><p className="lead-p">{t.lead}</p>
+      </PageHero>
       <PhotoStrip set="a" />
       <h2><span className="h2i"><VI n="pin" size={26} /></span>{t.cities}</h2>
       {cities.length ? <ul className="city-grid">{cities.map(([slug, c]) => (

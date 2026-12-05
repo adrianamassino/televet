@@ -38,8 +38,12 @@ export default async function BlogPost({ params }: P) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: "Televet", url: `${SITE}/${lang}/${country}/` }, { name: "Blog", url: `${SITE}/${lang}/${country}/blog` }, { name: post.title, url }])) }} />
       <article>
-        <h1>{post.title}</h1>
-        <p><small>{post.author} · {new Date(post.published).toLocaleDateString(lang)}</small></p>
+        <header className="post-head">
+          <nav aria-label="breadcrumb"><a href={`/${lang}/${country}/`}>Televet</a> › <a href={`/${lang}/${country}/blog`}>Blog</a></nav>
+          {post.category && <p className="post-chip">{post.category}</p>}
+          <h1>{post.title}</h1>
+          <p className="post-meta"><span>{post.author}</span><time dateTime={post.published}>{new Date(post.published).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" })}</time><span>{Math.max(1, Math.round(post.html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 230))} min</span></p>
+        </header>
         {/* the "available now" box goes after the introduction, before the first section */}
         {(() => { const i = post.html.indexOf("<h2"); return i > 0 ? <><div dangerouslySetInnerHTML={{ __html: post.html.slice(0, i) }} /><AvailableNow lang={lang} country={country} /><div dangerouslySetInnerHTML={{ __html: post.html.slice(i) }} /></>
           : <><div dangerouslySetInnerHTML={{ __html: post.html }} /><AvailableNow lang={lang} country={country} /></>; })()}

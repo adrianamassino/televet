@@ -7,6 +7,7 @@ import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUG
 import { CATEGORIES, COMMON, categoryOf, codesTreating, isCategory, pageName, SPECIES_LANGS, speciesFromSlug, speciesSlug, EXOTIC_GROUP } from "@/lib/species";
 import { consultName, consultsFor } from "@/lib/consult-catalog";
 import { FRAME, speciesNote } from "@/lib/species-content";
+import PageHero, { speciesPhoto } from "@/components/PageHero";
 
 /**
  * One page per animal and per category of animals (SEO): what to see a vet for, the three ways to consult,
@@ -64,10 +65,12 @@ export default async function SpeciesPage({ lang, cc, code }: { lang: string; cc
   return (
     <main className="wrap narrow svc-page species-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a>{cat && <> › <a href={`${rel}/${speciesSlug(cat, lang)}`}>{pageName(cat, lang)}</a></>} › {pageName(code, lang)}</nav>
-      <h1>{title}</h1>
-      <p className="lead-p">{fill(f.intro, pl, countryName)}</p>
-      <p><a className="btn" href={`${rel}/recherche`}>{f.seeAll} →</a></p>
+      <PageHero photo={speciesPhoto(code, cat)}>
+        <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a>{cat && <> › <a href={`${rel}/${speciesSlug(cat, lang)}`}>{pageName(cat, lang)}</a></>} › {pageName(code, lang)}</nav>
+        <h1>{title}</h1>
+        <p className="lead-p">{fill(f.intro, pl, countryName)}</p>
+        <p><a className="btn" href={`${rel}/recherche`}>{f.seeAll} →</a></p>
+      </PageHero>
       {note && <aside className="species-note"><strong>{f.good}</strong><p>{note}</p></aside>}
 
       {members.length > 0 && <section><h2>{f.members}</h2><ul className="svc-towns">{members.map(link)}</ul></section>}

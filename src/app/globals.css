@@ -1902,3 +1902,176 @@ body{background:radial-gradient(ellipse at 100% 0%,#e8f0fc,transparent 55%),#f8f
 .sr-sec-home{background:linear-gradient(145deg,#fff,#fdf1f6)}
 .sr-promo{background:var(--grad-brand)}
 .sr-book::after{display:none}
+
+/* v70 — ChatGPT's approved Tech & Soft Pastel palette (PR #1) on every page, and richer inner pages:
+   cobalt for actions, navy titles, ice and blush surfaces, rose only for small accents.
+   Inner pages open with a pastel header (PageHero) and a photo; steps, lists, questions and town links become cards;
+   the blog becomes a grid of pictures; floating buttons are lighter on phones. */
+:root{
+  --tp-cobalt:#1043bd;--tp-deep:#10358e;--tp-navy:#101d44;--tp-ink:#17274d;--tp-muted:#465779;
+  --tp-paper:#f8faff;--tp-ice:#edf4ff;--tp-sky:#c5dcf5;--tp-line:#dce4f1;--tp-blush:#fce7ef;--tp-blush-2:#fdf3f7;--tp-rose:#a52c59;
+  --tp-shadow:0 1px 2px rgba(16,29,68,.05),0 18px 40px -30px rgba(16,29,68,.5);
+  /* the light style of v59 reads these: same roles, new colours */
+  --tl-navy:#101d44;--tl-ink:#17274d;--tl-blue:#1043bd;--tl-cta:#1043bd;--tl-teal:#3979d4;--tl-line:#dce4f1;--tl-soft:#edf4ff;
+}
+body{background:var(--tp-paper)!important;color:var(--tp-ink)}
+body::before{background:
+  radial-gradient(38% 40% at 100% 0%,rgba(252,231,239,.9) 0,rgba(252,231,239,0) 70%),
+  radial-gradient(50% 56% at 84% 22%,rgba(197,220,245,.8) 0,rgba(197,220,245,0) 70%),
+  radial-gradient(46% 60% at 0% 10%,#fff 0,rgba(255,255,255,0) 72%),
+  linear-gradient(180deg,#eef4fd 0%,#f8faff 58%,#fbfcff 100%)!important}
+:focus-visible{outline-color:var(--tp-cobalt)}
+
+/* header: white glass, navy links, one cobalt button that never breaks on two lines */
+.site-header{background:rgba(248,250,255,.9)!important;border-bottom:1px solid var(--tp-line)!important}
+.site-nav a{color:var(--tp-navy)}
+.site-nav a:hover{background:var(--tp-ice)!important}
+.site-nav a.cta{background:var(--tp-cobalt)!important;color:#fff!important;white-space:nowrap;box-shadow:0 10px 22px -14px rgba(16,67,189,.8)!important}
+.site-nav a.cta:hover{background:var(--tp-deep)!important}
+@media(max-width:420px){.site-nav a.cta{padding:10px 14px!important;font-size:.86rem!important}}
+
+/* buttons */
+.btn{background:var(--tp-cobalt)!important;box-shadow:0 14px 26px -18px rgba(16,67,189,.85)!important}
+.btn:hover{background:var(--tp-deep)!important}
+.btn.btn-quiet,.btn-quiet{background:#fff!important;color:var(--tp-cobalt)!important;box-shadow:inset 0 0 0 1.5px var(--tp-sky)!important}
+.btn.btn-quiet:hover,.btn-quiet:hover{background:var(--tp-ice)!important;box-shadow:inset 0 0 0 1.5px var(--tp-cobalt)!important}
+.hero-panel .btn,.band .btn,.btn.btn-sun{background:#fff!important;color:var(--tp-cobalt)!important}
+
+/* the white sheet of inner pages */
+main.narrow{background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 1px 2px rgba(16,29,68,.04),0 30px 60px -44px rgba(16,29,68,.55),inset 0 1px 0 #fff}
+main.narrow h1::after{background:linear-gradient(90deg,var(--tp-cobalt) 0%,#4c7fdc 55%,#e7a6c0 100%)!important}
+main.narrow h2,main.narrow h3{color:var(--tp-navy)}
+main.narrow a{color:var(--tp-cobalt)}
+main.narrow > nav[aria-label="breadcrumb"],.pg-hero nav[aria-label="breadcrumb"],.post-head nav[aria-label="breadcrumb"]{font-size:.88rem;color:var(--tp-muted)}
+
+/* page header with a photo (PageHero) — the sheet widens so the photo has room; the reading column stays 720px */
+main.narrow:has(> .pg-hero){max-width:1060px}
+main.narrow:has(> .pg-hero) > :not(.pg-hero):not(script):not(link):not(.post-grid){max-width:720px;margin-left:auto;margin-right:auto}
+.pg-hero{position:relative;overflow:hidden;margin:calc(clamp(20px,3.5vw,40px) * -1) calc(clamp(20px,3.5vw,40px) * -1) clamp(22px,3vw,34px);
+  padding:clamp(20px,3.5vw,40px) clamp(20px,3.5vw,40px) clamp(24px,3.4vw,40px);border-radius:28px 28px 0 0;border-bottom:1px solid var(--tp-line);
+  background:
+    radial-gradient(56% 90% at 100% 0%,rgba(252,231,239,.95) 0,rgba(252,231,239,0) 70%),
+    radial-gradient(50% 80% at 62% 110%,rgba(197,220,245,.75) 0,rgba(197,220,245,0) 70%),
+    linear-gradient(120deg,#fbfcff 0%,#eef4fd 100%)}
+.pg-hero-txt{position:relative;max-width:720px}
+.pg-hero:not(.has-img) .pg-hero-txt{margin:0 auto}
+.pg-hero nav[aria-label="breadcrumb"]{margin:0 0 4px}
+main.narrow .pg-hero h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.06;margin:10px 0 18px!important}
+.pg-hero .lead-p{font-size:clamp(1.04rem,1.4vw,1.16rem);line-height:1.55;color:var(--tp-ink);max-width:34em;margin:0 0 20px}
+.pg-hero p:last-child{margin-bottom:0}
+.pg-hero .link-row{margin:0}
+.pg-hero-img{position:relative;margin:0}
+.pg-hero-img::before{content:"";position:absolute;width:46%;aspect-ratio:1;right:-9%;top:-9%;border-radius:50%;background:radial-gradient(circle,rgba(252,231,239,1) 0,rgba(252,231,239,0) 70%)}
+.pg-hero-img img{position:relative;display:block;width:100%;height:auto;object-fit:cover;border:5px solid #fff;box-shadow:0 30px 50px -34px rgba(16,29,68,.7)}
+@media(min-width:861px){
+  .pg-hero.has-img{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,4vw,56px);align-items:center}
+  .pg-hero-img img{aspect-ratio:4/5;border-radius:140px 28px 28px 28px}
+}
+@media(max-width:860px){
+  .pg-hero-img{margin-top:22px}
+  .pg-hero-img img{aspect-ratio:16/9;border-radius:80px 20px 20px 20px}
+}
+
+/* "how it works": numbered cards side by side */
+.svc-steps{grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin:14px 0 8px}
+.svc-steps li{padding:52px 18px 18px;background:#fff;border:1px solid var(--tp-line);border-radius:20px;box-shadow:var(--tp-shadow);color:var(--tp-ink);line-height:1.45}
+.svc-steps li::before{left:18px;top:16px;transform:none;width:30px;height:30px;background:linear-gradient(145deg,var(--tp-cobalt),#3979d4)!important;box-shadow:0 0 0 5px var(--tp-ice)}
+.svc-steps li:nth-child(3n+2)::before{background:linear-gradient(145deg,var(--tp-rose),#c9577f)!important;box-shadow:0 0 0 5px var(--tp-blush)}
+
+/* plain lists of the guide pages: a tick in a soft circle */
+.svc-page section > ul:not([class]){list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.svc-page section > ul:not([class]) > li{position:relative;padding:2px 0 2px 34px;line-height:1.5}
+.svc-page section > ul:not([class]) > li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;
+  background:var(--tp-ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231043bd' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+
+/* questions: one card each, with a chevron */
+.svc-faq,main.narrow details.qa{margin:10px 0;padding:0;border:1px solid var(--tp-line);border-radius:16px;background:#fff;transition:background .2s ease,border-color .2s ease}
+.svc-faq summary,main.narrow details.qa summary{position:relative;list-style:none;cursor:pointer;padding:15px 48px 15px 18px;font-weight:700;color:var(--tp-navy);line-height:1.35}
+.svc-faq summary::-webkit-details-marker,main.narrow details.qa summary::-webkit-details-marker{display:none}
+.svc-faq summary::after,main.narrow details.qa summary::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-6px;border-right:2px solid var(--tp-cobalt);border-bottom:2px solid var(--tp-cobalt);transform:rotate(45deg);rotate:none;translate:none;font-size:0;transition:transform .2s ease}
+.svc-faq[open],main.narrow details.qa[open]{background:var(--tp-ice);border-color:var(--tp-sky)}
+.svc-faq[open] summary::after,main.narrow details.qa[open] summary::after{transform:rotate(-135deg);margin-top:-1px;rotate:none}
+.svc-faq > p,main.narrow details.qa > p{margin:0;padding:0 18px 16px;color:var(--tp-ink)}
+
+/* towns and areas: small chips instead of long columns */
+.svc-towns{display:flex;flex-wrap:wrap;gap:8px;columns:auto;margin:12px 0}
+.svc-towns li{padding:0}
+.svc-towns a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--tp-line);color:var(--tp-navy)!important;text-decoration:none;font-size:.92rem}
+.svc-towns a:hover{background:var(--tp-ice);border-color:var(--tp-sky)}
+
+/* "good to know": a warm note */
+.species-note{background:var(--tp-blush-2);border-left:4px solid var(--tp-rose);border-radius:0 16px 16px 0}
+.species-note strong{color:var(--tp-rose)}
+
+/* lists of vets inside a page */
+main.narrow ul.cards{display:grid;gap:10px}
+main.narrow ul.cards li{padding:16px 18px;border:1px solid var(--tp-line);border-radius:16px;background:#fff}
+
+/* blog: a grid of guides with their picture */
+.blog-index .pg-hero{margin-bottom:clamp(20px,3vw,30px)}
+.post-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:clamp(14px,2vw,22px)}
+.post-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--tp-line);border-radius:22px;overflow:hidden;box-shadow:var(--tp-shadow);transition:transform .2s ease,box-shadow .2s ease}
+.post-card:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(16,29,68,.05),0 28px 46px -32px rgba(16,29,68,.6)}
+.post-card:has(a:focus-visible){outline:3px solid var(--tp-cobalt);outline-offset:3px}
+.post-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--tp-ice)}
+.post-card-txt{display:flex;flex-direction:column;gap:8px;padding:16px 18px 20px}
+main.narrow .post-card h3{margin:0;font-size:1.1rem;line-height:1.28;font-weight:700}
+main.narrow .post-card h3 a{color:var(--tp-navy);text-decoration:none}
+main.narrow .post-card h3 a:focus-visible{outline:none}
+.post-card h3 a::after{content:"";position:absolute;inset:0}
+.post-card p{margin:0;color:var(--tp-muted);font-size:.93rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font-size:.8rem;color:var(--tp-muted)}
+.post-chip{display:inline-flex;align-items:center;width:fit-content;padding:4px 11px;border-radius:999px;background:var(--tp-ice);color:var(--tp-cobalt);font:600 .76rem/1.2 var(--display)}
+
+/* article: header with its topic, reading time and a calmer reading column */
+.post-head{margin:0 0 6px}
+.post-head nav[aria-label="breadcrumb"]{margin:2px 0 14px}
+.post-head .post-chip{margin:0}
+main.narrow .post-head h1{font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.08;margin:12px 0 16px!important}
+.post-head .post-meta{font-size:.86rem;margin-bottom:8px}
+.post-head .post-meta > * + *{padding-left:12px;border-left:1px solid var(--tp-line)}
+.prose{font-size:1.04rem;line-height:1.75;color:var(--tp-ink)}
+.prose h2{font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.2;margin-top:2em}
+.prose h3{font-size:1.15rem;margin-top:1.6em}
+.prose blockquote{margin:24px 0;padding:16px 20px;border-left:4px solid var(--tp-cobalt);border-radius:0 16px 16px 0;background:var(--tp-ice);color:var(--tp-ink)}
+.prose blockquote p{margin:.4em 0}
+.prose th{background:var(--tp-ice);color:var(--tp-navy)}
+.prose th,.prose td{border-color:var(--tp-line)}
+.avail-now{border-color:var(--tp-sky);background:linear-gradient(135deg,#fff 0%,var(--tp-ice) 100%)}
+
+/* search results: same palette (the redesign keeps its layout) */
+.rs{--rs-navy:#101d44;--rs-ink:#17274d;--rs-soft:#465779;--rs-blue:#1043bd;--rs-cta:#1043bd;--rs-teal:#3979d4;--rs-line:#dce4f1;--rs-mist:#f1f5fc}
+.rs-sec-ico{background:linear-gradient(145deg,#1043bd,#3979d4)}
+.rs-sec-clinic .rs-sec-ico{background:linear-gradient(145deg,#10358e,#1043bd)}
+.rs-mono.m1{background:var(--tp-blush);color:var(--tp-rose)}.rs-mono.m3{background:#f1eef9;color:#665b9c}
+.sr-pin span{background:var(--tp-cobalt)}
+.rs-promo{background:radial-gradient(90% 90% at 100% 0%,rgba(252,231,239,.28) 0%,transparent 62%),linear-gradient(140deg,#101d44 0%,#10358e 45%,#1043bd 100%)}
+.sr-top{background:
+  radial-gradient(40% 70% at 100% 0%,rgba(252,231,239,.95) 0,rgba(252,231,239,0) 70%),
+  radial-gradient(56% 90% at 72% 40%,rgba(197,220,245,.9) 0,rgba(197,220,245,0) 70%),
+  radial-gradient(48% 80% at 0% 30%,#fff 0,rgba(255,255,255,0) 72%),
+  linear-gradient(180deg,#f3f7fe,#e9f0fb)}
+.sr-grad{background:linear-gradient(95deg,#1043bd 0%,#2a5fd0 55%,#4c86dc 100%);-webkit-background-clip:text;background-clip:text}
+.sr-ico,.sr-sec-ico,.sr-sec-home .sr-sec-ico{background:linear-gradient(145deg,#1043bd,#3979d4)}
+.sr-waves .ecg{filter:drop-shadow(0 0 5px rgba(120,160,240,.9))}
+
+/* vet profile banner and footer: deep navy to cobalt */
+.vet-hero{background:linear-gradient(125deg,#101d44 0%,#10358e 45%,#1043bd 100%)!important}
+.site-footer{background:linear-gradient(110deg,#101d44 0%,#10358e 50%,#1043bd 100%)!important}
+
+/* floating buttons: cobalt, and on phones the chat becomes a round button above the call bar */
+.sticky-cta{background:linear-gradient(135deg,#1043bd,#2469d4)!important;box-shadow:0 10px 26px -10px rgba(16,67,189,.7)!important}
+body .tvc-fab{background:linear-gradient(135deg,#1043bd,#2469d4);box-shadow:0 10px 24px -10px rgba(16,67,189,.7)}
+@media(max-width:760px){
+  body:has(.sticky-cta) .tvc-fab{width:52px;height:52px;padding:0;gap:0;justify-content:center;font-size:0}
+  body:has(.sticky-cta) .tvc-fab span{font-size:22px;line-height:1}
+}
+@media(prefers-reduced-motion:reduce){.post-card,.svc-faq,main.narrow details.qa,.svc-faq summary::after,main.narrow details.qa summary::after{transition:none}.post-card:hover{transform:none}}
+.blog-index .pg-hero:not(.has-img) .pg-hero-txt{margin:0}
+.blog-index .pg-hero{padding-bottom:clamp(18px,2.6vw,28px)}
+.blog-index .pg-hero h1{margin-bottom:12px!important}
+.site-footer::before{opacity:.16}
+main.narrow .btn{line-height:1.25;padding-top:10px;padding-bottom:10px;text-align:center}
+@media(min-width:861px){.pg-hero.has-img:not(:has(.lead-p)) .pg-hero-img img{aspect-ratio:5/4;border-radius:110px 24px 24px 24px}}
+/* vets' page: the same deep navy to cobalt as the footer */
+.hero-panel{background:url(/decor/glow2.svg) 30% center / auto 100% no-repeat,radial-gradient(60% 75% at 100% 100%,rgba(120,160,240,.5),transparent 72%),radial-gradient(40% 50% at 0% 0%,rgba(252,231,239,.16),transparent 70%),linear-gradient(125deg,#101d44 0%,#10358e 45%,#1043bd 100%)!important}

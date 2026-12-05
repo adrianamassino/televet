@@ -5,6 +5,7 @@ import { clientPricer } from "@/lib/client-price";
 import { nextSlot } from "@/lib/next-slot";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE, veterinaryCareLd } from "@/lib/seo";
 import { AREAS, childrenOf, coversArea, idfArea, mainCode, type Area } from "@/lib/idf";
+import PageHero from "@/components/PageHero";
 
 /**
  * Home-visit landing pages for Paris and Île-de-France (French only, like the French service guides):
@@ -67,10 +68,12 @@ export default async function IdfPage({ area: a }: { area: Area }) {
   return (
     <main className="wrap narrow svc-page idf-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${SVC}`}>Vétérinaire à domicile</a>{crumbs.map((c, i) => <span key={c.slug}> › {i < crumbs.length - 1 ? <a href={`${rel}/${SVC}/${c.slug}`}>{c.name}</a> : c.name}</span>)}</nav>
-      <h1>Vétérinaire à domicile {here}</h1>
-      <p className="lead-p">Un vétérinaire se déplace chez vous {here}{zip(a)}{a.quartiers ? `, quartiers ${a.quartiers.join(", ")}` : ""} : votre animal reste au calme, sans transport ni salle d&apos;attente. Vous choisissez l&apos;horaire en ligne et le prix est affiché avant de réserver.</p>
-      <p className="link-row"><a className="btn" href={search}>Voir les vétérinaires disponibles {here}</a> <a className="btn btn-quiet" href={`${rel}/teleconsultation-veterinaire`}>Avis en visio dès 20 €</a></p>
+      <PageHero photo="home">
+        <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${SVC}`}>Vétérinaire à domicile</a>{crumbs.map((c, i) => <span key={c.slug}> › {i < crumbs.length - 1 ? <a href={`${rel}/${SVC}/${c.slug}`}>{c.name}</a> : c.name}</span>)}</nav>
+        <h1>Vétérinaire à domicile {here}</h1>
+        <p className="lead-p">Un vétérinaire se déplace chez vous {here}{zip(a)}{a.quartiers ? `, quartiers ${a.quartiers.join(", ")}` : ""} : votre animal reste au calme, sans transport ni salle d&apos;attente. Vous choisissez l&apos;horaire en ligne et le prix est affiché avant de réserver.</p>
+        <p className="link-row"><a className="btn" href={search}>Voir les vétérinaires disponibles {here}</a> <a className="btn btn-quiet" href={`${rel}/teleconsultation-veterinaire`}>Avis en visio dès 20 €</a></p>
+      </PageHero>
 
       {rows.length > 0 ? <>
         <h2>{rows.length} vétérinaire{rows.length > 1 ? "s" : ""} qui se déplace{rows.length > 1 ? "nt" : ""} {here}</h2>

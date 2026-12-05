@@ -8,6 +8,7 @@ import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUG
 import { GUIDE_FR } from "./guide-fr";
 import { AREAS } from "@/lib/idf";
 import SpeciesPage, { speciesMetadata, speciesPageFor } from "./species-page";
+import PageHero from "@/components/PageHero";
 
 /**
  * Country-level page for a service: /fr/fr/veterinaire-en-ligne, /es/ar/veterinario-a-domicilio …
@@ -76,12 +77,14 @@ export default async function ServicePage({ params }: P) {
     ...(g ? [faqLd(g.faq), { "@context": "https://schema.org", "@type": "Service", serviceType: t.h1[d.svc], provider: { "@type": "Organization", name: "Televet", url: SITE }, areaServed: { "@type": "Country", name: d.countryName } }] : []),
     ...d.list.map((p) => veterinaryCareLd({ name: p.name, url: `${base}/veterinaire/${p.slug}`, description: p.headline ?? undefined, address: p.address ?? undefined, postalCode: p.postal_code ?? undefined, country: d.cc, phone: p.phone ?? undefined, languages: p.languages }))];
   return (
-    <main className="wrap narrow svc-page">
+    <main className={`wrap narrow svc-page svc-${d.svc}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › {t.h1[d.svc]}</nav>
-      <h1>{g ? g.title : t.h1[d.svc]}</h1>
-      <p className="lead-p">{g ? g.lead : t.intro[d.svc].replace("{c}", d.countryName)}</p>
-      <p><a className="btn" href={`${rel}/recherche?type=${d.svc}`}>{d.svc === "video" ? "Voir les vétérinaires en visio" : d.svc === "home" ? "Trouver un vétérinaire qui se déplace" : t.list} →</a></p>
+      <PageHero photo={d.svc}>
+        <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › {t.h1[d.svc]}</nav>
+        <h1>{g ? g.title : t.h1[d.svc]}</h1>
+        <p className="lead-p">{g ? g.lead : t.intro[d.svc].replace("{c}", d.countryName)}</p>
+        <p><a className="btn" href={`${rel}/recherche?type=${d.svc}`}>{d.svc === "video" ? "Voir les vétérinaires en visio" : d.svc === "home" ? "Trouver un vétérinaire qui se déplace" : t.list} →</a></p>
+      </PageHero>
       {d.list.length === 0
         ? (!g && <p>{t.empty.replace("{c}", d.countryName)} <a href="mailto:contact@televet.co">{t.ask}</a></p>)
         : (<><h2>{t.list}</h2><ul className="cards">{d.list.map((p) => <li key={p.id}><h3><a href={`${rel}/veterinaire/${p.slug}`}>{p.name}</a></h3><p>{p.headline}</p></li>)}</ul></>)}
