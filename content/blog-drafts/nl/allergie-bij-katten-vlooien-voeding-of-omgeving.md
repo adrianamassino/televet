@@ -395,7 +395,7 @@ Houdt de jeuk aan ondanks een perfecte vlooienbestrijding, dan volgt het elimina
 
 ### 6. De diagnose van een omgevingsallergie
 
-Verklaren vlooien noch voeding alles en zijn andere oorzaken uitgesloten, dan besluit de dierenarts tot een **feliene atopisch huidsyndroom**. Allergietests kunnen dan dienen om een desensibilisatie voor te bereiden.
+Verklaren vlooien noch voeding alles en zijn andere oorzaken uitgesloten, dan besluit de dierenarts tot een **felien atopisch huidsyndroom**. Allergietests kunnen dan dienen om een desensibilisatie voor te bereiden.
 
 | Stap in de diagnose | Wat u kunt doen |
 | --- | --- |
