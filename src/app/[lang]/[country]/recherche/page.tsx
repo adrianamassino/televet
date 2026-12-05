@@ -7,7 +7,7 @@ import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
 import { pageMetadata } from "@/lib/seo";
 import { slotPreview, type SlotPreview } from "@/lib/slot-preview";
 import { clientPricer } from "@/lib/client-price";
-import { extractPostalCode, locate, matchZones, type ServiceZone } from "@/lib/zones";
+import { extractPostalCode, haversineKm, locate, matchZones, type ServiceZone } from "@/lib/zones";
 import { HOME } from "../home-copy";
 import { sr } from "./copy";
 import ResultsMap, { type MapPoint } from "@/components/ResultsMap";
@@ -61,14 +61,15 @@ export default async function Results({ params, searchParams }: P) {
 
   const ymdTz = (d: Date, tz = COUNTRIES[cc].timezone ?? "Europe/Paris") => new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
   const pricer = await clientPricer(db, { country: cc });
-  type Card = { p: Row; from?: { c: number; cur: string }; next: SlotPreview | null; kinds: string[]; goesHome: boolean };
+  type Card = { p: Row; from?: { c: number; cur: string }; next: SlotPreview | null; kinds: string[]; goesHome: boolean; km?: number };
   const build = async (ps: Row[], k: string, max: number): Promise<Card[]> => {
     const out = await Promise.all(ps.slice(0, max).map(async (p) => {
       const prc = await clientPricer(db, p).catch(() => pricer);
       const svcs = (p.services ?? []).filter((x) => x.active && (!k || x.type === k));
       const prices = svcs.map((x) => ({ c: x.online_payment ? prc(x.price_cents) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
       const next = p.booking_enabled !== false ? await slotPreview(p.id, p.timezone, k || undefined).catch(() => null) : null;
-      return { p, from: prices[0], next, kinds: TYPES.filter((t2) => offers(p, t2)), goesHome: !!q && offers(p, "home") && covers(p) };
+      return { p, from: prices[0], next, kinds: TYPES.filter((t2) => offers(p, t2)), goesHome: !!q && offers(p, "home") && covers(p),
+        km: point && p.lat != null && p.lng != null ? haversineKm(point.lat, point.lng, p.lat, p.lng) : undefined };
     }));
     const lastDay = fWhen ? ymdTz(new Date(Date.now() + (fWhen === "today" ? 0 : 2) * 86400000)) : "";
     return out.filter((c) => !fWhen || (c.next && ymdTz(new Date(c.next.first), c.p.timezone) <= lastDay)).sort((a, b) => (a.next ? Date.parse(a.next.first) : Infinity) - (b.next ? Date.parse(b.next.first) : Infinity));
@@ -112,102 +113,128 @@ export default async function Results({ params, searchParams }: P) {
   const city = raw.replace(/\d+/g, "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
   const SEC: Record<string, [string, string]> = { video: [s.secV, s.secVd], home: [s.secH, s.secHd], clinic: [s.secC, ""] };
 
-  const card = ({ p, from, next, kinds, goesHome }: Card, i: number, k: string) => (
-    <li key={p.id} id={k === "clinic" ? `r-${p.slug}` : undefined} className={`sr-card${k === "clinic" ? " compact" : ""}`} style={{ ["--i" as string]: i }}>
-      {k === "clinic" && pinOf.has(`r-${p.slug}`) && <span className="sr-num" aria-hidden>{pinOf.get(`r-${p.slug}`)}</span>}
-      <a className="sr-media" href={`${base}/veterinaire/${p.slug}`} tabIndex={-1} aria-hidden>
-        {p.logo_url || p.cover_url ? <img src={(p.logo_url || p.cover_url)!} alt="" loading="lazy" /> : <span className="sr-mono">{p.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>}
-      </a>
-      <div className="sr-main">
-        <h3 className="sr-name"><a href={`${base}/veterinaire/${p.slug}`}>{p.name}</a></h3>
-        <p className="sr-meta">{[t.kind[p.kind] ?? t.kind.vet, k !== "video" ? [p.postal_code, p.city].filter(Boolean).join(" ") : ""].filter(Boolean).join(" · ")}</p>
-        {p.headline && k !== "clinic" && <p className="sr-head">{p.headline}</p>}
-        <ul className="sr-chips">
-          {kinds.map((x) => <li key={x} className={x === k ? "on" : ""}><VI n={ICON[x]} size={16} />{t.tabs[x as "home"]}</li>)}
-          {goesHome && k !== "video" && <li className="ok"><VI n="check" size={16} />{s.covers}</li>}
-          {p.languages?.length && k !== "clinic" ? <li>{s.langs} {langNames(p.languages)}</li> : null}
-        </ul>
-      </div>
-      <div className="sr-side">
-        {from && <p className="sr-price"><small>{s.from}</small> {money(from.c, from.cur)}</p>}
-        {p.booking_enabled !== false ? <a className="sr-book" href={`${base}/reserver/${p.slug}`}>{s.book} <span aria-hidden>→</span></a> : <a className="sr-book ghost" href={`${base}/veterinaire/${p.slug}`}>{s.profile}</a>}
-      </div>
-      {next ? (
-        <div className="sr-avail" role="group" aria-label={s.next}>
-          <p className="sr-avail-next"><i className="sr-live" aria-hidden />{s.next} : <b>{when(next.first, p.timezone)}</b></p>
-          <ol className="sr-days">
-            {next.days.map((d) => (
-              <li key={d.day}>
-                <span className="sr-day">{dayHead(d.day, p.timezone)}</span>
-                {d.slots.slice(0, 3).map((iso) => <a key={iso} className="sr-time" href={`${base}/reserver/${p.slug}?${new URLSearchParams({ service: next.serviceId, at: iso })}`}>{hm(iso, p.timezone)}</a>)}
-                {d.slots.length === 0 && <span className="sr-time none" aria-label={s.noDay}>—</span>}
-                {d.slots.length > 3 && <a className="sr-time more" href={`${base}/reserver/${p.slug}?service=${next.serviceId}`} aria-label={s.moreTimes}>+{d.slots.length - 3}</a>}
-              </li>
-            ))}
-          </ol>
-          <a className="sr-more" href={`${base}/reserver/${p.slug}?service=${next.serviceId}`}>{s.moreTimes} →</a>
+  // monogram when there is no logo: the meaningful words of the name ("Dr Léa Moreau" → LM, "Clinique des Deux Rives" → DR), in one of four brand tints
+  const STOP = new Set(["dr", "dre", "docteur", "doctor", "dott", "dottssa", "clinique", "clinica", "clinic", "veterinaire", "veterinaires", "veterinaria", "veterinario", "veterinari", "veterinary", "vet", "vets", "centre", "center", "centro", "cabinet", "studio", "ambulatorio", "hopital", "hospital", "des", "du", "de", "la", "le", "les", "d", "l", "del", "della", "di", "the", "of", "y", "e", "et", "and"]);
+  const initials = (name: string) => {
+    const words = name.split(/[\s'’-]+/).filter(Boolean), keep = words.filter((w) => !STOP.has(norm(w).replace(/[^a-z]/g, "")));
+    return (keep.length ? keep : words).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  };
+  const tint = (name: string) => [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
+  const kmText = (n: number) => `${new Intl.NumberFormat(loc, { maximumFractionDigits: n < 10 ? 1 : 0 }).format(n)} km`;
+  const unique = new Set(groups.flatMap((g) => g.cards.map((c) => c.p.id))).size;
+  const heading = `${s.vets} ${raw && type !== "video" ? `${s.near} ${raw}` : s.anywhere}`;
+  const MODES = ["", "video", "home", "clinic"] as const;
+  const urgent = (extra: string) => <p className={`rs-urgent ${extra}`}><VI n="cross" size={20} />{s.urgent}</p>;
+
+  const card = ({ p, from, next, kinds, goesHome, km }: Card, k: string) => {
+    const href = `${base}/veterinaire/${p.slug}`, place = [p.postal_code, p.city].filter(Boolean).join(" ");
+    const now = ymd(new Date(), p.timezone), today = !!next && ymd(new Date(next.first), p.timezone) === now;
+    const pin = k === "clinic" ? pinOf.get(`r-${p.slug}`) : undefined, pic = p.logo_url || p.cover_url;
+    let rank = 0; // days that have free times, in order: phones show the first three
+    return (
+      <li key={p.id} id={k === "clinic" ? `r-${p.slug}` : undefined} className="rs-card">
+        <div className="rs-id">
+          <a className={`rs-media${pic ? "" : ` rs-mono m${tint(p.name)}${initials(p.name).length < 2 ? " one" : ""}`}`} href={href} tabIndex={-1} aria-hidden>
+            {pic ? <img src={pic} alt="" loading="lazy" /> : initials(p.name)}
+          </a>
+          <div className="rs-who">
+            <h3 className="rs-name"><a href={href}>{p.name}</a></h3>
+            <p className="rs-kind">{t.kind[p.kind] ?? t.kind.vet}{p.languages?.length ? <span className="rs-langs">{s.langs} {langNames(p.languages)}</span> : null}</p>
+            {today && <p className="rs-today"><i className="rs-live" aria-hidden />{s.fToday}</p>}
+          </div>
         </div>
-      ) : p.booking_enabled !== false ? <p className="sr-avail sr-noslot">{s.noSlot}</p> : null}
-    </li>
-  );
+        <div className="rs-info">
+          {k === "clinic" && (p.address || place) ? (
+            <p className="rs-where">{pin != null ? <span className="rs-pin" aria-hidden><b>{pin}</b></span> : <VI n="pin" size={20} />}
+              <span>{[p.address, place].filter(Boolean).join(", ")}</span>{km != null && <span className="rs-km">{kmText(km)}</span>}</p>
+          ) : k === "home" && place ? <p className="rs-where"><VI n="pin" size={20} /><span>{place}</span></p> : null}
+          {goesHome && k !== "video" && <p className="rs-ok"><VI n="check" size={18} />{s.covers}</p>}
+          {p.headline && <p className="rs-head">{p.headline}</p>}
+          <ul className="rs-kinds">{kinds.map((x) => <li key={x} className={x === k ? "on" : undefined}><VI n={ICON[x]} size={18} />{t.tabs[x as "home"]}</li>)}</ul>
+        </div>
+        {next ? (
+          <div className="rs-avail" role="group" aria-label={s.next}>
+            <p className="rs-next">{s.next} : <b>{when(next.first, p.timezone)}</b></p>
+            <ol className="rs-days">
+              {next.days.map((d) => {
+                const r = d.slots.length ? ++rank : 0;
+                return (
+                  <li key={d.day} className={[d.slots.length ? "" : "empty", r > 3 ? "late" : "", d.day === now ? "now" : ""].filter(Boolean).join(" ") || undefined}>
+                    <span className="rs-day">{dayHead(d.day, p.timezone)}</span>
+                    <span className="rs-times">
+                      {d.slots.slice(0, 3).map((iso) => <a key={iso} className={`rs-time${iso === next.first ? " first" : ""}`} href={`${base}/reserver/${p.slug}?${new URLSearchParams({ service: next.serviceId, at: iso })}`}>{hm(iso, p.timezone)}</a>)}
+                      {d.slots.length === 0 && <span className="rs-time none" aria-label={s.noDay}>—</span>}
+                      {d.slots.length > 3 && <a className="rs-time more" href={`${base}/reserver/${p.slug}?service=${next.serviceId}`} aria-label={s.moreTimes}>+{d.slots.length - 3}</a>}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+            <a className="rs-more" href={`${base}/reserver/${p.slug}?service=${next.serviceId}`}>{s.moreTimes}</a>
+          </div>
+        ) : p.booking_enabled !== false ? <p className="rs-avail rs-noslot">{s.noSlot}</p> : null}
+        <div className="rs-act">
+          {from ? <p className="rs-price"><small>{s.from}</small> {money(from.c, from.cur)}</p> : <span />}
+          {p.booking_enabled !== false ? <a className="rs-book" href={`${base}/reserver/${p.slug}`}>{s.book}</a> : <a className="rs-book ghost" href={href}>{s.profile}</a>}
+        </div>
+      </li>
+    );
+  };
 
   return (
-    <main className="sr">
-      <section className="sr-top">
-        <svg className="sr-waves" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden>
-          <path className="w1" d="M0 210 C 240 150 420 270 720 210 S 1200 140 1440 200 L1440 320 L0 320 Z" />
-          <path className="w2" d="M0 250 C 300 200 520 300 820 240 S 1260 200 1440 250 L1440 320 L0 320 Z" />
-          <path className="ecg" d="M0 120 H 980 l 18 -34 l 20 66 l 18 -48 l 12 16 H 1440" />
-        </svg>
-        <div className="sr-in">
-          <nav aria-label="breadcrumb" className="sr-crumb"><a href={`${base}/`}>Televet</a> › {t.results}</nav>
-          <h1 className="sr-h1">{s.h1a} <span className="sr-grad">{s.h1b}</span></h1>
-          <p className="sr-lead">{s.lead}</p>
-          <form className="sr-search" action={`${base}/recherche`} method="get" role="search">
-            <div className="sr-pick" role="radiogroup" aria-label={t.results}>
-              {(["video", "home"] as const).map((k) => <label key={k} className="big"><input type="radio" name="type" value={k} defaultChecked={type === k} />
-                <span><i className="sr-ico"><VI n={ICON[k]} size={30} tone="white" /></i><b>{t.tabs[k]}</b><small>{k === "video" ? s.vPitch : s.hPitch}</small></span></label>)}
-              <label className="small"><input type="radio" name="type" value="clinic" defaultChecked={type === "clinic"} /><span><VI n="clinic" size={18} tone="white" />{s.cSmall}</span></label>
-            </div>
-            <div className="sr-row">
-              <span className="sr-field"><VI n="pin" size={22} /><input name="q" type="search" defaultValue={type === "video" ? "" : raw} placeholder={t.ph} aria-label={t.ph} autoComplete="address-level2" /></span>
-              <button className="sr-go" type="submit">{t.go} <span aria-hidden>→</span></button>
-            </div>
-          </form>
+    <main className="rs">
+      <section className="rs-top">
+        <svg className="rs-ecg" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden><defs><linearGradient id="rs-ecg-g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#8fd3ee" stopOpacity="0" /><stop offset=".4" stopColor="#8fd3ee" /><stop offset="1" stopColor="#5cc8f2" /></linearGradient></defs><path d="M0 62 H 330 l 14 -30 l 16 58 l 14 -44 l 10 16 H 600" stroke="url(#rs-ecg-g)" /></svg>
+        <div className="rs-in">
+          <nav aria-label="breadcrumb" className="rs-crumb"><a href={`${base}/`}>Televet</a> › {t.results}</nav>
+          <h1 className="rs-h1">{heading}</h1>
+          <p className="rs-sub">{unique ? `${s.found(unique)} · ${s.sortNext}` : s.sortNext}</p>
+          <div className="rs-bar">
+            <nav className="rs-modes" aria-label={s.modes}>
+              {MODES.map((k) => <a key={k || "all"} href={link(k)} className={type === k ? "on" : undefined} aria-current={type === k ? "page" : undefined}>{k ? <><VI n={ICON[k]} size={20} />{t.tabs[k]}</> : s.all}</a>)}
+            </nav>
+            <form className="rs-search" action={`${base}/recherche`} method="get" role="search">
+              {type && <input type="hidden" name="type" value={type} />}
+              <label className="rs-field"><VI n="pin" size={22} /><span className="sr-only">{t.ph}</span>
+                <input name="q" type="search" defaultValue={type === "video" ? "" : raw} placeholder={type === "video" ? s.optional : t.ph} autoComplete="address-level2" /></label>
+              <button className="rs-go" type="submit">{t.go}</button>
+            </form>
+          </div>
         </div>
       </section>
 
-      <div className="sr-in sr-body">
-        <div className="sr-results">
-          <nav className="sr-filters" aria-label={s.filters}>
-            <a className={fWhen === "today" ? "on" : ""} aria-current={fWhen === "today" ? "true" : undefined} href={withF({ when: fWhen === "today" ? "" : "today" })}><i className="sr-live" aria-hidden />{s.fToday}</a>
-            <a className={fWhen === "3d" ? "on" : ""} aria-current={fWhen === "3d" ? "true" : undefined} href={withF({ when: fWhen === "3d" ? "" : "3d" })}>{s.fSoon}</a>
-            <details className={fSp ? "on" : ""}><summary>{fSp ? speciesName(fSp, lang, true) : s.fAnimal}</summary><div>
-              {fSp && <a href={withF({ sp: "" })}>{s.fAll}</a>}{SP.map((c) => <a key={c} className={fSp === c ? "on" : ""} href={withF({ sp: c })}>{speciesName(c, lang, true)}</a>)}</div></details>
-            {spoken.length > 1 && <details className={fLang ? "on" : ""}><summary>{fLang ? langName(fLang) : s.fLang}</summary><div>
-              {fLang && <a href={withF({ lang: "" })}>{s.fAll}</a>}{spoken.map((c) => <a key={c} className={fLang === c ? "on" : ""} href={withF({ lang: c })}>{langName(c)}</a>)}</div></details>}
+      <div className="rs-in rs-body">
+        <div className="rs-results">
+          <nav className="rs-filters" aria-label={s.filters}>
+            <a className={fWhen === "today" ? "on" : undefined} aria-current={fWhen === "today" ? "true" : undefined} href={withF({ when: fWhen === "today" ? "" : "today" })}><i className="rs-live" aria-hidden />{s.fToday}</a>
+            <a className={fWhen === "3d" ? "on" : undefined} aria-current={fWhen === "3d" ? "true" : undefined} href={withF({ when: fWhen === "3d" ? "" : "3d" })}>{s.fSoon}</a>
+            <details className={fSp ? "on" : undefined}><summary>{fSp ? speciesName(fSp, lang, true) : s.fAnimal}</summary><div>
+              {fSp && <a href={withF({ sp: "" })}>{s.fAll}</a>}{SP.map((c) => <a key={c} className={fSp === c ? "on" : undefined} href={withF({ sp: c })}>{speciesName(c, lang, true)}</a>)}</div></details>
+            {spoken.length > 1 && <details className={fLang ? "on" : undefined}><summary>{fLang ? langName(fLang) : s.fLang}</summary><div>
+              {fLang && <a href={withF({ lang: "" })}>{s.fAll}</a>}{spoken.map((c) => <a key={c} className={fLang === c ? "on" : undefined} href={withF({ lang: c })}>{langName(c)}</a>)}</div></details>}
             {filtered && <a className="clear" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a>}
-            {pins.length > 0 && <a className="tomap" href="#sr-map">{s.seeMap}</a>}
+            {pins.length > 0 && <a className="tomap" href="#rs-map"><VI n="pin" size={18} />{s.seeMap}</a>}
           </nav>
-          {total === 0 && <div className="sr-empty"><VI n="magnifier" size={56} /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="sr-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
-            <p className="sr-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}>{t.tabs[k]}</a>)}</p></div>}
+          {urgent("rs-urgent-top")}
+          {total === 0 && <div className="rs-empty"><VI n="magnifier" size={56} /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="rs-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
+            <p className="rs-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}><VI n={ICON[k]} size={20} />{t.tabs[k]}</a>)}</p></div>}
           {groups.map((g) => {
             if (!type && g.k === "clinic" && !g.cards.length) return null;
             const [title, desc] = SEC[g.k];
-            return <section key={g.k} className={`sr-sec sr-sec-${g.k}`}>
-              <header className="sr-sec-head"><span className="sr-sec-ico"><VI n={ICON[g.k]} size={26} tone="white" /></span>
-                <div><h2>{title} <em>{g.cards.length ? s.found(g.cards.length) : ""}{g.k !== "video" && raw ? ` · ${s.near} ${raw}` : ""}</em></h2>{desc && <p>{desc}</p>}</div>
-                {!type && g.cards.length > 0 && <a className="sr-all" href={link(g.k)}>{s.seeAll} →</a>}</header>
-              {g.cards.length ? <ol className="sr-list">{g.cards.map((c, i) => card(c, i, g.k))}</ol>
-                : <p className="sr-none">{g.k === "video" ? s.noVideo : s.noHome}</p>}
+            return <section key={g.k} className={`rs-sec rs-sec-${g.k}`} aria-labelledby={`rs-h-${g.k}`}>
+              <header className="rs-sec-head"><span className="rs-sec-ico"><VI n={ICON[g.k]} size={24} tone="white" /></span>
+                <div><h2 id={`rs-h-${g.k}`}>{title}{g.cards.length ? <small>{s.found(g.cards.length)}</small> : null}</h2>{desc && <p>{desc}</p>}</div>
+                {!type && g.cards.length > 0 && <a className="rs-all" href={link(g.k)}>{s.seeAll}</a>}</header>
+              {g.cards.length ? <ol className="rs-list">{g.cards.map((c) => card(c, g.k))}</ol>
+                : <p className="rs-none">{g.k === "video" ? s.noVideo : s.noHome}</p>}
             </section>;
           })}
         </div>
-        <aside className="sr-aside">
-          {pins.length > 0 && <div id="sr-map" className="sr-mapbox"><h3>{s.mapTitle}</h3><ResultsMap points={pins} label={s.mapTitle} /></div>}
-          {type && type !== "video" && <div className="sr-promo"><VI n="monitor" size={40} tone="white" /><h3>{s.videoTitle}</h3><p>{s.videoText}</p><a href={link("video")}>{s.videoBtn} <span aria-hidden>→</span></a></div>}
-          {city && <div className="sr-note"><h3>{s.dirTitle}</h3><p>{s.dirText}</p><a href={`${base}/annuaire/${city}`}>{s.dirBtn} →</a></div>}
-          <p className="sr-urgent"><VI n="cross" size={20} />{s.urgent}</p>
+        <aside className="rs-aside">
+          {pins.length > 0 && <div id="rs-map" className="rs-mapbox"><h3>{s.mapTitle}</h3><ResultsMap points={pins} label={s.mapTitle} /></div>}
+          {type && type !== "video" && <div className="rs-promo"><VI n="monitor" size={40} tone="white" /><h3>{s.videoTitle}</h3><p>{s.videoText}</p><a href={link("video")}>{s.videoBtn}</a></div>}
+          {city && <div className="rs-note"><h3>{s.dirTitle}</h3><p>{s.dirText}</p><a href={`${base}/annuaire/${city}`}>{s.dirBtn}</a></div>}
+          {urgent("rs-urgent-side")}
         </aside>
       </div>
     </main>
