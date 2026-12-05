@@ -193,7 +193,7 @@ Una demodicosi che compare in un **cane adulto** o anziano che non l'aveva mai a
 
 ### Una trappola da evitare
 
-Alcuni farmaci contro il prurito, in particolare i **cortisonici**, frenano l'immunità e possono **peggiorare** una demodicosi. È uno dei motivi per cui non bisogna mai dare al cane una terapia contro il prurito senza diagnosi.
+Alcuni farmaci contro il prurito **frenano l'immunità** e possono **peggiorare** una demodicosi. È uno dei motivi per cui non bisogna mai dare al cane una terapia contro il prurito senza diagnosi.
 
 | | Rogna sarcoptica | Demodicosi |
 | --- | --- | --- |
