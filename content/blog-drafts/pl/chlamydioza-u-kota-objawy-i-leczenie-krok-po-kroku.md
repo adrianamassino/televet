@@ -445,6 +445,10 @@ Lepiej nie. Napary z rumianku czy herbaty mogą podrażniać oko i nie są jało
 
 Zazwyczaj nie. Lekarz weterynarii może go zalecić, jeśli kot mocno pociera lub drapie oko, bo grozi to uszkodzeniem rogówki.
 
+### Czy chory kot może wychodzić na zewnątrz?
+
+W czasie leczenia lepiej, by został w domu. Dzięki temu nie zarazi kotów z sąsiedztwa, a Ty łatwiej podasz leki o stałych porach i zauważysz każdą zmianę w wyglądzie oczu.
+
 ### Czy lekarz weterynarii może mi pomóc na odległość?
 
 Tak, w podjęciu decyzji. Podczas konsultacji wideo lekarz weterynarii może obejrzeć oko Twojego kota, określić, jak pilna jest sytuacja, i powiedzieć, czy umówić wizytę, zaplanować wizytę domową, czy wystarczy obserwacja. Nie stawia diagnozy na odległość i nie zastępuje badania oka, które jest potrzebne do potwierdzenia chlamydiozy i przepisania leczenia. Jeśli oko jest zamknięte, bolesne, mętne lub zranione, natychmiast skontaktuj się z lekarzem weterynarii.
