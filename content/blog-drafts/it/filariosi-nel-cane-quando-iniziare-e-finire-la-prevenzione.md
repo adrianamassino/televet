@@ -399,6 +399,10 @@ Non si infettano più spesso, ma in un cane piccolo pochi vermi occupano molto s
 
 Dipende dalla zona, dallo stile di vita e dai viaggi. Anche in aree considerate a basso rischio la situazione può cambiare con il clima e la diffusione delle zanzare. Chiedi al veterinario: conosce i casi della tua zona e sa se la prevenzione è consigliata.
 
+### La filariosi è contagiosa tra cani?
+
+No, non direttamente. Un cane infetto non contagia gli altri cani giocando o dividendo la ciotola: il parassita passa solo attraverso la puntura di una zanzara che ha prima punto un animale con microfilarie nel sangue.
+
 ### Un veterinario può aiutarmi a distanza?
 
 Sì, per orientarti. Un [consulto online](/it/it/veterinario-online) ti aiuta a impostare il calendario della prevenzione, a gestire una dimenticanza e a capire se una tosse richiede una visita rapida. Non sostituisce la visita né il test del sangue e non deve mai ritardare le cure urgenti.
