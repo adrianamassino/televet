@@ -178,7 +178,20 @@ Plusieurs raisons à cela :
 
 Une crise unique ne signifie pas forcément que votre chat est épileptique, ni qu'il aura besoin d'un traitement à vie. Mais seul un bilan permet de le savoir.
 
-## 13. Crises en série et état de mal épileptique
+## 13. Que dire au vétérinaire au téléphone ?
+
+Quand vous appelez la clinique ou le service de garde, quelques informations permettent à l'équipe d'évaluer rapidement la situation :
+
+- l'**âge** de votre chat et ses **maladies connues** : diabète, insuffisance rénale, hyperthyroïdie, maladie cardiaque ;
+- la **durée** de la crise et le **nombre** de crises depuis le début ;
+- son **état actuel** : est-il conscient, respire-t-il normalement, de quelle couleur sont ses gencives ;
+- un **contact possible avec un toxique** : antiparasitaire, produit ménager, médicament, plante ;
+- ses **traitements en cours**, et l'heure de la dernière prise s'il est déjà traité pour l'épilepsie ;
+- une éventuelle **chute** ou un choc.
+
+Gardez votre téléphone à portée de main pendant le trajet : l'équipe peut vous rappeler pour vous donner des consignes. Et notez dès maintenant, dans votre téléphone, le numéro de votre vétérinaire et celui du service de garde le plus proche : en pleine crise, on perd un temps précieux à les chercher.
+
+## 14. Crises en série et état de mal épileptique
 
 Deux situations sont des **urgences vitales** :
 
@@ -189,7 +202,7 @@ Dans ces situations, les crises ont tendance à s'entretenir d'elles-mêmes et d
 
 Les spécialistes considèrent les crises groupées et l'état de mal épileptique comme des urgences neurologiques fréquentes chez le chien et le chat, associées à un risque élevé de complications. N'attendez pas « que ça passe ». Appelez la clinique ou le service de garde en partant, pour que l'équipe prépare votre arrivée.
 
-## 14. Transporter un chat après une crise
+## 15. Transporter un chat après une crise
 
 Pour aller chez le vétérinaire en sécurité :
 
@@ -201,7 +214,7 @@ Pour aller chez le vétérinaire en sécurité :
 - si possible, faites-vous conduire et restez près de lui ;
 - emportez la vidéo, vos notes, l'emballage du produit suspect s'il y en a un, et la liste de ses traitements.
 
-## 15. Tenir un journal des crises
+## 16. Tenir un journal des crises
 
 Si votre chat a déjà fait plusieurs crises, ou s'il est traité, un **journal des crises** est l'outil le plus précieux pour votre vétérinaire. Il permet de juger l'évolution et l'efficacité du traitement, bien mieux que la mémoire.
 
@@ -216,7 +229,7 @@ Pour chaque épisode, notez :
 
 Un simple carnet, une note sur votre téléphone ou un tableau suffisent. Apportez-le à chaque rendez-vous, avec les vidéos.
 
-## 16. Les trois grandes familles de causes
+## 17. Les trois grandes familles de causes
 
 Pour s'y retrouver, les vétérinaires classent les crises du chat en trois grandes familles :
 
@@ -226,7 +239,7 @@ Pour s'y retrouver, les vétérinaires classent les crises du chat en trois gran
 
 Cette distinction n'est pas qu'une question de vocabulaire. Les chats atteints d'épilepsie idiopathique sont en moyenne plus jeunes : dans une étude, ils avaient environ trois ans et demi, contre environ huit ans pour les chats ayant des crises structurelles ou réactives. Leur pronostic est aussi globalement meilleur, comme nous le verrons.
 
-## 17. L'épilepsie idiopathique : aucune cause identifiée
+## 18. L'épilepsie idiopathique : aucune cause identifiée
 
 On parle d'épilepsie idiopathique quand le chat fait des crises répétées alors que l'examen clinique et neurologique entre les crises est normal, que les analyses sanguines ne montrent aucune anomalie capable d'expliquer les crises et que l'imagerie du cerveau, en particulier l'IRM, ne révèle pas de lésion.
 
@@ -236,7 +249,7 @@ Ces chats sont en général de jeunes adultes, en bonne santé par ailleurs, qui
 
 La bonne nouvelle est que cette forme répond souvent bien au traitement, et que certains chats finissent même par ne plus faire de crises.
 
-## 18. Les causes structurelles : quand le cerveau est atteint
+## 19. Les causes structurelles : quand le cerveau est atteint
 
 Dans l'épilepsie structurelle, une lésion du cerveau perturbe le fonctionnement des neurones. Les principales causes sont :
 
@@ -248,7 +261,7 @@ Dans l'épilepsie structurelle, une lésion du cerveau perturbe le fonctionnemen
 
 Ces causes s'accompagnent souvent d'autres signes entre les crises : changement de comportement, tête qui tourne toujours du même côté, marche en cercle, baisse de la vue, faiblesse d'un côté du corps. C'est pourquoi l'examen neurologique entre deux crises est si important.
 
-## 19. La nécrose de l'hippocampe et les crises du visage
+## 20. La nécrose de l'hippocampe et les crises du visage
 
 Le chat présente une particularité : des crises focales qui touchent la face, avec **salivation**, tics du visage, claquements de lèvres, mâchonnements, coups de langue ou déglutitions, souvent accompagnés d'un regard fixe et d'un changement de comportement. Ces crises surviennent parfois en série, sur quelques jours.
 
@@ -258,7 +271,7 @@ Une étude portant sur dix-sept chats atteints de ce type de crises groupées a 
 
 Si votre chat présente soudain des épisodes répétés de salivation et de mâchonnements avec un regard absent, consultez rapidement : ces crises justifient un bilan approfondi.
 
-## 20. Les crises réactives : une cause hors du cerveau
+## 21. Les crises réactives : une cause hors du cerveau
 
 Dans les crises réactives, le cerveau est sain, mais il est perturbé par une anomalie générale. Les principales causes sont :
 
@@ -273,7 +286,7 @@ Dans les crises réactives, le cerveau est sain, mais il est perturbé par une a
 
 Traiter la cause permet souvent de faire disparaître les crises, sans traitement antiépileptique au long cours. C'est pourquoi le bilan sanguin est une étape incontournable. Si votre chat est diabétique ou âgé, notre article pour [reconnaître l'hyperthyroïdie ou le diabète chez le chat](/fr/fr/blog/comment-reconnaître-l-hyperthyroïdie-ou-le-diabète-chez-le-chat) rappelle les signes à surveiller.
 
-## 21. Les intoxications à connaître
+## 22. Les intoxications à connaître
 
 Plusieurs produits courants peuvent provoquer des tremblements puis des crises chez le chat. Le cas le plus classique est la **perméthrine**, un insecticide présent dans certains antiparasitaires **destinés aux chiens**. Le chat y est particulièrement sensible : quelques gouttes d'une pipette pour chien appliquées par erreur peuvent suffire à provoquer des tremblements, des contractions musculaires, une salivation, puis des convulsions. Le chat peut aussi s'intoxiquer en se frottant contre un chien qui vient d'être traité, ou en dormant contre lui.
 
@@ -288,7 +301,7 @@ Les autres dangers à connaître sont :
 
 Si vous suspectez une intoxication, contactez immédiatement un vétérinaire ou un centre antipoison vétérinaire, même si votre chat semble encore aller bien. Gardez l'emballage du produit et ne provoquez pas de vomissement vous-même. Notre article sur [les aliments dangereux ou toxiques pour le chat](/fr/fr/blog/quels-aliments-sont-dangereux-ou-toxiques-pour-les-chats) complète cette liste.
 
-## 22. Le chat âgé : hypertension, reins et thyroïde
+## 23. Le chat âgé : hypertension, reins et thyroïde
 
 Chez un chat de plus de dix ans, une première crise doit faire rechercher en priorité certaines maladies fréquentes à cet âge.
 
@@ -298,7 +311,7 @@ La mesure de la tension, simple et indolore, fait donc partie du bilan d'un chat
 
 Un suivi régulier du chat senior, avec prise de tension et analyses, permet de dépister ces maladies avant les complications. Pour en savoir plus, consultez nos articles sur [les symptômes d'une maladie rénale chez le chat](/fr/fr/blog/quels-sont-les-symptômes-d-une-maladie-rénale-chez-le-chat) et sur [les soins du chat âgé](/fr/fr/blog/comment-prendre-soin-d-un-chat-âgé-guide-complet-pour-accompagner-son-chat-senior-avec-douceur-co).
 
-## 23. Le syndrome de « Tom et Jerry » : des crises déclenchées par des bruits
+## 24. Le syndrome de « Tom et Jerry » : des crises déclenchées par des bruits
 
 En 2015, des neurologues vétérinaires britanniques ont décrit un syndrome jusque-là méconnu : des **crises réflexes déclenchées par certains sons aigus**, surtout chez le chat âgé. Il est parfois surnommé syndrome de « Tom et Jerry ».
 
@@ -316,7 +329,7 @@ Ces sons provoquaient selon les cas de brèves secousses musculaires, des absenc
 
 Si vous remarquez que votre chat âgé sursaute ou a des secousses à certains bruits, filmez la scène et parlez-en à votre vétérinaire. Éviter les sons déclencheurs aide beaucoup, et un traitement peut être proposé.
 
-## 24. Le chaton et le jeune chat
+## 25. Le chaton et le jeune chat
 
 Chez le chaton et le jeune chat, les crises ont souvent des causes différentes de celles du chat âgé :
 
@@ -328,7 +341,15 @@ Chez le chaton et le jeune chat, les crises ont souvent des causes différentes 
 
 Un chaton qui fait une crise doit être vu en urgence : ses réserves sont faibles, et certaines causes, comme l'hypoglycémie, se corrigent vite si elles sont prises en charge à temps.
 
-## 25. La consultation : ce que le vétérinaire va chercher
+## 26. Certains chats sont-ils plus à risque ?
+
+Une grande étude britannique, menée sur plus de 285 000 chats suivis en clinique généraliste, apporte quelques repères. Sur une année, environ 1,6 chat sur 1 000 présentait des crises récurrentes. Le risque augmentait nettement avec l'âge : les chats de 15 ans et plus avaient environ quatre fois plus de risque que les chats de moins de 3 ans.
+
+En revanche, ni la race ni le sexe n'étaient associés à ces crises une fois les autres facteurs pris en compte. Contrairement au chien, aucune race de chat n'est donc clairement reconnue comme prédisposée à l'épilepsie idiopathique, même si le sacré de Birmanie est surreprésenté dans le syndrome des crises déclenchées par les bruits.
+
+Le mode de vie compte aussi : un chat qui sort est plus exposé aux traumatismes, aux intoxications et à certaines infections, et un chat âgé aux maladies rénales, à l'hypertension et aux tumeurs. Autant de raisons de faire suivre régulièrement votre chat, surtout après 10 ans.
+
+## 27. La consultation : ce que le vétérinaire va chercher
 
 La première étape est un entretien détaillé. Le vétérinaire vous demandera notamment :
 
@@ -342,7 +363,7 @@ La première étape est un entretien détaillé. Le vétérinaire vous demandera
 
 Il réalise ensuite un **examen clinique complet** : auscultation du cœur, prise de température, examen des yeux et du fond d'œil, puis un **examen neurologique** des réflexes, de la démarche, des réactions et des nerfs de la tête. Un examen normal entre les crises oriente plutôt vers une épilepsie idiopathique ou une crise réactive ; des anomalies orientent vers une lésion du cerveau.
 
-## 26. Les examens complémentaires
+## 28. Les examens complémentaires
 
 Selon l'âge de votre chat, ses signes et les résultats de l'examen, le vétérinaire peut proposer :
 
@@ -356,7 +377,7 @@ Selon l'âge de votre chat, ses signes et les résultats de l'examen, le vétér
 
 L'IRM est l'examen clé pour distinguer une épilepsie idiopathique d'une épilepsie structurelle. Les spécialistes la recommandent chez tout chat qui fait des crises répétées, en particulier s'il présente des anomalies à l'examen neurologique ou si les crises sont difficiles à contrôler. Votre vétérinaire vous aidera à décider si elle est utile dans votre cas, en tenant compte de l'âge de votre chat, de son état et de vos possibilités.
 
-## 27. Quand commence-t-on un traitement ?
+## 29. Quand commence-t-on un traitement ?
 
 Une crise isolée, chez un chat qui récupère bien et dont le bilan est normal, ne justifie pas toujours un traitement au long cours. Le vétérinaire peut proposer de surveiller votre chat et de noter les éventuelles crises suivantes.
 
@@ -370,7 +391,7 @@ Un traitement antiépileptique est en revanche généralement proposé quand le 
 
 La décision se prend toujours au cas par cas, avec votre vétérinaire, en pesant les bénéfices attendus, les contraintes d'un traitement quotidien et les effets indésirables possibles.
 
-## 28. Le traitement antiépileptique : objectifs et principes
+## 30. Le traitement antiépileptique : objectifs et principes
 
 Le traitement de fond repose sur un ou plusieurs médicaments antiépileptiques, choisis par le vétérinaire en fonction de votre chat, de sa santé, de la facilité d'administration et de son mode de vie. Plusieurs points sont importants à comprendre :
 
@@ -383,7 +404,7 @@ Le traitement de fond repose sur un ou plusieurs médicaments antiépileptiques,
 
 Attention : certains médicaments utilisés chez l'humain ou chez le chien sont mal tolérés, voire dangereux, chez le chat. N'utilisez jamais un traitement qui n'a pas été prescrit pour votre chat.
 
-## 29. Traiter la cause quand elle est connue
+## 31. Traiter la cause quand elle est connue
 
 Quand une cause est identifiée, la traiter est prioritaire :
 
@@ -396,7 +417,7 @@ Quand une cause est identifiée, la traiter est prioritaire :
 
 Dans ces situations, un traitement antiépileptique peut être nécessaire en parallèle, au moins pendant un temps, en attendant que la cause soit maîtrisée.
 
-## 30. Le traitement d'urgence à la maison
+## 32. Le traitement d'urgence à la maison
 
 Pour certains chats qui font des crises longues ou groupées, le vétérinaire peut prescrire un **traitement d'urgence à administrer à la maison**, selon un protocole écrit : à quel moment l'utiliser, comment, et quand partir malgré tout à la clinique.
 
@@ -409,7 +430,7 @@ Si c'est le cas pour votre chat :
 
 N'improvisez jamais un traitement d'urgence avec un médicament que vous avez chez vous : sans prescription adaptée à votre chat, vous risquez de le mettre en danger.
 
-## 31. Le suivi : un travail d'équipe
+## 33. Le suivi : un travail d'équipe
 
 Le traitement d'un chat épileptique s'ajuste progressivement. Les premiers mois, des rendez-vous rapprochés permettent de :
 
@@ -420,7 +441,7 @@ Le traitement d'un chat épileptique s'ajuste progressivement. Les premiers mois
 
 Une fois l'équilibre trouvé, le suivi peut s'espacer, avec en général un ou deux contrôles par an, et toujours une consultation si les crises changent de fréquence ou d'aspect. Ce suivi repose sur un vrai travail d'équipe entre vous et votre vétérinaire : vous êtes ses yeux et ses oreilles au quotidien.
 
-## 32. Donner un médicament à son chat tous les jours
+## 34. Donner un médicament à son chat tous les jours
 
 Le principal défi du traitement est souvent pratique : faire avaler un comprimé à un chat, deux fois par jour, pendant des mois ou des années. Quelques astuces :
 
@@ -432,7 +453,7 @@ Le principal défi du traitement est souvent pratique : faire avaler un comprim�
 
 Si vous oubliez une prise, ne doublez pas la suivante sans avis : demandez à votre vétérinaire la conduite à tenir. Si l'administration devient une source de conflit avec votre chat, parlez-en : une autre solution existe souvent.
 
-## 33. Vivre avec un chat épileptique au quotidien
+## 35. Vivre avec un chat épileptique au quotidien
 
 Avec un traitement adapté, la plupart des chats épileptiques mènent une vie presque normale. Quelques précautions limitent cependant les risques :
 
@@ -445,7 +466,7 @@ Avec un traitement adapté, la plupart des chats épileptiques mènent une vie p
 
 Entre deux crises, votre chat reste le même : il a besoin de jeu, de câlins et de stimulation. Ne le surprotégez pas au point de le priver de sa vie de chat. Notre guide pour [savoir si votre chat est stressé](/fr/fr/blog/comment-savoir-si-mon-chat-est-stressé-le-guide-complet-pour-comprendre-identifier-et-apaiser) peut aussi vous aider à préserver son équilibre.
 
-## 34. Limiter les facteurs déclenchants
+## 36. Limiter les facteurs déclenchants
 
 Chez beaucoup de chats, les crises surviennent sans raison apparente. Chez d'autres, certains facteurs semblent les favoriser :
 
@@ -458,7 +479,7 @@ Chez beaucoup de chats, les crises surviennent sans raison apparente. Chez d'aut
 
 Le journal des crises vous aidera à repérer les déclencheurs propres à votre chat. Une routine stable, un environnement calme et la régularité du traitement sont vos meilleurs alliés.
 
-## 35. Le pronostic : à quoi s'attendre ?
+## 37. Le pronostic : à quoi s'attendre ?
 
 Le pronostic dépend avant tout de la **cause** des crises.
 
@@ -468,7 +489,7 @@ Pour l'épilepsie de cause inconnue, les nouvelles sont plutôt rassurantes. Dan
 
 Ces chiffres sont des moyennes : chaque chat est différent, et votre vétérinaire est le mieux placé pour vous aider à comprendre le pronostic de votre compagnon.
 
-## 36. Peut-on arrêter un jour le traitement ?
+## 38. Peut-on arrêter un jour le traitement ?
 
 Chez certains chats, en particulier ceux atteints d'épilepsie idiopathique ou de crises liées à une cause traitée, les crises disparaissent pendant une longue période. Le vétérinaire peut alors envisager, après plusieurs mois sans crise, une **diminution très progressive** du traitement, sous surveillance.
 
@@ -476,7 +497,7 @@ Cette décision lui revient. Un arrêt brutal, décidé seul, expose à des **cr
 
 Dans l'étude portant sur soixante-seize chats citée plus haut, près de quatre chats sur cinq qui ne recevaient plus de traitement n'avaient pas fait de crise depuis plus d'un an.
 
-## 37. Pourquoi une visite à domicile peut aider un chat épileptique
+## 39. Pourquoi une visite à domicile peut aider un chat épileptique
 
 Pour beaucoup de chats, le transport et la salle d'attente sont une source de stress importante. Chez un chat épileptique, éviter ce stress a du sens, d'autant que les consultations de suivi sont régulières.
 
@@ -486,7 +507,7 @@ En dehors de l'urgence, un [vétérinaire à domicile](/fr/fr/veterinaire-a-domi
 
 En revanche, une crise de plus de cinq minutes, des crises en série, une suspicion d'intoxication ou un chat qui ne se réveille pas imposent de **se rendre directement** dans une clinique équipée ou un service de garde, en prévenant l'équipe. L'IRM et les soins intensifs ne peuvent pas se faire à domicile. Pour en savoir plus, consultez notre article sur [les consultations vétérinaires à domicile et les urgences](/fr/fr/blog/consultation-vétérinaires-à-domicile-urgences-tout-savoir).
 
-## 38. Le téléconseil : utile pour s'orienter, pas pour poser un diagnostic
+## 40. Le téléconseil : utile pour s'orienter, pas pour poser un diagnostic
 
 Après une crise, il est fréquent de se demander s'il faut partir tout de suite ou si l'on peut attendre. Le [téléconseil vétérinaire](/fr/fr/teleconsultation-veterinaire) permet d'échanger rapidement en vidéo avec un vétérinaire. Il peut vous aider à :
 
@@ -497,7 +518,7 @@ Après une crise, il est fréquent de se demander s'il faut partir tout de suite
 
 Le téléconseil ne permet ni de poser un diagnostic, ni de prescrire un traitement : il ne remplace ni l'examen de votre chat, ni les examens complémentaires. Il ne doit **jamais retarder** une prise en charge urgente. En cas de crise de plus de cinq minutes, de crises répétées, de suspicion d'intoxication ou de chat qui ne reprend pas conscience, partez directement chez un vétérinaire.
 
-## 39. Idées reçues sur l'épilepsie du chat
+## 41. Idées reçues sur l'épilepsie du chat
 
 **« Un chat en crise peut avaler sa langue. »** C'est faux. Ne mettez jamais la main dans sa bouche : vous risquez une morsure grave, sans aucun bénéfice pour lui.
 
@@ -511,7 +532,7 @@ Le téléconseil ne permet ni de poser un diagnostic, ni de prescrire un traitem
 
 **« Une pipette pour chien convient aussi au chat. »** Certains antiparasitaires pour chiens contiennent de la perméthrine, très toxique pour le chat. N'utilisez que des produits prescrits ou conçus pour le chat.
 
-## 40. Questions fréquentes sur l'épilepsie du chat
+## 42. Questions fréquentes sur l'épilepsie du chat
 
 ### Mon chat a fait une seule crise et va bien : dois-je consulter ?
 
