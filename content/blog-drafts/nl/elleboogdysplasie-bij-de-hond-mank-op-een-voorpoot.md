@@ -340,6 +340,8 @@ Nuttige vragen:
 - Hoeveel en welke beweging is goed voor mijn hond?
 - Bij welke tekenen moet ik meteen bellen?
 
+Schrijf uw vragen vooraf op, zodat u tijdens het consult niets vergeet.
+
 ## 29. Het online consult
 
 Bij een [online consult](/nl/be/online-dierenarts) spreekt u via video met een dierenarts. U kunt het looppatroon van uw hond live of op uw filmpjes tonen, vertellen hoe de klachten evolueren en advies krijgen over de dringendheid en de volgende stappen: een onderzoek ter plaatse, beeldvorming of een aanpassing van de beweging. Het is ook handig om een afvalplan op te volgen, de wandelroutine bij te sturen of vragen te stellen na een afspraak.
