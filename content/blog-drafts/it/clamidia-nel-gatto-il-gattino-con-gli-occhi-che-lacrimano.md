@@ -335,6 +335,10 @@ Da sola, di solito non colpisce la cornea e non minaccia la vista. Altre cause d
 
 Non esiste un tempo uguale per tutti. La separazione è più utile all'inizio della cura, quando gli occhi lacrimano molto. Siccome gli altri gatti sono spesso già stati esposti e il veterinario propone spesso di curarli tutti, sarà lui a dirti se conviene prolungarla o se basta una buona igiene.
 
+### Posso portare il gattino in pensione durante la cura?
+
+Meglio di no. Finché ha gli occhi che lacrimano può contagiare altri gatti, e il cambio di ambiente aggiunge stress proprio quando deve guarire. Se non hai alternative, parlane prima con il veterinario e avvisa la pensione.
+
 ### La mia gatta incinta ha la congiuntivite: cosa faccio?
 
 Portala dal veterinario. Non tutte le cure sono adatte durante la gravidanza o l'allattamento, e bisognerà pensare anche alla protezione dei futuri gattini. Non darle nessun farmaco senza parere veterinario.
