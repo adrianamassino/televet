@@ -318,6 +318,14 @@ No hay un plazo fijo. La separación es más útil al principio del tratamiento,
 
 Llévala al veterinario. No todos los tratamientos son adecuados durante la gestación o la lactancia, y habrá que pensar también en proteger a los futuros gatitos. No le des ningún medicamento sin consejo veterinario.
 
+### ¿Se puede limpiar el ojo con suero fisiológico?
+
+Sí, es el gesto básico: una gasa estéril humedecida en suero fisiológico, una para cada ojo, desde el ángulo interno hacia fuera. Alivia, pero no cura la infección: acompaña al tratamiento que haya recetado el veterinario.
+
+### ¿Puedo llevar a mi gato a una residencia durante el tratamiento?
+
+Mejor no. Mientras tenga los ojos con secreciones puede contagiar a otros gatos, y el cambio de entorno le añade estrés justo cuando tiene que curarse. Si no tienes otra opción, coméntalo antes con el veterinario y avisa a la residencia.
+
 ### ¿Puede un veterinario ayudarme a distancia?
 
 Sí, para orientarte. En una consulta por vídeo, un veterinario puede observar el ojo de tu gato, valorar la urgencia y decirte si conviene pedir cita, organizar una visita a domicilio o vigilar en casa. No hace un diagnóstico a distancia ni sustituye la exploración del ojo, necesaria para confirmar la clamidiosis y recetar el tratamiento. Si el ojo está cerrado, doloroso, opaco o herido, contacta de inmediato con un veterinario.
