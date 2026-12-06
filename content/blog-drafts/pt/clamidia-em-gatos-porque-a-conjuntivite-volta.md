@@ -335,6 +335,10 @@ Leve-a ao veterinário. Nem todos os tratamentos são adequados durante a gesta�
 
 É melhor não. Enquanto tiver os olhos com secreções pode contagiar outros gatos, e a mudança de ambiente acrescenta stress precisamente quando precisa de recuperar. Se não tiver alternativa, fale primeiro com o veterinário e avise o hotel.
 
+### De quanto em quanto tempo se vacina contra a clamídia?
+
+Depende da vacina e da situação do gato. O veterinário define o calendário e os reforços, sobretudo em gatis, abrigos e casas com vários gatos, onde a vacinação faz mais sentido.
+
 ### Um veterinário pode ajudar-me à distância?
 
 Sim, para se orientar. Numa consulta por vídeo, um veterinário pode observar o olho do seu gato, avaliar a urgência e dizer se deve marcar consulta, pedir uma visita ao domicílio ou vigiar em casa. Não faz um diagnóstico à distância nem substitui o exame do olho, necessário para confirmar a clamídia e receitar o tratamento. Se o olho estiver fechado, doloroso, turvo ou ferido, contacte de imediato um veterinário.
