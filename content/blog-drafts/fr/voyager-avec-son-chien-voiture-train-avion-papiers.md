@@ -66,6 +66,8 @@ Pour voyager dans un autre pays de l'Union européenne, votre chien doit remplir
 
 Un chiot ne peut donc pas voyager dans un autre pays de l'Union avant l'âge d'environ 15 semaines. Pensez-y si vous adoptez un chiot peu avant les vacances : il faudra peut-être organiser sa garde, ou choisir une destination en France pour ce premier été.
 
+De nouvelles règles européennes sur les déplacements des animaux de compagnie s'appliquent depuis le 22 avril 2026. Elles concernent surtout les propriétaires qui résident hors de l'Union, comme les Britanniques, mais elles rappellent qu'un passeport doit être tenu à jour : faites-le vérifier par votre vétérinaire avant chaque départ.
+
 Un même voyageur ne peut pas emmener plus de cinq animaux de compagnie lors d'un déplacement non commercial, sauf cas particuliers comme certaines compétitions. Si votre chien voyage avec un proche plutôt qu'avec vous, cette personne doit avoir votre autorisation écrite.
 
 **Pour des vacances en France**, y compris en Corse, le passeport n'est pas exigé. Emportez tout de même la carte d'identification de votre chien et son carnet de santé ou son passeport : certains campings, hôtels, pensions ou clubs canins demandent à voir ses vaccinations. La vaccination contre la rage n'est pas obligatoire pour la plupart des chiens qui restent en France métropolitaine, mais elle l'est pour les chiens de première et de deuxième catégories, dont le propriétaire doit aussi avoir sur lui le permis de détention.
