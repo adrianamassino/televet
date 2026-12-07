@@ -210,7 +210,7 @@ Unas semanas de preparación pueden marcar una verdadera diferencia, sobre todo 
 - lleva sus golosinas favoritas, la correa, un collar o un arnés resistentes y el bozal;
 - llega con algo de antelación, sin prisas;
 - mantén la calma: tu tensión se transmite fácilmente a tu perro;
-- no le des ningún producto «tranquilizante» por tu cuenta: podría falsear la observación y suponer riesgos para su salud. Si tu perro es muy ansioso, háblalo con el veterinario antes de la cita.
+- no le des ningún producto «calmante» por tu cuenta: podría falsear la observación y suponer riesgos para su salud. Si tu perro es muy ansioso, háblalo con el veterinario antes de la cita.
 
 ## 12. Los cuatro niveles de riesgo
 
