@@ -274,7 +274,7 @@ La toux et les éternuements ont de nombreuses autres causes, détaillées dans 
 
 Sortez votre chat de la pièce, et sortez-en vous-même. Aérez largement en ouvrant les fenêtres, sans laisser votre chat s'en approcher. Appelez le vétérinaire. Une respiration difficile, une gueule ouverte ou des gencives bleutées imposent de partir immédiatement. Même si votre chat semble se remettre vite, prévenez le vétérinaire et surveillez sa respiration pendant les 24 heures suivantes.
 
-## 13. Eau des toilettes, piscine, pastilles : quel risque ?
+## 13. Eau des toilettes et pastilles : quel risque ?
 
 ### La cuvette des toilettes
 
