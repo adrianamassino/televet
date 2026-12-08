@@ -39,7 +39,7 @@ Um cachorro descobre o mundo com a boca. Mordisca, lambe, prova e engole tudo o 
 
 ### Um episódio isolado ou vómitos que se repetem
 
-A primeira pergunta não é «porque vomitou?», mas «como está agora?». Um cachorro que vomita uma vez e depois volta a estar vivo, brinca, bebe e aceita a refeição seguinte teve, provavelmente, uma perturbação passageira. O AKC sublinha também que um episódio isolado de vómito não costuma justificar uma ida às urgências se o cão não parecer doente. Pelo contrário, vómitos que se repetem, um cachorro que se apaga, se esconde, recusa brincar ou beber, ou qualquer outro sinal invulgar devem levá-lo a ligar ao seu veterinário.
+A primeira pergunta não é «porque vomitou?», mas «como está agora?». Um cachorro que vomita uma vez e depois volta a estar vivo, brinca, bebe e aceita a refeição seguinte teve, provavelmente, uma perturbação passageira. O AKC sublinha também que um episódio isolado de vómito não costuma justificar uma ida às urgências se o cão não parecer doente. Pelo contrário, vómitos que se repetem, um cachorro que perde a energia, se esconde, recusa brincar ou beber, ou qualquer outro sinal invulgar devem levá-lo a ligar ao seu veterinário.
 
 ### Porque é que a idade muda tudo
 
