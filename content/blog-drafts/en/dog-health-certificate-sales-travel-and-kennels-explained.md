@@ -301,7 +301,7 @@ Some countries and organisations require their own certificate template, sometim
 
 An examination for a certificate is much like a routine health check, with special attention to identification.
 
-![A tan puppy lying on a white blanket: the examination often begins with simply observing the dog before handling it](https://images.unsplash.com/photo-1544197807-bb503430e22d?ixlib=rb-4.1.0#ar=6000x4002 "unsplash:jawis:Wai Siew")
+![A tan puppy on a white blanket: the examination often begins with simply observing the dog before handling it](https://images.unsplash.com/photo-1544197807-bb503430e22d?ixlib=rb-4.1.0#ar=6000x4002 "unsplash:jawis:Wai Siew")
 
 ### The vet's questions
 

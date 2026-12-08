@@ -301,7 +301,7 @@ Algunos países y organizaciones imponen su propio modelo de certificado, a vece
 
 La revisión para un certificado se parece mucho a un chequeo de salud normal, con una atención especial a la identificación.
 
-![Un cachorro de pelo corto color canela sobre una tela blanca: la revisión suele empezar observando al perro antes incluso de tocarlo](https://images.unsplash.com/photo-1544197807-bb503430e22d?ixlib=rb-4.1.0#ar=6000x4002 "unsplash:jawis:Wai Siew")
+![Un cachorro color canela sobre una tela blanca: la revisión suele empezar observando al perro antes incluso de tocarlo](https://images.unsplash.com/photo-1544197807-bb503430e22d?ixlib=rb-4.1.0#ar=6000x4002 "unsplash:jawis:Wai Siew")
 
 ### Las preguntas del veterinario
 
