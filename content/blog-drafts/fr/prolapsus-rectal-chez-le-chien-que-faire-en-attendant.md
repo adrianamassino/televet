@@ -428,6 +428,10 @@ Un petit chien ou un chiot peut être transporté dans une caisse ou un panier g
 
 Pour un grand chien, demandez de l'aide pour le porter si nécessaire, en soutenant le ventre et l'arrière-train sans appuyer sur la zone touchée.
 
+### Pendant le trajet
+
+Si possible, qu'une personne reste à côté du chien pour empêcher le léchage et humidifier la compresse.
+
 ### Si le trajet est long
 
 Si la clinique est loin, prévoyez de quoi humidifier régulièrement la compresse et arrêtez-vous si nécessaire pour la remplacer. Gardez une température agréable dans la voiture et évitez les secousses autant que possible.
@@ -435,10 +439,6 @@ Si la clinique est loin, prévoyez de quoi humidifier régulièrement la compres
 ### À l'arrivée à la clinique
 
 Signalez dès votre arrivée qu'il s'agit d'un prolapsus rectal, afin que votre chien soit vu rapidement. Gardez la compresse humide en place et montrez vos photos à l'équipe.
-
-### Pendant le trajet
-
-Si possible, qu'une personne reste à côté du chien pour empêcher le léchage et humidifier la compresse.
 
 ## 13. Prolapsus ou autre chose ?
 
