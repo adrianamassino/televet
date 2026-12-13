@@ -291,7 +291,7 @@ The kidneys can be suddenly damaged by poisoning, infection or poor blood flow. 
 
 ### Toxic substances
 
-Antifreeze, grapes and raisins, some human medicines and certain plants such as lilies can destroy a dog's kidneys. If you suspect your dog has swallowed something, go to a vet immediately and take the packaging.
+Antifreeze, grapes and raisins or some human medicines can destroy a dog's kidneys. If you suspect your dog has swallowed something, go to a vet immediately and take the packaging.
 
 ### Leptospirosis
 

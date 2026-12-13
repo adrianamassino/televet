@@ -293,7 +293,7 @@ Les reins peuvent être brutalement endommagés par une intoxication, une infect
 
 ### Les substances toxiques
 
-L'antigel, le raisin et les raisins secs, certains médicaments pour humains ou certaines plantes peuvent détruire les reins du chien. Si vous soupçonnez une ingestion, partez immédiatement chez un vétérinaire avec l'emballage.
+L'antigel, le raisin et les raisins secs ou certains médicaments pour humains peuvent détruire les reins du chien. Si vous soupçonnez une ingestion, partez immédiatement chez un vétérinaire avec l'emballage.
 
 ### La leptospirose
 
