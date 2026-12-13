@@ -1,8 +1,8 @@
 ---
-title: "Hund einschläfern lassen: Wann ist der richtige Zeitpunkt?"
-description: "Hund einschläfern lassen: Wann ist es so weit? Lebensqualität, Schmerzen, Palliativversorgung, Ablauf und Trauer – Orientierung für Hundehalter."
+title: "Den Hund gehen lassen: Lebensqualität richtig einschätzen"
+description: "Den Hund gehen lassen: Woran erkennen Sie, dass es so weit ist? Lebensqualität, Schmerzen, Palliativversorgung, Ablauf und Trauer."
 lang: de
-slug: "hund-einschlaefern-lassen-wann-ist-der-richtige-zeitpunkt"
+slug: "den-hund-gehen-lassen-lebensqualitaet-richtig-einschaetzen"
 published: 2026-12-09T02:00:00.000Z
 modified: 2026-12-09T02:00:00.000Z
 author: "Adriana de Televet"
@@ -10,11 +10,11 @@ category: "Tipps vom Tierarzt"
 cover: "https://images.unsplash.com/photo-1764660148295-fc3a8db2dbf0?ixlib=rb-4.1.0#ar=5806x3871"
 ---
 
-Den eigenen Hund einschläfern lassen – kaum eine Entscheidung fällt Hundehalterinnen und Hundehaltern schwerer. Es gibt kein einzelnes Zeichen und kein festes Datum, das Ihnen die Entscheidung abnimmt, aber es gibt verlässliche Anhaltspunkte: die Lebensqualität Ihres Hundes, seine Schmerzen, das Verhältnis von guten und schlechten Tagen und die Einschätzung Ihrer Tierärztin oder Ihres Tierarztes, die Ihren Hund kennen und untersuchen können.
+Den eigenen Hund gehen lassen – kaum eine Entscheidung fällt Hundehalterinnen und Hundehaltern schwerer. Es gibt kein einzelnes Zeichen und kein festes Datum, das Ihnen die Entscheidung abnimmt, aber es gibt verlässliche Anhaltspunkte: die Lebensqualität Ihres Hundes, seine Schmerzen, das Verhältnis von guten und schlechten Tagen und die Einschätzung Ihrer Tierärztin oder Ihres Tierarztes, die Ihren Hund kennen und untersuchen können.
 
 Dieser Ratgeber hilft Ihnen, Ihren Hund zu beobachten, zu verstehen, was beim Einschläfern geschieht, das Gespräch mit der Praxis vorzubereiten, in der Familie darüber zu sprechen, Zeitpunkt und Ort zu wählen und die Zeit danach zu bewältigen. Er ersetzt nicht den Rat Ihrer Tierärztin oder Ihres Tierarztes: Diese Entscheidung treffen Sie gemeinsam.
 
-![Hund einschläfern lassen: zwei Corgis sitzen draußen auf einem Stuhl; wenn Sie darauf achten, woran Ihr Hund noch Freude hat, können Sie seine Lebensqualität besser einschätzen](https://images.unsplash.com/photo-1764660148295-fc3a8db2dbf0?ixlib=rb-4.1.0#ar=5806x3871 "unsplash:alvannee:Alvan Nee")
+![Den Hund gehen lassen: zwei Corgis sitzen draußen auf einem Stuhl; wenn Sie darauf achten, woran Ihr Hund noch Freude hat, können Sie seine Lebensqualität besser einschätzen](https://images.unsplash.com/photo-1764660148295-fc3a8db2dbf0?ixlib=rb-4.1.0#ar=5806x3871 "unsplash:alvannee:Alvan Nee")
 
 > **Das Wichtigste vorab.** Das Einschläfern, fachlich Euthanasie, beendet das Leiden eines Hundes, wenn Krankheit oder Alter ihm keine gute Lebensqualität mehr lassen. In Deutschland nehmen es Tierärztinnen und Tierärzte vor. Sie entscheiden gemeinsam mit der Praxis, auf Grundlage der Untersuchung und Ihrer täglichen Beobachtungen: Schmerzen, Appetit, Beweglichkeit, Sauberkeit, Interesse an der Umgebung und das Verhältnis von guten und schlechten Tagen. Den perfekten Moment gibt es nicht, und viele Tierärztinnen und Tierärzte sagen, dass es besser ist, etwas zu früh als zu spät zu entscheiden. Das Einschläfern ist schmerzlos und kann in der Praxis oder zu Hause stattfinden. Ihre Trauer ist berechtigt: Geben Sie sich Zeit.
 
@@ -29,7 +29,7 @@ Dieser Ratgeber hilft Ihnen, Ihren Hund zu beobachten, zu verstehen, was beim Ei
 | Ort | In der Praxis oder zu Hause |
 | Danach | Einäscherung oder Bestattung, Zeit zum Trauern |
 
-## 1. Hund einschläfern lassen: die Frage, vor der sich alle fürchten
+## 1. Den Hund gehen lassen: die Frage, vor der sich alle fürchten
 
 Wer sich fragt, ob er seinen Hund einschläfern lassen sollte, tut das meist, weil er ihn zu sehr liebt, um ihn leiden zu sehen. Diese Frage verdient Zeit, Information und Unterstützung.
 
@@ -763,7 +763,7 @@ Wenn Ihr Hund untersucht werden muss, die Lage aber nicht dringend ist, kann ein
 
 Zu Hause untersucht die Tierärztin oder der Tierarzt Ihren Hund in seiner vertrauten Umgebung und nimmt sich Zeit für ein Gespräch mit der ganzen Familie. Atemnot, ein Zusammenbruch oder akute Schmerzen gehören dagegen in die Praxis oder zum Notdienst. Mehr dazu auf unserer Seite zum [tierärztlichen Hausbesuch](/de/de/tierarzt-hausbesuch).
 
-## 24. Häufige Fragen: Hund einschläfern lassen
+## 24. Häufige Fragen: den Hund gehen lassen
 
 ### Wann sollte man einen Hund einschläfern lassen?
 
@@ -823,7 +823,7 @@ Ja, in der Online-Sprechstunde sprechen Sie per Video mit einer Tierärztin oder
 
 ## Das Wichtigste in Kürze
 
-- Hund einschläfern lassen: wenn seine Lebensqualität dauerhaft beeinträchtigt ist und die Versorgung nicht mehr ausreicht.
+- Den Hund gehen lassen: wenn seine Lebensqualität dauerhaft beeinträchtigt ist und die Versorgung nicht mehr ausreicht.
 - Sie entscheiden gemeinsam mit der Praxis, auf Grundlage der Untersuchung und Ihrer Beobachtungen.
 - Ein Tagebuch der guten und schlechten Tage hilft, klar zu sehen.
 - Schmerzen sind bei Hunden oft verborgen: Lassen Sie sie einschätzen.

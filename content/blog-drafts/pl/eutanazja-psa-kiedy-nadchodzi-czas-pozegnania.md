@@ -1,8 +1,8 @@
 ---
-title: "Eutanazja psa: decyzja, ostatnie dni i żałoba po stracie"
+title: "Eutanazja psa: kiedy nadchodzi czas pożegnania"
 description: "Eutanazja psa: jak rozpoznać właściwy moment, jak przebiega zabieg, co dalej po odejściu psa i jak przeżyć żałobę. Poradnik dla opiekunów."
 lang: pl
-slug: "eutanazja-psa-decyzja-ostatnie-dni-i-zaloba-po-stracie"
+slug: "eutanazja-psa-kiedy-nadchodzi-czas-pozegnania"
 published: 2026-12-09T02:00:00.000Z
 modified: 2026-12-09T02:00:00.000Z
 author: "Adriana de Televet"
