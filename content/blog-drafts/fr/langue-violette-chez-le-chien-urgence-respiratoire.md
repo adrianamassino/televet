@@ -493,7 +493,7 @@ Une petite caméra introduite dans la trachée ou les bronches permet de voir un
 
 Le traitement dépend entièrement de la cause identifiée. Certains chiens récupèrent en quelques jours, d'autres ont besoin d'un suivi au long cours.
 
-![Un border collie noir et blanc couché sur l'herbe verte ; après une prise en charge rapide, beaucoup de chiens retrouvent une respiration paisible et une langue bien rose](https://images.unsplash.com/photo-1587131789767-bdb242897f31?ixlib=rb-4.1.0#ar=6000x4000 "unsplash:raquelrgarc:Raquel García")
+![Un border collie croisé noir et blanc couché sur l'herbe verte ; après une prise en charge rapide, beaucoup de chiens retrouvent une respiration paisible et une langue bien rose](https://images.unsplash.com/photo-1587131789767-bdb242897f31?ixlib=rb-4.1.0#ar=6000x4000 "unsplash:raquelrgarc:Raquel García")
 
 ### L'oxygénothérapie
 
@@ -623,7 +623,7 @@ Si vous souhaitez adopter un chien de ces races, privilégiez des parents aux na
 
 Beaucoup d'urgences respiratoires peuvent être évitées par quelques précautions simples. Elles protègent tous les chiens, quels que soient leur âge et leur race.
 
-![Un chien blanc et marron tenu en laisse ; un équipement adapté et quelques précautions simples préviennent de nombreux accidents respiratoires](https://images.unsplash.com/photo-1532983523122-9f7448e9e6cd?ixlib=rb-4.1.0#ar=4032x3024 "unsplash:bradywakely:Brady Wakely")
+![Un chien blanc et marron avec une laisse ; un équipement adapté et quelques précautions simples préviennent de nombreux accidents respiratoires](https://images.unsplash.com/photo-1532983523122-9f7448e9e6cd?ixlib=rb-4.1.0#ar=4032x3024 "unsplash:bradywakely:Brady Wakely")
 
 ### Des jouets adaptés à sa taille
 
