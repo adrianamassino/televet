@@ -657,7 +657,7 @@ Beaucoup de chatons vivent en appartement. Les fenêtres et les balcons doivent 
 
 La meilleure façon d'éviter un chaton qui appelle sans cesse est de préparer son arrivée et de lui offrir, dès le départ, des besoins couverts et un cadre stable.
 
-![Un chat tigré brun sur une table blanche ; un chaton bien installé et occupé par le jeu appelle moins](https://images.unsplash.com/photo-1626170717827-daf72181b262?ixlib=rb-4.1.0#ar=6000x4000 "unsplash:jackpriceburns:Jack Price-Burns")
+![Un chat brun et blanc à poil court ; un chaton bien installé et occupé par le jeu appelle moins](https://images.unsplash.com/photo-1605142806654-231afbb81a5b?ixlib=rb-4.1.0#ar=6000x4000 "unsplash:_staticvoid:Lucas Santos")
 
 ### Préparer la maison avant son arrivée
 
