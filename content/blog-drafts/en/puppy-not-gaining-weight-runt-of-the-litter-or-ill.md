@@ -357,7 +357,7 @@ A puppy's bones only grow for a limited time. The earlier a hormone problem is r
 
 A serious infection can halt a puppy's growth for weeks, and sometimes leave lasting effects.
 
-![A white and brown short-coated dog on green grass during the daytime; a serious infection can slow a puppy's growth for several weeks](https://images.unsplash.com/photo-1592924728350-f7d4fd5d1655?ixlib=rb-4.1.0#ar=4752x3168 "unsplash:mancity17:David Clarke")
+![A dog stands on a path through tall grass; a serious infection can slow a puppy's growth for several weeks](https://images.unsplash.com/photo-1765040938483-9c5110c1bc88?ixlib=rb-4.1.0#ar=5434x3623 "unsplash:sari211:Sára Sedlmajerová")
 
 ### Parvovirus
 

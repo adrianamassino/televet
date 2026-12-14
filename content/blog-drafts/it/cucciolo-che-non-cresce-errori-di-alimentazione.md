@@ -357,7 +357,7 @@ Un cucciolo curioso può ingoiare un oggetto che blocca in parte l'intestino. Vo
 
 Più raramente, una crescita lenta dipende da un difetto presente dalla nascita, da un problema ormonale o da una malattia infettiva.
 
-![Un cane bianco e marrone a pelo corto su un prato verde durante il giorno; alcune malattie rare, presenti dalla nascita, rallentano la crescita anche con un'alimentazione corretta](https://images.unsplash.com/photo-1592924728350-f7d4fd5d1655?ixlib=rb-4.1.0#ar=4752x3168 "unsplash:mancity17:David Clarke")
+![Un cane in piedi su un sentiero tra l'erba alta; alcune malattie rare, presenti dalla nascita, rallentano la crescita anche con un'alimentazione corretta](https://images.unsplash.com/photo-1765040938483-9c5110c1bc88?ixlib=rb-4.1.0#ar=5434x3623 "unsplash:sari211:Sára Sedlmajerová")
 
 ### Un difetto cardiaco
 

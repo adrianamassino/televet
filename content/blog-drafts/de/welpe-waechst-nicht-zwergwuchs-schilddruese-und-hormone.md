@@ -359,7 +359,7 @@ Hunde mit erblicher Schilddrüsenunterfunktion und bekannte Trägertiere sollten
 
 Neben Zwergwuchs und Schilddrüse gibt es weitere, seltene Hormonstörungen, die das Wachstum eines Welpen beeinflussen können.
 
-![Ein weiß-brauner kurzhaariger Hund steht tagsüber auf grünem Gras; einige seltene Hormonstörungen können das Wachstum eines Welpen bremsen](https://images.unsplash.com/photo-1592924728350-f7d4fd5d1655?ixlib=rb-4.1.0#ar=4752x3168 "unsplash:mancity17:David Clarke")
+![Ein Hund steht auf einem Weg durch hohes Gras; einige seltene Hormonstörungen können das Wachstum eines Welpen bremsen](https://images.unsplash.com/photo-1765040938483-9c5110c1bc88?ixlib=rb-4.1.0#ar=5434x3623 "unsplash:sari211:Sára Sedlmajerová")
 
 ### Unterzuckerung bei Zwergrassen
 

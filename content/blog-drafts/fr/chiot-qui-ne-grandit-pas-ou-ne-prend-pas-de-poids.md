@@ -359,7 +359,7 @@ Les os d'un chiot ne grandissent que pendant une période limitée. Plus un trou
 
 Une infection importante peut stopper la croissance d'un chiot pendant plusieurs semaines, et parfois laisser des séquelles.
 
-![Un chien blanc et brun à poil court dans l'herbe verte en pleine journée ; une maladie infectieuse peut ralentir la croissance d'un chiot pendant plusieurs semaines](https://images.unsplash.com/photo-1592924728350-f7d4fd5d1655?ixlib=rb-4.1.0#ar=4752x3168 "unsplash:mancity17:David Clarke")
+![Un chien debout sur un chemin au milieu des hautes herbes ; une maladie infectieuse peut ralentir la croissance d'un chiot pendant plusieurs semaines](https://images.unsplash.com/photo-1765040938483-9c5110c1bc88?ixlib=rb-4.1.0#ar=5434x3623 "unsplash:sari211:Sára Sedlmajerová")
 
 ### La parvovirose
 

@@ -7,14 +7,14 @@ published: 2026-12-10T05:00:00.000Z
 modified: 2026-12-10T05:00:00.000Z
 author: "Adriana de Televet"
 category: "Saúde do cão"
-cover: "https://images.unsplash.com/photo-1592924728350-f7d4fd5d1655?ixlib=rb-4.1.0#ar=4752x3168"
+cover: "https://images.unsplash.com/photo-1765040938483-9c5110c1bc88?ixlib=rb-4.1.0#ar=5434x3623"
 ---
 
 Quando um cachorro não engorda depois da adoção, a família fica preocupada e muitas vezes sem saber por onde começar. Muitos cachorros que chegam de uma associação, de um centro de recolha ou da rua já vêm magros: passaram fome, viveram ao frio, foram separados cedo da mãe ou trazem consigo parasitas e pequenas doenças. A boa notícia é que a maioria recupera bem, desde que ganhe peso com calma, com uma alimentação adequada e o acompanhamento do veterinário. A pressa, pelo contrário, pode trazer diarreias e outros problemas.
 
 Este guia explica porque é que tantos cachorros adotados chegam magros, como organizar os primeiros dias em casa, como o ajudar a ganhar peso sem riscos, que causas o veterinário vai procurar e que sinais exigem uma consulta sem esperar. Não substitui o exame do seu cachorro por um veterinário.
 
-![Cachorro não engorda: um cão branco e castanho de pelo curto na relva verde, durante o dia; um cachorro adotado magro precisa de tempo e de acompanhamento para ganhar peso](https://images.unsplash.com/photo-1592924728350-f7d4fd5d1655?ixlib=rb-4.1.0#ar=4752x3168 "unsplash:mancity17:David Clarke")
+![Cachorro não engorda: um cão de pé num caminho entre a erva alta; um cachorro adotado magro precisa de tempo e de acompanhamento para ganhar peso](https://images.unsplash.com/photo-1765040938483-9c5110c1bc88?ixlib=rb-4.1.0#ar=5434x3623 "unsplash:sari211:Sára Sedlmajerová")
 
 > **O essencial.** Se o seu **cachorro não engorda** depois da **adoção**, comece por **pesá-lo com regularidade**: o importante é que o **peso suba de forma constante**. Muitos cachorros adotados chegam magros por causa da **fome**, do **frio**, de **parasitas** ou de **doenças anteriores**. Leve-o ao **veterinário pouco depois da chegada**, para um **exame geral**, uma **análise das fezes** e o ponto da situação sobre **vacinas** e **proteção contra os parasitas**. Um cachorro muito magro deve **ganhar peso aos poucos**: **não lhe dê de repente toda a comida que quer**. Ofereça uma **ração completa para cachorros**, **água limpa sempre disponível** e um **canto calmo**. Se **perder peso**, **não comer**, tiver **diarreia**, **vómitos**, a **barriga inchada** ou estiver **muito abatido**, vá ao veterinário. Não o deixe em jejum por sua iniciativa e não lhe dê nenhum medicamento por sua iniciativa, para além do que o seu veterinário tenha eventualmente previsto.
 

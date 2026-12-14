@@ -359,7 +359,7 @@ U jednego szczeniaka może występować kilka przyczyn jednocześnie, na przykł
 
 Nie każda przyczyna jest chorobą. Warunki, w jakich żyje szczeniak, również wpływają na jego wagę.
 
-![Biało-brązowy krótkowłosy pies stoi za dnia na zielonej trawie; ciepło, spokój i odpoczynek pomagają szczeniakowi wykorzystać to, co zjada](https://images.unsplash.com/photo-1592924728350-f7d4fd5d1655?ixlib=rb-4.1.0#ar=4752x3168 "unsplash:mancity17:David Clarke")
+![Pies stoi na ścieżce wśród wysokiej trawy; ciepło, spokój i odpoczynek pomagają szczeniakowi wykorzystać to, co zjada](https://images.unsplash.com/photo-1765040938483-9c5110c1bc88?ixlib=rb-4.1.0#ar=5434x3623 "unsplash:sari211:Sára Sedlmajerová")
 
 ### Ciepło to energia
 

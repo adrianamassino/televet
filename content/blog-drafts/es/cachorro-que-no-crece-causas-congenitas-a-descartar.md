@@ -357,7 +357,7 @@ Muchas de estas causas raras se buscan cuando las frecuentes ya están descartad
 
 Antes de buscar un defecto congénito, el veterinario comprueba siempre las causas más habituales de un cachorro que crece poco.
 
-![Un perro blanco y marrón de pelo corto sobre la hierba verde durante el día; parásitos y alimentación son lo primero que el veterinario revisa en un cachorro que crece poco](https://images.unsplash.com/photo-1592924728350-f7d4fd5d1655?ixlib=rb-4.1.0#ar=4752x3168 "unsplash:mancity17:David Clarke")
+![Un perro de pie en un sendero entre la hierba alta; parásitos y alimentación son lo primero que el veterinario revisa en un cachorro que crece poco](https://images.unsplash.com/photo-1765040938483-9c5110c1bc88?ixlib=rb-4.1.0#ar=5434x3623 "unsplash:sari211:Sára Sedlmajerová")
 
 ### Parásitos intestinales
 
