@@ -679,7 +679,7 @@ Un perro que roba sobre todo cuando se queda solo puede llevar mal la soledad. C
 
 ### Una rutina estable
 
-Horarios regulares para las comidas, los paseos y el juego dan seguridad al perro y reducen el aburrimiento que está detrás de muchos robos.
+Horarios regulares para las comidas, los paseos y el juego le dan estabilidad al perro y reducen el aburrimiento que está detrás de muchos robos.
 
 ### Una revisión si se repite
 
