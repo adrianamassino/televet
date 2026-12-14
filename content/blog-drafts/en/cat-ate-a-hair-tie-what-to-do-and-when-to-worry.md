@@ -265,7 +265,7 @@ Blindly sweeping your fingers in your cat's mouth can push the hair tie further 
 
 ### If you can clearly see it
 
-If the hair tie is clearly visible at the front of the mouth and comes away without any resistance, it may be possible to remove it. If it resists in any way, stop and leave it to your vet.
+Even if the hair tie seems easy to reach at the front of the mouth, do not pull on it: a broken hair tie can be caught further down, like a string. Leave it to your vet, who can remove it safely.
 
 ### Your vet can guide you by phone
 
@@ -784,7 +784,7 @@ No. Making a cat vomit at home can injure it, especially if the hair tie is stuc
 
 ### Can I pull out a hair tie I can see?
 
-No, if it resists in any way. It may be caught further inside. Leave it and contact your vet.
+No. It may be caught further inside, like a string. Leave it in place and contact your vet.
 
 ### What are the signs of a blockage?
 
