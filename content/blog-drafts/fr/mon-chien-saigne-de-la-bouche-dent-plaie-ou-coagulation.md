@@ -641,9 +641,9 @@ Pendant les vacances, les plages, les quais et les berges réservent parfois des
 
 Dans les forêts de châtaigniers, des Cévennes à l'Ardèche ou en Corse, les bogues piquantes blessent les pattes et la bouche des chiens qui les mordillent.
 
-### La saison de la chasse
+### Les chenilles processionnaires de la fin de l'hiver
 
-De l'automne à l'hiver, les chiens de chasse traversent ronces et taillis. Après une journée de chasse, regardez leur bouche, leurs babines et leurs gencives.
+De la fin de l'hiver au printemps, les chenilles processionnaires du pin descendent des arbres en file. Un chien qui les flaire ou les lèche peut avoir la langue gonflée et abîmée par leurs poils urticants : c'est une urgence. Tenez-le à l'écart des pins qui portent des nids blancs.
 
 ### Les rongeurs et la mort-aux-rats en automne et en hiver
 
@@ -833,7 +833,7 @@ Oui, le téléconseil vous permet d'échanger en vidéo avec un vétérinaire po
 - Saignement abondant, gencives pâles, faiblesse, respiration difficile ou sang ailleurs : partez immédiatement.
 - Un accès possible à de la mort-aux-rats justifie une consultation immédiate, même sans signe.
 - Brossage, jouets adaptés et absence de bâtons lancés préviennent la plupart des saignements.
-- En France, épillets, hameçons, bogues de châtaignes, chasse et appâts contre les rongeurs varient avec les saisons.
+- En France, épillets, chenilles processionnaires, hameçons, bogues de châtaignes et appâts contre les rongeurs varient avec les saisons.
 
 > 🐾 **Votre chien saigne de la bouche ?** Appelez un vétérinaire pour savoir s'il faut venir tout de suite, et partez immédiatement si le saignement est abondant, si ses gencives sont pâles, s'il respire mal, s'il s'effondre ou s'il a pu avaler de la mort-aux-rats. En dehors de l'urgence, un vétérinaire peut faire le point avec vous en vidéo, selon les disponibilités : comprendre un saignement des gencives, suivre un chiot, préparer des soins dentaires. Le téléconseil ne permet ni de poser un diagnostic ni de prescrire, et il ne doit jamais retarder une prise en charge urgente. → [**Téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
