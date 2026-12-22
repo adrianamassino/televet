@@ -39,6 +39,7 @@ export default async function Layout({ children, params }: { children: ReactNode
       <footer className="tvf">
         <div className="tvf-in tvf-top"><div className="tvf-brand"><img src="/logo-white.svg" alt="Televet" width={121} height={28} /><p>{t.rights}</p><p><a href="mailto:contact@televet.co">{t.contact}</a></p></div><FooterLinks lang={lang} country={country} /></div>
         <div className="tvf-in tvf-bottom"><nav aria-label="Footer"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/faq`}>{t.faq}</a><a href={`${base}/compte`}>{({ fr: "Mon compte", it: "Account", es: "Mi cuenta" } as Record<string, string>)[lang] ?? "Account"}</a><a href={`${base}/legal/privacy`}>{lg.privacy}</a><a href={`${base}/legal/terms`}>{lg.terms}</a><a href={`${base}/legal/medical`}>{lg.medical}</a></nav><span>televet.co</span></div>
+        <div className="tvf-mark" aria-hidden><img src="/logo-white.svg" alt="" width={1200} height={278} loading="lazy" /></div>
       </footer>
     </>
   );

@@ -80,17 +80,22 @@ export default async function OwnerHome({ params }: P) {
 
       <section id="services" className="hm-sec" aria-labelledby="hm-svc-h"><div className="hm-wrap">
         <header className="hm-head"><h2 id="hm-svc-h">{F.title}</h2><p>{A.specLead}</p></header>
-        <div className="hm-svc">{(["home", "video"] as const).map((k) => (
-          <article key={k} className={`hm-svc-card is-${k}`}>
+        <div className="hm-rows">{(["home", "video"] as const).map((k) => (
+          <article key={k} className={`hm-row is-${k}`}>
             <figure><img src={`/photos/${k === "home" ? "vet-family" : "vet-pomeranian"}.jpg`} alt="" width={1100} height={734} loading="lazy" /></figure>
-            <div className="hm-svc-body">
-              <span className="hm-svc-ico" aria-hidden>{k === "home" ? <House /> : <Video />}</span>
+            <div className="hm-row-body">
+              <span className="hm-row-tag">{k === "home" ? <House aria-hidden /> : <Video aria-hidden />}{t.tabs[k]}</span>
               <h3>{F[k].h}</h3><p>{F[k].p}</p>
               <ul className="ui-checks">{F[k].pts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
               <a className="ui-btn ui-btn-ink" href={svcHref(k)}>{F[k].cta}</a>
             </div>
           </article>))}</div>
         <p className="hm-clinic"><Hospital aria-hidden /><a href={svcHref("clinic")}>{F.clinic}</a></p>
+      </div></section>
+
+      <section className="hm-mission" aria-labelledby="hm-mi-h"><div className="hm-wrap hm-mission-grid">
+        <h2 id="hm-mi-h">{A.missionH}</h2>
+        <div>{A.mission.map((x) => <p key={x}>{x}</p>)}<ul className="hm-mission-pts">{A.missionPts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul></div>
       </div></section>
 
       <section id="how" className="hm-sec hm-how" aria-labelledby="hm-how-h"><div className="hm-wrap">
