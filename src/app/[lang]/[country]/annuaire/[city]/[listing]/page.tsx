@@ -61,7 +61,7 @@ export default async function Listing({ params }: P) {
       ...(x.lat != null && x.lng != null ? { geo: { "@type": "GeoCoordinates", latitude: x.lat, longitude: x.lng } } : {}) }];
   const svc = (k: "home" | "clinic") => SERVICE_SLUGS[k][lang];
   return (
-    <main className="wrap narrow">
+    <main className="pg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/annuaire`}>{dir.back}</a> › <a href={`${rel}/annuaire/${citySlug}`}>{x.city}</a> › {x.name}</nav>
       <h1>{x.name}</h1>

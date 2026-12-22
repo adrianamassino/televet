@@ -10,5 +10,5 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function Page({ params }: { params: Promise<{ lang: string; country: string }> }) {
   const { lang } = await params;
-  return <main className="narrow"><h1>{TITLE[lang] ?? TITLE.en}</h1><OwnerAccount lang={lang} /></main>;
+  return <main className="pg"><h1>{TITLE[lang] ?? TITLE.en}</h1><OwnerAccount lang={lang} /></main>;
 }

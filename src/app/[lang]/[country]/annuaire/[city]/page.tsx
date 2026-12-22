@@ -48,11 +48,11 @@ export default async function DirectoryCity({ params }: P) {
   const ld = [organizationLd(), breadcrumbLd([{ name: "Televet", url: `${base}/` }, { name: t.back, url: `${base}/annuaire` }, { name: d.cityName, url: `${base}/annuaire/${city}` }]),
     { "@context": "https://schema.org", "@type": "ItemList", itemListElement: d.list.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "VeterinaryCare", name: x.name, address: { "@type": "PostalAddress", streetAddress: x.address, postalCode: x.postal_code, addressLocality: x.city, addressCountry: d.cc } } })) }];
   return (
-    <main className="wrap narrow">
+    <main className="pg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/annuaire`}>{t.back}</a> › {up && <><a href={up.href}>{up.name}</a> › </>}{d.cityName}</nav>
       <h1>{d.list.length && DIR[lang] ? `${t.h1} · ${d.cityName}` : L.vetIn.replace("{c}", d.cityName)}</h1><p className="lead-p">{d.list.length ? t.clinics(d.list.length) : A.soon(d.cityName)}</p>
-      <p className="link-row"><a className="btn" href={serviceHref(rel, lang, "video")}>{L.video}</a> <a className="btn btn-quiet" href={serviceHref(rel, lang, "home")}>{L.home} →</a>{up && <a className="btn btn-quiet" href={up.href}>{L.vetIn.replace("{c}", up.name)} →</a>}</p>
+      <p className="link-row"><a className="btn" href={serviceHref(rel, lang, "video")}>{L.video}</a> <a className="btn btn-quiet" href={serviceHref(rel, lang, "home")}>{L.home}</a>{up && <a className="btn btn-quiet" href={up.href}>{L.vetIn.replace("{c}", up.name)}</a>}</p>
       <PhotoStrip set="b" />
       <ul className="vet-list">{d.list.map((x) => (
         <li key={x.id} className={x.status === "claimed" ? "is-online" : ""}>

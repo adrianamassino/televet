@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /** Local photos used at the top of inner pages, with their size (no layout shift) and the part of the picture to keep. */
 const PHOTOS = {
-  video: { src: "/brand/sleeping-pets.jpg", w: 1168, h: 812, pos: "50% 60%" },
+  video: { src: "/photos/nurse-cat.jpg", w: 734, h: 1100, pos: "50% 30%" },
   home: { src: "/photos/vet-family.jpg", w: 1100, h: 734, pos: "60% 40%" },
   clinic: { src: "/photos/vet-exam.jpg", w: 733, h: 1100, pos: "50% 30%" },
   dog: { src: "/photos/vet-dachshund.jpg", w: 733, h: 1100, pos: "50% 45%" },
@@ -20,14 +20,17 @@ export function speciesPhoto(code: string, category: string | null): HeroPhoto |
   return undefined;
 }
 
-/** Top of an inner page: breadcrumb, title, lead and buttons on a soft pastel band, with a decorative photo
- *  on the right (under the buttons on phones). The text stays the page's own; the photo has no alt text. */
+/** Top of an inner page (v71): a full-width band tinted by service (video ice blue, home visit blush, the rest mist),
+ *  with breadcrumb, title, lead and buttons, and a decorative photo on the right (under the text on phones).
+ *  The video service shows its photo inside a phone frame, like the home page. The photo has no alt text. */
 export default function PageHero({ photo, children }: { photo?: HeroPhoto; children: ReactNode }) {
   const p = photo ? PHOTOS[photo] : null;
   return (
-    <header className={p ? "pg-hero has-img" : "pg-hero"}>
-      <div className="pg-hero-txt">{children}</div>
-      {p && <figure className="pg-hero-img" aria-hidden><img src={p.src} alt="" width={p.w} height={p.h} decoding="async" fetchPriority="high" style={{ objectPosition: p.pos }} /></figure>}
+    <header className={`ph ph-${photo ?? "plain"}${p ? " ph-has-img" : ""}`}>
+      <div className="ph-in">
+        <div className="ph-txt">{children}</div>
+        {p && <figure className={photo === "video" ? "ph-fig ph-phone" : "ph-fig"} aria-hidden><img src={p.src} alt="" width={p.w} height={p.h} decoding="async" fetchPriority="high" style={{ objectPosition: p.pos }} /></figure>}
+      </div>
     </header>
   );
 }

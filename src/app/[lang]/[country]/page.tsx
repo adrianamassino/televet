@@ -4,19 +4,14 @@ import { faqFor } from "@/lib/faq";
 import { SPECIALTIES_FR } from "./specialties-fr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Globe, Activity, ArrowRight, Brain, Check, Clock, Leaf, MapPin, MessageCircle, Mic, PhoneOff, Salad, Siren, Bird, Cat, CalendarCheck, ClipboardList, Dog, FileText, Fish, Hospital, House, Rabbit, Rat, Search, ShieldCheck, Stethoscope, Turtle, Video, BellRing, HeartPulse, Syringe, Pill, Microscope, Bone, PawPrint, Sparkles, Heart, Cross, Thermometer } from "lucide-react";
+import { Activity, Brain, Check, Globe, Hospital, House, Leaf, MapPin, Mic, PhoneOff, Rabbit, Salad, Search, Siren, Stethoscope, Video } from "lucide-react";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE } from "@/lib/seo";
-import { VI } from "@/components/VI";
-import { PhotoStrip } from "@/components/PhotoStrip";
 import { DIR } from "./annuaire/copy";
-import { slugify } from "@/lib/seo";
-import { CONSULT, FOCUS, HOME } from "./home-copy";
+import { FOCUS, HOME } from "./home-copy";
 import { ABOUT } from "./about-copy";
 import { TV } from "./tv-copy";
-import "./home-brand.css";
-import "./home-light.css";
 import { HOME_LIGHT } from "./home-light-copy";
 import { DEP_CODES, FR_DEPARTMENTS, depSlug } from "@/lib/fr-departments";
 import { linkCopy } from "@/lib/site-links";
@@ -27,8 +22,6 @@ import { speciesSlug } from "@/lib/species";
 import { SERVICE_SLUGS } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-/** Classic filled paw of the references (four toes and a pad). */
-const Paw = (p: { className?: string }) => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}><ellipse cx="5" cy="10.2" rx="2.1" ry="2.7" transform="rotate(-18 5 10.2)" /><ellipse cx="9.4" cy="5.6" rx="2.2" ry="2.9" transform="rotate(-6 9.4 5.6)" /><ellipse cx="14.6" cy="5.6" rx="2.2" ry="2.9" transform="rotate(6 14.6 5.6)" /><ellipse cx="19" cy="10.2" rx="2.1" ry="2.7" transform="rotate(18 19 10.2)" /><path d="M12 11.2c-3 0-6 3.4-6 6.3 0 1.9 1.4 3 3.200 3 1.100 0 1.900-.5 2.800-.5s1.700.5 2.800.5c1.800 0 3.200-1.100 3.200-3 0-2.900-3-6.300-6-6.300z" /></svg>;
 type P = { params: Promise<{ lang: string; country: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -52,116 +45,106 @@ export default async function OwnerHome({ params }: P) {
   const A = pick(ABOUT, lang, country), TVc = pick(TV, lang, country);
   const L = { ...pick(HOME_LIGHT, lang, country), book: pick(MENU, lang, country).book };
   const LK = linkCopy(lang), latest = blogLanguages().includes(lang) ? listPosts(lang).slice(0, 12) : [];
-  const C = pick(CONSULT, lang, country), CP = { home: "vet-family", video: "vet-white-cat", clinic: "vet-dachshund" } as const;
-  const AI = ["dog", "cat", "rabbit", "bird", "turtle", "hamster"], MI = ["stethoscope", "syringe", "bottle", "pill", "thermometer", "bandage", "bone", "pawHeart"], TI = ["shield", "calendar", "chat", "clipboard"], SI = ["magnifier", "calendar", "vet"];
+  const svcHref = (k: "home" | "video" | "clinic") => `${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}`;
+  const SPEC = lang === "fr" ? SPECIALTIES_FR.map((x) => ({ t: x.t, d: x.d })) : A.spec;
+  const faqItems = lang === "fr" ? faqFor("fr").items : A.faq;
   return (
-    <main className="tv tl">
+    <main className="hm">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organizationLd(), breadcrumbLd([{ name: "Televet", url: `${SITE}${base}/` }]), faqLd(A.faq), ...(["home", "video"] as const).map((k) => ({ "@context": "https://schema.org", "@type": "Service", name: (pick(FOCUS, lang, country))[k].h, description: (FOCUS[lang] ?? FOCUS.en)[k].p, serviceType: k === "home" ? "Veterinary home visit" : "Veterinary telemedicine", provider: { "@type": "Organization", name: "Televet", url: SITE }, areaServed: { "@type": "Country", name: COUNTRIES[cc].code }, url: `${SITE}${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}` }))]) }} />
-      {/* Light design (ChatGPT references): hero, glass strip, telemedicine, services, how it works, why Televet */}
-      <section className="tl-hero" aria-labelledby="tv-h1">
-        <div className="tl-hero-photo" aria-hidden><img src="/brand/hero-light.jpg" alt="" width={1092} height={1076} fetchPriority="high" /></div>
-        <svg className="tl-ecg" viewBox="0 0 420 130" aria-hidden><path d="M0 70h170l14-22 18 62 20-104 20 122 16-76 12 18h150" /></svg>
-        <div className="tv-wrap tl-hero-in">
-          <h1 id="tv-h1"><span>{TVc.ha}</span> <span className="tl-acc">{TVc.hb}</span></h1>
-          <p className="tl-lead">{TVc.lead}</p>
-          <div className="tl-cta"><a className="tl-btn" href={`${base}/recherche`}>{L.book}<ArrowRight aria-hidden /></a><a className="tl-btn tl-btn-line" href="#services">{TVc.discover}</a></div>
+
+      {/* v71 — art direction: search first, the two services as two colour worlds, quiet sections, one signature picture (a video call over a home photo) */}
+      <section className="hm-hero" aria-labelledby="hm-h1">
+        <div className="hm-wrap hm-hero-grid">
+          <div className="hm-hero-copy">
+            <h1 id="hm-h1">{t.h1}</h1>
+            <p className="hm-lead">{t.lead}</p>
+            <form className="hm-search" action={`${base}/recherche`} method="get" role="search" aria-label={t.go}>
+              <div className="hm-tabs" role="radiogroup" aria-label={t.go}>{(["home", "video", "clinic"] as const).map((k, i) => { const Ic = { home: House, video: Video, clinic: Hospital }[k]; return <label key={k}><input type="radio" name="type" value={k} defaultChecked={i === 0} /><span><Ic aria-hidden />{t.tabs[k]}</span></label>; })}</div>
+              <div className="hm-search-row">
+                <label className="hm-field"><MapPin aria-hidden /><input name="q" type="search" placeholder={t.ph} aria-label={t.ph} autoComplete="address-level2" /></label>
+                <button className="ui-btn ui-btn-primary" type="submit"><Search aria-hidden />{t.go}</button>
+              </div>
+            </form>
+            <ul className="hm-trust">{t.trust.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
+          </div>
+          <div className="hm-hero-art" aria-hidden>
+            <figure className="hm-photo"><img src="/photos/vet-cat.jpg" alt="" width={1100} height={733} fetchPriority="high" /></figure>
+            <figure className="hm-phone">
+              <span className="hm-phone-bar"><Video />{TVc.call}</span>
+              <img src="/photos/nurse-cat.jpg" alt="" width={734} height={1100} loading="lazy" />
+              <span className="hm-phone-ui"><i><Mic /></i><i className="end"><PhoneOff /></i><i><Video /></i></span>
+            </figure>
+          </div>
         </div>
-        <div className="tv-wrap"><ul className="tl-strip">{TVc.strip.map((x, i) => { const Ic = [Stethoscope, House, Paw, Globe][i] ?? Stethoscope; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/${SERVICE_SLUGS.home[lang] ?? SERVICE_SLUGS.home.en}`, `${base}/recherche`, "#why-h"][i]; return <li key={x}><a href={to}><Ic aria-hidden /><span>{x}</span></a></li>; })}</ul></div>
       </section>
 
-      <section className="tl-tm" aria-labelledby="tm-h">
-        <div className="tl-tm-img" aria-hidden><img src="/brand/sleeping-pets.jpg" alt="" width={1168} height={812} loading="lazy" /></div>
-        <div className="tv-wrap"><div className="tl-tm-text">
-          <h2 id="tm-h">{TVc.tm[0]}<span className="tl-acc">{TVc.tm[1]}</span>{TVc.tm[2]}</h2><p>{TVc.tmp}</p>
-          <a className="tl-btn tl-btn-line" href="#services">{TVc.discover}<ArrowRight aria-hidden /></a>
-        </div></div>
-      </section>
-
-      <section id="services" className="tl-sec tl-svc" aria-labelledby="svc2-h"><div className="tv-wrap tl-svc-grid">
-        <div className="tl-intro"><p className="tl-eye">{L.svcEyebrow}</p><h2 id="svc2-h">{L.svcH}</h2><p>{L.svcP}</p><a className="tl-ul" href={`${base}/recherche`}>{L.explore}<ArrowRight aria-hidden /></a></div>
-        <ul className="tl-cards">{L.cards.map((x, i) => { const img = ["vet-dachshund", "vet-cat", "vet-pomeranian", "vet-family"][i]; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/recherche`, `${base}/recherche?type=video`, `${base}/${speciesSlug("exotic", lang)}`][i]; return <li key={x}><a href={to}><img src={`/photos/${img}.jpg`} alt="" loading="lazy" width={733} height={733} /><span>{x}<ArrowRight aria-hidden /></span></a></li>; })}</ul>
-      </div></section>
-
-      <section id="how" className="tl-sec tl-how" aria-labelledby="how2-h"><div className="tv-wrap tl-how-grid">
-        <figure className="tl-how-img" aria-hidden><img src="/photos/vet-exam.jpg" alt="" loading="lazy" width={1100} height={733} /></figure>
-        <div><p className="tl-eye">{L.howEyebrow}</p><h2 id="how2-h">{L.howH}</h2>
-          <ol className="tl-steps">{L.steps.map((x, i) => <li key={x}><b>{i + 1}</b><span>{x}</span></li>)}</ol>
-          <a className="tl-btn" href={`${base}/faq`}>{L.seeHow}<ArrowRight aria-hidden /></a></div>
-      </div></section>
-
-      <section className="tl-sec tl-why" aria-labelledby="why-h"><div className="tv-wrap tl-why-grid">
-        <div className="tl-intro"><p className="tl-eye">{L.whyEyebrow}</p><h2 id="why-h">{L.whyH}</h2>
-          <ul className="tl-checks">{L.pts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
-          <a className="tl-ul" href="#about-h">{L.more}<ArrowRight aria-hidden /></a></div>
-        <div className="tl-map"><div className="tl-map-img" aria-hidden><img src="/brand/world.svg" alt="" loading="lazy" width={900} height={440} />{[1, 2, 3, 4, 5, 6, 7].map((n) => <i key={n} className={`m${n}`} />)}</div>
-          <p className="tl-count"><Globe aria-hidden /><span>{L.avail}</span><strong>{Object.keys(COUNTRIES).length}</strong><span>{L.countries}</span></p></div>
-      </div></section>
-
-      <div className="tv-wrap">
-      <section className="tv-search" aria-label={t.go}>
-        <form action={`${base}/recherche`} method="get">
-          <div className="tv-tabs" role="radiogroup">{(["home", "video", "clinic"] as const).map((k, i) => { const Ic = { home: House, video: Video, clinic: Hospital }[k]; return <label key={k}><input type="radio" name="type" value={k} defaultChecked={i === 0} /><span><Ic aria-hidden />{t.tabs[k]}</span></label>; })}</div>
-          <div className="tv-search-row"><input name="q" type="search" placeholder={t.ph} aria-label={t.ph} autoComplete="address-level2" /><button className="tv-btn tv-btn-primary" type="submit"><Search aria-hidden />{t.go}</button></div>
-        </form>
-      </section>
-
-      <section id="consult" className="tv-sec" aria-labelledby="svc-h">
-        <header className="tv-head"><h2 id="svc-h">{F.title}</h2><p>{A.specLead}</p></header>
-        <div className="tv-focus">{(["home", "video"] as const).map((k) => (
-          <article key={k} className={`tv-card tv-focus-card ${k}`}>
-            <figure className="tv-round"><img src={`/photos/${k === "home" ? "vet-family" : "vet-white-cat"}.jpg`} alt="" width={1100} height={734} loading="lazy" /></figure>
-            <div><h3>{F[k].h}</h3><p>{F[k].p}</p><ul>{F[k].pts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
-              <a className="tv-link" href={`${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}`}>{F[k].cta}<ArrowRight aria-hidden /></a></div>
+      <section id="services" className="hm-sec" aria-labelledby="hm-svc-h"><div className="hm-wrap">
+        <header className="hm-head"><h2 id="hm-svc-h">{F.title}</h2><p>{A.specLead}</p></header>
+        <div className="hm-svc">{(["home", "video"] as const).map((k) => (
+          <article key={k} className={`hm-svc-card is-${k}`}>
+            <figure><img src={`/photos/${k === "home" ? "vet-family" : "vet-pomeranian"}.jpg`} alt="" width={1100} height={734} loading="lazy" /></figure>
+            <div className="hm-svc-body">
+              <span className="hm-svc-ico" aria-hidden>{k === "home" ? <House /> : <Video />}</span>
+              <h3>{F[k].h}</h3><p>{F[k].p}</p>
+              <ul className="ui-checks">{F[k].pts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
+              <a className="ui-btn ui-btn-ink" href={svcHref(k)}>{F[k].cta}</a>
+            </div>
           </article>))}</div>
-        <ul className="tv-spec">{A.spec.map((x, i) => { const Ic = [Siren, Salad, Brain, Leaf, Rabbit, Activity][i] ?? Stethoscope; return <li key={x.t} className="tv-card"><span className="tv-ico"><Ic aria-hidden /></span><h3>{x.t}</h3><p>{x.d}</p></li>; })}</ul>
-        <p className="tv-more"><a className="tv-link" href={`${base}/${SERVICE_SLUGS.clinic[lang] ?? SERVICE_SLUGS.clinic.en}`}>{F.clinic}<ArrowRight aria-hidden /></a></p>
-      </section>
-
-      <section className="tv-sec" aria-labelledby="vets-h">
-        <header className="tv-head"><h2 id="vets-h">{t.vets}</h2></header>
-        {vets.length ? <ul className="tv-vets">{vets.map((v) => (
-          <li key={v.id} className="tv-card"><span className="tv-avatar" aria-hidden><Stethoscope /></span>
-            <div><h3><a href={`${base}/veterinaire/${v.slug}`}>{v.name}</a></h3><small>{t.kind[v.kind] ?? t.kind.vet}{v.address ? ` · ${v.address}` : ""}</small>{v.headline && <p>{v.headline}</p>}</div>
-            <a className="tv-btn tv-btn-outline" href={`${base}/reserver/${v.slug}`}>{t.book}</a></li>))}</ul> : <p className="tv-muted">{t.none}</p>}
-        {vets.length > 0 && <p className="tv-more"><a className="tv-link" href={`${base}/recherche`}>{t.all}<ArrowRight aria-hidden /></a></p>}
-      </section>
-
-      {lang === "fr" && <section className="tv-sec tv-spec" aria-labelledby="spec-h">
-        <header className="tv-head"><h2 id="spec-h">Nos domaines d&apos;expertise</h2><p>Leur bien-être, notre passion : des vétérinaires partenaires pour chaque besoin, en téléconseil.</p></header>
-        <ul className="tv-spec-grid">{SPECIALTIES_FR.map((x) => <li key={x.t}><span aria-hidden>{x.e}</span><h3>{x.t}</h3><p>{x.d}</p><a href={`${base}/recherche?type=video`}>Prendre RDV →</a></li>)}</ul>
-      </section>}
-
-      <section className="tv-sec tv-about" aria-labelledby="about-h">
-        <header className="tv-head"><h2 id="about-h">{A.aboutH}</h2></header>
-        <div className="tv-cols">{A.about.map((x) => <p key={x}>{x}</p>)}</div>
-      </section>
-
-      <section className="tv-sec tv-faq" aria-labelledby="faq-h">
-        <header className="tv-head"><h2 id="faq-h">{A.faqH}</h2></header>
-        {(lang === "fr" ? faqFor("fr").items : A.faq).map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
-      </section>
-
-      <section className="tv-sec tv-dir" aria-labelledby="dir-h">
-        <header className="tv-head"><h2 id="dir-h">{D.h1}</h2><p>{D.lead}</p></header>
-        {cities.length > 0 && <ul className="tv-chips link">{cities.map((c) => <li key={c.slug}><a href={`${base}/annuaire/${c.slug}`}><MapPin aria-hidden />{c.name}</a></li>)}</ul>}
-        <p className="tv-more"><a className="tv-link" href={`${base}/annuaire`}>{D.all ?? D.h1}<ArrowRight aria-hidden /></a></p>
-      </section>
-      </div>
-
-      <section className="tl-sec tl-links" aria-label={LK.dir}><div className="tv-wrap">
-        {cc === "FR" && lang === "fr" && <><h2>{LK.byDep}</h2><ul className="link-grid">{DEP_CODES.map((c) => <li key={c}><a href={`${base}/annuaire/departement/${depSlug(c)}`}>Vétérinaire {FR_DEPARTMENTS[c]} ({c})</a></li>)}</ul></>}
-        {cc !== "FR" && regionsOf(cc).length > 0 && <><h2>{areaCopy(lang).byArea}</h2><ul className="link-grid">{regionsOf(cc).map((r) => <li key={r.code}><a href={`${base}/annuaire/departement/${r.slug}`}>{LK.vetIn.replace("{c}", regionName(r, lang))}</a></li>)}</ul></>}
-        <h2>{LK.animals}</h2><ul className="link-grid">{[...SPECIES_PAGES].map((c) => <li key={c}><a href={`${base}/${speciesSlug(c, lang)}`}>{pageName(c, lang)}</a></li>)}</ul>
-        {latest.length > 0 && <><h2>{LK.latest}</h2><ul className="link-grid two">{latest.map((p) => <li key={p.slug}><a href={`${base}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></li>)}</ul><p><a className="tl-ul" href={`${base}/blog`}>{LK.allGuides}<ArrowRight aria-hidden /></a></p></>}
+        <p className="hm-clinic"><Hospital aria-hidden /><a href={svcHref("clinic")}>{F.clinic}</a></p>
       </div></section>
 
-      <section className="tl-final" aria-labelledby="fin-h">
-        <svg className="tl-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden><path d="M0 90V52C240 8 470 0 720 30s520 44 720-8v68z" /></svg>
-        <Paw className="tl-paw" aria-hidden />
-        <div className="tv-wrap tl-final-in"><div><h2 id="fin-h">{TVc.finalH}</h2><p>{TVc.finalP}</p></div>
-          <a className="tl-btn tl-btn-white" href={`${base}/recherche`}>{L.book}<ArrowRight aria-hidden /></a></div>
-        <p className="tl-pro"><a href={`${base}/pro`}>{t.pro} {t.proBtn}</a> · <a href="mailto:contact@televet.co">{A.contactBtn}</a></p>
-      </section>
+      <section id="how" className="hm-sec hm-how" aria-labelledby="hm-how-h"><div className="hm-wrap">
+        <header className="hm-head"><h2 id="hm-how-h">{t.how}</h2></header>
+        <ol className="hm-steps">{t.steps.map((s, i) => <li key={s.t}><span className="hm-step-n" aria-hidden>{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+      </div></section>
+
+      <section className="hm-sec hm-spec" aria-labelledby="hm-spec-h"><div className="hm-wrap">
+        <header className="hm-head"><h2 id="hm-spec-h">{A.specH}</h2></header>
+        <ul className="hm-spec-grid">{SPEC.map((x, i) => { const Ic = [Siren, Salad, Brain, Leaf, Rabbit, Activity][i] ?? Stethoscope; return (
+          <li key={x.t}><span className="hm-spec-ico" aria-hidden><Ic /></span><h3>{x.t}</h3><p>{x.d}</p></li>); })}</ul>
+        <p className="hm-more"><a href={`${base}/recherche?type=video`}>{t.book}</a></p>
+      </div></section>
+
+      {vets.length > 0 && <section className="hm-sec" aria-labelledby="vets-h"><div className="hm-wrap">
+        <header className="hm-head"><h2 id="vets-h">{t.vets}</h2></header>
+        <ul className="hm-vets">{vets.map((v) => (
+          <li key={v.id}><span className="hm-vet-ico" aria-hidden><Stethoscope /></span>
+            <div><h3><a href={`${base}/veterinaire/${v.slug}`}>{v.name}</a></h3><p className="hm-vet-meta">{t.kind[v.kind] ?? t.kind.vet}{v.address && <span>{v.address}</span>}</p>{v.headline && <p>{v.headline}</p>}</div>
+            <a className="ui-btn ui-btn-line" href={`${base}/reserver/${v.slug}`}>{t.book}</a></li>))}</ul>
+        <p className="hm-more"><a href={`${base}/recherche`}>{t.all}</a></p>
+      </div></section>}
+
+      <section className="hm-about" aria-labelledby="about-h"><div className="hm-wrap hm-about-grid">
+        <div className="hm-about-side">
+          <h2 id="about-h">{A.aboutH}</h2>
+          <ul className="ui-checks">{L.pts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
+          <p className="hm-count"><Globe aria-hidden /><span>{L.avail} <strong>{Object.keys(COUNTRIES).length}</strong> {L.countries}</span></p>
+        </div>
+        <div className="hm-about-txt">{A.about.map((x) => <p key={x}>{x}</p>)}</div>
+      </div></section>
+
+      <section className="hm-sec hm-faq" aria-labelledby="faq-h"><div className="hm-wrap hm-faq-grid">
+        <header className="hm-head"><h2 id="faq-h">{A.faqH}</h2><p>{A.contactH}</p><p><a href="mailto:contact@televet.co">{A.contactBtn}</a></p></header>
+        <div className="ui-acc">{faqItems.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}</div>
+      </div></section>
+
+      <section className="hm-sec hm-index" aria-labelledby="dir-h"><div className="hm-wrap">
+        <header className="hm-head"><h2 id="dir-h">{D.h1}</h2><p>{D.lead}</p></header>
+        {cities.length > 0 && <ul className="hm-cities">{cities.map((c) => <li key={c.slug}><a href={`${base}/annuaire/${c.slug}`}><MapPin aria-hidden />{c.name}</a></li>)}</ul>}
+        <p className="hm-more"><a href={`${base}/annuaire`}>{D.all ?? D.h1}</a></p>
+        <div className="hm-index-cols">
+          {cc === "FR" && lang === "fr" && <details className="hm-index-block wide hm-index-more"><summary><h3>{LK.byDep}</h3></summary><ul className="hm-index-list cols">{DEP_CODES.map((c) => <li key={c}><a href={`${base}/annuaire/departement/${depSlug(c)}`}>Vétérinaire {FR_DEPARTMENTS[c]} ({c})</a></li>)}</ul></details>}
+          {cc !== "FR" && regionsOf(cc).length > 0 && <details className="hm-index-block wide hm-index-more"><summary><h3>{areaCopy(lang).byArea}</h3></summary><ul className="hm-index-list cols">{regionsOf(cc).map((r) => <li key={r.code}><a href={`${base}/annuaire/departement/${r.slug}`}>{LK.vetIn.replace("{c}", regionName(r, lang))}</a></li>)}</ul></details>}
+          <div className="hm-index-block"><h3>{LK.animals}</h3><ul className="hm-index-list cols-2">{[...SPECIES_PAGES].map((c) => <li key={c}><a href={`${base}/${speciesSlug(c, lang)}`}>{pageName(c, lang)}</a></li>)}</ul></div>
+          {latest.length > 0 && <div className="hm-index-block"><h3>{LK.latest}</h3><ul className="hm-index-list">{latest.map((p) => <li key={p.slug}><a href={`${base}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></li>)}</ul><p className="hm-more"><a href={`${base}/blog`}>{LK.allGuides}</a></p></div>}
+        </div>
+      </div></section>
+
+      <section className="hm-final" aria-labelledby="fin-h"><div className="hm-wrap hm-final-in">
+        <div><h2 id="fin-h">{TVc.finalH}</h2><p>{TVc.finalP}</p></div>
+        <a className="ui-btn ui-btn-white" href={`${base}/recherche`}>{L.book}</a>
+        <p className="hm-final-links"><span>{t.pro}</span><a href={`${base}/pro`}>{t.proBtn}</a><a href="mailto:contact@televet.co">{A.contactBtn}</a></p>
+      </div></section>
     </main>
   );
 }

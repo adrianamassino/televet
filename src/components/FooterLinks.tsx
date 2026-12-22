@@ -9,7 +9,7 @@ export default async function FooterLinks({ lang, country }: { lang: string; cou
   const col = (title: string, links: { href: string; label: string }[]) => links.length > 0 && (
     <div><h2>{title}</h2><ul>{links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul></div>);
   return (
-    <nav className="foot-cols" aria-label={t.televet}>
+    <nav className="tvf-cols" aria-label={t.televet}>
       {col(t.services, [{ href: serviceHref(base, lang, "video"), label: t.video }, { href: serviceHref(base, lang, "home"), label: t.home }, { href: serviceHref(base, lang, "clinic"), label: t.clinic },
         { href: `${base}/recherche`, label: t.search }, { href: `${base}/pricing`, label: t.pricing }, { href: `${base}/annuaire`, label: t.dir }])}
       {col(t.animals, speciesLinks(base, lang))}

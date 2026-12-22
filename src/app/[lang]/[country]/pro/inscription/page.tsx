@@ -11,7 +11,7 @@ export default async function Page({ params }: P) {
   const c = COUNTRIES[country.toUpperCase()];
   if (!c || !c.languages.includes(lang)) notFound();
   return (
-    <main className="wrap narrow">
+    <main className="pg">
       <ProSignup lang={lang} country={c.code} currency={c.currency} languages={c.languages} timezone={c.timezone} provider={c.provider} />
     </main>
   );

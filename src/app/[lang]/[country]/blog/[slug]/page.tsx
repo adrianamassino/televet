@@ -33,7 +33,7 @@ export default async function BlogPost({ params }: P) {
     author: { "@type": "Organization", name: "Televet" }, publisher: { "@type": "Organization", name: "Televet", logo: { "@type": "ImageObject", url: `${SITE}/logo.png` } },
   };
   return (
-    <main className="wrap narrow prose">
+    <main className="pg pg-article prose">
       {post.images.some((i) => i.url.startsWith("https://images.unsplash.com")) && <link rel="preconnect" href="https://images.unsplash.com" />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: "Televet", url: `${SITE}/${lang}/${country}/` }, { name: "Blog", url: `${SITE}/${lang}/${country}/blog` }, { name: post.title, url }])) }} />
@@ -51,9 +51,9 @@ export default async function BlogPost({ params }: P) {
       </article>
       {(() => { const L = linkCopy(lang), base = `/${lang}/${country}`, sp = speciesOfPost(post), more = relatedPosts(lang, slug, 5); return (
         <aside className="see-also">
-          <p className="link-row"><a className="btn" href={serviceHref(base, lang, "video")}>{L.video}</a> <a className="btn btn-quiet" href={serviceHref(base, lang, "home")}>{L.home} →</a>{sp && <a className="btn btn-quiet" href={`${base}/${speciesSlug(sp, lang)}`}>{pageName(sp, lang)} →</a>}</p>
+          <p className="link-row"><a className="btn" href={serviceHref(base, lang, "video")}>{L.video}</a> <a className="btn btn-quiet" href={serviceHref(base, lang, "home")}>{L.home}</a>{sp && <a className="btn btn-quiet" href={`${base}/${speciesSlug(sp, lang)}`}>{pageName(sp, lang)}</a>}</p>
           {more.length > 0 && <><h2>{L.seeAlso}</h2><ul className="link-grid one">{more.map((p) => <li key={p.slug}><a href={`${base}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></li>)}</ul></>}
-          <p><a href={`${base}/blog`}>{L.allGuides} →</a></p>
+          <p><a href={`${base}/blog`}>{L.allGuides}</a></p>
         </aside>); })()}
     </main>
   );

@@ -15,7 +15,7 @@ export default async function Welcome({ params }: P) {
   const { lang, country } = await params; const cc = country.toUpperCase(), t = pick(HOME, lang, country), base = `/${lang}/${country}`;
   if (!COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang)) notFound();
   return (
-    <main className="wrap narrow"><h1>{t.wTitle}</h1>
+    <main className="pg"><h1>{t.wTitle}</h1>
       <div className="choose">
         <a href={`${base}/`}><span className="ico" aria-hidden><PawPrint /></span><h2>{t.wOwner}</h2><p>{t.wOwnerD}</p></a>
         <a href={`${base}/pro`}><span className="ico" aria-hidden><Stethoscope /></span><h2>{t.wVet}</h2><p>{t.wVetD}</p></a>

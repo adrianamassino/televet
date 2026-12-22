@@ -25,20 +25,21 @@ export default async function Layout({ children, params }: { children: ReactNode
   return (
     <>
       <ShapeDefs />
-      <header className="site-header"><div className="in">
-        <a className="brand" href={`${base}/`} aria-label="Televet"><img src="/logo.svg" alt="Televet" height={34} style={{ height: 34, width: "auto" }} /></a>
-        <nav className="site-nav" aria-label="Main">
-          <a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a><a className="cta" href={`${base}/recherche`}>{m.book}</a>
-        </nav>
-        {/* phone menu (three lines): shown by the pages that hide the link row, see home-light.css */}
-        <details className="site-burger"><summary aria-label="Menu"><i /><i /><i /></summary>
-          <nav aria-label="Menu"><a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a><a className="cta" href={`${base}/recherche`}>{m.book}</a></nav>
-        </details></div></header>
+      {/* v71 — header: logo, five links, one booking button; on phones and tablets the links move into the menu */}
+      <header className="tvh"><div className="tvh-in">
+        <a className="tvh-logo" href={`${base}/`} aria-label="Televet"><img src="/logo.svg" alt="Televet" width={129} height={30} /></a>
+        <nav className="tvh-nav" aria-label="Main"><a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a></nav>
+        <a className="tvh-cta" href={`${base}/recherche`}>{m.book}</a>
+        <details className="tvh-burger"><summary aria-label="Menu"><i /><i /><i /></summary>
+          <nav aria-label="Menu"><a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a><a className="tvh-menu-cta" href={`${base}/recherche`}>{m.book}</a></nav>
+        </details>
+      </div></header>
       {children}
       <StickyCta lang={lang} country={country} />
-      <footer className="site-footer"><FooterLinks lang={lang} country={country} /><div className="in"><span><img src="/logo-white.svg" alt="" height={26} style={{ height: 26, width: "auto", display: "block", marginBottom: 6 }} />{t.rights}</span>
-        <nav className="foot-links" aria-label="Footer"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/faq`}>{t.faq}</a><a href={`${base}/compte`}>{({ fr: "Mon compte", it: "Account", es: "Mi cuenta" } as Record<string, string>)[lang] ?? "Account"}</a><a href={`${base}/legal/privacy`}>{lg.privacy}</a><a href={`${base}/legal/terms`}>{lg.terms}</a><a href={`${base}/legal/medical`}>{lg.medical}</a></nav>
-        <span><a href="mailto:contact@televet.co">{t.contact}</a> · televet.co</span></div></footer>
+      <footer className="tvf">
+        <div className="tvf-in tvf-top"><div className="tvf-brand"><img src="/logo-white.svg" alt="Televet" width={121} height={28} /><p>{t.rights}</p><p><a href="mailto:contact@televet.co">{t.contact}</a></p></div><FooterLinks lang={lang} country={country} /></div>
+        <div className="tvf-in tvf-bottom"><nav aria-label="Footer"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/faq`}>{t.faq}</a><a href={`${base}/compte`}>{({ fr: "Mon compte", it: "Account", es: "Mi cuenta" } as Record<string, string>)[lang] ?? "Account"}</a><a href={`${base}/legal/privacy`}>{lg.privacy}</a><a href={`${base}/legal/terms`}>{lg.terms}</a><a href={`${base}/legal/medical`}>{lg.medical}</a></nav><span>televet.co</span></div>
+      </footer>
     </>
   );
 }
