@@ -59,7 +59,7 @@ export default async function OwnerHome({ params }: P) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organizationLd(), breadcrumbLd([{ name: "Televet", url: `${SITE}${base}/` }]), faqLd(A.faq), ...(["home", "video"] as const).map((k) => ({ "@context": "https://schema.org", "@type": "Service", name: (pick(FOCUS, lang, country))[k].h, description: (FOCUS[lang] ?? FOCUS.en)[k].p, serviceType: k === "home" ? "Veterinary home visit" : "Veterinary telemedicine", provider: { "@type": "Organization", name: "Televet", url: SITE }, areaServed: { "@type": "Country", name: COUNTRIES[cc].code }, url: `${SITE}${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}` }))]) }} />
       {/* Light design (ChatGPT references): hero, glass strip, telemedicine, services, how it works, why Televet */}
       <section className="tl-hero" aria-labelledby="tv-h1">
-        <div className="tl-hero-photo" aria-hidden><img src="/brand/hero-light.jpg" alt="" width={1092} height={1076} fetchPriority="high" /></div>
+        <div className="tl-hero-photo tl-illus" aria-hidden><img src="/illus/hero-home.svg" alt="" width={760} height={600} fetchPriority="high" /></div>
         <svg className="tl-ecg" viewBox="0 0 420 130" aria-hidden><path d="M0 70h170l14-22 18 62 20-104 20 122 16-76 12 18h150" /></svg>
         <div className="tv-wrap tl-hero-in">
           <h1 id="tv-h1"><span>{TVc.ha}</span> <span className="tl-acc">{TVc.hb}</span></h1>
@@ -70,7 +70,7 @@ export default async function OwnerHome({ params }: P) {
       </section>
 
       <section className="tl-tm" aria-labelledby="tm-h">
-        <div className="tl-tm-img" aria-hidden><img src="/brand/sleeping-pets.jpg" alt="" width={1168} height={812} loading="lazy" /></div>
+        <div className="tl-tm-img tl-illus" aria-hidden><img src="/illus/home-visit.svg" alt="" width={640} height={520} loading="lazy" /></div>
         <div className="tv-wrap"><div className="tl-tm-text">
           <h2 id="tm-h">{TVc.tm[0]}<span className="tl-acc">{TVc.tm[1]}</span>{TVc.tm[2]}</h2><p>{TVc.tmp}</p>
           <a className="tl-btn tl-btn-line" href="#services">{TVc.discover}<ArrowRight aria-hidden /></a>

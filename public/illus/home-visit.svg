@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none" role="img" aria-label="">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1043bd"/><stop offset="1" stop-color="#3979d4"/></linearGradient></defs>
+  <path d="M90 60C200-20 430-10 540 70s120 230 60 330-190 150-330 120S30 400 20 290 0 130 90 60Z" fill="#fce7ef"/>
+  <path d="M130 90C220 30 420 30 500 100s90 210 30 290-180 120-300 90S50 360 50 260 60 140 130 90Z" fill="#edf4ff"/>
+  <!-- door -->
+  <rect x="330" y="120" width="170" height="330" rx="18" fill="#fff" stroke="#101d44" stroke-width="3"/>
+  <rect x="352" y="146" width="126" height="120" rx="12" fill="#c5dcf5"/>
+  <rect x="352" y="286" width="126" height="140" rx="12" fill="#dfe9fb"/>
+  <circle cx="470" cy="300" r="7" fill="#101d44"/>
+  <rect x="300" y="448" width="230" height="10" rx="5" fill="#9bb9ec"/>
+  <!-- vet -->
+  <path d="M160 452c0-66 34-110 86-110s86 44 86 110v6H160v-6Z" fill="#fff" stroke="#101d44" stroke-width="3"/>
+  <path d="M212 350l34 60 34-60" fill="#edf4ff" stroke="#101d44" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="246" cy="298" r="40" fill="#f3d9c6"/>
+  <path d="M206 296c0-30 18-54 40-54s40 24 40 54c-10-14-22-22-40-22s-30 8-40 22Z" fill="#6b4a3a"/>
+  <path d="M232 308c4 6 9 8 14 8s10-2 14-8" stroke="#a52c59" stroke-width="3" stroke-linecap="round"/>
+  <!-- stethoscope -->
+  <path d="M222 352c0 30 10 52 24 52s24-22 24-52" stroke="#1043bd" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="246" cy="412" r="9" fill="#1043bd"/>
+  <!-- bag -->
+  <rect x="86" y="380" width="96" height="74" rx="16" fill="url(#g1)"/>
+  <rect x="112" y="366" width="44" height="22" rx="10" stroke="#101d44" stroke-width="3"/>
+  <path d="M134 400v34M117 417h34" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <!-- dog -->
+  <path d="M520 454c-10-44 12-80 50-80s60 36 50 80H520Z" fill="#f6d8bd" stroke="#101d44" stroke-width="3"/>
+  <circle cx="574" cy="372" r="28" fill="#f6d8bd" stroke="#101d44" stroke-width="3"/>
+  <path d="M548 356c-14 2-22 20-14 34M600 356c14 2 22 20 14 34" fill="#e3b791" stroke="#101d44" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="564" cy="372" r="2.5" fill="#101d44"/><circle cx="584" cy="372" r="2.5" fill="#101d44"/>
+  <path d="M574 384l-5 5h10l-5-5Z" fill="#101d44"/>
+  <path d="M608 440c22-6 26-30 12-44" stroke="#101d44" stroke-width="3" stroke-linecap="round"/>
+  <path d="M536 362c0-10-4-16-10-16" stroke="#101d44" stroke-width="3" stroke-linecap="round"/>
+  <!-- clock bubble -->
+  <g transform="translate(60 120)">
+    <rect width="150" height="60" rx="16" fill="#fff" stroke="#dce4f1" stroke-width="2"/>
+    <circle cx="30" cy="30" r="15" stroke="#1043bd" stroke-width="3"/><path d="M30 21v9l6 4" stroke="#1043bd" stroke-width="3" stroke-linecap="round"/>
+    <rect x="56" y="18" width="76" height="9" rx="4.5" fill="#101d44"/><rect x="56" y="34" width="50" height="9" rx="4.5" fill="#dce4f1"/>
+  </g>
+  <g transform="translate(540 90)" fill="#a52c59"><path d="M24 44S2 31 2 17A11 11 0 0 1 24 14a11 11 0 0 1 22 3c0 14-22 27-22 27Z"/></g>
+</svg>

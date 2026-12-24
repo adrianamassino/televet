@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" fill="none" role="img" aria-label="">
+  <defs>
+    <linearGradient id="gBlob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#edf4ff"/><stop offset="1" stop-color="#dfe9fb"/></linearGradient>
+    <linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edf4ff"/></linearGradient>
+    <linearGradient id="gCobalt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1043bd"/><stop offset="1" stop-color="#3979d4"/></linearGradient>
+  </defs>
+  <!-- soft background -->
+  <path d="M120 70C230-20 470-10 600 60c130 70 170 230 120 350s-170 190-330 170S60 470 40 350 10 160 120 70Z" fill="url(#gBlob)"/>
+  <circle cx="640" cy="120" r="70" fill="#fce7ef"/>
+  <circle cx="110" cy="470" r="46" fill="#fce7ef" opacity=".8"/>
+  <!-- plant -->
+  <path d="M112 420c-26-30-30-80-6-112 16 26 20 66 6 112Z" fill="#9bb9ec"/>
+  <path d="M118 424c-4-40 12-80 46-98-2 38-18 74-46 98Z" fill="#c5dcf5"/>
+  <path d="M122 426c10-30 36-50 70-52-14 30-40 48-70 52Z" fill="#9bb9ec"/>
+  <path d="M92 424h66l-8 56H100l-8-56Z" fill="#fff" stroke="#101d44" stroke-width="3" stroke-linejoin="round"/>
+  <!-- sofa -->
+  <rect x="190" y="300" width="420" height="150" rx="34" fill="#c5dcf5"/>
+  <rect x="160" y="340" width="60" height="140" rx="28" fill="#9bb9ec"/>
+  <rect x="580" y="340" width="60" height="140" rx="28" fill="#9bb9ec"/>
+  <rect x="210" y="380" width="380" height="100" rx="26" fill="#dfe9fb"/>
+  <rect x="470" y="326" width="96" height="70" rx="22" fill="#fce7ef" stroke="#101d44" stroke-width="3"/>
+  <!-- person -->
+  <rect x="352" y="346" width="32" height="40" rx="12" fill="#e9c7b0"/>
+  <path d="M278 482c0-62 36-104 90-104s90 42 90 104v6H278v-6Z" fill="url(#gCobalt)"/>
+  <circle cx="368" cy="320" r="42" fill="#f3d9c6"/>
+  <path d="M326 318c0-32 18-56 42-56s42 24 42 56c-8-16-22-24-42-24s-34 8-42 24Z" fill="#101d44"/>
+  <path d="M352 330c4 6 10 8 16 8s12-2 16-8" stroke="#a52c59" stroke-width="3" stroke-linecap="round"/>
+  <!-- arm and phone -->
+  <path d="M436 420c10-24 26-44 48-56" stroke="#e9c7b0" stroke-width="22" stroke-linecap="round"/>
+  <g transform="rotate(-8 500 330)">
+    <rect x="462" y="258" width="78" height="150" rx="16" fill="#101d44"/>
+    <rect x="469" y="268" width="64" height="130" rx="11" fill="url(#gScreen)"/>
+    <circle cx="501" cy="306" r="16" fill="#f3d9c6"/>
+    <path d="M477 358c2-22 12-34 24-34s22 12 24 34H477Z" fill="#1043bd"/>
+    <path d="M491 324c4 10 16 10 20 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="480" y="370" width="42" height="7" rx="3.5" fill="#dce4f1"/>
+    <rect x="486" y="382" width="30" height="7" rx="3.5" fill="#dce4f1"/>
+    <circle cx="524" cy="282" r="5" fill="#a52c59"/>
+  </g>
+  <!-- cat -->
+  <g transform="translate(26 0)">
+  <path d="M520 470c-6-40 10-72 44-72s50 32 44 72H520Z" fill="#fff" stroke="#101d44" stroke-width="3"/>
+  <circle cx="564" cy="392" r="26" fill="#fff" stroke="#101d44" stroke-width="3"/>
+  <path d="M542 374l-6-24 22 12M586 374l6-24-22 12" fill="#fff" stroke="#101d44" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M554 394h4M570 394h4" stroke="#101d44" stroke-width="3" stroke-linecap="round"/>
+  <path d="M564 400l-4 5h8l-4-5Z" fill="#a52c59"/>
+  <path d="M606 452c30 0 40-26 22-44" stroke="#101d44" stroke-width="3" stroke-linecap="round"/>
+  <path d="M540 410l-12-2M540 416l-12 2M588 410l12-2M588 416l12 2" stroke="#101d44" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- floating UI: confirmation card -->
+  <g transform="translate(96 176)">
+    <rect width="196" height="78" rx="18" fill="#fff" stroke="#dce4f1" stroke-width="2"/>
+    <rect x="14" y="16" width="46" height="46" rx="14" fill="#edf4ff"/>
+    <path d="M27 40l8 8 15-17" stroke="#1043bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="74" y="22" width="92" height="10" rx="5" fill="#101d44"/>
+    <rect x="74" y="42" width="64" height="10" rx="5" fill="#dce4f1"/>
+  </g>
+  <!-- floating UI: heart bubble -->
+  <g transform="translate(596 176)">
+    <path d="M0 24C0 11 11 0 24 0h52c13 0 24 11 24 24v22c0 13-11 24-24 24H30L8 86V70C3 66 0 60 0 52V24Z" fill="#fce7ef"/>
+    <path d="M50 52s-22-13-22-27a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 14-22 27-22 27Z" fill="#a52c59"/>
+  </g>
+  <!-- paw -->
+  <g transform="translate(686 300)" fill="#1043bd" opacity=".9">
+    <ellipse cx="22" cy="40" rx="18" ry="14"/><circle cx="4" cy="20" r="7"/><circle cx="18" cy="8" r="7"/><circle cx="34" cy="10" r="7"/><circle cx="44" cy="26" r="7"/>
+  </g>
+</svg>
