@@ -4,12 +4,13 @@ import { faqFor } from "@/lib/faq";
 import { SPECIALTIES_FR } from "./specialties-fr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Activity, Brain, Check, Globe, Hospital, House, Leaf, MapPin, Mic, PhoneOff, Rabbit, Salad, Search, Siren, Stethoscope, Video } from "lucide-react";
+import { Activity, Brain, Check, Globe, Hospital, House, Leaf, MapPin, Rabbit, Salad, Search, Siren, Stethoscope, Video } from "lucide-react";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE } from "@/lib/seo";
 import { DIR } from "./annuaire/copy";
 import { FOCUS, HOME } from "./home-copy";
+import { SITE_PHOTOS, photoSrcSet, photoUrl } from "@/lib/site-photos";
 import { ABOUT } from "./about-copy";
 import { TV } from "./tv-copy";
 import { HOME_LIGHT } from "./home-light-copy";
@@ -67,14 +68,7 @@ export default async function OwnerHome({ params }: P) {
             </form>
             <ul className="hm-trust">{t.trust.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
           </div>
-          <div className="hm-hero-art" aria-hidden>
-            <figure className="hm-photo"><img src="/photos/vet-cat.jpg" alt="" width={1100} height={733} fetchPriority="high" /></figure>
-            <figure className="hm-phone">
-              <span className="hm-phone-bar"><Video />{TVc.call}</span>
-              <img src="/photos/nurse-cat.jpg" alt="" width={734} height={1100} loading="lazy" />
-              <span className="hm-phone-ui"><i><Mic /></i><i className="end"><PhoneOff /></i><i><Video /></i></span>
-            </figure>
-          </div>
+          <figure className="hm-hero-art" aria-hidden><img src={photoUrl("hero", 1600)} srcSet={photoSrcSet("hero")} sizes="(max-width: 1000px) 100vw, 55vw" alt="" width={1600} height={1200} fetchPriority="high" style={{ objectPosition: SITE_PHOTOS.hero.pos }} /></figure>
         </div>
       </section>
 
@@ -82,7 +76,7 @@ export default async function OwnerHome({ params }: P) {
         <header className="hm-head"><h2 id="hm-svc-h">{F.title}</h2><p>{A.specLead}</p></header>
         <div className="hm-rows">{(["home", "video"] as const).map((k) => (
           <article key={k} className={`hm-row is-${k}`}>
-            <figure><img src={`/photos/${k === "home" ? "vet-family" : "vet-pomeranian"}.jpg`} alt="" width={1100} height={734} loading="lazy" /></figure>
+            <figure><img src={photoUrl(k, 1280)} srcSet={photoSrcSet(k)} sizes="(max-width: 860px) 100vw, 55vw" alt="" width={1280} height={960} loading="lazy" style={{ objectPosition: SITE_PHOTOS[k].pos }} /></figure>
             <div className="hm-row-body">
               <span className="hm-row-tag">{k === "home" ? <House aria-hidden /> : <Video aria-hidden />}{t.tabs[k]}</span>
               <h3>{F[k].h}</h3><p>{F[k].p}</p>
@@ -94,8 +88,8 @@ export default async function OwnerHome({ params }: P) {
       </div></section>
 
       <section className="hm-mission" aria-labelledby="hm-mi-h"><div className="hm-wrap hm-mission-grid">
-        <h2 id="hm-mi-h">{A.missionH}</h2>
-        <div>{A.mission.map((x) => <p key={x}>{x}</p>)}<ul className="hm-mission-pts">{A.missionPts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul></div>
+        <figure className="hm-mission-fig" aria-hidden><img src={photoUrl("cat", 1200)} srcSet={photoSrcSet("cat")} sizes="(max-width: 860px) 100vw, 40vw" alt="" width={1200} height={1500} loading="lazy" style={{ objectPosition: SITE_PHOTOS.cat.pos }} /></figure>
+        <div className="hm-mission-txt"><h2 id="hm-mi-h">{A.missionH}</h2>{A.mission.map((x) => <p key={x}>{x}</p>)}<ul className="hm-mission-pts">{A.missionPts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul></div>
       </div></section>
 
       <section id="how" className="hm-sec hm-how" aria-labelledby="hm-how-h"><div className="hm-wrap">
@@ -145,7 +139,7 @@ export default async function OwnerHome({ params }: P) {
         </div>
       </div></section>
 
-      <section className="hm-final" aria-labelledby="fin-h"><div className="hm-wrap hm-final-in">
+      <section className="hm-final" aria-labelledby="fin-h"><img className="hm-final-bg" src={photoUrl("final", 1600)} srcSet={photoSrcSet("final")} sizes="100vw" alt="" width={1600} height={1067} loading="lazy" aria-hidden style={{ objectPosition: SITE_PHOTOS.final.pos }} /><div className="hm-wrap hm-final-in">
         <div><h2 id="fin-h">{TVc.finalH}</h2><p>{TVc.finalP}</p></div>
         <a className="ui-btn ui-btn-white" href={`${base}/recherche`}>{L.book}</a>
         <p className="hm-final-links"><span>{t.pro}</span><a href={`${base}/pro`}>{t.proBtn}</a><a href="mailto:contact@televet.co">{A.contactBtn}</a></p>

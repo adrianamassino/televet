@@ -1,15 +1,9 @@
 import type { ReactNode } from "react";
 
-/** Local photos used at the top of inner pages, with their size (no layout shift) and the part of the picture to keep. */
-const PHOTOS = {
-  video: { src: "/photos/nurse-cat.jpg", w: 734, h: 1100, pos: "50% 30%" },
-  home: { src: "/photos/vet-family.jpg", w: 1100, h: 734, pos: "60% 40%" },
-  clinic: { src: "/photos/vet-exam.jpg", w: 733, h: 1100, pos: "50% 30%" },
-  dog: { src: "/photos/vet-dachshund.jpg", w: 733, h: 1100, pos: "50% 45%" },
-  cat: { src: "/photos/vet-cat.jpg", w: 1100, h: 733, pos: "60% 40%" },
-  small: { src: "/photos/vet-family.jpg", w: 1100, h: 734, pos: "45% 45%" },
-  faq: { src: "/photos/girl-cat.jpg", w: 734, h: 1100, pos: "50% 35%" },
-} as const;
+import { SITE_PHOTOS, photoSrcSet, photoUrl } from "@/lib/site-photos";
+
+/** Photo for the top of an inner page, by subject (see src/lib/site-photos.ts). */
+const PHOTOS = { video: "video", home: "home", clinic: "dog", dog: "dog", cat: "cat", small: "small", faq: "faq" } as const;
 export type HeroPhoto = keyof typeof PHOTOS;
 
 /** Photo for a species page: dogs, cats and small mammals have one; birds, reptiles, fish and farm animals keep a plain header. */
@@ -24,12 +18,13 @@ export function speciesPhoto(code: string, category: string | null): HeroPhoto |
  *  with breadcrumb, title, lead and buttons, and a decorative photo on the right (under the text on phones).
  *  The video service shows its photo inside a phone frame, like the home page. The photo has no alt text. */
 export default function PageHero({ photo, children }: { photo?: HeroPhoto; children: ReactNode }) {
-  const p = photo ? PHOTOS[photo] : null;
+  const k = photo ? PHOTOS[photo] : null;
+  const p = k ? SITE_PHOTOS[k] : null;
   return (
     <header className={`ph ph-${photo ?? "plain"}${p ? " ph-has-img" : ""}`}>
       <div className="ph-in">
         <div className="ph-txt">{children}</div>
-        {p && <figure className={photo === "video" ? "ph-fig ph-phone" : "ph-fig"} aria-hidden><img src={p.src} alt="" width={p.w} height={p.h} decoding="async" fetchPriority="high" style={{ objectPosition: p.pos }} /></figure>}
+        {k && p && <figure className="ph-fig" aria-hidden><img src={photoUrl(k, 1280)} srcSet={photoSrcSet(k)} sizes="(max-width: 860px) 100vw, 45vw" alt="" width={1280} height={960} decoding="async" fetchPriority="high" style={{ objectPosition: p.pos }} /></figure>}
       </div>
     </header>
   );

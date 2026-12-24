@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { brazilian } from "@/lib/brazilian";
 import { pick } from "@/lib/pick";
 import { LEGAL_LABEL, MENU } from "@/lib/site-copy";
+import { photoCredits } from "@/lib/site-photos";
 import FooterLinks from "@/components/FooterLinks";
 import { StickyCta } from "@/components/ConversionCtas";
 
@@ -38,7 +39,7 @@ export default async function Layout({ children, params }: { children: ReactNode
       <StickyCta lang={lang} country={country} />
       <footer className="tvf">
         <div className="tvf-in tvf-top"><div className="tvf-brand"><img src="/logo-white.svg" alt="Televet" width={121} height={28} /><p>{t.rights}</p><p><a href="mailto:contact@televet.co">{t.contact}</a></p></div><FooterLinks lang={lang} country={country} /></div>
-        <div className="tvf-in tvf-bottom"><nav aria-label="Footer"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/faq`}>{t.faq}</a><a href={`${base}/compte`}>{({ fr: "Mon compte", it: "Account", es: "Mi cuenta" } as Record<string, string>)[lang] ?? "Account"}</a><a href={`${base}/legal/privacy`}>{lg.privacy}</a><a href={`${base}/legal/terms`}>{lg.terms}</a><a href={`${base}/legal/medical`}>{lg.medical}</a></nav><span>televet.co</span></div>
+        <div className="tvf-in tvf-bottom"><nav aria-label="Footer"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/faq`}>{t.faq}</a><a href={`${base}/compte`}>{({ fr: "Mon compte", it: "Account", es: "Mi cuenta" } as Record<string, string>)[lang] ?? "Account"}</a><a href={`${base}/legal/privacy`}>{lg.privacy}</a><a href={`${base}/legal/terms`}>{lg.terms}</a><a href={`${base}/legal/medical`}>{lg.medical}</a></nav><span>televet.co</span><span className="tvf-credits">Photos : {photoCredits().map((p, i) => <span key={p.user}>{i > 0 && ", "}<a href={`https://unsplash.com/@${p.user}`} rel="noopener">{p.credit}</a></span>)} (Unsplash)</span></div>
         <div className="tvf-mark" aria-hidden><img src="/logo-white.svg" alt="" width={1200} height={278} loading="lazy" /></div>
       </footer>
     </>

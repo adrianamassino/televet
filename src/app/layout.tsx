@@ -1,5 +1,6 @@
 import { AsClinicBanner } from "@/components/AsClinicBanner";
 import "@fontsource-variable/manrope";
+import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import ChatWidget from "@/components/ChatWidget";
