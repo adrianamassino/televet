@@ -2,8 +2,13 @@
 
 Televet è una piattaforma veterinaria: téléconseil e videoconsulto, visite a domicilio, cliniche. Sito Next.js 15 (App Router) + Supabase, app mobile Expo in `mobile/`.
 
+## Chi fa cosa (dal 24 dicembre 2026)
+- **Frontend (design, CSS, pagine pubbliche, home, ricerca, profili, prenotazione, account, dashboard, illustrazioni): ChatGPT / Codex.** Lavora direttamente su `dev`, senza passare da Claude, nel rispetto delle regole qui sotto. Direzione grafica: Tech & Soft Pastel (`design-archive/README.md`); stato attuale in `src/app/globals.css`, blocchi `v69`–`v72`. Anteprima locale con dati di prova: `scripts/design-preview/README.md`.
+- **Claude**: articoli del blog, contenuti, dati, API, migrazioni, SEO tecnico, deploy. Non modifica il frontend se non su richiesta esplicita di Adriana.
+- Chi tocca un file dell'altro lo dice nel messaggio di commit.
+
 ## Come si lavora
-- **Mai lavorare su `main`.** `main` = sito pubblico (ogni pubblicazione costa crediti Netlify). Si parte da `dev` e si lavora su un ramo proprio (es. `chatgpt-frontend`), poi si apre una pull request verso `dev`. Claude rivede e unisce.
+- **Mai lavorare su `main`.** `main` = sito pubblico (ogni pubblicazione costa crediti Netlify). Si parte da `dev`. Per il frontend ChatGPT lavora direttamente su `dev` (commit piccoli, un argomento per commit, `[skip netlify]` nel messaggio finché i crediti Netlify sono esauriti); per tutto il resto si lavora su un ramo proprio con pull request verso `dev`.
 - Una pull request = un argomento. Descrivi cosa cambia per l'utente, non solo per il codice.
 - Prima di aprire la pull request devono passare: `npx tsc --noEmit`, `TZ=UTC npm test`, `npx next build`.
 - **Nessuna chiave o password nel codice o nei messaggi**: il repository è pubblico. Le chiavi stanno solo nelle impostazioni di Netlify/GitHub.
