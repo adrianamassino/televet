@@ -43,12 +43,12 @@ export default async function Department({ params }: P) {
   const towns = await load(code).catch(() => []);
   const codes = DEP_CODES;
   return (
-    <main className="pg">
+    <main className="wrap narrow">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organizationLd(), breadcrumbLd([{ name: "Televet", url: `${SITE}${base}/` }, { name: t.dir, url: `${SITE}${base}/annuaire` }, { name: `${name} (${code})`, url: `${SITE}${base}/annuaire/departement/${slug}` }])]) }} />
       <nav aria-label="breadcrumb"><a href={`${base}/`}>Televet</a> › <a href={`${base}/annuaire`}>{t.dir}</a> › {name} ({code})</nav>
       <h1>{t.h1}</h1>
       <p className="lead-p">{t.lead}</p>
-      <p className="link-row"><a className="btn" href={serviceHref(base, lang, "video")}>{L.video}</a> <a className="btn btn-quiet" href={serviceHref(base, lang, "home")}>{L.home}</a></p>
+      <p className="link-row"><a className="btn" href={serviceHref(base, lang, "video")}>{L.video}</a> <a className="btn btn-quiet" href={serviceHref(base, lang, "home")}>{L.home} →</a></p>
       <h2>{t.towns}</h2>
       {towns.length ? <ul className="link-grid">{towns.map(([s, c]) => <li key={s}><a href={`${base}/annuaire/${s}`}>{L.vetIn.replace("{c}", c.name)}</a> <small>({t.clinics(c.n)})</small></li>)}</ul> : <p className="muted">{t.empty}</p>}
       <h2>{t.other}</h2>
@@ -64,12 +64,12 @@ async function Area({ lang, country, slug }: { lang: string; country: string; sl
   const A = areaCopy(lang), L = linkCopy(lang), base = `/${lang}/${country}`, name = regionName(r, lang);
   const towns = (await countryTowns(cc)).filter((t) => t.region === r.code).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, lang));
   return (
-    <main className="pg">
+    <main className="wrap narrow">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organizationLd(), breadcrumbLd([{ name: "Televet", url: `${SITE}${base}/` }, { name: L.dir, url: `${SITE}${base}/annuaire` }, { name, url: `${SITE}${base}/annuaire/departement/${slug}` }])]) }} />
       <nav aria-label="breadcrumb"><a href={`${base}/`}>Televet</a> › <a href={`${base}/annuaire`}>{L.dir}</a> › {name}</nav>
       <h1>{L.vetIn.replace("{c}", name)}</h1>
       <p className="lead-p">{A.lead(name)}</p>
-      <p className="link-row"><a className="btn" href={serviceHref(base, lang, "video")}>{L.video}</a> <a className="btn btn-quiet" href={serviceHref(base, lang, "home")}>{L.home}</a></p>
+      <p className="link-row"><a className="btn" href={serviceHref(base, lang, "video")}>{L.video}</a> <a className="btn btn-quiet" href={serviceHref(base, lang, "home")}>{L.home} →</a></p>
       <h2>{A.towns}</h2>
       {towns.length ? <ul className="link-grid">{towns.map((t) => <li key={t.slug}><a href={`${base}/annuaire/${t.slug}`}>{L.vetIn.replace("{c}", t.name)}</a>{t.n > 0 && <> <small>({A.clinics(t.n)})</small></>}</li>)}</ul> : <p className="muted">{A.none}</p>}
       <h2>{A.other}</h2>

@@ -109,7 +109,7 @@ export default async function CityPage({ params }: P) {
     { "@context": "https://schema.org", "@type": "ItemList", name: h1, itemListElement: rows.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: `${root}/veterinaire/${r.p.slug}` })) },
     ...d.list.map((p) => veterinaryCareLd({ name: p.name, url: `${root}/veterinaire/${p.slug}`, description: p.headline ?? undefined, address: p.address ?? undefined, postalCode: p.postal_code ?? undefined, city: p.city ?? undefined, country: d.cc, phone: p.phone ?? undefined, languages: p.languages }))];
   return (
-    <main className="pg">
+    <main className="wrap narrow">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <PageHero photo={d.svc}>
         <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${service}`}>{(H1[base(lang)] ?? H1.en)[d.svc].replace(/(?:\s+(?:à|a|in|en|em))?\s*:?\s*\{c\}$/, "")}</a> › {d.cityName}</nav>

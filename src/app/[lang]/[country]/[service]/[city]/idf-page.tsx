@@ -66,7 +66,7 @@ export default async function IdfPage({ area: a }: { area: Area }) {
     ...rows.map(({ p }) => veterinaryCareLd({ name: p.name, url: `${root}/veterinaire/${p.slug}`, description: p.headline ?? undefined, city: p.city ?? undefined, postalCode: p.postal_code ?? undefined, country: "FR", languages: p.languages ?? undefined }))];
 
   return (
-    <main className="pg svc-page idf-page">
+    <main className="wrap narrow svc-page idf-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <PageHero photo="home">
         <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${SVC}`}>Vétérinaire à domicile</a>{crumbs.map((c, i) => <span key={c.slug}> › {i < crumbs.length - 1 ? <a href={`${rel}/${SVC}/${c.slug}`}>{c.name}</a> : c.name}</span>)}</nav>
@@ -121,7 +121,7 @@ export default async function IdfPage({ area: a }: { area: Area }) {
       <h2>Questions fréquentes</h2>
       {faq.map((f) => <details key={f.q} className="svc-faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
       <p className="sr-urgent" style={{ marginTop: 24 }}>Urgence (difficulté à respirer, saignement, intoxication, convulsions) : allez immédiatement dans une clinique vétérinaire d&apos;urgence. Une visite à domicile ne remplace pas les soins urgents.</p>
-      <p><a href={`${rel}/blog/${encodeURIComponent("consultation-vétérinaires-à-domicile-urgences-tout-savoir")}`}>Guide complet : tout savoir sur le vétérinaire à domicile</a></p>
+      <p><a href={`${rel}/blog/${encodeURIComponent("consultation-vétérinaires-à-domicile-urgences-tout-savoir")}`}>Guide complet : tout savoir sur le vétérinaire à domicile →</a></p>
     </main>
   );
 }

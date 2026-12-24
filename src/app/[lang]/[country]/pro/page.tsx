@@ -1,7 +1,7 @@
 import { PRO_X } from "@/lib/pro-extra";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BellRing, Bird, Cat, CalendarCheck, Check, CreditCard, Dog, Laptop, Lightbulb, Lock, Rabbit, Settings2, Smartphone, Video } from "lucide-react";
+import { BellRing, Bird, Bone, Cat, CalendarCheck, CreditCard, Dog, HeartPulse, PawPrint, Rabbit, Settings2, Stethoscope, Syringe, Video } from "lucide-react";
 import { COUNTRIES } from "@/lib/countries";
 import { PRO } from "@/lib/pro-copy";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE } from "@/lib/seo";
@@ -30,61 +30,46 @@ export default async function ProPage({ params }: P) {
   const ld = [organizationLd(), faqLd([...t.faq, ...(PRO_X[`${lang}-${cc}`] ?? PRO_X[lang])?.moreFaq ?? []].map(([q, a]) => ({ q, a }))), breadcrumbLd([{ name: "Televet", url: `${base}/` }, { name: "Televet Pro", url: `${base}/pro` }])];
   const X = PRO_X[`${lang}-${cc}`] ?? PRO_X[lang];
   const cta = signupUrl(lang, cc);
-  const icons = [CalendarCheck, Settings2, CreditCard, Video, BellRing], moreIcons = [Lightbulb, Laptop, Lock, Smartphone];
+  const icons = [[CalendarCheck, "t-sky"], [Settings2, "t-lilac"], [CreditCard, "t-mint"], [Video, "t-coral"], [BellRing, "t-sun"]] as const;
   return (
-    <main className="pr">
+    <main className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      {/* v71 — vets' page in the same system as the home: calm hero with a sample booking, benefits as a quiet grid, the French rules as plain reading, FAQ, one closing band */}
-      <section className="pr-hero"><div className="hm-wrap pr-hero-grid">
-        <div>
-          <h1>{t.h1}</h1>
-          <p className="hm-lead">{t.sub}</p>
-          <p className="pr-cta"><a className="ui-btn ui-btn-primary" href={cta}>{t.cta}</a><span>{t.ctaNote}</span></p>
-          <div className="pr-pets"><span aria-hidden><Dog /><Cat /><Rabbit /><Bird /></span><p>{t.pets}</p></div>
+      <section className="hero-panel">
+        <span className="float f1" aria-hidden><PawPrint /></span><span className="float f2" aria-hidden><Stethoscope /></span><span className="float f3" aria-hidden><HeartPulse /></span><span className="float f4" aria-hidden><Syringe /></span><span className="float f5" aria-hidden><Bone /></span>
+        <div className="hero">
+          <div>
+            <h1>{t.h1}</h1>
+            <p className="lead">{t.sub}</p>
+            <p><a className="btn btn-sun btn-lg" href={cta}>{t.cta}</a><span className="note">{t.ctaNote}</span></p>
+          </div>
+          <figure style={{ margin: 0 }} aria-label={t.ticket.sample}>
+            <div className="ticket">
+              <div className="top"><div className="kind"><span>Televet</span><span>{t.ticket.kind}</span></div><div className="pet">Luna</div><div className="breed">Labrador</div></div>
+              <div className="bot"><div className="when">{t.ticket.when}</div>
+                <span className="status"><span className="chip wait s0">{t.ticket.s0}</span><span className="chip ok s1">{t.ticket.s1}</span></span>
+                <div>{t.ticket.paid}</div><p className="sample">{t.ticket.sample}</p><span className="paw-dot" aria-hidden><PawPrint /></span></div>
+            </div>
+          </figure>
         </div>
-        <figure className="pr-ticket" aria-label={t.ticket.sample}>
-          <div className="pr-ticket-top"><p className="pr-ticket-kind"><span>Televet</span><span><Video aria-hidden />{t.ticket.kind}</span></p><p className="pr-ticket-pet">Luna</p><p className="pr-ticket-breed">Labrador</p></div>
-          <div className="pr-ticket-bot"><p className="pr-ticket-when">{t.ticket.when}</p>
-            <p className="pr-ticket-status"><span className="wait">{t.ticket.s0}</span><span className="ok"><Check aria-hidden />{t.ticket.s1}</span></p>
-            <p className="pr-ticket-paid"><CreditCard aria-hidden />{t.ticket.paid}</p></div>
-          <figcaption>{t.ticket.sample}</figcaption>
-        </figure>
-      </div></section>
+      </section>
 
-      <section className="hm-sec" aria-labelledby="b"><div className="hm-wrap">
-        <header className="hm-head"><h2 id="b">{t.benefitsTitle}</h2></header>
-        <ul className="pr-facts">{t.benefits.map(([h, d], i) => { const I = icons[i] ?? icons[0]; return <li key={h}><span className="hm-spec-ico" aria-hidden><I /></span><h3>{h}</h3><p>{d}</p></li>; })}
-          {X && X.moreBenefits.map(([h, d], i) => { const I = moreIcons[i] ?? Check; return <li key={h}><span className="hm-spec-ico" aria-hidden><I /></span><h3>{h}</h3><p>{d}</p></li>; })}</ul>
-        {X && <p className="pr-free"><Check aria-hidden />{X.free}</p>}
-      </div></section>
+      <div className="pets"><span className="row-ico" aria-hidden><span className="ico t-sky"><Dog /></span><span className="ico t-coral"><Cat /></span><span className="ico t-mint"><Rabbit /></span><span className="ico t-sun"><Bird /></span></span><p>{t.pets}</p></div>
 
-      {X && <section className="hm-sec hm-how" aria-labelledby="df"><div className="hm-wrap">
-        <header className="hm-head"><h2 id="df">{X.diffH}</h2></header>
-        <div className="pr-diff"><div><h3>{X.diffTa[0]}</h3><p>{X.diffTa[1]}</p></div><div><h3>{X.diffTc[0]}</h3><p>{X.diffTc[1]}</p></div></div>
-      </div></section>}
+      <section aria-labelledby="b"><h2 id="b">{t.benefitsTitle}</h2>
+        <ul className="facts">{t.benefits.map(([h, d], i) => { const [I, c] = icons[i] ?? icons[0]; return <li key={h}><span className={`ico ${c}`} aria-hidden><I /></span><h3>{h}</h3><p>{d}</p></li>; })}</ul></section>
 
-      {X && <section className="hm-sec pr-reg" aria-labelledby="rg"><div className="hm-wrap">
-        <header className="hm-head"><h2 id="rg">{X.regH}</h2><p>{X.regIntro}</p></header>
-        <div className="pr-reg-cols"><ul className="ui-checks">{X.regPts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul><ul className="ui-checks">{X.regCond.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul></div>
-        <p className="pr-fine">{X.regNote}</p>
-        <div className="pr-rx"><h3>{X.rxH}</h3><p>{X.rxP}</p><ul className="ui-checks">{X.rxPts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul></div>
-      </div></section>}
+      {X && <section aria-labelledby="mb"><h2 id="mb" className="sr-only">{t.benefitsTitle}</h2><ul className="facts">{X.moreBenefits.map(([h, d]) => <li key={h}><h3>{h}</h3><p>{d}</p></li>)}</ul><p className="free-note">{X.free}</p></section>}
+      {X && <section aria-labelledby="df"><h2 id="df">{X.diffH}</h2><div className="pro-diff"><div><h3>{X.diffTa[0]}</h3><p>{X.diffTa[1]}</p></div><div><h3>{X.diffTc[0]}</h3><p>{X.diffTc[1]}</p></div></div></section>}
+      {X && <section aria-labelledby="rg"><h2 id="rg">{X.regH}</h2><p>{X.regIntro}</p><div className="pro-diff"><ul className="pro-list">{X.regPts.map((x) => <li key={x}>{x}</li>)}</ul><ul className="pro-list">{X.regCond.map((x) => <li key={x}>{x}</li>)}</ul></div><p className="fineprint">{X.regNote}</p>
+        <h3>{X.rxH}</h3><p>{X.rxP}</p><ul className="pro-list">{X.rxPts.map((x) => <li key={x}>{x}</li>)}</ul></section>}
 
-      <section className="hm-sec hm-how" aria-labelledby="s"><div className="hm-wrap">
-        <header className="hm-head"><h2 id="s">{t.stepsTitle}</h2></header>
-        <ol className="hm-steps pr-steps">{t.steps.map((x, i) => <li key={x}><span className="hm-step-n" aria-hidden>{i + 1}</span><p>{x}</p></li>)}</ol>
-      </div></section>
+      <section aria-labelledby="s"><h2 id="s">{t.stepsTitle}</h2><ol className="steps">{t.steps.map((x) => <li key={x}>{x}</li>)}</ol></section>
 
-      <section className="hm-sec hm-faq" aria-labelledby="f"><div className="hm-wrap hm-faq-grid">
-        <header className="hm-head"><h2 id="f">{t.faqTitle}</h2></header>
-        <div className="ui-acc">{[...t.faq, ...(X?.moreFaq ?? [])].map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-      </div></section>
+      <section aria-labelledby="f"><h2 id="f">{t.faqTitle}</h2>
+        {[...t.faq, ...(X?.moreFaq ?? [])].map(([q, a]) => <details key={q} className="qa"><summary>{q}</summary><p>{a}</p></details>)}</section>
 
-      <section className="hm-final" aria-labelledby="pr-fin"><div className="hm-wrap hm-final-in">
-        <div><h2 id="pr-fin">{t.h1}</h2><p>{t.ctaNote}</p></div>
-        <a className="ui-btn ui-btn-white" href={cta}>{t.cta}</a>
-        <p className="hm-final-links pr-legal">{t.legal}</p>
-      </div></section>
+      <div className="band"><h2>{t.h1}</h2><a className="btn btn-lg" href={cta}>{t.cta}</a></div>
+      <p className="fineprint">{t.legal}</p>
     </main>
   );
 }

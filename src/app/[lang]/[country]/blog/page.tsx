@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listPosts, localSize, unsplashAt } from "@/lib/blog";
-import { linkCopy } from "@/lib/site-links";
 import PageHero from "@/components/PageHero";
 import { pageMetadata, SITE, ldJson, breadcrumbLd } from "@/lib/seo";
 
@@ -16,12 +15,11 @@ export default async function BlogIndex({ params }: P) {
   const { lang, country } = await params;
   const posts = listPosts(lang);
   return (
-    <main className="pg blog-index">
+    <main className="wrap narrow blog-index">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: "Televet", url: `${SITE}/${lang}/${country}/` }, { name: "Blog", url: `${SITE}/${lang}/${country}/blog` }])) }} />
       <PageHero>
         <nav aria-label="breadcrumb"><a href={`/${lang}/${country}/`}>Televet</a> › Blog</nav>
         <h1>Blog</h1>
-        <p>{linkCopy(lang).latest}</p>
       </PageHero>
       <ul className="post-grid">
         {posts.map((p, i) => {

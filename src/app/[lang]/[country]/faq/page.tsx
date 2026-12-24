@@ -27,7 +27,7 @@ export default async function FaqPage({ params }: P) {
   const url = `${SITE}/${lang}/${country}/faq`;
   const ld = [organizationLd(), faqLd(items), breadcrumbLd([{ name: "Televet", url: `${SITE}/${lang}/${country}/` }, { name: "FAQ", url }])];
   return (
-    <main className="pg">
+    <main className="wrap narrow">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <PageHero photo="faq">
         <nav aria-label="breadcrumb"><a href={`/${lang}/${country}/`}>Televet</a> › FAQ</nav>

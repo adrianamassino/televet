@@ -63,13 +63,13 @@ export default async function SpeciesPage({ lang, cc, code }: { lang: string; cc
   const link = (c: string) => <li key={c}><a href={`${rel}/${speciesSlug(c, lang)}`}>{pageName(c, lang)}</a></li>;
 
   return (
-    <main className="pg svc-page species-page">
+    <main className="wrap narrow svc-page species-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <PageHero photo={speciesPhoto(code, cat)}>
         <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a>{cat && <> › <a href={`${rel}/${speciesSlug(cat, lang)}`}>{pageName(cat, lang)}</a></>} › {pageName(code, lang)}</nav>
         <h1>{title}</h1>
         <p className="lead-p">{fill(f.intro, pl, countryName)}</p>
-        <p><a className="btn" href={`${rel}/recherche`}>{f.seeAll}</a></p>
+        <p><a className="btn" href={`${rel}/recherche`}>{f.seeAll} →</a></p>
       </PageHero>
       {note && <aside className="species-note"><strong>{f.good}</strong><p>{note}</p></aside>}
 
@@ -84,13 +84,13 @@ export default async function SpeciesPage({ lang, cc, code }: { lang: string; cc
 
       <section><h2>{fill(f.vets, pl, countryName)}</h2>
         {vets.length ? <ul className="cards">{vets.map((p) => <li key={p.id}><h3><a href={`${rel}/veterinaire/${p.slug}`}>{p.name}</a></h3>{(p.headline || p.city) && <p>{[p.headline, p.city].filter(Boolean).join(" · ")}</p>}</li>)}</ul>
-          : <p>{fill(f.noVets, pl, countryName)} <a href={`${rel}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`}>{f.modes.video.split(":")[0]}</a></p>}
+          : <p>{fill(f.noVets, pl, countryName)} <a href={`${rel}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`}>{f.modes.video.split(":")[0]} →</a></p>}
       </section>
 
       <section><h2>FAQ</h2>{faq.map((x) => <details key={x.q} className="svc-faq"><summary>{x.q}</summary><p>{x.a}</p></details>)}</section>
 
       {(() => { const posts = blogLanguages().includes(lang) ? postsAbout(lang, code === "exotic" ? ["rabbit", "rodent", "bird", "reptile"] : [code, cat ?? code], 6) : []; const L = linkCopy(lang);
-        return posts.length > 0 && <section><h2>{L.guides}</h2><ul className="link-grid one">{posts.map((p) => <li key={p.slug}><a href={`${rel}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></li>)}</ul><p><a href={`${rel}/blog`}>{L.allGuides}</a></p></section>; })()}
+        return posts.length > 0 && <section><h2>{L.guides}</h2><ul className="link-grid one">{posts.map((p) => <li key={p.slug}><a href={`${rel}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></li>)}</ul><p><a href={`${rel}/blog`}>{L.allGuides} →</a></p></section>; })()}
 
       {siblings.length > 0 && <section><h2>{f.members}</h2><ul className="svc-towns">{siblings.map(link)}</ul></section>}
       <section><h2>{f.others}</h2><ul className="svc-towns">{main.map(link)}</ul></section>

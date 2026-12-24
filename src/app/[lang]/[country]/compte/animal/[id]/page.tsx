@@ -5,5 +5,5 @@ export async function generateMetadata() { return { title: "Carnet de santé · 
 
 export default async function Page({ params }: { params: Promise<{ lang: string; country: string; id: string }> }) {
   const { lang, country, id } = await params;
-  return <main className="pg"><PetHealth lang={lang} country={country} petId={id} /></main>;
+  return <main className="narrow"><PetHealth lang={lang} country={country} petId={id} /></main>;
 }
