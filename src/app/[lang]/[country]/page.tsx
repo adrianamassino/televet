@@ -55,37 +55,28 @@ export default async function OwnerHome({ params }: P) {
 
       {/* v71 — art direction: search first, the two services as two colour worlds, quiet sections, one signature picture (a video call over a home photo) */}
       <section className="hm-hero" aria-labelledby="hm-h1">
-        <div className="hm-wrap hm-hero-grid">
-          <div className="hm-hero-copy">
-            <h1 id="hm-h1">{t.h1}</h1>
-            <p className="hm-lead">{t.lead}</p>
-            <form className="hm-search" action={`${base}/recherche`} method="get" role="search" aria-label={t.go}>
-              <div className="hm-tabs" role="radiogroup" aria-label={t.go}>{(["home", "video", "clinic"] as const).map((k, i) => { const Ic = { home: House, video: Video, clinic: Hospital }[k]; return <label key={k}><input type="radio" name="type" value={k} defaultChecked={i === 0} /><span><Ic aria-hidden />{t.tabs[k]}</span></label>; })}</div>
-              <div className="hm-search-row">
-                <label className="hm-field"><MapPin aria-hidden /><input name="q" type="search" placeholder={t.ph} aria-label={t.ph} autoComplete="address-level2" /></label>
-                <button className="ui-btn ui-btn-primary" type="submit"><Search aria-hidden />{t.go}</button>
-              </div>
-            </form>
-            <ul className="hm-trust">{t.trust.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
-          </div>
-          <figure className="hm-hero-art" aria-hidden><img src={photoUrl("hero", 1600)} srcSet={photoSrcSet("hero")} sizes="(max-width: 1000px) 100vw, 55vw" alt="" width={1600} height={1200} fetchPriority="high" style={{ objectPosition: SITE_PHOTOS.hero.pos }} /></figure>
+        <div className="hm-wrap hm-hero-top"><h1 id="hm-h1">{t.h1}</h1><p className="hm-lead">{t.lead}</p></div>
+        <div className="hm-duo" id="services">{(["video", "home"] as const).map((k) => (
+          <a key={k} className={`hm-panel is-${k}`} href={svcHref(k)}>
+            <img src={photoUrl(k, 1400)} srcSet={photoSrcSet(k)} sizes="(max-width: 860px) 100vw, 50vw" alt="" width={1400} height={1050} fetchPriority="high" style={{ objectPosition: SITE_PHOTOS[k].pos }} />
+            <span className="hm-panel-txt">
+              <span className="hm-panel-tag">{k === "home" ? <House aria-hidden /> : <Video aria-hidden />}{t.tabs[k]}</span>
+              <span className="hm-panel-h">{F[k].h}</span>
+              <span className="hm-panel-p">{F[k].p}</span>
+              <span className="ui-btn ui-btn-white">{F[k].cta}</span>
+            </span>
+          </a>))}</div>
+        <div className="hm-wrap hm-hero-bar">
+          <form className="hm-search" action={`${base}/recherche`} method="get" role="search" aria-label={t.go}>
+            <div className="hm-tabs" role="radiogroup" aria-label={t.go}>{(["video", "home"] as const).map((k, i) => { const Ic = { home: House, video: Video }[k]; return <label key={k}><input type="radio" name="type" value={k} defaultChecked={i === 0} /><span><Ic aria-hidden />{t.tabs[k]}</span></label>; })}</div>
+            <div className="hm-search-row">
+              <label className="hm-field"><MapPin aria-hidden /><input name="q" type="search" placeholder={t.ph} aria-label={t.ph} autoComplete="address-level2" /></label>
+              <button className="ui-btn ui-btn-primary" type="submit"><Search aria-hidden />{t.go}</button>
+            </div>
+          </form>
+          <ul className="hm-trust">{t.trust.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
         </div>
       </section>
-
-      <section id="services" className="hm-sec" aria-labelledby="hm-svc-h"><div className="hm-wrap">
-        <header className="hm-head"><h2 id="hm-svc-h">{F.title}</h2><p>{A.specLead}</p></header>
-        <div className="hm-rows">{(["home", "video"] as const).map((k) => (
-          <article key={k} className={`hm-row is-${k}`}>
-            <figure><img src={photoUrl(k, 1280)} srcSet={photoSrcSet(k)} sizes="(max-width: 860px) 100vw, 55vw" alt="" width={1280} height={960} loading="lazy" style={{ objectPosition: SITE_PHOTOS[k].pos }} /></figure>
-            <div className="hm-row-body">
-              <span className="hm-row-tag">{k === "home" ? <House aria-hidden /> : <Video aria-hidden />}{t.tabs[k]}</span>
-              <h3>{F[k].h}</h3><p>{F[k].p}</p>
-              <ul className="ui-checks">{F[k].pts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
-              <a className="ui-btn ui-btn-ink" href={svcHref(k)}>{F[k].cta}</a>
-            </div>
-          </article>))}</div>
-        <p className="hm-clinic"><Hospital aria-hidden /><a href={svcHref("clinic")}>{F.clinic}</a></p>
-      </div></section>
 
       <section className="hm-mission" aria-labelledby="hm-mi-h"><div className="hm-wrap hm-mission-grid">
         <figure className="hm-mission-fig" aria-hidden><img src={photoUrl("cat", 1200)} srcSet={photoSrcSet("cat")} sizes="(max-width: 860px) 100vw, 40vw" alt="" width={1200} height={1500} loading="lazy" style={{ objectPosition: SITE_PHOTOS.cat.pos }} /></figure>
@@ -131,6 +122,7 @@ export default async function OwnerHome({ params }: P) {
         <header className="hm-head"><h2 id="dir-h">{D.h1}</h2><p>{D.lead}</p></header>
         {cities.length > 0 && <ul className="hm-cities">{cities.map((c) => <li key={c.slug}><a href={`${base}/annuaire/${c.slug}`}><MapPin aria-hidden />{c.name}</a></li>)}</ul>}
         <p className="hm-more"><a href={`${base}/annuaire`}>{D.all ?? D.h1}</a></p>
+        <p className="hm-clinic"><Hospital aria-hidden /><a href={svcHref("clinic")}>{F.clinic}</a></p>
         <div className="hm-index-cols">
           {cc === "FR" && lang === "fr" && <details className="hm-index-block wide hm-index-more"><summary><h3>{LK.byDep}</h3></summary><ul className="hm-index-list cols">{DEP_CODES.map((c) => <li key={c}><a href={`${base}/annuaire/departement/${depSlug(c)}`}>Vétérinaire {FR_DEPARTMENTS[c]} ({c})</a></li>)}</ul></details>}
           {cc !== "FR" && regionsOf(cc).length > 0 && <details className="hm-index-block wide hm-index-more"><summary><h3>{areaCopy(lang).byArea}</h3></summary><ul className="hm-index-list cols">{regionsOf(cc).map((r) => <li key={r.code}><a href={`${base}/annuaire/departement/${r.slug}`}>{LK.vetIn.replace("{c}", regionName(r, lang))}</a></li>)}</ul></details>}

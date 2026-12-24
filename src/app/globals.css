@@ -2722,3 +2722,31 @@ html,html body{background:var(--v-paper)!important}
 main.tv.tv-page{background:var(--v-paper)}
 main.tv-page > .tv-page-hero{background:var(--v-paper)}
 .hm-final h2,.hm-about h2{color:#fff}
+
+/* v74 — the two services ARE the opening: two full-bleed photographic panels (video, home visit), the search under them
+   with only those two options; the clinic is a line at the bottom of the page. */
+.hm-hero{padding:0;background:var(--v-paper)}
+.hm-hero .hm-wrap{max-width:var(--v-max);padding:0 var(--v-pad)}
+.hm-hero .hm-hero-top{padding-top:clamp(40px,5.5vw,80px);padding-bottom:clamp(28px,3.5vw,48px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px clamp(32px,5vw,80px);align-items:end}
+.hm-hero-top h1{margin:0;font-size:clamp(2.3rem,1.2rem + 3.2vw,4.4rem);line-height:.98;letter-spacing:-.035em;font-weight:600;hyphens:auto;-webkit-hyphens:auto}
+.hm-hero-top .hm-lead{margin:0 0 6px;max-width:44ch}
+.hm-duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--v-paper)}
+.hm-panel{position:relative;display:block;min-height:min(78vh,720px);overflow:hidden;text-decoration:none;color:#fff;isolation:isolate}
+.hm-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.hm-panel:hover img{transform:scale(1.04)}
+.hm-panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(31,27,23,0) 35%,rgba(31,27,23,.72) 100%)}
+.hm-panel-txt{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(24px,3.5vw,56px)}
+.hm-panel-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 .88rem/1.2 var(--v-text);color:#fff}
+.hm-panel-tag svg{width:16px;height:16px}
+.hm-panel-h{font:600 clamp(1.9rem,1.2rem + 2.2vw,3.2rem)/1.02 var(--v-display);letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
+.hm-panel-p{font-size:1.02rem;line-height:1.5;color:rgba(255,255,255,.86);max-width:44ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hm-panel .ui-btn{margin-top:8px}
+.hm-panel:focus-visible{outline:4px solid var(--v-blue-l);outline-offset:-4px}
+.hm-hero .hm-hero-bar{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:20px 48px;align-items:center;padding-top:clamp(28px,3.5vw,48px);padding-bottom:clamp(36px,4vw,56px);border-bottom:1px solid var(--v-line)}
+.hm-hero-bar .hm-search{max-width:none;margin:0}
+.hm-hero-bar .hm-trust{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+@media (max-width:1000px){.hm-hero-top{grid-template-columns:1fr;align-items:start}.hm-hero-bar{grid-template-columns:1fr}}
+@media (max-width:860px){.hm-duo{grid-template-columns:1fr}.hm-panel{min-height:min(62vh,520px)}}
+@media (max-width:560px){.hm-hero-bar .hm-trust{grid-template-columns:1fr}.hm-tabs span{flex-direction:row;min-height:44px;font-size:.9rem}}
+.hm-index .hm-clinic{margin:16px 0 0;font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.hm-panel img{transition:none}}
