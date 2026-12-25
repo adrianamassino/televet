@@ -9,6 +9,17 @@ export const SERVICE_SLUGS: Record<"home" | "video" | "clinic", Record<string, s
   clinic: { fr: "clinique-veterinaire", it: "clinica-veterinaria", en: "vet-clinic", es: "clinica-veterinaria", pt: "clinica-veterinaria", de: "tierarztpraxis", pl: "klinika-weterynaryjna", nl: "dierenartspraktijk" },
 };
 
+/** Country whose URL is the canonical one for a blog language: an article exists once per language and is served in every
+ *  country of that language with the same text, so one URL carries the ranking and the others point to it. Same map as the
+ *  Wix redirects in next.config. */
+export const BLOG_HOME: Record<string, string> = { fr: "FR", it: "IT", es: "ES", pt: "PT", en: "GB", pl: "PL", de: "DE", nl: "BE" };
+export function blogCanonicalCountry(lang: string, live?: string[]): string {
+  const home = BLOG_HOME[lang];
+  if (home && (!live || live.includes(home))) return home;
+  return live?.[0] ?? home ?? "FR";
+}
+export const blogUrl = (lang: string, country: string, slug?: string) => `${SITE}/${lang}/${country.toLowerCase()}/blog${slug ? `/${encodeURI(slug)}` : ""}`;
+
 export function serviceFromSlug(lang: string, slug: string) {
   return (Object.keys(SERVICE_SLUGS) as ("home" | "video" | "clinic")[]).find((k) => SERVICE_SLUGS[k][lang] === slug);
 }

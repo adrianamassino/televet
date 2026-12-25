@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { readPost } from "@/lib/blog";
 import { ArticleTracker, AvailableNow } from "@/components/ConversionCtas";
-import { SITE, ldJson, breadcrumbLd } from "@/lib/seo";
+import { SITE, blogCanonicalCountry, blogUrl, ldJson, breadcrumbLd } from "@/lib/seo";
 
 const abs = (u: string) => (u.startsWith("http") ? u : `${SITE}${u}`);
 type P = { params: Promise<{ lang: string; country: string; slug: string }> };
@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const url = `${SITE}/${lang}/${country}/blog/${slug}`;
   return {
     title: post.title, description: post.description,
-    alternates: { canonical: url },            // articles exist in one language only: no hreflang
+    // the same article is served in every country of its language: one canonical URL (the language's home country), no hreflang
+    alternates: { canonical: blogUrl(lang, blogCanonicalCountry(lang), decodeURIComponent(slug)) },
     openGraph: { type: "article", title: post.title, description: post.description, url, siteName: "Televet", publishedTime: post.published, modifiedTime: post.modified, images: post.images.length ? [{ url: abs(post.images[0].url), alt: post.images[0].alt || post.title }] : undefined },
     twitter: { card: "summary_large_image", title: post.title, description: post.description },
   };

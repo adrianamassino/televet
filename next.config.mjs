@@ -54,6 +54,15 @@ const nextConfig = {
       { source: "/ur/veterinaire-a-domicile", destination: "/fr/fr/veterinaire-a-domicile", permanent: true },
       { source: "/fr/fr/veterinaire-a-domicile/paris-1", destination: "/fr/fr/veterinaire-a-domicile/paris-1er", permanent: true },
       { source: "/blog/hashtags/:path*", destination: "/fr/fr/blog", permanent: true },
+      // the remaining pages of the Wix pages-sitemap (checked 24 Dec 2026): legal texts, vet onboarding, partner and test pages
+      { source: "/veterinaire-a-domicile", destination: "/fr/fr/veterinaire-a-domicile", permanent: true },
+      { source: "/mentions-legales", destination: "/fr/fr/legal/terms", permanent: true },
+      { source: "/politique-de-confidentialite-cgu", destination: "/fr/fr/legal/privacy", permanent: true },
+      { source: "/veterinaire-parent", destination: "/fr/fr/pro", permanent: true },
+      { source: "/vet-setup", destination: "/fr/fr/pro", permanent: true },
+      { source: "/vet-setup-es", destination: "/es/es/pro", permanent: true },
+      { source: "/vet-setup-it", destination: "/it/it/pro", permanent: true },
+      { source: "/:p(partners|archos-yuko|animalis|veterinaire-pont-neuilly|blank|blank-1)", destination: "/fr/fr/", permanent: true },
       ...Object.entries(HOME).filter(([l]) => l !== "fr").flatMap(([l, cc]) => [
         { source: `/${l}/services-veterinaires-:n(.*)`, destination: `/${l}/${cc}/`, permanent: true },
         { source: `/${l}/teleconsult:rest(.*)`, destination: `/${l}/${cc}/${VIDEO[l]}`, permanent: true },

@@ -48,3 +48,20 @@ test("sitemap: files per version and kind, valid XML, split at the limit", () =>
   const split = splitFiles(many);
   assert.equal(split.get("fr-fr/clinics-1")!.length, PER_FILE); assert.equal(split.get("fr-fr/clinics-2")!.length, 5);
 });
+
+test("sitemap: an article is listed once per language, at its canonical country", () => {
+  const d: SitemapData = { ...data, countries: ["FR", "BE", "CH", "IT"], blog: [{ lang: "fr", posts: [{ slug: "a" }, { slug: "b" }] }, { lang: "it", posts: [{ slug: "c" }] }] };
+  const p = buildEntries(d).map((e) => e.path);
+  assert.ok(p.includes("/fr/fr/blog/a") && p.includes("/fr/fr/blog/b"), "French articles under France");
+  assert.ok(!p.includes("/fr/be/blog/a") && !p.includes("/fr/ch/blog/a"), "no copies in Belgium or Switzerland");
+  assert.ok(p.includes("/fr/be/blog") && p.includes("/fr/ch/blog"), "the blog index stays per country");
+  assert.ok(p.includes("/it/it/blog/c") && !p.includes("/it/ch/blog/c"));
+});
+test("sitemap: files are cut by size as well as by count", () => {
+  const big: string[] = Array.from({ length: 1000 }, (_, i) => `https://img.example/${"x".repeat(200)}${i}.jpg`);
+  const many = Array.from({ length: 300 }, (_, i) => ({ kind: "blog" as const, lang: "fr", country: "FR", path: `/fr/fr/blog/p${i}`, alternates: { "fr-FR": `https://televet.co/fr/fr/blog/p${i}` }, images: big }));
+  const files = splitFiles(many);
+  assert.ok(files.size > 1, "more than one file");
+  for (const list of files.values()) assert.ok(Buffer.byteLength(urlsetXml(list), "utf8") <= 45 * 1024 * 1024, "file under the byte limit");
+  assert.equal([...files.values()].reduce((n, l) => n + l.length, 0), 300, "no entry lost");
+});

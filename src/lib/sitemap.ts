@@ -5,7 +5,7 @@
  */
 import REGIONS from "./geo/regions.json";
 import { COUNTRIES } from "./countries";
-import { SERVICE_SLUGS, SITE, slugify } from "./seo";
+import { SERVICE_SLUGS, SITE, blogCanonicalCountry, slugify } from "./seo";
 import { SPECIES_LANGS, SPECIES_PAGES, speciesSlug } from "./species";
 import { FR_DEPARTMENTS, depSlug } from "./fr-departments";
 import { AREAS } from "./idf";
@@ -14,6 +14,8 @@ export type Kind = "pages" | "services" | "cities" | "clinics" | "vets" | "direc
 export const KINDS: Kind[] = ["pages", "services", "cities", "clinics", "vets", "directory", "listings", "blog"];
 /** Below Google's limit of 50,000 URLs per file, with room for the hreflang links. */
 export const PER_FILE = 45000;
+/** Below the 50 MB (uncompressed) limit per file: a file is cut when its next row would pass this many UTF-8 bytes. */
+export const MAX_FILE_BYTES = 45 * 1024 * 1024;
 
 export interface Entry { kind: Kind; lang: string; country: string; path: string; lastmod?: string; alternates: Record<string, string>; images?: string[] }
 /** "fr-FR" style code for hreflang; the file key is lower-case "fr-fr". */
@@ -57,15 +59,19 @@ export function buildEntries(d: SitemapData): Entry[] {
   for (const pg of ["pro", "pricing", "contact"]) out.push(...group("pages", versionsOf(live, (l, c) => `/${l}/${c}/${pg}`)));
   out.push(...group("pages", versionsOf(live, (l, c) => `/${l}/${c}/faq`, (l) => d.faqLangs.includes(l))));
 
-  // blog: one file per language; served in each country of that language
+  // blog: an article exists once per language and is served, identical, in every country of that language. Only the
+  // canonical URL (the language's home country, see blogCanonicalCountry) is listed; the other copies declare it as
+  // canonical in their <head>. The blog index page stays per country, like the other site pages.
   for (const b of d.blog) {
     if (!b.posts.length) continue; // an empty blog index is not worth indexing
     const where = live.filter((c) => COUNTRIES[c].languages.includes(b.lang));
+    if (!where.length) continue;
     for (const cc of where) {
       const c = cc.toLowerCase();
       out.push({ kind: "blog", lang: b.lang, country: cc, path: `/${b.lang}/${c}/blog`, alternates: { [hreflang(b.lang, cc)]: `${SITE}/${b.lang}/${c}/blog` } });
-      for (const p of b.posts) out.push({ kind: "blog", lang: b.lang, country: cc, path: `/${b.lang}/${c}/blog/${encodeURI(p.slug)}`, lastmod: p.modified || undefined, alternates: { [hreflang(b.lang, cc)]: `${SITE}/${b.lang}/${c}/blog/${encodeURI(p.slug)}` }, images: p.images });
     }
+    const cc = blogCanonicalCountry(b.lang, where), c = cc.toLowerCase();
+    for (const p of b.posts) out.push({ kind: "blog", lang: b.lang, country: cc, path: `/${b.lang}/${c}/blog/${encodeURI(p.slug)}`, lastmod: p.modified || undefined, alternates: { [hreflang(b.lang, cc)]: `${SITE}/${b.lang}/${c}/blog/${encodeURI(p.slug)}` }, images: p.images });
   }
 
   const cityServices = new Map<string, { cc: string; svc: "home" | "clinic"; city: string; lastmod?: string }>();
@@ -129,7 +135,7 @@ export function buildEntries(d: SitemapData): Entry[] {
   return out.filter((e) => (seen.has(e.path) ? false : (seen.add(e.path), true)));
 }
 
-/** Entries split into files: key = "fr-fr/clinics-1". */
+/** Entries split into files: key = "fr-fr/clinics-1". A file is cut at PER_FILE URLs or when it would pass MAX_FILE_BYTES. */
 export function splitFiles(entries: Entry[]): Map<string, Entry[]> {
   const byKey = new Map<string, Entry[]>();
   for (const e of entries) {
@@ -140,21 +146,33 @@ export function splitFiles(entries: Entry[]): Map<string, Entry[]> {
   const files = new Map<string, Entry[]>();
   for (const [base, list] of [...byKey.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     list.sort((a, b) => a.path.localeCompare(b.path));
-    for (let i = 0; i * PER_FILE < list.length; i++) files.set(`${base}-${i + 1}`, list.slice(i * PER_FILE, (i + 1) * PER_FILE));
+    let n = 1, cur: Entry[] = [], bytes = URLSET_WRAP_BYTES;
+    for (const e of list) {
+      const size = Buffer.byteLength(urlRow(e), "utf8") + 1;
+      if (cur.length && (cur.length >= PER_FILE || bytes + size > MAX_FILE_BYTES)) { files.set(`${base}-${n++}`, cur); cur = []; bytes = URLSET_WRAP_BYTES; }
+      cur.push(e); bytes += size;
+    }
+    if (cur.length) files.set(`${base}-${n}`, cur);
   }
   return files;
 }
 
 const xmlEsc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+const URLSET_HEAD = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
+const URLSET_FOOT = `\n</urlset>\n`;
+const URLSET_WRAP_BYTES = Buffer.byteLength(URLSET_HEAD + URLSET_FOOT, "utf8");
+
+/** One <url> row, with its hreflang links and up to 1,000 images (the image sitemap limit). */
+export function urlRow(e: Entry): string {
+  const alt = Object.entries(e.alternates).sort(([a], [b]) => a.localeCompare(b))
+    .map(([h, u]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${xmlEsc(u)}"/>`).join("");
+  const img = (e.images ?? []).slice(0, 1000).map((u) => `<image:image><image:loc>${xmlEsc(u.startsWith("http") ? u : SITE + u)}</image:loc></image:image>`).join("");
+  return `<url><loc>${xmlEsc(SITE + e.path)}</loc>${e.lastmod ? `<lastmod>${new Date(e.lastmod).toISOString()}</lastmod>` : ""}${alt}${img}</url>`;
+}
+
 export function urlsetXml(entries: Entry[]): string {
-  const rows = entries.map((e) => {
-    const alt = Object.entries(e.alternates).sort(([a], [b]) => a.localeCompare(b))
-      .map(([h, u]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${xmlEsc(u)}"/>`).join("");
-    const img = (e.images ?? []).slice(0, 1000).map((u) => `<image:image><image:loc>${xmlEsc(u.startsWith("http") ? u : SITE + u)}</image:loc></image:image>`).join("");
-    return `<url><loc>${xmlEsc(SITE + e.path)}</loc>${e.lastmod ? `<lastmod>${new Date(e.lastmod).toISOString()}</lastmod>` : ""}${alt}${img}</url>`;
-  });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${rows.join("\n")}\n</urlset>\n`;
+  return URLSET_HEAD + entries.map(urlRow).join("\n") + URLSET_FOOT;
 }
 
 export function indexXml(files: Map<string, Entry[]>): string {
