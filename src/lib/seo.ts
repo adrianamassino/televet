@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { COUNTRIES } from "./countries";
 
 export const SITE = process.env.APP_URL || "https://televet.co";
+/** The public address of the site. While the site lives somewhere else (app.televet.co, *.netlify.app), nothing is
+ *  indexable: robots.txt blocks crawlers and every page carries X-Robots-Tag noindex (see next.config), so the new blog
+ *  does not compete with the old site until the domain moves. */
+export const CANONICAL_HOST = "https://televet.co";
+export const INDEXABLE = SITE.replace(/\/$/, "") === CANONICAL_HOST;
 
 export const SERVICE_SLUGS: Record<"home" | "video" | "clinic", Record<string, string>> = {
   home: { fr: "veterinaire-a-domicile", it: "veterinario-a-domicilio", en: "home-visit-vet", es: "veterinario-a-domicilio", pt: "veterinario-ao-domicilio", de: "tierarzt-hausbesuch", pl: "weterynarz-z-dojazdem", nl: "dierenarts-aan-huis" },

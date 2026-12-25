@@ -25,6 +25,12 @@ function wixPostRedirects() {
 const nextConfig = {
   reactStrictMode: true,
   images: { formats: ["image/avif", "image/webp"] },
+  // While the site is served from a temporary address (app.televet.co, *.netlify.app) no page may be indexed: the old
+  // site still answers on televet.co and the two would compete. Lifted automatically once APP_URL is https://televet.co.
+  async headers() {
+    const indexable = (process.env.APP_URL || "https://televet.co").replace(/\/$/, "") === "https://televet.co";
+    return indexable ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
   // 301 redirects from the current Wix site so existing Google rankings are kept
   async redirects() {
     return [

@@ -65,3 +65,7 @@ test("sitemap: files are cut by size as well as by count", () => {
   for (const list of files.values()) assert.ok(Buffer.byteLength(urlsetXml(list), "utf8") <= 45 * 1024 * 1024, "file under the byte limit");
   assert.equal([...files.values()].reduce((n, l) => n + l.length, 0), 300, "no entry lost");
 });
+test("seo: the site is indexable only at its final address", async () => {
+  const { INDEXABLE, SITE } = await import("../src/lib/seo");
+  assert.equal(INDEXABLE, SITE === "https://televet.co");
+});
