@@ -44,7 +44,7 @@ export function alternates(lang: string, country: string, pathFor: (lang: string
   for (const c of localeCombos(onlyCountry)) languages[c.hreflang] = `${SITE}${pathFor(c.lang, c.country)}`;
   // x-default only for pages that exist in every country: it points to "/", which sends each visitor to their country and language.
   // A page of one country has no global version, so no x-default.
-  if (!onlyCountry && pathFor("fr", "FR") === "/fr/fr/") languages["x-default"] = `${SITE}/`;
+  if (!onlyCountry && pathFor("fr", "FR").replace(/\/$/, "") === "/fr/fr") languages["x-default"] = `${SITE}/`;
   return { canonical: `${SITE}${pathFor(lang, country)}`, languages };
 }
 
