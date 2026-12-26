@@ -19,7 +19,7 @@ async function load(country: string, city: string, listing: string) {
   const cc = country.toUpperCase();
   if (!COUNTRIES[cc]) return null;
   const db = adminClient();
-  const { data: x } = await db.from("directory_listings").select("id, name, address, postal_code, city, lat, lng, status, slug, practice_id, source, last_checked_at, updated_at, practices(slug, published)").eq("country", cc).eq("slug", listing).neq("status", "removed").maybeSingle();
+  const { data: x } = await db.from("directory_listings").select("id, name, address, postal_code, city, lat, lng, status, slug, practice_id, source, last_checked_at, updated_at, practices!directory_listings_practice_id_fkey(slug, published)").eq("country", cc).eq("slug", listing).neq("status", "removed").maybeSingle();
   if (!x) return null;
   const [{ data: others }, { data: bookable }] = await Promise.all([
     db.from("directory_listings").select("name, slug, city").eq("country", cc).eq("city", x.city ?? "").neq("id", x.id).neq("status", "removed").limit(12),
