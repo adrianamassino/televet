@@ -65,7 +65,8 @@ export default async function Results({ params, searchParams }: P) {
   const pricer = await clientPricer(db, { country: cc });
   type Card = { p: Row; from?: { c: number; cur: string }; next: SlotPreview | null; kinds: string[]; goesHome: boolean; km?: number };
   const build = async (ps: Row[], k: string, max: number): Promise<Card[]> => {
-    const out = await Promise.all(ps.slice(0, max).map(async (p) => {
+    // every matching practice gets its next free time first; the cap is applied after sorting, so the vets shown are the soonest available, not the first rows of the table
+    const out = await Promise.all(ps.map(async (p) => {
       const prc = await clientPricer(db, p).catch(() => pricer);
       const svcs = (p.services ?? []).filter((x) => x.active && (!k || x.type === k));
       const prices = svcs.map((x) => ({ c: x.online_payment ? prc(x.price_cents) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
@@ -74,7 +75,7 @@ export default async function Results({ params, searchParams }: P) {
         km: point && p.lat != null && p.lng != null ? haversineKm(point.lat, point.lng, p.lat, p.lng) : undefined };
     }));
     const lastDay = fWhen ? ymdTz(new Date(Date.now() + (fWhen === "today" ? 0 : 2) * 86400000)) : "";
-    return out.filter((c) => !fWhen || (c.next && ymdTz(new Date(c.next.first), c.p.timezone) <= lastDay)).sort((a, b) => (a.next ? Date.parse(a.next.first) : Infinity) - (b.next ? Date.parse(b.next.first) : Infinity));
+    return out.filter((c) => !fWhen || (c.next && ymdTz(new Date(c.next.first), c.p.timezone) <= lastDay)).sort((a, b) => (a.next ? Date.parse(a.next.first) : Infinity) - (b.next ? Date.parse(b.next.first) : Infinity)).slice(0, max);
   };
   // no service chosen: telemedicine first, then home visits near the place, then clinics (only for a place)
   const inPlace = (p: Row) => !q || textHit(p);

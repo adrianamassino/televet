@@ -9,6 +9,9 @@ import { DEP_CODES, FR_DEPARTMENTS, depSlug, frDepartment } from "@/lib/fr-depar
 import { linkCopy, serviceHref } from "@/lib/site-links";
 
 export const revalidate = 43200;
+/** Without this the page was rebuilt for every visitor despite `revalidate`: a page with parameters is only kept (generated on
+ *  its first visit, then served by the CDN and refreshed twice a day) when it declares its static parameters, even an empty list. */
+export function generateStaticParams() { return []; }
 /** Vets by French department: /fr/fr/annuaire/departement/75-paris — every town of the department with its clinics. */
 type P = { params: Promise<{ lang: string; country: string; code: string }> };
 const codeOf = (slug: string) => Object.keys(FR_DEPARTMENTS).find((c) => depSlug(c) === slug);

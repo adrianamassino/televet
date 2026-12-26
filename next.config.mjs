@@ -24,6 +24,9 @@ function wixPostRedirects() {
 
 const nextConfig = {
   reactStrictMode: true,
+  // APP_URL must not end with a slash: every link is built as `${APP_URL}/path`, so "https://televet.co/" would give
+  // "https://televet.co//fr/fr" in canonical tags, sitemaps, e-mails and OAuth callbacks. The cleaned value is used everywhere.
+  ...(process.env.APP_URL ? { env: { APP_URL: process.env.APP_URL.replace(/\/+$/, "") } } : {}),
   images: { formats: ["image/avif", "image/webp"] },
   // While the site is served from a temporary address (app.televet.co, *.netlify.app) no page may be indexed: the old
   // site still answers on televet.co and the two would compete. Lifted automatically once APP_URL is https://televet.co.

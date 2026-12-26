@@ -28,7 +28,12 @@ import { MENU } from "@/lib/site-copy";
 import { speciesSlug } from "@/lib/species";
 import { SERVICE_SLUGS } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+/** Home: static page regenerated at most every 10 minutes (ISR), so the CDN serves it instantly even on a cold start. */
+export const revalidate = 600;
+/** The main homes are prerendered at build; every other language/country pair is generated on its first visit and then cached the same way. */
+export function generateStaticParams() {
+  return [["fr", "fr"], ["it", "it"], ["es", "es"], ["pt", "pt"], ["en", "gb"], ["pl", "pl"], ["de", "de"], ["nl", "be"]].map(([lang, country]) => ({ lang, country }));
+}
 /** Classic filled paw of the references (four toes and a pad). */
 const Paw = (p: { className?: string }) => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}><ellipse cx="5" cy="10.2" rx="2.1" ry="2.7" transform="rotate(-18 5 10.2)" /><ellipse cx="9.4" cy="5.6" rx="2.2" ry="2.9" transform="rotate(-6 9.4 5.6)" /><ellipse cx="14.6" cy="5.6" rx="2.2" ry="2.9" transform="rotate(6 14.6 5.6)" /><ellipse cx="19" cy="10.2" rx="2.1" ry="2.7" transform="rotate(18 19 10.2)" /><path d="M12 11.2c-3 0-6 3.4-6 6.3 0 1.9 1.4 3 3.200 3 1.100 0 1.900-.5 2.800-.5s1.700.5 2.800.5c1.800 0 3.200-1.100 3.200-3 0-2.900-3-6.300-6-6.300z" /></svg>;
 type P = { params: Promise<{ lang: string; country: string }> };

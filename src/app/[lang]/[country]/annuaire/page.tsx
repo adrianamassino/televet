@@ -12,7 +12,10 @@ import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SITE, slugify } fro
 import { DIR } from "./copy";
 import { FR_DEPARTMENTS, frDepartment } from "@/lib/fr-departments";
 
-export const dynamic = "force-dynamic";
+/** Directory pages show public facts that change rarely: each page is generated on its first visit, kept on the CDN and
+ *  refreshed at most once a day, instead of being rebuilt (with its database queries) for every visitor and every crawler. */
+export const revalidate = 86400;
+export function generateStaticParams() { return []; }
 type P = { params: Promise<{ lang: string; country: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
