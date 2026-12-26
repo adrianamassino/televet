@@ -88,7 +88,7 @@ export default async function OwnerHome({ params }: P) {
             <ul>{w.trust.map(label => <li key={label}><CircleCheck aria-hidden />{label}</li>)}</ul>
           </div>
           <picture>
-            <source media="(max-width: 860px)" srcSet="/brand/companions.webp" width={1250} height={704} />
+            <source media="(max-width: 860px)" srcSet="/brand/companions.webp" width={590} height={302} />
             <img src="/brand/care.webp" alt="" width={1536} height={1024} fetchPriority="high" />
           </picture>
         </div>
