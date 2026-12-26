@@ -1,3 +1,4 @@
+import { AnimalPortrait, PORTRAITS } from "@/components/AnimalPortrait";
 import { pick } from "@/lib/pick";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -11,7 +12,7 @@ import { extractPostalCode, haversineKm, locate, matchZones, type ServiceZone } 
 import { HOME } from "../home-copy";
 import { sr } from "./copy";
 import ResultsMap, { type MapPoint } from "@/components/ResultsMap";
-import { COMMON, speciesName, treats } from "@/lib/species";
+import { speciesName, treats } from "@/lib/species";
 
 export const dynamic = "force-dynamic";
 type P = { params: Promise<{ lang: string; country: string }>; searchParams: Promise<{ q?: string; type?: string; when?: string; lang?: string; sp?: string }> };
@@ -38,7 +39,7 @@ export default async function Results({ params, searchParams }: P) {
     list = (data ?? []) as unknown as Row[];
   } catch { /* none */ }
   // filters: language spoken and animal treated narrow the list; "available today / within 3 days" is applied once the free times are known
-  const SP = [...COMMON, "rodent", "bird", "reptile", "equine"] as const;
+  const SP = PORTRAITS;
   const fWhen = sp.when === "today" || sp.when === "3d" ? sp.when : "", fSp = (SP as readonly string[]).includes(sp.sp ?? "") ? sp.sp! : "";
   const spoken = [...new Set(list.flatMap((p) => p.languages ?? []))].sort();
   const fLang = spoken.includes(sp.lang ?? "") ? sp.lang! : "";
@@ -101,9 +102,9 @@ export default async function Results({ params, searchParams }: P) {
     return <><b>{wd.charAt(0).toUpperCase() + wd.slice(1).replace(".", "")}</b><small>{new Intl.DateTimeFormat(loc, { timeZone: "UTC", day: "numeric", month: "short" }).format(d)}</small></>;
   };
   const langNames = (l: string[]) => l.map((x) => { try { return new Intl.DisplayNames([lang], { type: "language" }).of(x) ?? x; } catch { return x; } }).join(", ");
-  const link = (k: string) => `${base}/recherche?${new URLSearchParams({ ...(raw ? { q: raw } : {}), ...(k ? { type: k } : {}) })}`;
   const cur = { q: raw, type, when: fWhen, lang: fLang, sp: fSp };
   const withF = (over: Partial<typeof cur>) => `${base}/recherche?${new URLSearchParams(Object.entries({ ...cur, ...over }).filter(([, v]) => v) as [string, string][])}`;
+  const link = (type: string) => withF({ type });
   const filtered = !!(fWhen || fLang || fSp);
   const langName = (c: string) => { try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(c) ?? c; return n.charAt(0).toUpperCase() + n.slice(1); } catch { return c; } };
   // map: clinics only (a place the owner goes to); numbers follow the order of the cards
@@ -135,7 +136,7 @@ export default async function Results({ params, searchParams }: P) {
       <li key={p.id} id={k === "clinic" ? `r-${p.slug}` : undefined} className="rs-card">
         <div className="rs-id">
           <a className={`rs-media${pic ? "" : ` rs-mono m${tint(p.name)}${initials(p.name).length < 2 ? " one" : ""}`}`} href={href} tabIndex={-1} aria-hidden>
-            {pic ? <img src={pic} alt="" loading="lazy" /> : initials(p.name)}
+            {pic ? <img className={p.logo_url ? "rs-logo" : undefined} src={pic} alt="" loading="lazy" /> : initials(p.name)}
           </a>
           <div className="rs-who">
             <h3 className="rs-name"><a href={href}>{p.name}</a></h3>
@@ -184,7 +185,6 @@ export default async function Results({ params, searchParams }: P) {
   return (
     <main className="rs">
       <section className="rs-top">
-        <svg className="rs-ecg" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden><defs><linearGradient id="rs-ecg-g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#8fd3ee" stopOpacity="0" /><stop offset=".4" stopColor="#8fd3ee" /><stop offset="1" stopColor="#5cc8f2" /></linearGradient></defs><path d="M0 62 H 330 l 14 -30 l 16 58 l 14 -44 l 10 16 H 600" stroke="url(#rs-ecg-g)" /></svg>
         <div className="rs-in">
           <nav aria-label="breadcrumb" className="rs-crumb"><a href={`${base}/`}>Televet</a> › {t.results}</nav>
           <h1 className="rs-h1">{heading}</h1>
@@ -194,7 +194,8 @@ export default async function Results({ params, searchParams }: P) {
               {MODES.map((k) => <a key={k || "all"} href={link(k)} className={type === k ? "on" : undefined} aria-current={type === k ? "page" : undefined}>{k ? <><VI n={ICON[k]} size={20} />{t.tabs[k]}</> : s.all}</a>)}
             </nav>
             <form className="rs-search" action={`${base}/recherche`} method="get" role="search">
-              {type && <input type="hidden" name="type" value={type} />}
+              {Object.entries(cur).map(([name, value]) => name !== "q" && value
+                ? <input key={name} type="hidden" name={name} value={value} /> : null)}
               <label className="rs-field"><VI n="pin" size={22} /><span className="sr-only">{t.ph}</span>
                 <input name="q" type="search" defaultValue={type === "video" ? "" : raw} placeholder={type === "video" ? s.optional : t.ph} autoComplete="address-level2" /></label>
               <button className="rs-go" type="submit">{t.go}</button>
@@ -209,7 +210,7 @@ export default async function Results({ params, searchParams }: P) {
             <a className={fWhen === "today" ? "on" : undefined} aria-current={fWhen === "today" ? "true" : undefined} href={withF({ when: fWhen === "today" ? "" : "today" })}><i className="rs-live" aria-hidden />{s.fToday}</a>
             <a className={fWhen === "3d" ? "on" : undefined} aria-current={fWhen === "3d" ? "true" : undefined} href={withF({ when: fWhen === "3d" ? "" : "3d" })}>{s.fSoon}</a>
             <details className={fSp ? "on" : undefined}><summary>{fSp ? speciesName(fSp, lang, true) : s.fAnimal}</summary><div>
-              {fSp && <a href={withF({ sp: "" })}>{s.fAll}</a>}{SP.map((c) => <a key={c} className={fSp === c ? "on" : undefined} href={withF({ sp: c })}>{speciesName(c, lang, true)}</a>)}</div></details>
+              {fSp && <a href={withF({ sp: "" })}>{s.fAll}</a>}{SP.map((c) => <a key={c} className={fSp === c ? "on" : undefined} href={withF({ sp: c })}><AnimalPortrait code={c} />{speciesName(c, lang, true)}</a>)}</div></details>
             {spoken.length > 1 && <details className={fLang ? "on" : undefined}><summary>{fLang ? langName(fLang) : s.fLang}</summary><div>
               {fLang && <a href={withF({ lang: "" })}>{s.fAll}</a>}{spoken.map((c) => <a key={c} className={fLang === c ? "on" : undefined} href={withF({ lang: c })}>{langName(c)}</a>)}</div></details>}
             {filtered && <a className="clear" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a>}

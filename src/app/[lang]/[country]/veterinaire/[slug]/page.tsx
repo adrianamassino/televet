@@ -63,7 +63,7 @@ export default async function ClinicPage({ params }: P) {
     <main className="wrap profile">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <nav className="crumbs"><a href={`${rel}/`}>{t.home}</a></nav>
-      <header className="profile-head" style={p.cover_url ? { backgroundImage: `linear-gradient(180deg, rgba(8,60,120,.15), rgba(8,60,120,.8)), url(${p.cover_url})` } : undefined}>
+      <header className="profile-head" style={p.cover_url ? { "--profile-cover": `linear-gradient(180deg, rgba(16,29,68,.58), rgba(8,60,120,.8)), url(${p.cover_url})` } as React.CSSProperties : undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {p.logo_url ? <img className="p-logo" src={p.logo_url} alt="" /> : <span className="p-logo ph" aria-hidden><VI n="clinic" size={54} tone="white" /></span>}
         <div>

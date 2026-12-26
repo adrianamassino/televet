@@ -1,4 +1,5 @@
 "use client";
+import { AnimalPortrait } from "./AnimalPortrait";
 import { CATEGORIES, COMMON, speciesChecked, speciesName, toggleSpecies } from "@/lib/species";
 
 /**
@@ -14,7 +15,7 @@ export default function SpeciesPicker({ lang, value, onChange }: { lang: string;
   return (
     <div className="sp-pick">
       <div className="days">
-        {COMMON.map((c) => <label key={c}><input type="checkbox" checked={value.includes(c)} onChange={(e) => set(c, e.target.checked)} />{speciesName(c, lang, true)}</label>)}
+        {COMMON.map((c) => <label key={c}><AnimalPortrait code={c} /><input type="checkbox" checked={value.includes(c)} onChange={(e) => set(c, e.target.checked)} />{speciesName(c, lang, true)}</label>)}
       </div>
       {CATEGORIES.map((cat) => {
         const all = value.includes(cat.code), n = cat.members.filter((m) => speciesChecked(value, m)).length;

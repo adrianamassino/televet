@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { AnimalPortrait, PORTRAITS } from "@/components/AnimalPortrait";
 import { areaCopy, regionName, regionsOf } from "@/lib/regions";
 import { pick } from "@/lib/pick";
 import { faqFor } from "@/lib/faq";
@@ -59,15 +61,28 @@ export default async function OwnerHome({ params }: P) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organizationLd(), breadcrumbLd([{ name: "Televet", url: `${SITE}${base}/` }]), faqLd(A.faq), ...(["home", "video"] as const).map((k) => ({ "@context": "https://schema.org", "@type": "Service", name: (pick(FOCUS, lang, country))[k].h, description: (FOCUS[lang] ?? FOCUS.en)[k].p, serviceType: k === "home" ? "Veterinary home visit" : "Veterinary telemedicine", provider: { "@type": "Organization", name: "Televet", url: SITE }, areaServed: { "@type": "Country", name: COUNTRIES[cc].code }, url: `${SITE}${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}` }))]) }} />
       {/* Light design (ChatGPT references): hero, glass strip, telemedicine, services, how it works, why Televet */}
       <section className="tl-hero" aria-labelledby="tv-h1">
-        <div className="tl-hero-photo tl-illus" aria-hidden><img src="/illus/hero-home.svg" alt="" width={760} height={600} fetchPriority="high" /></div>
-        <svg className="tl-ecg" viewBox="0 0 420 130" aria-hidden><path d="M0 70h170l14-22 18 62 20-104 20 122 16-76 12 18h150" /></svg>
         <div className="tv-wrap tl-hero-in">
+          <div>
           <h1 id="tv-h1"><span>{TVc.ha}</span> <span className="tl-acc">{TVc.hb}</span></h1>
           <p className="tl-lead">{TVc.lead}</p>
-          <div className="tl-cta"><a className="tl-btn" href={`${base}/recherche`}>{L.book}<ArrowRight aria-hidden /></a><a className="tl-btn tl-btn-line" href="#services">{TVc.discover}</a></div>
+          <div className="tl-cta">
+            <a className="tl-btn" href={`${base}/recherche?type=video`}><Video aria-hidden />{t.tabs.video}</a>
+            <a className="tl-btn tl-btn-line" href={`${base}/recherche?type=home`}><House aria-hidden />{t.tabs.home}</a>
+          </div>
+          </div>
+          <Image className="care-photo" src="/photos/vet-family.jpg" alt="" width={1100} height={733} priority sizes="(max-width: 860px) 94vw, 48vw" />
         </div>
         <div className="tv-wrap"><ul className="tl-strip">{TVc.strip.map((x, i) => { const Ic = [Stethoscope, House, Paw, Globe][i] ?? Stethoscope; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/${SERVICE_SLUGS.home[lang] ?? SERVICE_SLUGS.home.en}`, `${base}/recherche`, "#why-h"][i]; return <li key={x}><a href={to}><Ic aria-hidden /><span>{x}</span></a></li>; })}</ul></div>
       </section>
+
+      <nav className="tv-wrap animal-nav" aria-label={LK.animals}>
+        <h2>{LK.animals}</h2>
+        <div>{PORTRAITS.map(code => (
+          <a key={code} href={`${base}/recherche?sp=${code}`}>
+            <AnimalPortrait code={code} />{pageName(code, lang)}
+          </a>
+        ))}</div>
+      </nav>
 
       <section className="tl-tm" aria-labelledby="tm-h">
         <div className="tl-tm-img tl-illus" aria-hidden><img src="/illus/home-visit.svg" alt="" width={640} height={520} loading="lazy" /></div>
@@ -79,11 +94,11 @@ export default async function OwnerHome({ params }: P) {
 
       <section id="services" className="tl-sec tl-svc" aria-labelledby="svc2-h"><div className="tv-wrap tl-svc-grid">
         <div className="tl-intro"><p className="tl-eye">{L.svcEyebrow}</p><h2 id="svc2-h">{L.svcH}</h2><p>{L.svcP}</p><a className="tl-ul" href={`${base}/recherche`}>{L.explore}<ArrowRight aria-hidden /></a></div>
-        <ul className="tl-cards">{L.cards.map((x, i) => { const img = ["vet-dachshund", "vet-cat", "vet-pomeranian", "vet-family"][i]; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/recherche`, `${base}/recherche?type=video`, `${base}/${speciesSlug("exotic", lang)}`][i]; return <li key={x}><a href={to}><img src={`/photos/${img}.jpg`} alt="" loading="lazy" width={733} height={733} /><span>{x}<ArrowRight aria-hidden /></span></a></li>; })}</ul>
+        <ul className="tl-cards">{L.cards.map((x, i) => { const img = ["vet-dachshund", "vet-cat", "vet-pomeranian", "vet-family"][i]; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/recherche`, `${base}/recherche?type=video`, `${base}/${speciesSlug("exotic", lang)}`][i]; return <li key={x}><a href={to}><Image sizes="(max-width: 860px) 45vw, 23vw" src={`/photos/${img}.jpg`} alt="" loading="lazy" width={733} height={733} /><span>{x}<ArrowRight aria-hidden /></span></a></li>; })}</ul>
       </div></section>
 
       <section id="how" className="tl-sec tl-how" aria-labelledby="how2-h"><div className="tv-wrap tl-how-grid">
-        <figure className="tl-how-img" aria-hidden><img src="/photos/vet-exam.jpg" alt="" loading="lazy" width={1100} height={733} /></figure>
+        <figure className="tl-how-img" aria-hidden><img src="/illus/hero-home.svg" alt="" loading="lazy" width={760} height={600} /></figure>
         <div><p className="tl-eye">{L.howEyebrow}</p><h2 id="how2-h">{L.howH}</h2>
           <ol className="tl-steps">{L.steps.map((x, i) => <li key={x}><b>{i + 1}</b><span>{x}</span></li>)}</ol>
           <a className="tl-btn" href={`${base}/faq`}>{L.seeHow}<ArrowRight aria-hidden /></a></div>
@@ -126,7 +141,7 @@ export default async function OwnerHome({ params }: P) {
         {vets.length > 0 && <p className="tv-more"><a className="tv-link" href={`${base}/recherche`}>{t.all}<ArrowRight aria-hidden /></a></p>}
       </section>
 
-      {lang === "fr" && <section className="tv-sec tv-spec" aria-labelledby="spec-h">
+      {lang === "fr" && <section className="tv-sec" aria-labelledby="spec-h">
         <header className="tv-head"><h2 id="spec-h">Nos domaines d&apos;expertise</h2><p>Leur bien-être, notre passion : des vétérinaires partenaires pour chaque besoin, en téléconseil.</p></header>
         <ul className="tv-spec-grid">{SPECIALTIES_FR.map((x) => <li key={x.t}><span aria-hidden>{x.e}</span><h3>{x.t}</h3><p>{x.d}</p><a href={`${base}/recherche?type=video`}>Prendre RDV →</a></li>)}</ul>
       </section>}

@@ -24,6 +24,7 @@ export default async function Page({ params, searchParams }: P) {
   if (!p || !pr || services.length === 0) notFound();
   return (
     <main className="wrap bk-page">
+      <h1 className="sr-only">{p.name}</h1>
       <BookingFlow lang={lang} country={c.code} slug={slug} practiceName={p.name} practitionerId={pr.id} timezone={p.timezone} services={services} preselect={service} preslot={at} logo={p.logo_url} place={[p.postal_code, p.city].filter(Boolean).join(" ") || null} stripeKey={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY} />
     </main>
   );
