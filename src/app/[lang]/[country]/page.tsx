@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { AnimalPortrait, PORTRAITS } from "@/components/AnimalPortrait";
+import { welcome } from "@/lib/welcome-copy";
+import { Calendar, FolderPlus, CircleCheck } from "lucide-react";
 import { areaCopy, regionName, regionsOf } from "@/lib/regions";
 import { pick } from "@/lib/pick";
 import { faqFor } from "@/lib/faq";
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function OwnerHome({ params }: P) {
   const { lang, country } = await params; const cc = country.toUpperCase(), t = pick(HOME, lang, country);
   if (!COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang)) notFound();
+  const w = pick(welcome, lang, country);
   const base = `/${lang}/${country}`;
   let vets: { id: string; name: string; slug: string; kind: string; headline: string | null; address: string | null }[] = [];
   try { const { data } = await adminClient().from("practices").select("id, name, slug, kind, headline, address").eq("country", cc).eq("published", true).order("created_at", { ascending: false }).limit(6); vets = data ?? []; } catch { /* no data yet */ }
@@ -59,30 +61,37 @@ export default async function OwnerHome({ params }: P) {
   return (
     <main className="tv tl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organizationLd(), breadcrumbLd([{ name: "Televet", url: `${SITE}${base}/` }]), faqLd(A.faq), ...(["home", "video"] as const).map((k) => ({ "@context": "https://schema.org", "@type": "Service", name: (pick(FOCUS, lang, country))[k].h, description: (FOCUS[lang] ?? FOCUS.en)[k].p, serviceType: k === "home" ? "Veterinary home visit" : "Veterinary telemedicine", provider: { "@type": "Organization", name: "Televet", url: SITE }, areaServed: { "@type": "Country", name: COUNTRIES[cc].code }, url: `${SITE}${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}` }))]) }} />
-      {/* Light design (ChatGPT references): hero, glass strip, telemedicine, services, how it works, why Televet */}
-      <section className="tl-hero" aria-labelledby="tv-h1">
-        <div className="tv-wrap tl-hero-in">
-          <div>
-          <h1 id="tv-h1"><span>{TVc.ha}</span> <span className="tl-acc">{TVc.hb}</span></h1>
-          <p className="tl-lead">{TVc.lead}</p>
-          <div className="tl-cta">
-            <a className="tl-btn" href={`${base}/recherche?type=video`}><Video aria-hidden />{t.tabs.video}</a>
-            <a className="tl-btn tl-btn-line" href={`${base}/recherche?type=home`}><House aria-hidden />{t.tabs.home}</a>
+      <section className="care" aria-labelledby="tv-h1">
+        <div className="care-stage">
+          <div className="care-copy">
+            <h1 id="tv-h1">{w.title[0]} <span>{w.title[1]}</span></h1>
+            <p>{w.intro}</p>
+            <div className="care-actions">
+              {(["video","home"] as const).map(mode => {
+                const Icon = mode === "video" ? Video : House;
+                return <a key={mode} href={`${base}/recherche?type=${mode}`}>
+                  <Icon aria-hidden /><span><strong>{w[mode][0]}</strong><small>{w[mode][1]} →</small></span>
+                </a>;
+              })}
+            </div>
+            <ul>{w.trust.map(label => <li key={label}><CircleCheck aria-hidden />{label}</li>)}</ul>
           </div>
-          </div>
-          <Image className="care-photo" src="/photos/vet-family.jpg" alt="" width={1100} height={733} priority sizes="(max-width: 860px) 94vw, 48vw" />
+          <Image src="/brand/care.webp" alt="" width={1536} height={1024} priority sizes="(max-width: 860px) 100vw, 60vw" />
         </div>
-        <div className="tv-wrap"><ul className="tl-strip">{TVc.strip.map((x, i) => { const Ic = [Stethoscope, House, Paw, Globe][i] ?? Stethoscope; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/${SERVICE_SLUGS.home[lang] ?? SERVICE_SLUGS.home.en}`, `${base}/recherche`, "#why-h"][i]; return <li key={x}><a href={to}><Ic aria-hidden /><span>{x}</span></a></li>; })}</ul></div>
+        <div className="care-steps">
+          {[Calendar, Video, House, FolderPlus].map((Icon,i) =>
+            <a key={i} href={base + ["/recherche","/recherche?type=video","/recherche?type=home","/compte"][i]}>
+              <Icon aria-hidden /><strong>{w.steps[i][0]}</strong>{w.steps[i][1]}
+            </a>)}
+        </div>
+        <nav className="care-pets" aria-label={w.animals}>
+          <h2>{w.animals}</h2>
+          <div>{["dog","cat","rabbit","bird","reptile","equine"].map(code =>
+            <a key={code} href={`${base}/recherche?sp=${code}`}>
+              <span aria-hidden />{pageName(code === "equine" ? "horse" : code, lang)} →
+            </a>)}</div>
+        </nav>
       </section>
-
-      <nav className="tv-wrap animal-nav" aria-label={LK.animals}>
-        <h2>{LK.animals}</h2>
-        <div>{PORTRAITS.map(code => (
-          <a key={code} href={`${base}/recherche?sp=${code}`}>
-            <AnimalPortrait code={code} />{pageName(code, lang)}
-          </a>
-        ))}</div>
-      </nav>
 
       <section className="tl-tm" aria-labelledby="tm-h">
         <div className="tl-tm-img tl-illus" aria-hidden><img src="/illus/home-visit.svg" alt="" width={640} height={520} loading="lazy" /></div>
