@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { COUNTRIES } from "./countries";
 
-export const SITE = process.env.APP_URL || "https://televet.co";
+/** Never ends with a slash: links are built as `${SITE}/path`, and "https://televet.co/" would give "https://televet.co//fr/fr" in canonical tags and sitemaps. */
+export const SITE = (process.env.APP_URL || "https://televet.co").replace(/\/+$/, "");
 /** The public address of the site. While the site lives somewhere else (app.televet.co, *.netlify.app), nothing is
  *  indexable: robots.txt blocks crawlers and every page carries X-Robots-Tag noindex (see next.config), so the new blog
  *  does not compete with the old site until the domain moves. */
