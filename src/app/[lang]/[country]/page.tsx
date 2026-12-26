@@ -69,19 +69,33 @@ export default async function OwnerHome({ params }: P) {
         <div className="care-stage">
           <div className="care-copy">
             <h1 id="tv-h1">{w.title[0]} <span>{w.title[1]}</span></h1>
-            <p>{w.intro}</p>
+            <p className="care-wide">{w.intro}</p>
+            <p className="care-compact">{w.mobile.intro}</p>
             <div className="care-actions">
               {(["video","home"] as const).map(mode => {
                 const Icon = mode === "video" ? Video : House;
                 return <a key={mode} href={`${base}/recherche?type=${mode}`}>
-                  <Icon aria-hidden /><span><strong>{w[mode][0]}</strong><small>{w[mode][1]} →</small></span>
+                  <Icon aria-hidden />
+                  <span className="care-wide"><strong>{w[mode][0]}</strong><small>{w[mode][1]} →</small></span>
+                  <span className="care-compact">
+                    <strong>{mode === "video" ? w.mobile.videoTitle : w.home[0]}</strong>
+                    <small>{mode === "video" ? w.mobile.videoText : w.mobile.homeText}</small>
+                    <b>{mode === "video" ? w.mobile.videoAction : w.mobile.homeAction}<ArrowRight aria-hidden /></b>
+                  </span>
                 </a>;
               })}
             </div>
+            <a className="care-clinic" href={`${base}/recherche?type=clinic`}>
+              <Hospital className="care-compact" aria-hidden />
+              <span className="care-compact">{w.mobile.clinic}</span>
+              <span className="care-wide">{w.clinic}</span><ArrowRight aria-hidden />
+            </a>
             <ul>{w.trust.map(label => <li key={label}><CircleCheck aria-hidden />{label}</li>)}</ul>
-            <a className="care-clinic" href={`${base}/recherche?type=clinic`}>{w.clinic}<ArrowRight aria-hidden /></a>
           </div>
-          <Image src="/brand/care.webp" alt="" width={1536} height={1024} priority sizes="(max-width: 860px) 100vw, 60vw" />
+          <picture>
+            <source media="(max-width: 860px)" srcSet="/brand/companions.webp" width={590} height={302} />
+            <img src="/brand/care.webp" alt="" width={1536} height={1024} fetchPriority="high" />
+          </picture>
         </div>
         <div className="care-steps">
           {[Calendar, Video, House, FolderPlus].map((Icon,i) =>
