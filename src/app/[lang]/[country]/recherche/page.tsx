@@ -210,8 +210,11 @@ export default async function Results({ params, searchParams }: P) {
             <form className="rs-search" action={`${base}/recherche`} method="get" role="search">
               {Object.entries(cur).map(([name, value]) => name !== "q" && value
                 ? <input key={name} type="hidden" name={name} value={value} /> : null)}
-              <label className="rs-field"><VI n="pin" size={22} /><span className="sr-only">{t.ph}</span>
-                <input name="q" type="search" defaultValue={type === "video" ? "" : raw} placeholder={type === "video" ? s.optional : t.ph} autoComplete="address-level2" /></label>
+              <label className="rs-field">
+                <VI n="pin" size={22} />
+                <span>{type === "video" ? s.optional : t.ph}</span>
+                <input name="q" type="search" defaultValue={type === "video" ? "" : raw} autoComplete="address-level2" />
+              </label>
               <button className="rs-go" type="submit">{t.go}</button>
             </form>
           </div>
