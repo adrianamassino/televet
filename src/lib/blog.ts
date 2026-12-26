@@ -84,21 +84,33 @@ export function blogLanguages(): string[] {
   return fs.existsSync(ROOT) ? fs.readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [];
 }
 
+/** Title, dates and cover of an article, from its front matter only (the text is not converted to HTML). */
+function postMeta(lang: string, slug: string, data: Record<string, unknown>): Post {
+  return {
+    slug, lang, title: String(data.title), description: String(data.description ?? ""), published: asDate(data.published), modified: asDate(data.modified),
+    author: String(data.author ?? "Dr. Televet"), category: String(data.category ?? ""), cover: String(data.cover ?? ""),
+  };
+}
+
+/** Lists are asked on every page (footer links, home, related articles) and articles only change with a deploy:
+ *  the list of a language is read once per server instance. Outside production nothing is kept, so edits show at once. */
+const LISTS = new Map<string, Post[]>();
 export function listPosts(lang: string): Post[] {
+  const kept = LISTS.get(lang);
+  if (kept) return kept.slice();
   const dir = path.join(ROOT, lang);
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => readPost(lang, f.slice(0, -3))!)
-    .filter(Boolean).sort((a, b) => b.published.localeCompare(a.published));
+  const list = fs.readdirSync(dir).filter((f) => f.endsWith(".md"))
+    .map((f) => postMeta(lang, f.slice(0, -3), matter(fs.readFileSync(path.join(dir, f), "utf8")).data))
+    .sort((a, b) => b.published.localeCompare(a.published));
+  if (process.env.NODE_ENV === "production") LISTS.set(lang, list);
+  return list.slice();
 }
 
 export function readPost(lang: string, slug: string): (Post & { html: string; images: PostImage[] }) | null {
   const file = path.join(ROOT, lang, `${slug}.md`);
   if (!path.resolve(file).startsWith(ROOT) || !fs.existsSync(file)) return null;
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
-  return {
-    slug, lang, title: String(data.title), description: String(data.description ?? ""), published: asDate(data.published), modified: asDate(data.modified),
-    author: String(data.author ?? "Dr. Televet"), category: String(data.category ?? ""), cover: String(data.cover ?? ""),
-    html: renderPost(content, lang), images: postImages(content, String(data.cover ?? "")),
-  };
+  return { ...postMeta(lang, slug, data), html: renderPost(content, lang), images: postImages(content, String(data.cover ?? "")) };
 }
 

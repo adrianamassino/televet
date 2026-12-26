@@ -16,6 +16,10 @@ import PageHero from "@/components/PageHero";
  * Home visits / clinics list the vets of the country (city pages live one level below: /{service}/{city}).
  * With no vet yet the page still answers (noindex) instead of a 404, because the chat assistant sends visitors here.
  */
+/** Landing pages (a service or an animal, for a whole country): generated on the first visit, kept on the CDN and refreshed
+ *  every 10 minutes, so a visitor coming from a search engine is not kept waiting for the server and the database. */
+export const revalidate = 600;
+export function generateStaticParams() { return []; }
 type P = { params: Promise<{ lang: string; country: string; service: string }> };
 type Svc = "home" | "video" | "clinic";
 const TXT: Record<string, { h1: Record<Svc, string>; intro: Record<Svc, string>; empty: string; list: string; ask: string }> = {

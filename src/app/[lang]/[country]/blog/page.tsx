@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { listPosts, localSize, unsplashAt } from "@/lib/blog";
+import { blogLanguages, listPosts, localSize, unsplashAt } from "@/lib/blog";
 import PageHero from "@/components/PageHero";
-import { pageMetadata, SITE, ldJson, breadcrumbLd } from "@/lib/seo";
+import { blogCanonicalCountry, pageMetadata, SITE, ldJson, breadcrumbLd } from "@/lib/seo";
+
+/** Articles are files of the repository: the list only changes with a deploy. Static page served by the CDN, refreshed at most once a day. */
+export const revalidate = 86400;
+/** Built in advance for the country Google sends each language to; the other countries are generated on their first visit. */
+export function generateStaticParams() {
+  return blogLanguages().map((lang) => ({ lang, country: blogCanonicalCountry(lang).toLowerCase() }));
+}
 
 type P = { params: Promise<{ lang: string; country: string }> };
 

@@ -6,7 +6,10 @@ import { ClaimListing } from "@/components/ClaimListing";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUGS, SITE, slugify } from "@/lib/seo";
 import { DIR } from "../../copy";
 
-export const dynamic = "force-dynamic";
+/** Directory pages show public facts that change rarely: each page is generated on its first visit, kept on the CDN and
+ *  refreshed at most once a day, instead of being rebuilt (with its database queries) for every visitor and every crawler. */
+export const revalidate = 86400;
+export function generateStaticParams() { return []; }
 /** One clinic of the directory: /fr/fr/annuaire/lyon/clinique-veterinaire-x-lyon-12345. Public facts only, with their source. */
 type P = { params: Promise<{ lang: string; country: string; city: string; listing: string }> };
 

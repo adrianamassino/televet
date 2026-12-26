@@ -10,7 +10,10 @@ import { PhotoStrip } from "@/components/PhotoStrip";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SITE, slugify } from "@/lib/seo";
 import { DIR } from "../copy";
 
-export const dynamic = "force-dynamic";
+/** Directory pages show public facts that change rarely: each page is generated on its first visit, kept on the CDN and
+ *  refreshed at most once a day, instead of being rebuilt (with its database queries) for every visitor and every crawler. */
+export const revalidate = 86400;
+export function generateStaticParams() { return []; }
 /** Directory by city: /fr/fr/annuaire/lyon — every clinic, with online booking first. */
 type P = { params: Promise<{ lang: string; country: string; city: string }> };
 

@@ -2,18 +2,28 @@ import { linkCopy, relatedPosts, serviceHref, speciesOfPost } from "@/lib/site-l
 import { pageName, speciesSlug } from "@/lib/species";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { readPost } from "@/lib/blog";
+import { blogLanguages, listPosts, readPost } from "@/lib/blog";
 import { ArticleTracker, AvailableNow } from "@/components/ConversionCtas";
 import { SITE, blogCanonicalCountry, blogUrl, ldJson, breadcrumbLd } from "@/lib/seo";
 
 const abs = (u: string) => (u.startsWith("http") ? u : `${SITE}${u}`);
+
+/** Articles are files of the repository: they only change with a deploy. Static pages served by the CDN, refreshed at most once a day. */
+export const revalidate = 86400;
+/** Every article is built in advance on the canonical country of its language (the address Google sends visitors to);
+ *  the same article under another country of that language is generated on its first visit, then kept the same way. */
+export function generateStaticParams() {
+  return blogLanguages().flatMap((lang) => listPosts(lang).map((p) => ({ lang, country: blogCanonicalCountry(lang).toLowerCase(), slug: p.slug })));
+}
+/** The slug arrives percent-encoded from a request and plain when the page is built in advance: one spelling for the addresses we print. */
+const enc = (slug: string) => encodeURI(decodeURIComponent(slug));
 type P = { params: Promise<{ lang: string; country: string; slug: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country, slug } = await params;
   const post = readPost(lang, decodeURIComponent(slug));
   if (!post) return {};
-  const url = `${SITE}/${lang}/${country}/blog/${slug}`;
+  const url = `${SITE}/${lang}/${country}/blog/${enc(slug)}`;
   return {
     title: post.title, description: post.description,
     // the same article is served in every country of its language: one canonical URL (the language's home country), no hreflang
@@ -27,7 +37,7 @@ export default async function BlogPost({ params }: P) {
   const { lang, country, slug } = await params;
   const post = readPost(lang, decodeURIComponent(slug));
   if (!post) notFound();
-  const url = `${SITE}/${lang}/${country}/blog/${slug}`;
+  const url = `${SITE}/${lang}/${country}/blog/${enc(slug)}`;
   const ld = {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.description, inLanguage: lang,
     datePublished: post.published, dateModified: post.modified, mainEntityOfPage: url, image: post.images.length ? post.images.map((i) => ({ "@type": "ImageObject", url: abs(i.url), caption: i.alt || undefined })) : undefined,
