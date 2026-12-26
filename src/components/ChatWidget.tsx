@@ -1,4 +1,5 @@
 "use client";
+import { MessageCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
@@ -51,17 +52,6 @@ export default function ChatWidget() {
   const lang = m ? m[1].toLowerCase() : T[nav] ? nav : "en", country = m ? m[2].toUpperCase() : "";
   const t = T[lang] ?? T.en;
 
-  const [overHero, setOverHero] = useState(false);
-  useEffect(() => {
-    const hero = document.querySelector(".care");
-    if (!hero || !("IntersectionObserver" in window)) {
-      setOverHero(false);
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => setOverHero(entry.isIntersecting));
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, [path]);
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
@@ -103,10 +93,11 @@ export default function ChatWidget() {
     fetch("/api/chat/event", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ conversationId: convId.current, key }), keepalive: true }).catch(() => {});
   };
 
+  const launcher = <button className="tvc-fab" aria-label={String(t.open)} onClick={() => setOpen(true)}><MessageCircle aria-hidden size={22} />{t.fab}</button>;
   return (
     <>
       <style>{CSS}</style>
-      {!open && <button className="tvc-fab" data-over-hero={overHero} aria-label={String(t.open)} onClick={() => setOpen(true)}><span aria-hidden>💬</span>{t.fab}</button>}
+      {!open && <div id="chat-entry">{launcher}</div>}
       {open && (
         <section className="tvc-panel" role="dialog" aria-label={String(t.title)}>
           <div className="tvc-head"><b>{t.title}</b><span className="tvc-badge">{t.ai}</span><button className="tvc-x" aria-label={String(t.close)} onClick={() => setOpen(false)}>×</button></div>

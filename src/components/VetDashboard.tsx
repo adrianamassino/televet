@@ -177,7 +177,7 @@ export default function VetDashboard({ lang, country, currency, languages, provi
   if (!signed) return <div className="wrap narrow"><h1>{t("title")}</h1>
     <button className="btn btn-ghost" onClick={() => signInWithProvider("google", window.location.pathname)}>{t("google")}</button>
     <label className="label">{t("email")}</label><input className="field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-    <label className="label">{t("pass")}</label><input className="field" type="password" value={pass} onChange={(e) => setPass(e.target.value)} />
+    <label htmlFor="field-pass" className="label">{t("pass")}</label><input id="field-pass" autoComplete="current-password" className="field" type="password" value={pass} onChange={(e) => setPass(e.target.value)} />
     <p style={{ marginTop: 18 }}><button className="btn" onClick={async () => { const { error } = await signInWithEmail(email, pass); if (!fail(error)) load(); }}>{t("signin")}</button></p>
     {toast && <div className={`toast${toast.bad ? " bad" : ""}`} role="alert">{toast.m}</div>}</div>;
   if (!p) return <div className="wrap narrow"><h1>{t("title")}</h1><p>{t("noPractice")}</p><p><a className="btn" href={`/${lang}/${country.toLowerCase()}/pro/inscription`}>{t("create")}</a></p></div>;
@@ -207,7 +207,7 @@ export default function VetDashboard({ lang, country, currency, languages, provi
     <div className="app">
       <aside className="side">
         <a className="brand" href={`/${lang}/${country.toLowerCase()}/`} aria-label="Televet"><img src="/logo.svg" alt="Televet" height={34} style={{ height: 34, width: "auto" }} /></a>
-        <Pill k="agenda" label={t("nAgenda")} I={CalendarDays} /><Pill k="clients" label={t("nClients")} I={Users} /><Pill k="clinic" label={t("nClinic")} I={Hospital} /><Pill k="vets" label={t("nVets")} I={Stethoscope} /><Pill k="settings" label={t("nSettings")} I={Settings} /><Pill k="reminders" label={t("nReminders")} I={BellRing} />
+        <nav aria-label={t("title")}><Pill k="agenda" label={t("nAgenda")} I={CalendarDays} /><Pill k="clients" label={t("nClients")} I={Users} /><Pill k="clinic" label={t("nClinic")} I={Hospital} /><Pill k="vets" label={t("nVets")} I={Stethoscope} /><Pill k="settings" label={t("nSettings")} I={Settings} /><Pill k="reminders" label={t("nReminders")} I={BellRing} /></nav>
         <div className="who">{p.name}<br /><button onClick={async () => { await signOut(); setSigned(false); }}>{t("out")}</button></div>
       </aside>
       <div className="main">
@@ -232,15 +232,15 @@ export default function VetDashboard({ lang, country, currency, languages, provi
           <div className="grid2">
             <div><label className="label">{t("name")}</label><input className="field" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} /></div>
             <div><label className="label">{t("email")}</label><input className="field" type="email" value={p.email ?? ""} onChange={(e) => setP({ ...p, email: e.target.value })} /></div>
-            <div><label className="label">{t("phone")}</label><input className="field" value={p.phone ?? ""} onChange={(e) => setP({ ...p, phone: e.target.value })} /></div>
-            <div><label className="label">{t("address")}</label><input className="field" value={p.address ?? ""} onChange={(e) => setP({ ...p, address: e.target.value })} /></div>
-            <div><label className="label">{t("postal")}</label><input className="field" value={p.postal_code ?? ""} onChange={(e) => setP({ ...p, postal_code: e.target.value })} /></div>
-            <div><label className="label">{t("tz")}</label><select className="field" value={p.timezone} onChange={(e) => setP({ ...p, timezone: e.target.value })}>{tzList.map((z) => <option key={z}>{z}</option>)}</select></div></div>
+            <div><label htmlFor="field-phone" className="label">{t("phone")}</label><input id="field-phone" className="field" value={p.phone ?? ""} onChange={(e) => setP({ ...p, phone: e.target.value })} /></div>
+            <div><label htmlFor="field-address" className="label">{t("address")}</label><input id="field-address" className="field" value={p.address ?? ""} onChange={(e) => setP({ ...p, address: e.target.value })} /></div>
+            <div><label htmlFor="field-postal" className="label">{t("postal")}</label><input id="field-postal" className="field" value={p.postal_code ?? ""} onChange={(e) => setP({ ...p, postal_code: e.target.value })} /></div>
+            <div><label htmlFor="field-tz" className="label">{t("tz")}</label><select id="field-tz" className="field" value={p.timezone} onChange={(e) => setP({ ...p, timezone: e.target.value })}>{tzList.map((z) => <option key={z}>{z}</option>)}</select></div></div>
           <div className="grid2">
-            <div><label className="label">{t("city")}</label><input className="field" value={p.city ?? ""} onChange={(e) => setP({ ...p, city: e.target.value })} /></div>
+            <div><label htmlFor="field-city" className="label">{t("city")}</label><input id="field-city" className="field" value={p.city ?? ""} onChange={(e) => setP({ ...p, city: e.target.value })} /></div>
             <div><label className="label">{t("website")}</label><input className="field" type="url" placeholder="https://" value={p.website ?? ""} onChange={(e) => setP({ ...p, website: e.target.value })} /></div>
             <div><label className="label">{t("founded")}</label><input className="field" inputMode="numeric" value={p.founded_year ?? ""} onChange={(e) => setP({ ...p, founded_year: Number(e.target.value) || null })} /></div></div>
-          <label className="label">{t("headline")}</label><input className="field" maxLength={140} value={p.headline ?? ""} onChange={(e) => setP({ ...p, headline: e.target.value })} />
+          <label htmlFor="field-headline" className="label">{t("headline")}</label><input id="field-headline" className="field" maxLength={140} value={p.headline ?? ""} onChange={(e) => setP({ ...p, headline: e.target.value })} />
           <label className="label">{t("about")}</label><textarea className="field" value={p.about ?? ""} onChange={(e) => setP({ ...p, about: e.target.value })} />
           <label className="label">{t("langs")}</label><div className="days">{languages.map((l) => <label key={l}><input type="checkbox" checked={p.languages.includes(l)} onChange={(e) => setP({ ...p, languages: e.target.checked ? [...p.languages, l] : p.languages.filter((x) => x !== l) })} />{new Intl.DisplayNames([lang], { type: "language" }).of(l)}</label>)}</div>
           <label className="label">{t("accessInfo")}</label><textarea className="field" style={{ minHeight: 70 }} value={p.access_info ?? ""} onChange={(e) => setP({ ...p, access_info: e.target.value })} />

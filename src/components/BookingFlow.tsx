@@ -1,4 +1,5 @@
 "use client";
+import { Video, House, Hospital, Stethoscope, ChevronRight } from "lucide-react";
 import { SpeciesSelect } from "@/components/SpeciesPicker";
 import { useEffect, useMemo, useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
@@ -141,8 +142,22 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
     <div className="bk">
       <div className="bk-main">
       {step !== "done" && <ol className="bk-steps" aria-label={x.sum}>{x.steps.map((label, i) => { const at = ({ svc: 0, slot: 0, auth: 1, details: 2, pay: 3, done: 4 } as const)[step]; return <li key={label} className={i < at ? "done" : i === at ? "on" : ""} aria-current={i === at ? "step" : undefined}><i aria-hidden>{i < at ? "✓" : i + 1}</i><span>{label}</span></li>; })}</ol>}
-      {step === "svc" && <section><h2>{t.svc}</h2>{[...services].sort((a, b) => priority[a.type] - priority[b.type]).map((s) => <button data-service={s.type} key={s.id} className="btn btn-ghost choice" style={{ gap: 14, padding: "10px 16px", height: "auto" }} onClick={() => { setSvc(s); setStep("slot"); }}>
-        <span className={`ico sm ${({ video: "t-coral", home: "t-mint", clinic: "t-sky", expertise: "t-lilac" } as const)[s.type]}`} aria-hidden><VI n={({ video: "monitor", home: "housePaw", clinic: "clinic", expertise: "stethoscope" } as const)[s.type]} size={30} /></span><span><strong>{s.name ?? t.types[s.type]}</strong><br /><small>{t.types[s.type]} · {s.duration} min · {money(s.price, s.currency)}</small></span></button>)}</section>}
+      {step === "svc" && <section>
+        <h2>{t.svc}</h2>
+        <div className="bk-options">
+          {[...services].sort((a, b) => priority[a.type] - priority[b.type]).map(s => {
+            const Icon = { video: Video, home: House, clinic: Hospital, expertise: Stethoscope }[s.type];
+            return <button type="button" key={s.id} data-service={s.type} onClick={() => { setSvc(s); setStep("slot"); }}>
+              <Icon aria-hidden />
+              <span>
+                <strong>{s.name ?? t.types[s.type]}</strong>
+                <small>{s.name && s.name !== t.types[s.type] && <>{t.types[s.type]} · </>}{s.duration} min · {money(s.price, s.currency)}</small>
+              </span>
+              <ChevronRight aria-hidden />
+            </button>;
+          })}
+        </div>
+      </section>}
       {step === "slot" && <section><h2>{t.slot}</h2>
         {slots === null ? <div className="bk-week loading" aria-busy="true">{[0, 1, 2, 3, 4].map((i) => <div key={i} className="bk-col"><span className="bk-dayh" /><span className="bk-t ghost" /><span className="bk-t ghost" /></div>)}</div>
           : grouped.length === 0 ? <p className="bk-none">{t.none}</p>

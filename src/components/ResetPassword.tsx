@@ -42,12 +42,12 @@ export default function ResetPassword() {
     setState("done");
   }
   return (
-    <main style={{ minHeight: "100vh", background: "linear-gradient(160deg,#0a2a9c 0%,#0a3fd6 30%,#1e7bff 62%,#22b8ea 86%,#3fd9c9 110%)", padding: "28px 16px 40px", fontFamily: "var(--body)" }}>
+    <main style={{ minHeight: "100vh", background: "var(--care-wash)", padding: "28px 16px 40px", fontFamily: "var(--body)" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <p style={{ textAlign: "center", margin: 0 }}><img src="/logo-white.svg" alt="Televet" style={{ height: 34, width: "auto" }} /></p>
-      <section style={{ maxWidth: 460, margin: "22px auto 0", background: "#fff", borderRadius: 26, padding: 24, boxShadow: "0 30px 60px -30px rgba(4,16,70,.7)" }}>
+      <p style={{ textAlign: "center", margin: 0 }}><img src="/logo.svg" alt="Televet" style={{ height: 34, width: "auto" }} /></p>
+      <section style={{ maxWidth: 460, margin: "22px auto 0", background: "#fff", borderRadius: 18, padding: 24, border: "1px solid var(--tp-line)", boxShadow: "var(--tp-shadow)" }}>
         <h1 style={{ margin: "0 0 10px", color: "#0b1f5c", font: "700 24px/1.2 var(--display)" }}>{state === "done" ? t.done : t.title}</h1>
-        {state === "wait" && <p style={{ color: "#4a5a8a" }}>…</p>}
+        {state === "wait" && <p role="status" style={{ color: "#4a5a8a" }}>…</p>}
         {state === "bad" && <p role="alert" style={{ color: "#b3261e", maxWidth: "none" }}>{t.bad}</p>}
         {state === "done" && <p style={{ color: "#4a5a8a", maxWidth: "none" }}>{t.doneP}</p>}
         {state === "form" && (
@@ -56,7 +56,7 @@ export default function ResetPassword() {
             <label style={label} htmlFor="np1">{t.pass}</label><input id="np1" style={field} type="password" autoComplete="new-password" value={a} onChange={(e) => setA(e.target.value)} />
             <label style={label} htmlFor="np2">{t.again}</label><input id="np2" style={field} type="password" autoComplete="new-password" value={b} onChange={(e) => setB(e.target.value)} />
             {msg && <p role="alert" style={{ color: "#b3261e", fontSize: 15, margin: "12px 0 0", maxWidth: "none" }}>{msg}</p>}
-            <button disabled={busy} style={{ width: "100%", minHeight: 52, marginTop: 18, border: 0, borderRadius: 999, background: "linear-gradient(135deg,#0a2a9c,#0a3fd6 55%,#1e7bff)", color: "#fff", font: "600 17px var(--body)", cursor: "pointer", opacity: busy ? 0.6 : 1 }}>{busy ? t.saving : t.save}</button>
+            <button disabled={busy} style={{ width: "100%", minHeight: 52, marginTop: 18, border: 0, borderRadius: 14, background: "var(--tp-cobalt)", color: "#fff", font: "600 17px var(--body)", cursor: "pointer", opacity: busy ? 0.6 : 1 }}>{busy ? t.saving : t.save}</button>
           </form>
         )}
       </section>

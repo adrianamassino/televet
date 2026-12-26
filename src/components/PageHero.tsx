@@ -1,8 +1,9 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 /** Local photos used at the top of inner pages, with their size (no layout shift) and the part of the picture to keep. */
 const PHOTOS = {
-  video: { src: "/brand/sleeping-pets.jpg", w: 1168, h: 812, pos: "50% 60%" },
+  video: { src: "/brand/online.webp", w: 1080, h: 720, pos: "50% 60%" },
   home: { src: "/photos/vet-family.jpg", w: 1100, h: 734, pos: "60% 40%" },
   clinic: { src: "/photos/vet-exam.jpg", w: 733, h: 1100, pos: "50% 30%" },
   dog: { src: "/photos/vet-dachshund.jpg", w: 733, h: 1100, pos: "50% 45%" },
@@ -27,7 +28,7 @@ export default function PageHero({ photo, children }: { photo?: HeroPhoto; child
   return (
     <header className={p ? "pg-hero has-img" : "pg-hero"}>
       <div className="pg-hero-txt">{children}</div>
-      {p && <figure className="pg-hero-img" aria-hidden><img src={p.src} alt="" width={p.w} height={p.h} decoding="async" fetchPriority="high" style={{ objectPosition: p.pos }} /></figure>}
+      {p && <figure className="pg-hero-img" aria-hidden><Image sizes="(max-width: 760px) 100vw, 40vw" src={p.src} alt="" width={p.w} height={p.h} decoding="async" fetchPriority="high" style={{ objectPosition: p.pos }} /></figure>}
     </header>
   );
 }

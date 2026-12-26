@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { welcome } from "@/lib/welcome-copy";
-import { Calendar, FolderPlus, CircleCheck } from "lucide-react";
+import { Calendar, CircleCheck, FolderPlus } from "lucide-react";
 import { areaCopy, regionName, regionsOf } from "@/lib/regions";
 import { pick } from "@/lib/pick";
 import { faqFor } from "@/lib/faq";
@@ -12,7 +12,6 @@ import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE } from "@/lib/seo";
 import { VI } from "@/components/VI";
-import { PhotoStrip } from "@/components/PhotoStrip";
 import { DIR } from "./annuaire/copy";
 import { slugify } from "@/lib/seo";
 import { CONSULT, FOCUS, HOME } from "./home-copy";
@@ -75,6 +74,7 @@ export default async function OwnerHome({ params }: P) {
               })}
             </div>
             <ul>{w.trust.map(label => <li key={label}><CircleCheck aria-hidden />{label}</li>)}</ul>
+            <a className="care-clinic" href={`${base}/recherche?type=clinic`}>{w.clinic}<ArrowRight aria-hidden /></a>
           </div>
           <Image src="/brand/care.webp" alt="" width={1536} height={1024} priority sizes="(max-width: 860px) 100vw, 60vw" />
         </div>
@@ -88,13 +88,20 @@ export default async function OwnerHome({ params }: P) {
           <h2>{w.animals}</h2>
           <div>{["dog","cat","rabbit","bird","reptile","equine"].map(code =>
             <a key={code} href={`${base}/recherche?sp=${code}`}>
-              <span aria-hidden />{pageName(code === "equine" ? "horse" : code, lang)} →
+              <img loading="lazy" src={`/illus/tech-soft-pastel/${code}.webp`} width={158} height={127} alt="" />{pageName(code === "equine" ? "horse" : code, lang)} →
             </a>)}</div>
         </nav>
       </section>
 
+      <section id="how" className="tl-sec tl-how" aria-labelledby="how2-h"><div className="tv-wrap tl-how-grid">
+        <figure className="tl-how-img" aria-hidden><Image src="/illus/tech-soft-pastel/vet.webp" alt="" width={500} height={445} sizes="(max-width:860px) 90vw, 44vw" /></figure>
+        <div><p className="tl-eye">{L.howEyebrow}</p><h2 id="how2-h">{L.howH}</h2>
+          <ol className="tl-steps">{L.steps.map((x, i) => <li key={x}><b>{i + 1}</b><span>{x}</span></li>)}</ol>
+          <a className="tl-btn" href={`${base}/faq`}>{L.seeHow}<ArrowRight aria-hidden /></a></div>
+      </div></section>
+
       <section className="tl-tm" aria-labelledby="tm-h">
-        <div className="tl-tm-img tl-illus" aria-hidden><img src="/illus/home-visit.svg" alt="" width={640} height={520} loading="lazy" /></div>
+        <div className="tl-tm-img tl-illus" aria-hidden><Image src="/brand/visit.webp" alt="" width={1080} height={720} sizes="(max-width:860px) 90vw, 44vw" /></div>
         <div className="tv-wrap"><div className="tl-tm-text">
           <h2 id="tm-h">{TVc.tm[0]}<span className="tl-acc">{TVc.tm[1]}</span>{TVc.tm[2]}</h2><p>{TVc.tmp}</p>
           <a className="tl-btn tl-btn-line" href="#services">{TVc.discover}<ArrowRight aria-hidden /></a>
@@ -104,13 +111,6 @@ export default async function OwnerHome({ params }: P) {
       <section id="services" className="tl-sec tl-svc" aria-labelledby="svc2-h"><div className="tv-wrap tl-svc-grid">
         <div className="tl-intro"><p className="tl-eye">{L.svcEyebrow}</p><h2 id="svc2-h">{L.svcH}</h2><p>{L.svcP}</p><a className="tl-ul" href={`${base}/recherche`}>{L.explore}<ArrowRight aria-hidden /></a></div>
         <ul className="tl-cards">{L.cards.map((x, i) => { const img = ["vet-dachshund", "vet-cat", "vet-pomeranian", "vet-family"][i]; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/recherche`, `${base}/recherche?type=video`, `${base}/${speciesSlug("exotic", lang)}`][i]; return <li key={x}><a href={to}><Image sizes="(max-width: 860px) 45vw, 23vw" src={`/photos/${img}.jpg`} alt="" loading="lazy" width={733} height={733} /><span>{x}<ArrowRight aria-hidden /></span></a></li>; })}</ul>
-      </div></section>
-
-      <section id="how" className="tl-sec tl-how" aria-labelledby="how2-h"><div className="tv-wrap tl-how-grid">
-        <figure className="tl-how-img" aria-hidden><img src="/illus/hero-home.svg" alt="" loading="lazy" width={760} height={600} /></figure>
-        <div><p className="tl-eye">{L.howEyebrow}</p><h2 id="how2-h">{L.howH}</h2>
-          <ol className="tl-steps">{L.steps.map((x, i) => <li key={x}><b>{i + 1}</b><span>{x}</span></li>)}</ol>
-          <a className="tl-btn" href={`${base}/faq`}>{L.seeHow}<ArrowRight aria-hidden /></a></div>
       </div></section>
 
       <section className="tl-sec tl-why" aria-labelledby="why-h"><div className="tv-wrap tl-why-grid">
