@@ -62,7 +62,13 @@ TABLES = {
         {"id": "r3", "pet_id": PET1, "kind": "visit", "name": "Suivi en visio", "done_on": "2026-11-18", "next_due": None, "vet_name": "Dr Morel", "document_id": None},
     ],
     "pet_documents": [], "calendar_connections": [{"practitioner_id": P1, "provider": "google", "status": "connected", "last_error": None}], "ical_feeds": [], "external_busy": [],
-    "service_zones": practice["service_zones"], "countries": [], "cities": [], "directory_listings": [], "consultation_reports": [], "push_tokens": [], "chat_conversations": [], "chat_messages": [],
+    "service_zones": practice["service_zones"], "countries": [],
+    "cities": [{"id": "c1", "country": "FR", "name": "Paris", "slug": "paris", "directory_listings": [{"count": 2}]}, {"id": "c2", "country": "FR", "name": "Lyon", "slug": "lyon", "directory_listings": [{"count": 1}]}],
+    "directory_listings": [
+        {"id": "l1", "country": "FR", "name": "Clinique vétérinaire des Archives", "address": "10 rue des Archives", "postal_code": "75004", "city": "Paris", "city_id": "c1", "lat": 48.8575, "lng": 2.3572, "status": "unclaimed", "slug": "clinique-veterinaire-des-archives-paris-00001", "practice_id": None, "source": "sirene", "last_checked_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-01T00:00:00Z", "practices": None},
+        {"id": "l2", "country": "FR", "name": "Cabinet Vétérinaire du Marais", "address": "12 rue des Archives", "postal_code": "75004", "city": "Paris", "city_id": "c1", "lat": 48.8580, "lng": 2.3570, "status": "claimed", "slug": "cabinet-veterinaire-du-marais-paris-00002", "practice_id": PRACTICE, "source": "sirene", "last_checked_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-01T00:00:00Z", "practices": {"slug": "cabinet-veterinaire-du-marais", "published": True}},
+        {"id": "l3", "country": "FR", "name": "Clinique vétérinaire de la Croix-Rousse", "address": "3 place de la Croix-Rousse", "postal_code": "69004", "city": "Lyon", "city_id": "c2", "lat": 45.774, "lng": 4.832, "status": "unclaimed", "slug": "clinique-veterinaire-de-la-croix-rousse-lyon-00003", "practice_id": None, "source": "osm", "last_checked_at": None, "updated_at": "2026-12-01T00:00:00Z", "practices": None},
+    ], "consultation_reports": [], "push_tokens": [], "chat_conversations": [], "chat_messages": [],
 }
 USER = {"id": OWNER, "aud": "authenticated", "role": "authenticated", "email": "adriana@exemple.fr", "app_metadata": {"provider": "email"}, "user_metadata": {"full_name": "Adriana M."}, "created_at": "2026-01-01T00:00:00Z"}
 VET = dict(USER, id=VET_USER, email="cabinet@exemple.fr", user_metadata={"full_name": "Claire Morel"})
