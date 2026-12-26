@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { clientPricer } from "@/lib/client-price";
 import { VI } from "@/components/VI";
-import { PhotoStrip } from "@/components/PhotoStrip";
 import { Animals, Avatar, Chips, Hours, Section, mapsUrl } from "@/components/ProfileParts";
 import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
 import { nextSlot } from "@/lib/next-slot";
@@ -73,6 +72,7 @@ export default async function ClinicPage({ params }: P) {
           {addr && <p className="addr"><VI n="pin" size={20} tone="white" /> {addr}</p>}
         </div>
       </header>
+      {canBook && <a className="btn profile-book" href="#booking">{t.book}</a>}
       {nav.length > 0 && <nav className="anchor-nav" aria-label="Sections">{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>}
       <div className="profile-cols">
         <div className="profile-main">
@@ -87,7 +87,6 @@ export default async function ClinicPage({ params }: P) {
             <li key={i} className="svc"><span className="ico"><VI n={SI[s.type as keyof typeof SI] ?? "stethoscope"} size={38} /></span>
               <div><strong>{serviceTitle(s, lang, t.types[s.type])}</strong><small>{serviceTitle(s, lang, "") ? `${t.types[s.type]} · ` : ""}{s.duration_min} {t.min}</small>{s.description && <p>{s.description}</p>}</div>
               <span className="price">{money(s.online_payment ? priceOf(s.price_cents, s.practitioner_id ? p.practitioners?.find((x: { id: string }) => x.id === s.practitioner_id) : null) : s.price_cents, s.currency)}</span></li>))}</ul></Section>}
-          <PhotoStrip set="c" />
           {rules.length > 0 && <Section id="hours" title={t.hours}><Hours t={t} rules={rules} /></Section>}
           {(addr || p.access_info) && <Section id="access" title={t.access}>
             {addr && <p><strong>{addr}</strong> · <a href={mapsUrl(`${p.name} ${addr}`)} target="_blank" rel="noopener noreferrer">{t.directions}</a></p>}
@@ -98,7 +97,7 @@ export default async function ClinicPage({ params }: P) {
             {p.languages?.length > 0 && <p><strong>{t.langs}:</strong> {names(p.languages)}</p>}</Section>}
           <p className="muted"><a href="mailto:contact@televet.co">{t.contact}</a></p>
         </div>
-        <aside className="book-card" aria-label={t.book}>
+        <aside id="booking" className="book-card" aria-label={t.book}>
           {canBook ? <>
             <strong>{t.next}</strong>
             <p className={fmtNext ? "next date" : "next"}>{fmtNext ?? t.noSlot}</p>

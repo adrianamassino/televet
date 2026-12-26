@@ -1,3 +1,4 @@
+import { welcome } from "@/lib/welcome-copy";
 import { AnimalPortrait, PORTRAITS } from "@/components/AnimalPortrait";
 import { pick } from "@/lib/pick";
 import type { Metadata } from "next";
@@ -8,7 +9,7 @@ import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
 import { pageMetadata } from "@/lib/seo";
 import { slotPreview, type SlotPreview } from "@/lib/slot-preview";
 import { clientPricer } from "@/lib/client-price";
-import { extractPostalCode, haversineKm, locate, matchZones, type ServiceZone } from "@/lib/zones";
+import { coarsePlace, extractPostalCode, haversineKm, locate, matchZones, type ServiceZone } from "@/lib/zones";
 import { HOME } from "../home-copy";
 import { sr } from "./copy";
 import ResultsMap, { type MapPoint } from "@/components/ResultsMap";
@@ -129,6 +130,14 @@ export default async function Results({ params, searchParams }: P) {
 
   const card = ({ p, from, next, kinds, goesHome, km }: Card, k: string) => {
     const href = `${base}/veterinaire/${p.slug}`, place = [p.postal_code, p.city].filter(Boolean).join(" ");
+    const areas = k === "home" ? [...new Set((p.service_zones ?? []).flatMap(zone => {
+      if (zone.mode === "postal") return zone.postal_codes ?? [];
+      const city = coarsePlace(zone.label);
+      return city && zone.mode === "radius" && zone.radius_km ? [`${city} · ${zone.radius_km} km`] : city ? [city] : [];
+    }))] : [];
+    const location = [p.city?.trim(), p.postal_code?.trim()].filter(Boolean).join(" · ");
+    const areaLabel = areas.length ? areas.slice(0, 3).join(", ") : "";
+    const showCity = p.city && !norm(areaLabel).includes(norm(p.city));
     const now = ymd(new Date(), p.timezone), today = !!next && ymd(new Date(next.first), p.timezone) === now;
     const pin = k === "clinic" ? pinOf.get(`r-${p.slug}`) : undefined, pic = p.logo_url || p.cover_url;
     let rank = 0; // days that have free times, in order: phones show the first three
@@ -140,6 +149,11 @@ export default async function Results({ params, searchParams }: P) {
           </a>
           <div className="rs-who">
             <h3 className="rs-name"><a href={href}>{p.name}</a></h3>
+            {k === "home" && <div className="rs-area">
+              <VI n="pin" size={18} />
+              <span>{areaLabel ? [showCity && p.city, areaLabel].filter(Boolean).join(" · ") : location || pick(welcome, lang, country).unknownArea}</span>
+              {areas.length > 3 && <details><summary>+{areas.length - 3}</summary>{areas.slice(3).join(", ")}</details>}
+            </div>}
             <p className="rs-kind">{t.kind[p.kind] ?? t.kind.vet}{p.languages?.length ? <span className="rs-langs">{s.langs} {langNames(p.languages)}</span> : null}</p>
             {today && <p className="rs-today"><i className="rs-live" aria-hidden />{s.fToday}</p>}
           </div>
@@ -148,7 +162,7 @@ export default async function Results({ params, searchParams }: P) {
           {k === "clinic" && (p.address || place) ? (
             <p className="rs-where">{pin != null ? <span className="rs-pin" aria-hidden><b>{pin}</b></span> : <VI n="pin" size={20} />}
               <span>{[p.address, place].filter(Boolean).join(", ")}</span>{km != null && <span className="rs-km">{kmText(km)}</span>}</p>
-          ) : k === "home" && place ? <p className="rs-where"><VI n="pin" size={20} /><span>{place}</span></p> : null}
+          ) : null}
           {goesHome && k !== "video" && <p className="rs-ok"><VI n="check" size={18} />{s.covers}</p>}
           {p.headline && <p className="rs-head">{p.headline}</p>}
           <ul className="rs-kinds">{kinds.map((x) => <li key={x} className={x === k ? "on" : undefined}><VI n={ICON[x]} size={18} />{t.tabs[x as "home"]}</li>)}</ul>
@@ -206,6 +220,8 @@ export default async function Results({ params, searchParams }: P) {
 
       <div className="rs-in rs-body">
         <div className="rs-results">
+          <details className="filter-panel" open>
+          <summary>{s.filters}</summary>
           <nav className="rs-filters" aria-label={s.filters}>
             <a className={fWhen === "today" ? "on" : undefined} aria-current={fWhen === "today" ? "true" : undefined} href={withF({ when: fWhen === "today" ? "" : "today" })}><i className="rs-live" aria-hidden />{s.fToday}</a>
             <a className={fWhen === "3d" ? "on" : undefined} aria-current={fWhen === "3d" ? "true" : undefined} href={withF({ when: fWhen === "3d" ? "" : "3d" })}>{s.fSoon}</a>
@@ -215,7 +231,7 @@ export default async function Results({ params, searchParams }: P) {
               {fLang && <a href={withF({ lang: "" })}>{s.fAll}</a>}{spoken.map((c) => <a key={c} className={fLang === c ? "on" : undefined} href={withF({ lang: c })}>{langName(c)}</a>)}</div></details>}
             {filtered && <a className="clear" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a>}
             {pins.length > 0 && <a className="tomap" href="#rs-map"><VI n="pin" size={18} />{s.seeMap}</a>}
-          </nav>
+          </nav></details>
           {urgent("rs-urgent-top")}
           {total === 0 && <div className="rs-empty"><VI n="magnifier" size={56} /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="rs-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
             <p className="rs-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}><VI n={ICON[k]} size={20} />{t.tabs[k]}</a>)}</p></div>}

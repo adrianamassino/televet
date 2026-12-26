@@ -159,20 +159,20 @@ export default function ProSignup({ lang, country, currency, languages, timezone
         <div className="su-tabs" role="tablist"><button role="tab" aria-selected={!login} onClick={() => { setLogin(false); setMsg(""); }}>{x("tabNew")}</button><button role="tab" aria-selected={login} onClick={() => { setLogin(true); setMsg(""); }}>{x("tabLogin")}</button></div>
         {!login && <p>{x("signupLead")}</p>}
         <button className="btn btn-ghost" onClick={() => signInWithProvider("google", here)}>{t.google}</button>
-        {!login && <><label className="label">{t.name}</label><input className="field" value={name} onChange={(e) => setName(e.target.value)} /></>}
-        <label className="label">{t.email}</label><input className="field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <label className="label">{t.pass}</label><input className="field" type="password" value={pass} onChange={(e) => setPass(e.target.value)} />
+        {!login && <><label htmlFor="field-name" className="label">{t.name}</label><input id="field-name" className="field" value={name} onChange={(e) => setName(e.target.value)} /></>}
+        <label htmlFor="field-email" className="label">{t.email}</label><input id="field-email" autoComplete="email" className="field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <label htmlFor="field-pass" className="label">{t.pass}</label><input id="field-pass" autoComplete={login ? "current-password" : "new-password"} className="field" type="password" value={pass} onChange={(e) => setPass(e.target.value)} />
         <p><button className="btn" disabled={busy || !email || !pass || (!login && !name)} onClick={account}>{login ? t.login : t.create}</button></p>
       </section>}
       {step === 1 && <section>
         <h2>{t.prac}</h2>
         <p>{t.created}</p>
         <div className="row">{(Object.keys(t.kind) as Kind[]).map((k) => <button key={k} className={kind === k ? "btn" : "btn btn-ghost"} onClick={() => { setKind(k); setSvc({ ...svc, home: { ...svc.home, on: k === "home" || svc.home.on }, clinic: { ...svc.clinic, on: k === "clinic" || svc.clinic.on } }); }}>{k === "clinic" ? <Hospital size={18} aria-hidden /> : k === "home" ? <House size={18} aria-hidden /> : <Stethoscope size={18} aria-hidden />}{t.kind[k]}</button>)}</div>
-        <label className="label">{t.pname}</label><input className="field" value={pname} onChange={(e) => setPname(e.target.value)} />
-        <label className="label">{t.headline}</label><input className="field" value={headline} maxLength={140} onChange={(e) => setHeadline(e.target.value)} />
-        <label className="label">{t.address}</label><input className="field" value={address} onChange={(e) => setAddress(e.target.value)} />
-        <label className="label">{t.postal}</label><input className="field" value={postal} onChange={(e) => setPostal(e.target.value)} />
-        <label className="label">{t.phone}</label><input className="field" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        <label htmlFor="field-pname" className="label">{t.pname}</label><input id="field-pname" className="field" value={pname} onChange={(e) => setPname(e.target.value)} />
+        <label htmlFor="field-headline" className="label">{t.headline}</label><input id="field-headline" className="field" value={headline} maxLength={140} onChange={(e) => setHeadline(e.target.value)} />
+        <label htmlFor="field-address" className="label">{t.address}</label><input id="field-address" className="field" value={address} onChange={(e) => setAddress(e.target.value)} />
+        <label htmlFor="field-postal" className="label">{t.postal}</label><input id="field-postal" className="field" value={postal} onChange={(e) => setPostal(e.target.value)} />
+        <label htmlFor="field-phone" className="label">{t.phone}</label><input id="field-phone" className="field" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
         <label className="label">{t.langs}</label>
         {languages.map((l) => <label key={l} style={{ marginRight: 14 }}><input type="checkbox" checked={spoken.includes(l)} onChange={(e) => setSpoken(e.target.checked ? [...spoken, l] : spoken.filter((x) => x !== l))} /> {new Intl.DisplayNames([lang], { type: "language" }).of(l)}</label>)}
         <p><button className="btn" disabled={busy || !pname.trim() || !spoken.length} onClick={next}>{t.next}</button>{" "}<button className="btn btn-quiet" disabled={busy} onClick={later}>{t.later}</button></p>

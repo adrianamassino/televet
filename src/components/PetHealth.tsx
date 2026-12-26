@@ -1,4 +1,5 @@
 "use client";
+import { PetPortrait } from "./AnimalPortrait";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabaseBrowser, errText } from "@/lib/auth-client";
 import { H } from "@/lib/pet-health-copy";
@@ -116,7 +117,7 @@ export default function PetHealth({ lang, country, petId }: { lang: string; coun
   return (
     <div className="ph">
       <p><a href={`${base}/compte`}>{t("back")}</a></p>
-      <h1>{t("title")}{pet ? ` — ${pet.name}` : ""}</h1>
+      <header className="pet-heading">{pet && <PetPortrait species={pet.species} />}<h1>{t("title")}{pet ? ` — ${pet.name}` : ""}</h1></header>
       <p className="ph-note">{t("disclaimer")}</p>
 
       <section className="panel">

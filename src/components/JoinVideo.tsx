@@ -13,6 +13,16 @@ const C: Record<string, Record<string, string>> = {
 export default function JoinVideo({ bookingId, lang }: { bookingId: string; lang: string }) {
   const t = C[lang] ?? C.en;
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
+  const tips: Record<string, string> = {
+    fr: "Vérifiez votre caméra et votre micro. Gardez votre animal près de vous.",
+    it: "Controlla videocamera e microfono. Tieni il tuo animale vicino.",
+    en: "Check your camera and microphone. Keep your pet close.",
+    es: "Comprueba la cámara y el micrófono. Ten a tu mascota cerca.",
+    pt: "Verifique a câmara e o microfone. Mantenha o seu animal por perto.",
+    de: "Prüfe Kamera und Mikrofon. Halte dein Tier in deiner Nähe.",
+    pl: "Sprawdź kamerę i mikrofon. Miej zwierzę przy sobie.",
+    nl: "Controleer je camera en microfoon. Houd je dier dichtbij.",
+  };
   async function go() {
     setBusy(true); setMsg("");
     try {
@@ -24,5 +34,5 @@ export default function JoinVideo({ bookingId, lang }: { bookingId: string; lang
       else setMsg(j.reason === "closed" ? t.closed : j.reason === "not_confirmed" ? t.notConfirmed : t.err);
     } catch { setMsg(t.err); } finally { setBusy(false); }
   }
-  return <span><button className="btn btn-ghost" disabled={busy} onClick={go}>{t.join}</button>{msg && <small role="status" style={{ display: "block", marginTop: 4 }}>{msg}</small>}</span>;
+  return <span className="video-entry"><small>{tips[lang] ?? tips.en}</small><button aria-busy={busy} className="btn btn-ghost" disabled={busy} onClick={go}>{t.join}</button>{msg && <small role="status" style={{ display: "block", marginTop: 4 }}>{msg}</small>}</span>;
 }
