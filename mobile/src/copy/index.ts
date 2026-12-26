@@ -332,13 +332,16 @@ export function translate(key: CopyKey, lang: Lang, vars?: Record<string, string
 export const COUNTRY_LANGS: Record<string, string[]> = {
   FR: ["fr", "en"], BE: ["fr", "nl", "en"], CH: ["fr", "de", "it", "en"], IT: ["it", "en"], ES: ["es", "en"], PT: ["pt", "en"], DE: ["de", "en"], AT: ["de", "en"],
   PL: ["pl", "en"], GB: ["en"], US: ["en", "es"], AU: ["en"], MX: ["es", "en"], AR: ["es"], UY: ["es"], CL: ["es"], BR: ["pt"],
+  CO: ["es"], AE: ["en"], RO: ["en"], IL: ["en"], MG: ["fr", "en"], BM: ["en"],
 };
 export const COUNTRY_NAMES: Record<string, E> = {
   FR: ["France", "Francia", "France", "Francia"], IT: ["Italie", "Italia", "Italy", "Italia"], ES: ["Espagne", "Spagna", "Spain", "España"], BE: ["Belgique", "Belgio", "Belgium", "Bélgica"],
   CH: ["Suisse", "Svizzera", "Switzerland", "Suiza"], PT: ["Portugal", "Portogallo", "Portugal", "Portugal"], DE: ["Allemagne", "Germania", "Germany", "Alemania"], AT: ["Autriche", "Austria", "Austria", "Austria"],
   PL: ["Pologne", "Polonia", "Poland", "Polonia"], GB: ["Royaume-Uni", "Regno Unito", "United Kingdom", "Reino Unido"], US: ["États-Unis", "Stati Uniti", "United States", "Estados Unidos"], AU: ["Australie", "Australia", "Australia", "Australia"],
   MX: ["Mexique", "Messico", "Mexico", "México"], AR: ["Argentine", "Argentina", "Argentina", "Argentina"], UY: ["Uruguay", "Uruguay", "Uruguay", "Uruguay"], CL: ["Chili", "Cile", "Chile", "Chile"], BR: ["Brésil", "Brasile", "Brazil", "Brasil"],
+  CO: ["Colombie", "Colombia", "Colombia", "Colombia"], AE: ["Émirats arabes unis", "Emirati Arabi Uniti", "United Arab Emirates", "Emiratos Árabes Unidos"], RO: ["Roumanie", "Romania", "Romania", "Rumania"],
+  IL: ["Israël", "Israele", "Israel", "Israel"], MG: ["Madagascar", "Madagascar", "Madagascar", "Madagascar"], BM: ["Bermudes", "Bermuda", "Bermuda", "Bermudas"],
 };
-export const COUNTRY_ORDER = ["FR", "IT", "ES", "BE", "CH", "PT", "DE", "AT", "PL", "GB", "US", "AU", "MX", "AR", "UY", "CL", "BR"] as const;
+export const COUNTRY_ORDER = ["FR", "IT", "ES", "BE", "CH", "PT", "DE", "AT", "PL", "GB", "US", "AU", "MX", "AR", "UY", "CL", "BR", "CO", "AE", "RO", "IL", "MG", "BM"] as const;
 /** Language to use in a website address for this country: the app's language when the site has it there, otherwise the country's main language. */
 export const siteLang = (lang: string, country: string) => { const l = COUNTRY_LANGS[country] ?? ["en"]; return l.includes(lang) ? lang : l[0]; };

@@ -42,3 +42,6 @@ a.adm-tile:hover{border-color:var(--b);box-shadow:0 6px 20px rgba(18,101,232,.12
  .adm-burger{display:block;font-size:22px;background:#fff;border:1px solid var(--l);border-radius:10px;padding:4px 12px;margin-bottom:12px}.adm-card dl{grid-template-columns:110px 1fr}}
 @media(prefers-reduced-motion:reduce){.adm aside{transition:none}}
 .adm-commission .adm-inline select{min-height:36px;border:1px solid #d6e0f5;border-radius:10px;padding:0 8px;background:#fff;max-width:210px}.adm-commission small{display:block;margin-top:2px}
+/* CRM: contact and campaign states */
+.adm-badge.interested,.adm-badge.signed_up,.adm-badge.active{background:#d9f5e8;color:#0a6b47}.adm-badge.contacted,.adm-badge.paused{background:#fff1cc;color:#8a5a00}.adm-badge.unsubscribed,.adm-badge.bounced,.adm-badge.not_interested{background:#fde1e1;color:#9b1c1c}
+.adm textarea:focus-visible{outline:3px solid #77d9ff}.adm-card label,.adm-filters label{font-size:14px;color:#334155}

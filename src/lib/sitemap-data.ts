@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import { adminClient } from "./supabase";
 import { fetchAll } from "./fetch-all";
 import { faqLanguages } from "./faq";
-import { blogLanguages, listPosts } from "./blog";
+import { blogLanguages, listPosts, readPost } from "./blog";
 import { buildEntries, splitFiles, type Entry, type SitemapData } from "./sitemap";
 
 async function load(): Promise<SitemapData> {
@@ -19,7 +19,7 @@ async function load(): Promise<SitemapData> {
   return {
     countries: (countries ?? []).map((c) => c.code),
     faqLangs: faqLanguages(),
-    blog: blogLanguages().map((lang) => ({ lang, posts: listPosts(lang).map((p) => ({ slug: p.slug, modified: p.modified || p.published })) })),
+    blog: blogLanguages().map((lang) => ({ lang, posts: listPosts(lang).map((p) => ({ slug: p.slug, modified: p.modified || p.published, images: readPost(lang, p.slug)?.images.map((i) => i.url) })) })),
     practices: (practices ?? []) as unknown as SitemapData["practices"],
     directoryCities: (dir.data ?? []) as SitemapData["directoryCities"],
   };

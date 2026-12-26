@@ -43,7 +43,7 @@ export default function Requests() {
               <IconTile name={TYPE_ICON[b.type] ?? "stethoscope"} tone={b.type === "video" ? "teal" : "blue"} />
               <View style={{ flex: 1 }}>
                 <Text style={st.when}>{longDateTime(b.starts_at, lang, tz)}</Text>
-                <Txt v="small" numberOfLines={1}>{[t(typeKey(b.type)), serviceName(b, t)].join(" · ")}</Txt>
+                <Txt v="small" numberOfLines={1}>{[t(typeKey(b.type)), serviceName(b, t, lang)].join(" · ")}</Txt>
               </View>
               <Icon name="chevron-right" size={22} color={C.mute} />
             </View>

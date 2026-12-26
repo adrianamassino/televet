@@ -6,7 +6,7 @@ import { Backdrop } from "@/components/Backdrop";
 import { ProGate } from "@/components/pro";
 import { Header } from "@/components/Screen";
 import { Avatar, Card, Empty, Icon, Loading, Notice, Row, Txt } from "@/components/ui";
-import { SPECIES_ICON, apiMessage, callPhone, sendMail, typeKey } from "@/lib/actions";
+import { apiMessage, callPhone, sendMail, typeKey, speciesIcon } from "@/lib/actions";
 import { api } from "@/lib/api";
 import { money, plainDate } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
@@ -60,7 +60,7 @@ export default function Clients() {
                 <Icon name={on ? "chevron-up" : "chevron-down"} size={22} color={C.mute} />
               </Pressable>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
-                {Object.entries(c.pets).map(([name, sp]) => <View key={name} style={st.tag}><Icon name={SPECIES_ICON[sp] ?? "paw"} size={14} color="#0E8F89" /><Text style={st.tagTxt}>{name}</Text></View>)}
+                {Object.entries(c.pets).map(([name, sp]) => <View key={name} style={st.tag}><Icon name={speciesIcon(sp)} size={14} color="#0E8F89" /><Text style={st.tagTxt}>{name}</Text></View>)}
                 {spent ? <View style={[st.tag, { backgroundColor: C.tint }]}><Text style={[st.tagTxt, { color: C.blue }]}>{t("spent")}: {spent}</Text></View> : null}
               </View>
               {on && (

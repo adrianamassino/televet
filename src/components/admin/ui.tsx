@@ -32,7 +32,7 @@ export function useLoad<T>(url: string) {
 export const Err = ({ m }: { m: string }) => (m ? <p role="alert" className="adm-err">{m}</p> : null);
 
 /** Country names in Italian, in the order they appear in the country filter. */
-export const COUNTRY_NAMES: Record<string, string> = { FR: "Francia", IT: "Italia", ES: "Spagna", PT: "Portogallo", BE: "Belgio", CH: "Svizzera", DE: "Germania", AT: "Austria", PL: "Polonia", GB: "Regno Unito", US: "Stati Uniti", AU: "Australia", MX: "Messico", AR: "Argentina", UY: "Uruguay", CL: "Cile", BR: "Brasile" };
+export const COUNTRY_NAMES: Record<string, string> = { FR: "Francia", IT: "Italia", ES: "Spagna", PT: "Portogallo", BE: "Belgio", CH: "Svizzera", DE: "Germania", AT: "Austria", PL: "Polonia", GB: "Regno Unito", US: "Stati Uniti", AU: "Australia", MX: "Messico", AR: "Argentina", UY: "Uruguay", CL: "Cile", BR: "Brasile", CO: "Colombia", AE: "Emirati Arabi Uniti", RO: "Romania", IL: "Israele", MG: "Madagascar", BM: "Bermuda" };
 export const countryName = (c?: string | null) => (c ? COUNTRY_NAMES[c] ?? c : "—");
 
 /** Country selector shared by every list: the choice is remembered between pages. */

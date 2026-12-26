@@ -7,14 +7,14 @@ type Api = <T = any>(path: string, init?: { method?: string; body?: unknown }) =
 const Ctx = createContext<{ api: Api; email: string }>({ api: async () => { throw new Error("no auth"); }, email: "" });
 export const useAdmin = () => useContext(Ctx);
 
-const NAV: [string, string][] = [["/admin", "Panoramica"], ["/admin/practices", "Cliniche e veterinari"], ["/admin/vets", "Veterinari"], ["/admin/bookings", "Appuntamenti"], ["/admin/reviews", "Valutazioni"], ["/admin/users", "Iscritti"], ["/admin/chats", "Chat"], ["/admin/settings", "Commissioni e registro"]];
+const NAV: [string, string][] = [["/admin", "Panoramica"], ["/admin/practices", "Cliniche e veterinari"], ["/admin/vets", "Veterinari"], ["/admin/claims", "Attivazioni"], ["/admin/crm", "Contatti e campagne"], ["/admin/conversioni", "Conversioni"], ["/admin/bookings", "Appuntamenti"], ["/admin/reviews", "Valutazioni"], ["/admin/users", "Iscritti"], ["/admin/chats", "Chat"], ["/admin/settings", "Commissioni e registro"]];
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null), [email, setEmail] = useState(""), [ready, setReady] = useState(false);
   const [em, setEm] = useState(""), [pw, setPw] = useState(""), [err, setErr] = useState(""), [open, setOpen] = useState(false);
   const path = usePathname();
   useEffect(() => {
-    const sb = supabaseBrowser();
+    const sb = supabaseBrowser({ own: true });
     sb.auth.getSession().then(({ data }) => { setToken(data.session?.access_token ?? null); setEmail(data.session?.user.email ?? ""); setReady(true); });
     const { data: sub } = sb.auth.onAuthStateChange((_e, s) => { setToken(s?.access_token ?? null); setEmail(s?.user.email ?? ""); });
     return () => sub.subscription.unsubscribe();
@@ -31,7 +31,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   if (!ready) return <div className="adm" />;
   if (!token) return (
     <div className="adm adm-login">
-      <form onSubmit={async (e) => { e.preventDefault(); setErr(""); const { error } = await supabaseBrowser().auth.signInWithPassword({ email: em, password: pw }); if (error) setErr("E-mail o password non corretti."); }}>
+      <form onSubmit={async (e) => { e.preventDefault(); setErr(""); const { error } = await supabaseBrowser({ own: true }).auth.signInWithPassword({ email: em, password: pw }); if (error) setErr("E-mail o password non corretti."); }}>
         <img src="/logo.svg" alt="Televet" height={36} />
         <h1>Admin Televet</h1>
         <label>E-mail<input type="email" value={em} onChange={(e) => setEm(e.target.value)} autoComplete="username" required /></label>
@@ -47,7 +47,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <aside className={open ? "open" : ""}>
           <a href="/admin" className="adm-brand"><img src="/logo-white.svg" alt="Televet" height={28} /><span>Admin</span></a>
           <nav aria-label="Admin">{NAV.map(([h, l]) => <a key={h} href={h} aria-current={(h === "/admin" ? path === h : path.startsWith(h)) ? "page" : undefined}>{l}</a>)}</nav>
-          <div className="adm-me"><span>{email}</span><button className="adm-link" onClick={() => supabaseBrowser().auth.signOut()}>Esci</button></div>
+          <div className="adm-me"><span>{email}</span><button className="adm-link" onClick={() => supabaseBrowser({ own: true }).auth.signOut()}>Esci</button></div>
         </aside>
         <main>
           <button className="adm-burger" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>

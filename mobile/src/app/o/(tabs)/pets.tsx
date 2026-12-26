@@ -1,10 +1,12 @@
+import { SpeciesChoice } from "@/components/SpeciesChoice";
+import { speciesName } from "@/lib/shared/species";
 import { Image } from "expo-image";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { View } from "react-native";
 import { Header, Screen } from "@/components/Screen";
 import { Card, Choice, Field, Icon, IconTile, Loading, Notice, Pill, PillButton, Txt } from "@/components/ui";
-import { SPECIES, SPECIES_ICON, speciesKey } from "@/lib/actions";
+import { speciesIcon } from "@/lib/actions";
 import { daysUntil, plainDate, todayYmd } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
@@ -74,8 +76,8 @@ export default function Pets() {
         return (
           <Card key={p.id} accessibilityLabel={`${p.name}, ${t("healthRecord")}`} onPress={() => router.push({ pathname: "/o/pet/[id]", params: { id: p.id } })} style={{ gap: 12 }}>
             <View style={{ flexDirection: "row", gap: 14, alignItems: "center" }}>
-              <IconTile name={SPECIES_ICON[p.species] ?? "paw"} size={54} tone="teal" />
-              <View style={{ flex: 1 }}><Txt v="h2">{p.name}</Txt><Txt v="small">{t(speciesKey(p.species))}</Txt></View>
+              <IconTile name={speciesIcon(p.species)} size={54} tone="teal" />
+              <View style={{ flex: 1 }}><Txt v="h2">{p.name}</Txt><Txt v="small">{speciesName(p.species, lang)}</Txt></View>
               <Icon name="chevron-right" size={26} color={C.mute} />
             </View>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
@@ -89,7 +91,7 @@ export default function Pets() {
         <Card style={{ gap: 12 }}>
           <Txt v="h3">{t("addPet")}</Txt>
           <Field label={t("petName")} value={name} onChangeText={setName} autoCapitalize="words" maxLength={40} />
-          <Choice wrap value={species} onChange={setSpecies} options={SPECIES.map((s) => ({ value: s as string, label: t(speciesKey(s)) }))} />
+          <SpeciesChoice value={species} onChange={setSpecies} />
           <PillButton label={t("add")} loading={busy} disabled={!name.trim()} onPress={add} />
           <PillButton kind="quiet" small label={t("cancel")} onPress={() => setAdding(false)} />
         </Card>

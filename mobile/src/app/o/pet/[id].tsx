@@ -1,3 +1,4 @@
+import { speciesName } from "@/lib/shared/species";
 import { Image } from "expo-image";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
@@ -9,7 +10,7 @@ import { Confirm } from "@/components/Confirm";
 import { Screen } from "@/components/Screen";
 import { Card, Choice, DateField, Empty, Eyebrow, Field, Icon, IconButton, IconTile, Loading, Notice, Pill, PillButton, Txt } from "@/components/ui";
 import type { CopyKey } from "@/copy";
-import { SPECIES_ICON, apiMessage, openWeb, speciesKey } from "@/lib/actions";
+import { apiMessage, openWeb, speciesIcon } from "@/lib/actions";
 import { api, ApiError } from "@/lib/api";
 import { base64ToBytes, daysUntil, parseDayMonthYear, plainDate, toDayMonthYear, todayYmd } from "@/lib/format";
 import { plusOneYear, sameEntry, sanitizeProposals } from "@/lib/health";
@@ -182,8 +183,8 @@ export default function PetHealth() {
       <Stack.Screen options={{ title: pet.name }} />
       {useReader && <BookletReader ref={reader} />}
       <Card style={{ flexDirection: "row", gap: 14, alignItems: "center" }}>
-        <IconTile name={SPECIES_ICON[pet.species] ?? "paw"} size={56} tone="teal" />
-        <View style={{ flex: 1 }}><Txt v="h2">{pet.name}</Txt><Txt v="small">{t(speciesKey(pet.species))} · {t("healthRecord")}</Txt></View>
+        <IconTile name={speciesIcon(pet.species)} size={56} tone="teal" />
+        <View style={{ flex: 1 }}><Txt v="h2">{pet.name}</Txt><Txt v="small">{speciesName(pet.species, lang)} · {t("healthRecord")}</Txt></View>
       </Card>
 
       <Card style={{ gap: 12 }}>

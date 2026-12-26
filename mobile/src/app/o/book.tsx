@@ -1,3 +1,4 @@
+import { SpeciesChoice } from "@/components/SpeciesChoice";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -5,7 +6,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Screen } from "@/components/Screen";
 import { Card, Choice, Empty, Field, Icon, IconButton, IconTile, Loading, Notice, PillButton, Txt } from "@/components/ui";
-import { SPECIES, SPECIES_ICON, TYPE_ICON, apiMessage, speciesKey, typeKey } from "@/lib/actions";
+import { TYPE_ICON, apiMessage, typeKey, speciesIcon } from "@/lib/actions";
 import { api, ApiError } from "@/lib/api";
 import { API_URL, SCHEME } from "@/lib/config";
 import { addDays, dayNum, hour, longDateTime, money, monthLabel, shortDay, todayYmd } from "@/lib/format";
@@ -189,11 +190,11 @@ export default function Book() {
       <Txt v="h2">{t("yourPet")}</Txt>
       {pets === null ? <Loading /> : (
         <>
-          <Choice wrap value={petId} onChange={setPetId} options={[...pets.map((p) => ({ value: p.id, label: p.name, icon: SPECIES_ICON[p.species] ?? "paw" })), { value: "new", label: t("newPet"), icon: "plus" as const }]} />
+          <Choice wrap value={petId} onChange={setPetId} options={[...pets.map((p) => ({ value: p.id, label: p.name, icon: speciesIcon(p.species) })), { value: "new", label: t("newPet"), icon: "plus" as const }]} />
           {petId === "new" && (
             <Card style={{ gap: 12 }}>
               <Field label={t("petName")} value={petName} onChangeText={setPetName} autoCapitalize="words" maxLength={40} />
-              <Choice wrap value={species} onChange={setSpecies} options={SPECIES.map((s) => ({ value: s as string, label: t(speciesKey(s)) }))} />
+              <SpeciesChoice value={species} onChange={setSpecies} />
             </Card>
           )}
         </>

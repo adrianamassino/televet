@@ -1,5 +1,5 @@
 /**
- * Mercado Pago — Split Payments 1:1 (marketplace) for AR, UY, CL, MX, BR.
+ * Mercado Pago — Split Payments 1:1 (marketplace) for AR, UY, CL, MX, BR, CO.
  * Each vet links their Mercado Pago account through OAuth; payments are created
  * with the vet's access token and Televet's commission is set in `marketplace_fee`.
  * Docs: https://www.mercadopago.com.ar/developers/en/docs/split-payments
@@ -14,7 +14,7 @@ function creds(country: string) {
 
 const AUTH_HOST: Record<string, string> = {
   AR: "auth.mercadopago.com.ar", UY: "auth.mercadopago.com.uy", CL: "auth.mercadopago.cl",
-  MX: "auth.mercadopago.com.mx", BR: "auth.mercadopago.com.br",
+  MX: "auth.mercadopago.com.mx", BR: "auth.mercadopago.com.br", CO: "auth.mercadopago.com.co",
 };
 
 export function oauthUrl(country: string, state: string, redirectUri: string): string {

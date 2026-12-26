@@ -1,3 +1,6 @@
+import { areaCopy, countryTowns, regionName, regionsOf } from "@/lib/regions";
+import { linkCopy, serviceHref } from "@/lib/site-links";
+import { FR_DEPARTMENTS, depSlug, frDepartment } from "@/lib/fr-departments";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
@@ -21,28 +24,35 @@ async function load(country: string, city: string) {
   const { data } = await db.from("directory_listings").select("id, name, address, postal_code, city, status, slug, practice_id, source")
     .eq("country", cc).neq("status", "removed").ilike("city", pattern).order("name").limit(1000);
   const list = (data ?? []).filter((d) => slugify(d.city ?? "") === city).sort((a, b) => Number(b.status === "claimed") - Number(a.status === "claimed"));
-  return { cc, list, cityName: list[0]?.city ?? city };
+  const town = (await countryTowns(cc)).find((t) => t.slug === city) ?? null;
+  if (!list.length && !town) return null;
+  const region = cc === "FR" ? null : regionsOf(cc).find((r) => r.code === town?.region) ?? null;
+  const dep = cc === "FR" ? frDepartment(list.find((x) => x.postal_code)?.postal_code ?? null) : null;
+  return { cc, list, cityName: list[0]?.city ?? town?.name ?? city, region, dep: dep && FR_DEPARTMENTS[dep] ? dep : null };
 }
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country, city } = await params; const t = DIR[lang] ?? DIR.en;
   const d = await load(country, city);
   if (!d) return {};
-  return pageMetadata({ title: `${t.h1} — ${d.cityName} (${d.list.length}) | Televet`, description: `${t.clinics(d.list.length)} · ${d.cityName}. ${t.desc}`, lang, country: d.cc, onlyCountry: d.cc, index: d.list.length > 0, path: (l, c) => `/${l}/${c.toLowerCase()}/annuaire/${city}` });
+  return pageMetadata({ title: d.list.length ? `${t.h1} — ${d.cityName} (${d.list.length}) | Televet` : `${linkCopy(lang).vetIn.replace("{c}", d.cityName)} | Televet`, description: d.list.length ? `${t.clinics(d.list.length)} · ${d.cityName}. ${t.desc}` : areaCopy(lang).soon(d.cityName), lang, country: d.cc, onlyCountry: d.cc, index: true, path: (l, c) => `/${l}/${c.toLowerCase()}/annuaire/${city}` });
 }
 
 export default async function DirectoryCity({ params }: P) {
   const { lang, country, city } = await params; const t = DIR[lang] ?? DIR.en;
   const d = await load(country, city);
-  if (!d || !d.list.length) notFound();
+  if (!d || !COUNTRIES[d.cc].languages.includes(lang)) notFound();
+  const A = areaCopy(lang), L = linkCopy(lang);
+  const up = d.region ? { href: `/${lang}/${country}/annuaire/departement/${d.region.slug}`, name: regionName(d.region, lang) } : d.dep && ["fr", "en"].includes(lang) ? { href: `/${lang}/${country}/annuaire/departement/${depSlug(d.dep)}`, name: `${FR_DEPARTMENTS[d.dep]} (${d.dep})` } : null;
   const base = `${SITE}/${lang}/${country}`, rel = `/${lang}/${country}`;
   const ld = [organizationLd(), breadcrumbLd([{ name: "Televet", url: `${base}/` }, { name: t.back, url: `${base}/annuaire` }, { name: d.cityName, url: `${base}/annuaire/${city}` }]),
     { "@context": "https://schema.org", "@type": "ItemList", itemListElement: d.list.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "VeterinaryCare", name: x.name, address: { "@type": "PostalAddress", streetAddress: x.address, postalCode: x.postal_code, addressLocality: x.city, addressCountry: d.cc } } })) }];
   return (
     <main className="wrap narrow">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/annuaire`}>{t.back}</a> › {d.cityName}</nav>
-      <h1>{t.h1} · {d.cityName}</h1><p className="lead-p">{t.clinics(d.list.length)}</p>
+      <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/annuaire`}>{t.back}</a> › {up && <><a href={up.href}>{up.name}</a> › </>}{d.cityName}</nav>
+      <h1>{d.list.length && DIR[lang] ? `${t.h1} · ${d.cityName}` : L.vetIn.replace("{c}", d.cityName)}</h1><p className="lead-p">{d.list.length ? t.clinics(d.list.length) : A.soon(d.cityName)}</p>
+      <p className="link-row"><a className="btn" href={serviceHref(rel, lang, "video")}>{L.video}</a> <a className="btn btn-quiet" href={serviceHref(rel, lang, "home")}>{L.home} →</a>{up && <a className="btn btn-quiet" href={up.href}>{L.vetIn.replace("{c}", up.name)} →</a>}</p>
       <PhotoStrip set="b" />
       <ul className="vet-list">{d.list.map((x) => (
         <li key={x.id} className={x.status === "claimed" ? "is-online" : ""}>
