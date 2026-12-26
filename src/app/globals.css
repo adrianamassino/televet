@@ -1657,7 +1657,7 @@ body:has(.care-menu) .care-menu{margin-left:auto}
 .tv.tl:has(.care){background:white}
 .care{max-width:1280px;margin:auto;color:var(--care-ink);padding:0 var(--care-pad) 40px}
 .care-stage{position:relative;display:grid;align-items:center;min-height:min(41vw,525px)}
-.care-stage>img{position:absolute;right:calc(-1 * var(--care-pad));width:61%;height:auto;mask-image:linear-gradient(to right,transparent,black 14%)}
+.care-stage>picture{position:absolute;right:calc(-1 * var(--care-pad));width:61%;height:auto;mask-image:linear-gradient(to right,transparent,black 14%)}
 .care-copy{position:relative;z-index:1;width:55%;padding-block:clamp(36px,4vw,56px)}
 .tv .care h1{font-size:clamp(34px,4vw,52px);font-weight:850;line-height:1.04;letter-spacing:-.043em;margin:0;text-wrap:initial;color:var(--care-ink)}
 .care h1 span{position:relative;display:inline-block;max-width:100%}
@@ -1694,7 +1694,7 @@ body:has(.care-menu) .care-menu{margin-left:auto}
 @media(max-width:860px){
   .care-copy{width:100%;padding:28px 0 0}
   .care-copy p{max-width:none;font-size:18px;margin:22px 0}
-  .care-stage>img{position:static;width:calc(100% + 2 * var(--care-pad));max-width:none;margin:0 calc(-1 * var(--care-pad));mask-image:linear-gradient(transparent,black 10%)}
+  .care-stage>picture{position:static;width:calc(100% + 2 * var(--care-pad));max-width:none;margin:0 calc(-1 * var(--care-pad));mask-image:linear-gradient(transparent,black 10%)}
   .care-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
   .care-steps a:nth-child(3){border:0}
   .care-pets>div{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1710,7 +1710,7 @@ body:has(.care-menu) .care-menu{margin-left:auto}
   .care-actions svg{width:34px}
   .care-actions small{font-size:15px}
   .care-copy ul{align-items:flex-start;flex-direction:column;gap:10px;margin:18px 12px 0;font-size:16px}
-  .care-stage>img{margin-top:-6px;aspect-ratio:1.36;object-fit:cover}
+  .care-stage>picture{margin-top:-6px;aspect-ratio:1.36;object-fit:cover}
   .care-pets>div{gap:8px}
   .care-pets a{font-size:.87rem;overflow-wrap:anywhere}
   .tv .care h1{text-wrap:balance}
@@ -1774,7 +1774,7 @@ img.animal-art{object-fit:cover;border-radius:16px}
   .care-actions small{font-size:14px}
   .care-copy ul{gap:6px;margin:14px 0 0}
   .care a.care-clinic{margin:0}
-  .care-stage>img{max-height:280px;object-fit:contain}
+  .care-stage>picture{max-height:280px;object-fit:contain}
   .tl .tl-tm-img.tl-illus{width:min(92%,460px)}
   .tl .tl-tm-text{padding-bottom:0}
   .btn.profile-book{display:inline-flex;margin:12px 0}
@@ -1800,3 +1800,51 @@ img.animal-art{object-fit:cover;border-radius:16px}
 .rs-field>svg{grid-row:1/3}
 .rs-field>span{grid-column:2;font:600 .875rem/1.35 var(--body);color:var(--tp-muted);overflow-wrap:anywhere}
 .rs-field input{grid-column:2;width:100%;padding:4px 0;min-height:32px;border-bottom:1px solid var(--tp-sky)}
+
+/* v80 — Mobile consultation cards */
+.care-stage picture img{display:block;width:100%;height:auto}
+.care-compact{display:none}
+@media(min-width:861px){
+  .care-copy{display:flex;flex-direction:column;align-items:flex-start}
+  .care-copy ul{width:100%}
+  .care-actions{width:100%}
+  .care-clinic{order:1}
+}
+@media(max-width:860px){
+  .care{--care-pad:clamp(11px,3vw,20px)}
+  .care-wide{display:none}
+  .care-compact{display:block}
+  .care-copy{padding:clamp(22px,6.8vw,32px) 0 0}
+  .care-copy::before{content:"";position:absolute;top:clamp(25px,6.8vw,40px);right:calc(-1 * var(--care-pad));width:min(28vw,150px);aspect-ratio:165/186;background:url(/brand/companions.svg) center/contain no-repeat;z-index:-1}
+  .tv .care h1{width:87%;margin-left:1.6%;font-size:clamp(23px,6.85vw,36px);line-height:1.13;letter-spacing:-.05em;text-wrap:balance}
+  .care h1 span::after{top:116%;left:0;width:98%;border-width:3px}
+  .care-copy p.care-compact{width:72%;font-size:clamp(13px,3.54vw,18px);line-height:1.28;letter-spacing:-.025em;margin:clamp(18px,5vw,25px) 0 clamp(24px,7vw,34px) 1.6%;min-height:min(10vw,56px)}
+  .care-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,2vw,18px)}
+  .care-actions a{position:relative;display:grid;align-items:stretch;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:clamp(12px,3.3vw,20px) clamp(6px,2vw,14px);border-radius:clamp(18px,5vw,28px);gap:5px;background:#0753b9}
+  .care-actions a+a{background:#ffdfeb}
+  .care-actions a>svg{width:clamp(38px,11.8vw,56px);stroke-width:1.85}
+  .care-actions a+a>svg{color:#c13168}
+  .care-actions .care-compact{display:grid;grid-template-rows:auto 1fr auto;width:100%;gap:6px;overflow-wrap:anywhere}
+  .care-actions strong{font-size:clamp(16px,5vw,25px);min-height:2.16em;display:grid;align-items:center;line-height:1.08;letter-spacing:-.045em;text-wrap:balance;margin:0}
+  .care-actions small{font-size:clamp(12px,3.26vw,16px);line-height:1.3;letter-spacing:-.025em;text-wrap:balance;margin-bottom:5px}
+  .care-actions b{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 3px;border-radius:28px;min-height:34px;background:white;color:#074595;font:800 clamp(11px,3.12vw,16px)/1.15 var(--display);letter-spacing:-.03em}
+  .care-actions a+a b{background:#ba245c;color:white}
+  .care-actions a b svg{width:15px;height:15px;stroke-width:3;color:inherit}
+  .care a.care-clinic{display:flex;width:fit-content;max-width:100%;margin:10px auto 0;border-radius:40px;padding:7px 20px;gap:12px;background:var(--tp-ice);color:var(--care-ink);font:800 clamp(13px,3.35vw,17px)/1.25 var(--display);letter-spacing:-.025em}
+  .care-clinic svg{color:var(--tp-deep);flex:none}
+  .care-clinic svg:first-child{width:28px;height:28px}
+  .care-copy ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch;margin:16px 0 8px;font-size:clamp(12px,3.28vw,16px);line-height:1.18;letter-spacing:-.035em}
+  .care-copy li{justify-content:center;gap:5px;padding:0 6px;align-items:flex-start;overflow-wrap:anywhere;text-wrap:balance}
+  .care-copy li+li{border-left:1px solid var(--tp-line)}
+  .care-copy li svg{width:clamp(16px,5vw,23px);height:auto;color:#cf346d}
+  .care-stage>picture{margin-top:0;aspect-ratio:auto;max-height:none;mask-image:none}
+  .care-steps{margin-top:18px}
+}
+@media(max-width:860px){
+  .care-actions a::before,.care-actions a::after{
+    content:"";position:absolute;left:calc(50% + clamp(24px,6.9vw,34px));top:clamp(13px,3.8vw,22px);
+    width:3px;height:10px;border-radius:4px;background:currentColor;opacity:.7;transform:rotate(30deg)
+  }
+  .care-actions a::after{transform:translate(8px,7px) rotate(60deg)}
+  .care-actions a+a::before,.care-actions a+a::after{color:var(--tp-rose)}
+}

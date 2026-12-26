@@ -1,6 +1,7 @@
 import { brazilian } from "./brazilian";
 // Hero, two consultation paths, trust points, four steps and navigation.
 type Welcome = {
+  mobile: { intro: string; videoTitle: string; videoText: string; videoAction: string; homeText: string; homeAction: string; clinic: string };
   title: [string, string]; intro: string; video: [string, string]; home: [string, string];
   clinic: string; unknownArea: string;
   trust: [string, string, string]; steps: [string, string][]; animals: string;
@@ -8,6 +9,7 @@ type Welcome = {
 };
 export const welcome: Record<string, Welcome> = {
   it: {
+    mobile: {"intro": "Cure veterinarie semplici e rapide, quando e dove ti servono.", "videoTitle": "Teleconsulto veterinario", "videoText": "Parla con un veterinario online, ovunque tu sia.", "videoAction": "Consulta online", "homeText": "Un veterinario viene a casa tua, senza stress.", "homeAction": "Richiedi la visita", "clinic": "Oppure visita in clinica"},
     title: ["La salute del tuo animale,", "sempre vicina."],
     intro: "Teleconsulto veterinario e visite a domicilio con professionisti qualificati, quando e dove ne hai bisogno.",
     video: ["Teleconsulto", "Parla con un veterinario online"], home: ["Veterinario a domicilio", "Richiedi una visita a casa"],
@@ -17,6 +19,7 @@ export const welcome: Record<string, Welcome> = {
     animals: "Per quali animali?", menu: ["Trova un veterinario","Come funziona","Accedi","Registrati"]
   },
   fr: {
+    mobile: {"intro": "Des soins vétérinaires simples et rapides, où et quand vous en avez besoin.", "videoTitle": "Téléconseil vétérinaire", "videoText": "Parlez à un vétérinaire en ligne, où que vous soyez.", "videoAction": "Consulter en ligne", "homeText": "Un vétérinaire se déplace chez vous, en toute sérénité.", "homeAction": "Demander une visite", "clinic": "Ou consultation en clinique"},
     title: ["La santé de votre animal,", "toujours à vos côtés."],
     intro: "Téléconseil vétérinaire et visites à domicile avec des professionnels qualifiés, où et quand vous en avez besoin.",
     video: ["Téléconseil", "Parlez à un vétérinaire en ligne"], home: ["Vétérinaire à domicile", "Demandez une visite chez vous"],
@@ -26,6 +29,7 @@ export const welcome: Record<string, Welcome> = {
     animals: "Pour quels animaux ?", menu: ["Trouver un vétérinaire","Comment ça marche","Connexion","Inscription"]
   },
   en: {
+    mobile: {"intro": "Simple, quick veterinary care when and where you need it.", "videoTitle": "Online vet consultation", "videoText": "Talk to a vet online wherever you are.", "videoAction": "Consult online", "homeText": "A vet comes to your home for a stress-free visit.", "homeAction": "Request a visit", "clinic": "Or visit a clinic"},
     title: ["Care for your pet,", "always close by."],
     intro: "Online consultations and home visits with qualified vets, whenever and wherever you need them.",
     video: ["Online consultation","Talk to a vet online"], home: ["Vet home visit","Request a visit at home"],
@@ -35,6 +39,7 @@ export const welcome: Record<string, Welcome> = {
     animals: "Which pets?", menu: ["Find a vet","How it works","Sign in","Sign up"]
   },
   es: {
+    mobile: {"intro": "Atención veterinaria sencilla y rápida, donde y cuando la necesites.", "videoTitle": "Teleconsulta veterinaria", "videoText": "Habla con un veterinario estés donde estés.", "videoAction": "Consultar online", "homeText": "Un veterinario te visita en casa, sin estrés.", "homeAction": "Pedir visita", "clinic": "O consulta en clínica"},
     title: ["La salud de tu mascota,", "siempre cerca."], intro: "Teleconsultas y visitas a domicilio con veterinarios cualificados, cuando y donde los necesites.",
     video: ["Teleconsulta","Habla con un veterinario online"], home: ["Veterinario a domicilio","Pide una visita en casa"],
     trust: ["Veterinarios verificados","Reserva fácil","Pagos seguros"],
@@ -43,6 +48,7 @@ export const welcome: Record<string, Welcome> = {
     animals: "¿Para qué animales?", menu: ["Buscar veterinario","Cómo funciona","Acceder","Registrarse"]
   },
   pt: {
+    mobile: {"intro": "Cuidados veterinários simples e rápidos, onde e quando precisar.", "videoTitle": "Teleconsulta veterinária", "videoText": "Fale com um veterinário onde estiver.", "videoAction": "Consultar online", "homeText": "Um veterinário vai a sua casa, sem stress.", "homeAction": "Pedir visita", "clinic": "Ou consulta na clínica"},
     title: ["A saúde do seu animal,", "sempre perto."], intro: "Teleconsultas e visitas ao domicílio com veterinários qualificados, quando e onde precisar.",
     video: ["Teleconsulta","Fale com um veterinário online"], home: ["Veterinário ao domicílio","Peça uma visita em casa"],
     trust: ["Veterinários verificados","Marcação fácil","Pagamentos seguros"],
@@ -51,6 +57,7 @@ export const welcome: Record<string, Welcome> = {
     animals: "Para que animais?", menu: ["Encontrar veterinário","Como funciona","Entrar","Registar"]
   },
   de: {
+    mobile: {"intro": "Tierärztliche Hilfe, wann und wo du sie brauchst.", "videoTitle": "Tierarzt per Video", "videoText": "Sprich online mit einem Tierarzt, wo du auch bist.", "videoAction": "Video buchen", "homeText": "Ein Tierarzt kommt entspannt zu dir nach Hause.", "homeAction": "Besuch anfragen", "clinic": "Oder Termin in der Praxis"},
     title: ["Die Gesundheit Ihres Tiers,", "immer ganz nah."], intro: "Online-Beratung und Hausbesuche von qualifizierten Tierärzten, wann und wo Sie sie brauchen.",
     video: ["Videosprechstunde","Online mit einem Tierarzt sprechen"], home: ["Hausbesuch","Besuch zu Hause anfragen"],
     trust: ["Geprüfte Tierärzte","Einfach buchen","Sicher bezahlen"],
@@ -59,6 +66,7 @@ export const welcome: Record<string, Welcome> = {
     animals: "Für welche Tiere?", menu: ["Tierarzt finden","So geht’s","Anmelden","Registrieren"]
   },
   pl: {
+    mobile: {"intro": "Prosta i szybka pomoc weterynaryjna, gdy jej potrzebujesz.", "videoTitle": "Porada online", "videoText": "Porozmawiaj z weterynarzem przez internet.", "videoAction": "Umów poradę", "homeText": "Weterynarz odwiedzi Cię w domu, bez stresu.", "homeAction": "Umów wizytę", "clinic": "Lub wizyta w klinice"},
     title: ["Zdrowie Twojego pupila,", "zawsze blisko."], intro: "Konsultacje online i wizyty domowe wykwalifikowanych weterynarzy, kiedy i gdzie potrzebujesz.",
     video: ["Teleporada","Porozmawiaj z weterynarzem online"], home: ["Wizyta domowa","Zamów wizytę w domu"],
     trust: ["Sprawdzeni weterynarze","Łatwa rezerwacja","Bezpieczne płatności"],
@@ -67,6 +75,7 @@ export const welcome: Record<string, Welcome> = {
     animals: "Dla jakich zwierząt?", menu: ["Znajdź weterynarza","Jak to działa","Zaloguj się","Zarejestruj się"]
   },
   nl: {
+    mobile: {"intro": "Snel en eenvoudig dierenartsadvies, waar en wanneer je het nodig hebt.", "videoTitle": "Online consult", "videoText": "Spreek online een dierenarts, waar je ook bent.", "videoAction": "Online consult", "homeText": "Een dierenarts komt bij je thuis, zonder stress.", "homeAction": "Bezoek aanvragen", "clinic": "Of een afspraak in de kliniek"},
     title: ["Zorg voor je huisdier,", "altijd dichtbij."], intro: "Online advies en huisbezoeken van gekwalificeerde dierenartsen, waar en wanneer je ze nodig hebt.",
     video: ["Videoconsult","Spreek online met een dierenarts"], home: ["Dierenarts aan huis","Vraag een huisbezoek aan"],
     trust: ["Erkende dierenartsen","Eenvoudig boeken","Veilig betalen"],
