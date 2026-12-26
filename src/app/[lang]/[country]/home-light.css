@@ -106,7 +106,7 @@ body:has(.tl) .site-nav a.cta::after{content:"→";margin-left:8px}
   .tl-tm-img{width:60%;height:70%}
 }
 /* phone: as in the phone references — logo + menu, four-line title, photo on the right behind the text */
-@media(max-width:900px){
+@media(max-width:1110px){
   body:has(.tl) .site-nav{display:none!important}
   body:has(.tl) .site-burger{display:block;margin-left:auto;position:relative}
   .site-burger summary{list-style:none;display:grid;gap:6px;width:44px;height:44px;padding:11px 7px;cursor:pointer;border-radius:12px}

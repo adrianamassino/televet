@@ -1,3 +1,7 @@
+import { welcome } from "@/lib/welcome-copy";
+import { Globe, ChevronDown } from "lucide-react";
+import { BLOG_HOME } from "@/lib/seo";
+import { COUNTRIES } from "@/lib/countries";
 import { ShapeDefs } from "@/components/ShapeDefs";
 import type { ReactNode } from "react";
 import { brazilian } from "@/lib/brazilian";
@@ -22,17 +26,36 @@ NAV["pt-BR"] = brazilian(NAV.pt);
 export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ lang: string; country: string }> }) {
   const { lang, country } = await params;
   const t = pick(NAV, lang, country), m = pick(MENU, lang, country), lg = pick(LEGAL_LABEL, lang, country), base = `/${lang}/${country}`;
+  const [find, how, login, register] = pick(welcome, lang, country).menu;
   return (
     <>
       <ShapeDefs />
       <header className="site-header"><div className="in">
         <a className="brand" href={`${base}/`} aria-label="Televet"><img src="/logo.svg" alt="Televet" height={34} style={{ height: 34, width: "auto" }} /></a>
+        <nav className="care-menu" aria-label={find}>
+          <details><summary>{find}<ChevronDown /></summary><div>
+            <a href={`${base}/recherche`}>{m.book}</a><a href={`${base}/annuaire`}>{t.dir}</a>
+          </div></details>
+          <details><summary>{m.services}<ChevronDown /></summary><div>
+            <a href="#services">{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a>
+            <a href={`${base}/pro`}>{t.vets}</a><a href="#about-h">{m.about}</a><a href={`${base}/contact`}>{m.contact}</a>
+          </div></details>
+          <a href="#how">{how}</a><a href={`${base}/blog`}>{t.blog}</a>
+        </nav>
+        <details className="care-lang">
+          <summary><Globe />{lang.toUpperCase()}<ChevronDown /></summary>
+          <div>{Object.entries(BLOG_HOME).map(([l, home]) => {
+            const region = COUNTRIES[country.toUpperCase()]?.languages.includes(l) ? country : home.toLowerCase();
+            return <a key={l} href={`/${l}/${region}/`} lang={l} hrefLang={l}>{new Intl.DisplayNames([l], {type:"language"}).of(l)}</a>;
+          })}</div>
+        </details>
+        <div className="care-login"><a href={`${base}/compte`}>{login}</a><a href={`${base}/bienvenue`}>{register}</a></div>
         <nav className="site-nav" aria-label="Main">
           <a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a><a className="cta" href={`${base}/recherche`}>{m.book}</a>
         </nav>
         {/* phone menu (three lines): shown by the pages that hide the link row, see home-light.css */}
         <details className="site-burger"><summary aria-label="Menu"><i /><i /><i /></summary>
-          <nav aria-label="Menu"><a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a><a className="cta" href={`${base}/recherche`}>{m.book}</a></nav>
+          <nav aria-label="Menu"><div className="care-mobile"><a href={`${base}/compte`}>{login}</a><a href={`${base}/bienvenue`}>{register}</a><a href="#how">{how}</a><a href={`${base}/blog`}>{t.blog}</a></div><a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a><a className="cta" href={`${base}/recherche`}>{m.book}</a></nav>
         </details></div></header>
       {children}
       <StickyCta lang={lang} country={country} />

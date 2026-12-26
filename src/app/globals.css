@@ -1646,3 +1646,92 @@ main.wrap.profile .photo-strip img{height:auto!important;aspect-ratio:4/3;border
   .bk .bk-steps li span{font-size:.65rem}
   body:has(.tl) .site-header .brand img{height:34px!important}
 }
+
+/* v75 — Televet, photo and watercolour home */
+:root{--care-blue:#1056bb;--care-ink:#082e63;--care-pink:#ffdce9;--care-heart:#cd3970;--care-stroke:#f88daf;--care-panel:#f3f5ff;--care-pad:clamp(20px,3.55vw,48px)}
+.care-menu,.care-login,.care-lang,.care-mobile{display:none}
+body:has(.tl .care) .site-header{position:relative;background:white!important;box-shadow:0 3px 14px var(--tp-ice)!important}
+body:has(.tl .care) .site-header .in{max-width:1280px;padding:15px var(--care-pad);gap:clamp(12px,1.7vw,24px);color:var(--care-ink);font:700 .95rem var(--display)}
+body:has(.tl .care) .site-header .site-nav{display:none!important}
+body:has(.tl .care) .site-header .brand img{height:clamp(36px,4vw,48px)!important}
+body:has(.care) :is(.care-menu,.care-login,.care-lang){display:flex;align-items:center;gap:inherit}
+body:has(.care) .care-menu{margin-left:auto}
+.care-menu details,.care-lang{position:relative}
+:is(.care-menu,.care-login,.care-lang) a{color:inherit;text-decoration:none}
+:is(.care-menu,.care-login,.care-lang) a:hover{color:var(--care-blue);text-decoration:underline}
+:is(.care-menu,.care-lang) summary{list-style:none;display:flex;align-items:center;gap:4px;cursor:pointer;min-height:44px}
+:is(.care-menu,.care-lang) summary::-webkit-details-marker{display:none}
+:is(.care-menu,.care-lang) summary svg{width:19px}
+:is(.care-menu,.care-lang) summary svg:last-child{width:15px}
+:is(.care-menu details,.care-lang)>div{position:absolute;top:100%;right:0;background:white;box-shadow:var(--tp-shadow);border:1px solid var(--tp-line);border-radius:14px;padding:8px;display:grid;min-width:170px;max-height:70vh;overflow:auto;z-index:2}
+:is(.care-menu details,.care-lang)>div a{padding:10px}
+.care-login a{border:1px solid var(--care-blue);padding:10px 18px;border-radius:12px}
+.care-login a:last-child{background:var(--care-blue);color:white}
+body:has(.tl .care):not(:has(.app)) .tvc-fab{position:fixed;top:auto;bottom:16px;right:16px}
+body:has(.care) .tvc-fab[data-over-hero="true"]:not(:focus){display:none}
+.tv.tl:has(.care){background:white}
+.care{max-width:1280px;margin:auto;color:var(--care-ink);padding:0 var(--care-pad) 40px}
+.care-stage{position:relative;display:grid;align-items:center;min-height:min(41vw,525px)}
+.care-stage>img{position:absolute;right:calc(-1 * var(--care-pad));width:61%;height:auto;mask-image:linear-gradient(to right,transparent,black 14%)}
+.care-copy{position:relative;z-index:1;width:55%;padding-block:clamp(36px,4vw,56px)}
+.tv .care h1{font-size:clamp(34px,4vw,52px);font-weight:850;line-height:1.04;letter-spacing:-.043em;margin:0;text-wrap:initial;color:var(--care-ink)}
+.care h1 span{position:relative;display:inline-block;max-width:100%}
+.care h1 span::after{content:"";position:absolute;top:104%;left:10%;width:86%;height:7px;border-top:4px solid var(--care-stroke);border-radius:50%}
+.care-copy p{font-size:clamp(18px,1.95vw,25px);line-height:1.28;margin:clamp(22px,2.6vw,36px) 0 24px;max-width:81%;color:var(--tp-navy)}
+.care a{text-decoration:none;color:inherit}
+.care-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.care-actions a{display:flex;align-items:center;gap:12px;padding:16px 14px;background:var(--care-blue);color:white;border-radius:16px;line-height:1.2}
+.care-actions a+a{background:var(--care-pink);color:var(--tp-navy)}
+.care-actions svg{flex:none;width:clamp(26px,3vw,40px);height:auto}
+.care-actions a+a svg,.care-copy li svg{color:var(--care-heart)}
+.care strong{display:block;font:800 clamp(17px,1.72vw,22px)/1.15 var(--display);letter-spacing:-.035em;margin-bottom:5px}
+.care-actions small{color:inherit;font-size:clamp(13px,1.15vw,15px)}
+.care-copy ul{list-style:none;padding:0;display:flex;align-items:center;justify-content:space-between;margin:24px 0 0;gap:8px;font-size:clamp(14px,1.4vw,18px)}
+.care-copy li{display:flex;align-items:center;gap:8px}
+.care-copy li svg{flex:none}
+.care-steps{display:grid;grid-template-columns:repeat(4,1fr);background:var(--care-panel);border-radius:20px;padding:16px 0;text-align:center}
+.care-steps a{padding:4px 10px;font-size:clamp(14px,1.36vw,17px)}
+.care-steps a+a{border-left:1px solid var(--tp-sky)}
+.care-steps svg{width:46px;height:46px;color:var(--care-blue);margin:0 auto 10px;display:block}
+.tv .care-pets h2{color:var(--care-ink);font-size:clamp(26px,2.7vw,36px);margin:22px 0 16px}
+.care-pets>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.care-pets a{border-radius:22px;overflow:hidden;text-align:center;background:var(--care-panel);padding-bottom:12px;font:800 1.15rem var(--display)}
+.care-pets a:nth-child(even){background:var(--tp-blush-2)}
+.care-pets span{display:block;aspect-ratio:1.1;margin-bottom:8px;background:url(/brand/animals.webp) 0 0/300% auto}
+.care-pets a:nth-child(2) span{background-position:50% 0}
+.care-pets a:nth-child(3) span{background-position:100% 0}
+.care-pets a:nth-child(4) span{background-position:0 100%}
+.care-pets a:nth-child(5) span{background-position:50% 100%}
+.care-pets a:nth-child(6) span{background-position:100% 100%}
+.care a:hover{box-shadow:var(--tp-shadow);text-decoration:underline}
+@media(max-width:1110px){
+  body:has(.tl .care) .site-header :is(.care-menu,.care-login){display:none}
+  body:has(.tl .care) .site-header .site-burger{display:block;position:relative;margin:0}
+  body:has(.care) .care-lang{margin-left:auto}
+  body:has(.care) .care-mobile{display:grid}
+  .care-actions a{padding:14px 10px;gap:8px}
+}
+@media(max-width:860px){
+  .care-copy{width:100%;padding:28px 0 0}
+  .care-copy p{max-width:none;font-size:18px;margin:22px 0}
+  .care-stage>img{position:static;width:calc(100% + 2 * var(--care-pad));max-width:none;margin:0 calc(-1 * var(--care-pad));mask-image:linear-gradient(transparent,black 10%)}
+  .care-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .care-steps a:nth-child(3){border:0}
+  .care-pets>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .care-pets a{font-size:1rem}
+}
+@media(max-width:600px){
+  body:has(.tl .care) .site-header .in{gap:12px;padding:10px 16px}
+  body:has(.tl .care) .site-header .brand img{height:clamp(26px,8.5vw,36px)!important}
+  .tv .care h1{font-size:clamp(26px,7.6vw,38px);line-height:1.12}
+  .care-actions{grid-template-columns:1fr}
+  .care-actions a{padding:16px;gap:14px}
+  .care-actions strong{font-size:20px}
+  .care-actions svg{width:34px}
+  .care-actions small{font-size:15px}
+  .care-copy ul{align-items:flex-start;flex-direction:column;gap:10px;margin:18px 12px 0;font-size:16px}
+  .care-stage>img{margin-top:-6px;aspect-ratio:1.36;object-fit:cover}
+  .care-pets>div{gap:8px}
+  .care-pets a{font-size:.87rem;overflow-wrap:anywhere}
+  .tv .care h1{text-wrap:balance}
+}
