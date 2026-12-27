@@ -1,3 +1,5 @@
+import { BookOpen, Heart, Layers, MapPin, PawPrint, type LucideIcon } from "lucide-react";
+import FooterGroup from "./FooterGroup";
 import { blogLanguages, listPosts } from "@/lib/blog";
 import { linkCopy, serviceHref, speciesLinks, topCities } from "@/lib/site-links";
 
@@ -6,16 +8,16 @@ export default async function FooterLinks({ lang, country }: { lang: string; cou
   const t = linkCopy(lang), base = `/${lang}/${country}`, cc = country.toUpperCase();
   const cities = await topCities(cc, 10);
   const posts = blogLanguages().includes(lang) ? listPosts(lang).slice(0, 6) : [];
-  const col = (title: string, links: { href: string; label: string }[]) => links.length > 0 && (
-    <div><h2>{title}</h2><ul>{links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul></div>);
+  const col = (Icon: LucideIcon, title: string, links: { href: string; label: string; short?: string }[]) => links.length > 0 && (
+    <FooterGroup title={title} icon={<Icon aria-hidden />}>{links.map((l) => <li key={l.href}><a href={l.href} title={l.label}>{l.short ? <><span className="foot-long">{l.label}</span><span className="foot-short">{l.short}</span></> : l.label}</a></li>)}</FooterGroup>);
   return (
-    <nav className="foot-cols" aria-label={t.televet}>
-      {col(t.services, [{ href: serviceHref(base, lang, "video"), label: t.video }, { href: serviceHref(base, lang, "home"), label: t.home }, { href: serviceHref(base, lang, "clinic"), label: t.clinic },
+    <nav className="foot-groups" aria-label={t.televet}>
+      {col(PawPrint, t.services, [{ href: serviceHref(base, lang, "video"), label: lang === "fr" ? "Téléconsultation vétérinaire" : t.video }, { href: serviceHref(base, lang, "home"), label: t.home }, { href: serviceHref(base, lang, "clinic"), label: lang === "fr" ? "Consultation en clinique" : t.clinic },
         { href: `${base}/recherche`, label: t.search }, { href: `${base}/pricing`, label: t.pricing }, { href: `${base}/annuaire`, label: t.dir }])}
-      {col(t.animals, speciesLinks(base, lang))}
-      {col(t.towns, [...cities.map((c) => ({ href: `${base}/annuaire/${c.slug}`, label: t.vetIn.replace("{c}", c.name) })), ...(cities.length ? [{ href: `${base}/annuaire`, label: cc === "FR" && lang === "fr" ? t.byDep : t.allTowns }] : [])])}
-      {col(t.guides, [...posts.map((p) => ({ href: `${base}/blog/${encodeURIComponent(p.slug)}`, label: p.title.length > 62 ? p.title.slice(0, 60).replace(/\s+\S*$/, "") + "…" : p.title })), ...(posts.length ? [{ href: `${base}/blog`, label: t.allGuides }] : [])])}
-      {col(t.televet, [{ href: `${base}/#about-h`, label: t.about }, { href: `${base}/faq`, label: t.faq }, { href: `${base}/pro`, label: t.pro }, { href: `${base}/contact`, label: t.contact }, { href: `${base}/compte`, label: t.account }])}
+      {col(Layers, t.animals, speciesLinks(base, lang))}
+      {col(MapPin, t.towns, [...cities.map((c) => ({ href: `${base}/annuaire/${c.slug}`, label: t.vetIn.replace("{c}", c.name), short: c.name })), ...(cities.length ? [{ href: `${base}/annuaire`, label: cc === "FR" && lang === "fr" ? t.byDep : t.allTowns }] : [])])}
+      {col(BookOpen, t.guides, [...posts.map((p) => ({ href: `${base}/blog/${encodeURIComponent(p.slug)}`, label: p.title })), ...(posts.length ? [{ href: `${base}/blog`, label: t.allGuides }] : [])])}
+      {col(Heart, t.televet, [{ href: `${base}/#about-h`, label: t.about }, { href: `${base}/faq`, label: t.faq }, { href: `${base}/pro`, label: t.pro }, { href: `${base}/contact`, label: t.contact }, { href: `${base}/compte`, label: t.account }])}
     </nav>
   );
 }

@@ -1,5 +1,5 @@
 import { welcome } from "@/lib/welcome-copy";
-import { Globe, ChevronDown } from "lucide-react";
+import { Globe, ChevronDown, Mail } from "lucide-react";
 import { BLOG_HOME } from "@/lib/seo";
 import { COUNTRIES } from "@/lib/countries";
 import { ShapeDefs } from "@/components/ShapeDefs";
@@ -8,6 +8,7 @@ import { brazilian } from "@/lib/brazilian";
 import { pick } from "@/lib/pick";
 import { LEGAL_LABEL, MENU } from "@/lib/site-copy";
 import { HOME } from "./home-copy";
+import { FooterSocial } from "@/components/FooterSocial";
 import FooterLinks from "@/components/FooterLinks";
 import { StickyCta } from "@/components/ConversionCtas";
 
@@ -63,9 +64,27 @@ export default async function Layout({ children, params }: { children: ReactNode
         </details></div></header>
       {children}
       <StickyCta lang={lang} country={country} />
-      <footer className="site-footer"><FooterLinks lang={lang} country={country} /><div className="in"><span><img src="/logo-white.svg" alt="" height={26} style={{ height: 26, width: "auto", display: "block", marginBottom: 6 }} />{t.rights}</span>
-        <nav className="foot-links" aria-label="Footer"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/faq`}>{t.faq}</a><a href={`${base}/compte`}>{({ fr: "Mon compte", it: "Account", es: "Mi cuenta", pl: "Moje konto", pt: "A minha conta", de: "Mein Konto", nl: "Mijn account" } as Record<string, string>)[lang] ?? "Account"}</a><a href={`${base}/legal/privacy`}>{lg.privacy}</a><a href={`${base}/legal/terms`}>{lg.terms}</a><a href={`${base}/legal/medical`}>{lg.medical}</a></nav>
-        <span><a href="mailto:contact@televet.co">{t.contact}</a> · televet.co</span></div></footer>
+      <footer className="site-footer tv-footer">
+        <div className="foot-top">
+          <div className="foot-brand">
+            <a href={`${base}/`}><img src="/logo-white.svg" alt="Televet" width={188} height={44} /></a>
+            <p>{t.rights}</p>
+          </div>
+          <FooterLinks lang={lang} country={country} />
+        </div>
+        <div className="foot-end">
+          <nav aria-label={t.rights}>
+            <a href={`${base}/annuaire`}>{t.dir}</a>
+            <a href={`${base}/blog`}>{t.blog}</a>
+            <a href={`${base}/faq`}>{t.faq}</a>
+            <a href={`${base}/legal/privacy`}>{lg.privacy}</a>
+            <a href={`${base}/legal/terms`}>{lg.terms}</a>
+            <a href={`${base}/legal/medical`}>{lg.medical}</a>
+          </nav>
+          <div className="foot-contact"><a href="mailto:contact@televet.co"><Mail aria-hidden />{t.contact}</a><a href={`${base}/`}>televet.co</a></div>
+          <FooterSocial />
+        </div>
+      </footer>
     </>
   );
 }

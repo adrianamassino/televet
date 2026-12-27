@@ -88,10 +88,16 @@ export default function ChatWidget() {
     const timeout = window.setTimeout(() => setCompact(true), 5000);
     const collapse = () => setCompact(true);
     window.addEventListener("scroll", collapse, {once:true});
-    const observer = new IntersectionObserver(entries => setCovered(entries.some(e => e.isIntersecting)));
-    const home = document.querySelector(".care");
-    if (home) observer.observe(home);
-    else setCovered(false);
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      setCovered(visible.size > 0);
+    });
+    setCovered(false);
+    document.querySelectorAll(".care, .tv-footer").forEach(el => observer.observe(el));
     return () => { observer.disconnect(); clearTimeout(timeout); window.removeEventListener("scroll",collapse); };
   }, [path]);
   const [msgs, setMsgs] = useState<Msg[]>([]);
