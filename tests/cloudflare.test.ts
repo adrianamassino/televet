@@ -140,3 +140,8 @@ test("pictures kept with the site get a full address for the apps and for struct
     assert.equal(veterinaryCareLd({ name: "X", url: "https://televet.co/fr/fr/veterinaire/x", country: "FR", image: "/photos/vets/x.webp" }).image, "https://televet.co/photos/vets/x.webp");
   } finally { if (saved !== undefined) process.env.APP_URL = saved; }
 });
+
+test("blog index: articles are not preloaded as they scroll into view (dozens of requests per visit otherwise)", () => {
+  const src = readFileSync("src/app/[lang]/[country]/blog/page.tsx", "utf8");
+  assert.equal((src.match(/<Link /g) ?? []).length, (src.match(/<Link prefetch=\{false\} /g) ?? []).length, "every link of the index opts out of the automatic preload");
+});

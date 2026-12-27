@@ -39,7 +39,7 @@ export default async function BlogIndex({ params }: P) {
               {src && <img src={src} alt="" width={local?.[0] ?? 640} height={local?.[1] ?? 400} loading={i < 2 ? "eager" : "lazy"} decoding="async" />}
               <div className="post-card-txt">
                 <small className="post-meta">{p.category && <span className="post-chip">{p.category}</span>}<time dateTime={p.published}>{new Date(p.published).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" })}</time></small>
-                <h3><Link href={`/${lang}/${country}/blog/${p.slug}`}>{p.title}</Link></h3>
+                <h3><Link prefetch={false} href={`/${lang}/${country}/blog/${p.slug}`}>{p.title}</Link></h3>
                 <p>{p.description}</p>
               </div>
             </li>
