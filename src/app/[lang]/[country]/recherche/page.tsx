@@ -115,7 +115,7 @@ export default async function Results({ params, searchParams }: P) {
   const langNames = (l: string[]) => l.map((x) => { try { return new Intl.DisplayNames([lang], { type: "language" }).of(x) ?? x; } catch { return x; } }).join(", ");
   const cur = { q: raw, type, when: fWhen, lang: fLang, sp: fSp };
   const withF = (over: Partial<typeof cur>) => `${base}/recherche?${new URLSearchParams(Object.entries({ ...cur, ...over }).filter(([, v]) => v) as [string, string][])}`;
-  const link = (type: string) => withF({ type });
+  const link = (type: string) => withF({ type, q: type === "video" ? "" : raw });
   const filtered = !!(fWhen || fLang || fSp);
   const langName = (c: string) => { try { const n = new Intl.DisplayNames([lang], { type: "language" }).of(c) ?? c; return n.charAt(0).toUpperCase() + n.slice(1); } catch { return c; } };
   // map: clinics only (a place the owner goes to); numbers follow the order of the cards
@@ -136,10 +136,9 @@ export default async function Results({ params, searchParams }: P) {
   const unique = new Set(groups.flatMap((g) => g.cards.map((c) => c.p.id))).size;
   const heading = `${s.vets} ${raw && type !== "video" ? `${s.near} ${raw}` : s.anywhere}`;
   const MODES = ["", "video", "home", "clinic"] as const;
-  const urgent = (extra: string) => <p className={`rs-urgent ${extra}`}><VI n="cross" size={20} />{s.urgent}</p>;
 
   const card = ({ p, from, next, kinds, goesHome, km }: Card, k: string) => {
-    const href = `${base}/veterinaire/${p.slug}`, place = [p.postal_code, p.city].filter(Boolean).join(" ");
+    const href = `${base}/veterinaire/${p.slug}?type=${k}`, place = [p.postal_code, p.city].filter(Boolean).join(" ");
     const areas = k === "home" ? [...new Set((p.service_zones ?? []).flatMap(zone => {
       if (zone.mode === "postal") return zone.postal_codes ?? [];
       const city = coarsePlace(zone.label);
@@ -201,7 +200,7 @@ export default async function Results({ params, searchParams }: P) {
         ) : p.booking_enabled !== false ? <p className="rs-avail rs-noslot">{s.noSlot}</p> : null}
         <div className="rs-act">
           {from ? <p className="rs-price"><small>{s.from}</small> {money(from.c, from.cur)}</p> : <span />}
-          {p.booking_enabled !== false ? <a className="rs-book" href={`${base}/reserver/${p.slug}`}>{s.book}</a> : <a className="rs-book ghost" href={href}>{s.profile}</a>}
+          {p.booking_enabled !== false ? <a className="rs-book" href={`${base}/reserver/${p.slug}?type=${k}`}>{s.book}</a> : <a className="rs-book ghost" href={href}>{s.profile}</a>}
         </div>
       </li>
     );
@@ -215,30 +214,35 @@ export default async function Results({ params, searchParams }: P) {
           <h1 className="rs-h1">{heading}</h1>
           <p className="rs-sub">{unique ? `${s.found(unique)} · ${s.sortNext}` : s.sortNext}</p>
           <div className="rs-bar">
+            <details className="mode-choice"><summary>{type ? t.tabs[type] : s.all}</summary>
             <nav className="rs-modes" aria-label={s.modes}>
               {MODES.map((k) => <a key={k || "all"} href={link(k)} className={type === k ? "on" : undefined} aria-current={type === k ? "page" : undefined}>{k ? <><VI n={ICON[k]} size={20} />{t.tabs[k]}</> : s.all}</a>)}
-            </nav>
-            <form className="rs-search" action={`${base}/recherche`} method="get" role="search">
+            </nav></details>
+            <details className="mode-choice"><summary>{fWhen === "3d" ? s.fSoon : fWhen ? s.fToday : s.sortNext}</summary>
+              <nav className="rs-modes" aria-label={s.sortNext}>
+                <a href={withF({when:""})}>{s.fAll}</a>
+                <a href={withF({when:"today"})}>{s.fToday}</a>
+                <a href={withF({when:"3d"})}>{s.fSoon}</a>
+              </nav></details>
+            {(type === "home" || type === "clinic") && <form className="rs-search" action={`${base}/recherche`} method="get" role="search">
               {Object.entries(cur).map(([name, value]) => name !== "q" && value
                 ? <input key={name} type="hidden" name={name} value={value} /> : null)}
               <label className="rs-field">
                 <VI n="pin" size={22} />
-                <span>{type === "video" ? s.optional : t.ph}</span>
-                <input name="q" type="search" defaultValue={type === "video" ? "" : raw} autoComplete="address-level2" />
+                <span>{t.ph}</span>
+                <input name="q" type="search" defaultValue={raw} autoComplete="address-level2" />
               </label>
               <button className="rs-go" type="submit">{t.go}</button>
-            </form>
+            </form>}
           </div>
         </div>
       </section>
 
       <div className="rs-in rs-body">
         <div className="rs-results">
-          <details className="filter-panel" open>
+          <details className="filter-panel" open={!!(fSp || fLang)}>
           <summary>{s.filters}</summary>
           <nav className="rs-filters" aria-label={s.filters}>
-            <a className={fWhen === "today" ? "on" : undefined} aria-current={fWhen === "today" ? "true" : undefined} href={withF({ when: fWhen === "today" ? "" : "today" })}><i className="rs-live" aria-hidden />{s.fToday}</a>
-            <a className={fWhen === "3d" ? "on" : undefined} aria-current={fWhen === "3d" ? "true" : undefined} href={withF({ when: fWhen === "3d" ? "" : "3d" })}>{s.fSoon}</a>
             <details className={fSp ? "on" : undefined}><summary>{fSp ? speciesName(fSp, lang, true) : s.fAnimal}</summary><div>
               {fSp && <a href={withF({ sp: "" })}>{s.fAll}</a>}{SP.map((c) => <a key={c} className={fSp === c ? "on" : undefined} href={withF({ sp: c })}><AnimalPortrait code={c} />{speciesName(c, lang, true)}</a>)}</div></details>
             {spoken.length > 1 && <details className={fLang ? "on" : undefined}><summary>{fLang ? langName(fLang) : s.fLang}</summary><div>
@@ -246,7 +250,6 @@ export default async function Results({ params, searchParams }: P) {
             {filtered && <a className="clear" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a>}
             {pins.length > 0 && <a className="tomap" href="#rs-map"><VI n="pin" size={18} />{s.seeMap}</a>}
           </nav></details>
-          {urgent("rs-urgent-top")}
           {total === 0 && <div className="rs-empty"><VI n="magnifier" size={56} /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="rs-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
             <p className="rs-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}><VI n={ICON[k]} size={20} />{t.tabs[k]}</a>)}</p></div>}
           {groups.map((g) => {
@@ -265,7 +268,6 @@ export default async function Results({ params, searchParams }: P) {
           {pins.length > 0 && <div id="rs-map" className="rs-mapbox"><h3>{s.mapTitle}</h3><ResultsMap points={pins} label={s.mapTitle} /></div>}
           {type && type !== "video" && <div className="rs-promo"><VI n="monitor" size={40} tone="white" /><h3>{s.videoTitle}</h3><p>{s.videoText}</p><a href={link("video")}>{s.videoBtn}</a></div>}
           {city && <div className="rs-note"><h3>{s.dirTitle}</h3><p>{s.dirText}</p><a href={`${base}/annuaire/${city}`}>{s.dirBtn}</a></div>}
-          {urgent("rs-urgent-side")}
         </aside>
       </div>
     </main>

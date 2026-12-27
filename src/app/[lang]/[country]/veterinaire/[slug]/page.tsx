@@ -12,7 +12,7 @@ import { breadcrumbLd, ldJson, pageMetadata, SITE, veterinaryCareLd } from "@/li
 
 /** Clinic page: /{lang}/{country}/veterinaire/{slug}. Doctolib-style: header, anchor nav, sections, sticky booking card. Empty sections are hidden. */
 export const dynamic = "force-dynamic";
-type P = { params: Promise<{ lang: string; country: string; slug: string }> };
+type P = { searchParams: Promise<{type?: string}>; params: Promise<{ lang: string; country: string; slug: string }> };
 
 async function load(lang: string, country: string, slug: string) {
   const cc = country.toUpperCase();
@@ -34,7 +34,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   });
 }
 
-export default async function ClinicPage({ params }: P) {
+export default async function ClinicPage({ params, searchParams }: P) {
+  const mode = encodeURIComponent((await searchParams).type ?? "");
   const { lang, country, slug } = await params;
   const d = await load(lang, country, slug);
   if (!d) notFound();
@@ -50,7 +51,7 @@ export default async function ClinicPage({ params }: P) {
   const canBook = services.length > 0 && p.booking_enabled !== false;
   const next = canBook ? await nextSlot(p.id, p.timezone) : null;
   const fmtNext = next ? new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: p.timezone }).format(new Date(next.start)) : null;
-  const book = `${rel}/reserver/${p.slug}`;
+  const book = `${rel}/reserver/${p.slug}?type=${mode}`;
   const nav = [
     p.about && ["about", t.nav.about], team.length > 0 && ["team", t.nav.team], services.length > 0 && ["services", t.nav.services],
     rules.length > 0 && ["hours", t.nav.hours], (addr || p.access_info) && ["access", t.nav.access], p.species?.length > 0 && ["animals", t.nav.animals],
@@ -72,7 +73,7 @@ export default async function ClinicPage({ params }: P) {
           {addr && <p className="addr"><VI n="pin" size={20} tone="white" /> {addr}</p>}
         </div>
       </header>
-      {canBook && <a className="btn profile-book" href="#booking">{t.book}</a>}
+      {canBook && <a className="btn profile-book" href={book}>{t.book}</a>}
       {nav.length > 0 && <nav className="anchor-nav" aria-label="Sections">{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>}
       <div className="profile-cols">
         <div className="profile-main">
@@ -82,7 +83,7 @@ export default async function ClinicPage({ params }: P) {
             <li key={v.id}><Avatar src={v.photo_url} name={v.display_name} size={72} />
               <div><strong>{[v.title, v.display_name].filter(Boolean).join(" ")}</strong>
                 {v.specialties?.length > 0 && <small>{v.specialties.join(" · ")}</small>}
-                {v.slug && <a href={`${rel}/veterinaire/${p.slug}/${v.slug}`}>{t.seeProfile}</a>}</div></li>))}</ul></Section>}
+                {v.slug && <a href={`${rel}/veterinaire/${p.slug}/${v.slug}?type=${mode}`}>{t.seeProfile}</a>}</div></li>))}</ul></Section>}
           {services.length > 0 && <Section id="services" title={t.services}><ul className="svc-list">{services.map((s, i) => (
             <li key={i} className="svc"><span className="ico"><VI n={SI[s.type as keyof typeof SI] ?? "stethoscope"} size={38} /></span>
               <div><strong>{serviceTitle(s, lang, t.types[s.type])}</strong><small>{serviceTitle(s, lang, "") ? `${t.types[s.type]} · ` : ""}{s.duration_min} {t.min}</small>{s.description && <p>{s.description}</p>}</div>
@@ -101,7 +102,7 @@ export default async function ClinicPage({ params }: P) {
           {canBook ? <>
             <strong>{t.next}</strong>
             <p className={fmtNext ? "next date" : "next"}>{fmtNext ?? t.noSlot}</p>
-            <a className="btn btn-lg" href={next ? `${book}?service=${next.serviceId}` : book}>{t.book}</a></> : <p className="muted">{t.verified}</p>}
+            <a className="btn btn-lg" href={book}>{t.book}</a></> : <p className="muted">{t.verified}</p>}
           <ul className="contact-list">
             {p.phone && <li><VI n="phone" size={22} /><a href={`tel:${p.phone}`}>{p.phone}</a></li>}
             {p.website && <li><VI n="mail" size={22} /><a href={p.website} target="_blank" rel="noopener noreferrer nofollow">{t.website}</a></li>}
