@@ -1010,6 +1010,7 @@ main.bk-page { background: none !important; box-shadow: none !important; border:
 .rs-name a { color: var(--rs-navy); text-decoration: none; } .rs-name a:hover { color: var(--rs-blue); text-decoration: underline; text-underline-offset: 3px; }
 .rs-kind { margin: 2px 0 0; font-size: .9rem; line-height: 1.4; color: var(--rs-soft); }
 .rs-langs::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 8px 2px; border-radius: 50%; background: #a9b7cf; vertical-align: middle; }
+.rs-feat { display: inline-flex; align-items: center; margin: 7px 6px 0 0; padding: 4px 10px; border-radius: 999px; background: #e9efff; color: #1d3fae; font: 700 .8rem/1.2 var(--body); }
 .rs-today { display: inline-flex; align-items: center; gap: 7px; margin: 7px 0 0; padding: 4px 10px; border-radius: 999px; background: #dff5f1; color: var(--rs-green); font: 700 .8rem/1.2 var(--body); }
 .rs-live { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #14b39d; box-shadow: 0 0 0 3px rgba(20,179,157,.22); }
 .rs-info { grid-area: info; display: grid; gap: 8px; align-content: start; min-width: 0; padding: 10px 0 16px 92px; }

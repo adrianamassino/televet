@@ -1,4 +1,5 @@
 import { adminClient, handle, HttpError, json } from "@/lib/supabase";
+import { absUrl } from "@/lib/seo";
 import { clientPricer } from "@/lib/client-price";
 import { providerFor } from "@/lib/payments";
 
@@ -35,10 +36,10 @@ export const GET = handle(async (req, ctx) => {
   return json({
     practice: {
       id: p.id, name: p.name, slug: p.slug, kind: p.kind, headline: p.headline, about: p.about, address: p.address, postalCode: p.postal_code, city: p.city, phone: p.phone,
-      logoUrl: p.logo_url, coverUrl: p.cover_url, languages: p.languages ?? [], species: p.species ?? [], timezone: p.timezone, country: p.country,
+      logoUrl: absUrl(p.logo_url) ?? null, coverUrl: absUrl(p.cover_url) ?? null, languages: p.languages ?? [], species: p.species ?? [], timezone: p.timezone, country: p.country,
       bookable: p.booking_enabled !== false, provider, paymentsReady: provider === "stripe" ? p.stripe_status === "active" : p.mp_status === "active",
     },
-    vets: vets.map((v) => ({ id: v.id, name: [v.title, v.display_name].filter(Boolean).join(" "), photoUrl: v.photo_url, specialties: v.specialties ?? [] })),
+    vets: vets.map((v) => ({ id: v.id, name: [v.title, v.display_name].filter(Boolean).join(" "), photoUrl: absUrl(v.photo_url) ?? null, specialties: v.specialties ?? [] })),
     services,
   });
 });

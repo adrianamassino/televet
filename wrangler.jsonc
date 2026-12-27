@@ -20,5 +20,8 @@
 	// Logs: only what the site itself writes (errors), not one line per request. The volume stays tiny whatever
 	// the traffic, far inside what the plan includes (logs are billed by size beyond 50 GB a month).
 	"observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 } },
+	// Ceiling of computing time for one request (the plan allows 30 s by default): no page comes near it, and a
+	// request that would loop cannot burn more than this.
+	"limits": { "cpu_ms": 10000 },
 	"upload_source_maps": true
 }

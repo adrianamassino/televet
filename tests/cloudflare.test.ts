@@ -104,3 +104,39 @@ test("pages rendered on request are not written to the read-only store, and that
   assert.match(cfg, /async set\(\) \{\}/);
   assert.match(cfg, /queue: \{ name: "none"/);
 });
+
+test("lists of vets: those Televet puts forward come first, then the soonest free time, then those with none", async () => {
+  const { byFeaturedThenSoonest } = await import("../src/lib/featured");
+  const t = (h: number) => Date.UTC(2026, 11, 28, h);
+  const list = [
+    { name: "tonight", first: t(18) },
+    { name: "no free time", first: null },
+    { name: "second put forward", featured: 2, first: null },
+    { name: "tomorrow", first: t(33) },
+    { name: "first put forward", featured: 1, first: t(40) },
+    { name: "this morning", featured: null, first: t(9) },
+  ];
+  assert.deepEqual([...list].sort(byFeaturedThenSoonest).map((x) => x.name), ["first put forward", "second put forward", "this morning", "tonight", "tomorrow", "no free time"]);
+  assert.equal(byFeaturedThenSoonest({ first: null }, { first: null }), 0, "two vets with no free time keep their order");
+});
+
+test("a practice put forward says so on its card, in every language of the results page", async () => {
+  const { SR } = await import("../src/app/[lang]/[country]/recherche/copy");
+  for (const [lang, s] of Object.entries(SR)) assert.ok(s.featured && s.featured.includes("Televet"), `label missing in ${lang}`);
+  const page = readFileSync("src/app/[lang]/[country]/recherche/page.tsx", "utf8");
+  assert.match(page, /p\.featured_rank != null && <p className="rs-feat">\{s\.featured\}<\/p>/);
+  const sql = readFileSync("supabase/migrations/0024_featured_rank.sql", "utf8");
+  assert.match(sql, /new\.featured_rank := old\.featured_rank;/, "a clinic cannot put itself forward with its own login");
+});
+
+test("pictures kept with the site get a full address for the apps and for structured data", async () => {
+  const saved = process.env.APP_URL; delete process.env.APP_URL;
+  try {
+    const { absUrl, veterinaryCareLd } = await import("../src/lib/seo");
+    assert.equal(absUrl("/photos/vets/dr-alain-pioger.webp"), "https://televet.co/photos/vets/dr-alain-pioger.webp");
+    assert.equal(absUrl("photos/x.webp"), "https://televet.co/photos/x.webp");
+    assert.equal(absUrl("https://static.wixstatic.com/media/a.webp"), "https://static.wixstatic.com/media/a.webp", "a full address is left as it is");
+    assert.equal(absUrl(null), undefined); assert.equal(absUrl(""), undefined);
+    assert.equal(veterinaryCareLd({ name: "X", url: "https://televet.co/fr/fr/veterinaire/x", country: "FR", image: "/photos/vets/x.webp" }).image, "https://televet.co/photos/vets/x.webp");
+  } finally { if (saved !== undefined) process.env.APP_URL = saved; }
+});

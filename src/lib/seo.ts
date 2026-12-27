@@ -78,8 +78,12 @@ export const breadcrumbLd = (items: { name: string; url: string }[]) => ({
   itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.url })),
 });
 
+/** A picture kept with the site ("/photos/vets/x.webp") as a full address, for whatever reads it outside a page of the
+ *  site (the mobile apps, structured data). Full addresses pass through unchanged. */
+export const absUrl = (u: string | null | undefined): string | undefined => !u ? undefined : /^https?:\/\//i.test(u) ? u : `${SITE}${u.startsWith("/") ? "" : "/"}${u}`;
+
 export const veterinaryCareLd = (p: { name: string; url: string; description?: string; address?: string; postalCode?: string; city?: string; country: string; phone?: string; languages?: string[]; image?: string; zones?: string[] }) => ({
-  "@context": "https://schema.org", "@type": "VeterinaryCare", name: p.name, url: p.url, description: p.description, image: p.image, telephone: p.phone,
+  "@context": "https://schema.org", "@type": "VeterinaryCare", name: p.name, url: p.url, description: p.description, image: absUrl(p.image), telephone: p.phone,
   address: p.address ? { "@type": "PostalAddress", streetAddress: p.address, postalCode: p.postalCode, addressLocality: p.city, addressCountry: p.country } : undefined,
   knowsLanguage: p.languages, areaServed: p.zones?.length ? p.zones : undefined, // postal codes or places served, as plain text
 });

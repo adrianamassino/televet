@@ -1,4 +1,5 @@
 import { adminClient, handle, json } from "@/lib/supabase";
+import { absUrl } from "@/lib/seo";
 import { COUNTRIES } from "@/lib/countries";
 import { nextSlot } from "@/lib/next-slot";
 
@@ -23,7 +24,7 @@ export const GET = handle(async (req) => {
   const slots = await Promise.all(list.slice(0, 12).map((p) => (p.booking_enabled === false ? null : nextSlot(p.id, p.timezone, type || undefined))));
   return json({
     practices: list.map((p, i) => ({
-      id: p.id, name: p.name, slug: p.slug, kind: p.kind, headline: p.headline, city: p.city, address: p.address, postalCode: p.postal_code, logoUrl: p.logo_url, timezone: p.timezone,
+      id: p.id, name: p.name, slug: p.slug, kind: p.kind, headline: p.headline, city: p.city, address: p.address, postalCode: p.postal_code, logoUrl: absUrl(p.logo_url) ?? null, timezone: p.timezone,
       types: [...new Set((p.services ?? []).filter((s) => s.active).map((s) => s.type))], bookable: p.booking_enabled !== false, nextSlot: slots[i]?.start ?? null,
     })),
   });

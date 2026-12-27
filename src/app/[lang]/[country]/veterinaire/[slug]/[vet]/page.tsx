@@ -7,7 +7,7 @@ import { VI } from "@/components/VI";
 import { Animals, Avatar, Hours, Section } from "@/components/ProfileParts";
 import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
 import { pc } from "@/lib/profile-copy";
-import { breadcrumbLd, ldJson, pageMetadata, SITE } from "@/lib/seo";
+import { absUrl, breadcrumbLd, ldJson, pageMetadata, SITE } from "@/lib/seo";
 
 /** Vet page: /{lang}/{country}/veterinaire/{clinic-slug}/{vet-slug}. Doctolib-style practitioner page; empty sections are hidden. */
 export const dynamic = "force-dynamic";
@@ -49,7 +49,7 @@ export default async function VetPage({ params }: P) {
   const addr = [p.address, [p.postal_code, p.city].filter(Boolean).join(" ")].filter(Boolean).join(", ");
   const canBook = services.length > 0 && p.booking_enabled !== false;
   const SI = { video: "monitor", home: "housePaw", clinic: "clinic", expertise: "stethoscope" } as const;
-  const ld = [{ "@context": "https://schema.org", "@type": "Person", name, jobTitle: t.kind.vet, image: v.photo_url ?? undefined, knowsLanguage: v.languages, worksFor: { "@type": "VeterinaryCare", name: p.name, url: `${base}/veterinaire/${p.slug}` } },
+  const ld = [{ "@context": "https://schema.org", "@type": "Person", name, jobTitle: t.kind.vet, image: absUrl(v.photo_url), knowsLanguage: v.languages, worksFor: { "@type": "VeterinaryCare", name: p.name, url: `${base}/veterinaire/${p.slug}` } },
     breadcrumbLd([{ name: "Televet", url: `${base}/` }, { name: p.name, url: `${base}/veterinaire/${p.slug}` }, { name, url: `${base}/veterinaire/${p.slug}/${v.slug}` }])];
   return (
     <main className="wrap profile">
