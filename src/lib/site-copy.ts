@@ -48,6 +48,11 @@ export const PRICING = addAR({
       { n: "Teleconsulta", p: "Fijado por el veterinario", d: "Acto veterinario regulado, para animales que el profesional ya atiende, con informe escrito.", pts: ["Precio visible antes de reservar", "Informe validado por el veterinario", "Pago online seguro"] },
       { n: "Veterinario a domicilio", p: "{?Desde {home}||Fijado por el veterinario?}", d: "El veterinario va a tu casa. La tarifa depende de la zona y del profesional.", pts: ["Zona de cobertura verificada", "Horarios reales", "Pago online"] }],
     vetsH: "Para veterinarios y clínicas", vets: ["Registro gratuito, sin suscripción ni compromiso.", "Tú fijas precios, horarios y zonas.", "Una comisión solo sobre los turnos reservados y pagados a través de Televet.", "Los cobros llegan directo a tu cuenta (Stripe o Mercado Pago)."], vetsCta: "Conocer el espacio veterinarios", note: "Las tarifas pueden variar según el país y el profesional; el precio final siempre se muestra antes de reservar.", book: "Buscar un veterinario" },
+  pl: { title: "Cennik", lead: "Ceny widoczne przed rezerwacją, bez abonamentu dla opiekunów.", ownersH: "Dla opiekunów zwierząt", cards: [
+      { n: "Teleporada", p: "{?Od {video}||Ustala weterynarz?}", d: "Szybka porada weterynaryjna przez wideo lub czat: dowiesz się, co robić i czy potrzebna jest wizyta.", pts: ["Odpowiedź weterynarza", "Wskazanie właściwej opieki", "Bez diagnozy i recepty"] },
+      { n: "Telekonsultacja", p: "Ustala weterynarz", d: "Konsultacja z weterynarzem, który już prowadzi Twoje zwierzę, z pisemnym podsumowaniem.", pts: ["Cena widoczna przed rezerwacją", "Podsumowanie zatwierdzone przez weterynarza", "Bezpieczna płatność online"] },
+      { n: "Wizyta domowa", p: "{?Od {home}||Ustala weterynarz?}", d: "Weterynarz przyjeżdża do Twojego domu. Cena zależy od okolicy i lekarza.", pts: ["Sprawdzony obszar dojazdu", "Rzeczywiste terminy", "Płatność online"] }],
+    vetsH: "Dla weterynarzy i klinik", vets: ["Bezpłatna rejestracja, bez abonamentu i zobowiązań.", "Sam ustalasz ceny, godziny i obszar działania.", "Prowizja tylko od wizyt zarezerwowanych i opłaconych przez Televet.", "Wypłaty trafiają bezpośrednio na Twoje konto (Stripe lub Mercado Pago)."], vetsCta: "Poznaj strefę dla weterynarzy", note: "Ceny mogą się różnić w zależności od kraju i lekarza; ostateczna cena jest zawsze widoczna przed rezerwacją.", book: "Znajdź weterynarza" },
 });
 
 export const LEGAL_DOCS = ["privacy", "terms", "medical"] as const;
@@ -64,7 +69,7 @@ export const LEGAL_LABEL = addAR({
   nl: { privacy: "Privacy", terms: "Gebruiksvoorwaarden", medical: "Medische disclaimer" },
 });
 
-/** Draft legal texts (FR/IT/EN). Other languages fall back to English. To be reviewed by a lawyer before launch. */
+/** Draft legal texts (FR/IT/EN/PL). Other languages fall back to English. To be reviewed by a lawyer before launch. */
 export const LEGAL = {
   fr: {
     draft: "Version provisoire à valider par un juriste avant la mise en ligne.",
@@ -130,3 +135,30 @@ export const LEGAL = {
       ["Emergency", "Trouble breathing, heavy bleeding, trauma, seizures, poisoning, severe pain: go to an emergency veterinary clinic immediately."]],
   },
 } as Record<string, Record<string, any>>;
+LEGAL.pl = {
+  draft: "Wersja robocza — do weryfikacji przez prawnika przed uruchomieniem.",
+  privacy: [
+    ["Kim jesteśmy", "Televet jest prowadzony przez [nazwa podmiotu i adres siedziby do uzupełnienia], Paryż, Francja. Kontakt: contact@televet.co."],
+    ["Jakie dane zbieramy", "Konto (imię i nazwisko, e-mail), zwierzęta (imię, gatunek, rasa, wiek), wizyty, adres w przypadku wizyt domowych, wiadomości wysłane przez czat i formularz kontaktowy. W przypadku weterynarzy: dane zawodowe i dane do wypłat."],
+    ["W jakim celu", "Aby świadczyć usługę (rezerwacja, płatność, wideo, podsumowanie), wysyłać potwierdzenia i przypomnienia, odpowiadać na Twoje zapytania, zabezpieczać platformę i wypełniać obowiązki prawne."],
+    ["Konsultacja wideo i podsumowanie", "Transkrypcja powstaje wyłącznie za zgodą opiekuna. Służy tylko do przygotowania roboczego podsumowania, które weterynarz sprawdza i zatwierdza, a następnie jest usuwana."],
+    ["Odbiorcy danych", "Wybrany przez Ciebie weterynarz, nasi dostawcy techniczni (hosting, e-mail, płatności, wideo, kalendarz) oraz, gdy wymaga tego prawo, organy publiczne. Nie sprzedajemy Twoich danych."],
+    ["Okres przechowywania", "Przez czas istnienia konta, a następnie przez okresy wymagane prawem. Rozmowy na czacie są automatycznie usuwane po ograniczonym czasie."],
+    ["Twoje prawa", "Dostęp, sprostowanie, usunięcie, ograniczenie przetwarzania, sprzeciw i przenoszenie danych: napisz na contact@televet.co. Możesz złożyć skargę do organu ochrony danych w swoim kraju (w Polsce: Prezes UODO)."],
+  ],
+  terms: [
+    ["Cel", "Televet łączy opiekunów zwierząt z niezależnymi weterynarzami i klinikami: wizyty domowe, konsultacje wideo i wizyty w klinice."],
+    ["Rola Televet", "Televet jest platformą techniczną do rezerwacji, płatności i rozmów wideo. Świadczenia weterynaryjne są wykonywane na wyłączną odpowiedzialność weterynarzy."],
+    ["Konto i rezerwacja", "Gwarantujesz, że podane przez Ciebie informacje są prawdziwe. Cena, czas trwania i zasady anulowania są widoczne przed rezerwacją."],
+    ["Płatność", "Płatności online obsługują nasi dostawcy (Stripe, Mercado Pago); Televet nie przechowuje danych Twojej karty."],
+    ["Anulowanie", "Zasady anulowania i zmiany terminu są widoczne podczas rezerwacji oraz w e-mailu z potwierdzeniem."],
+    ["Odpowiedzialność", "Televet nie jest pogotowiem weterynaryjnym. Jeśli życie Twojego zwierzęcia jest zagrożone, natychmiast jedź do kliniki całodobowej."],
+    ["Prawo właściwe", "Prawo francuskie. Konsumenci zachowują bezwzględnie obowiązujące prawa przysługujące im w kraju zamieszkania."],
+  ],
+  medical: [
+    ["Czym platforma nie jest", "Nie jest pogotowiem weterynaryjnym ani nie zastępuje badania klinicznego, gdy jest ono potrzebne."],
+    ["Teleporada", "Wyłącznie ogólne wskazówki: nie jest to indywidualna diagnoza ani recepta."],
+    ["Telekonsultacja", "Świadczenie weterynaryjne podlegające przepisom, przeznaczone dla zwierząt, które lekarz już prowadzi, na obowiązujących zasadach. Weterynarz może skierować Cię na wizytę stacjonarną."],
+    ["Nagły przypadek", "Trudności z oddychaniem, silne krwawienie, uraz, drgawki, zatrucie, silny ból: natychmiast jedź do całodobowej kliniki weterynaryjnej."],
+  ],
+};

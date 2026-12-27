@@ -1,7 +1,9 @@
 import fr from "../../content/faq/fr.json";
+import pl from "../../content/faq/pl.json";
 import { fillDeep, priceFloors } from "./real-prices";
-/** FAQ imported from televet.co (FR). Add content/faq/<lang>.json for each translated language. */
-const FAQ: Record<string, { q: string; a: string }[]> = { fr };
+/** FAQ imported from televet.co (FR), then translated language by language: add content/faq/<lang>.json and list it here.
+ *  A language without its file shows the French one (and its FAQ page is kept out of search engines). */
+const FAQ: Record<string, { q: string; a: string }[]> = { fr, pl };
 export const faqFor = (lang: string) => ({ items: FAQ[lang] ?? FAQ.fr, translated: lang in FAQ });
 /** The FAQ as a page shows it: the prices are those vets really offer in the country (never typed in content/faq, see real-prices.ts). */
 export async function faqWithPrices(lang: string, country: string) {

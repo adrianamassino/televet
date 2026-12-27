@@ -1,4 +1,4 @@
-/** Texts for the public clinic and vet pages (fr, it, en, es; other languages fall back to English). */
+/** Texts for the public clinic and vet pages (fr, it, en, es, pl; other languages fall back to English). */
 export interface PC {
   kind: Record<string, string>; types: Record<string, string>; book: string; bookFor: string; next: string; noSlot: string; min: string;
   nav: { about: string; team: string; services: string; hours: string; access: string; animals: string };
@@ -6,6 +6,8 @@ export interface PC {
   bio: string; specialties: string; school: string; years: string; seeProfile: string; clinic: string; others: string;
   days: string[]; closed: string; call: string; website: string; directions: string; home: string; contact: string; verified: string;
   fac: Record<string, string>; pay: Record<string, string>; sp: Record<string, string>; from: string;
+  /** "8 years of experience" for languages where the word changes with the number (Polish: rok, lata, lat). */
+  yearsOf?: (n: number) => string;
 }
 const EN: PC = {
   kind: { clinic: "Vet clinic", vet: "Veterinarian", home: "Home-visit vet" }, types: { video: "By video", home: "At home", clinic: "At the clinic", expertise: "Expert opinion" },
@@ -53,6 +55,18 @@ export const PROFILE: Record<string, PC> = {
     pay: { card: "Tarjeta", cash: "Efectivo", cheque: "Cheque", transfer: "Transferencia", contactless: "Sin contacto" },
     sp: { dog: "Perros", cat: "Gatos", rabbit: "Conejos", ferret: "Hurones", bird: "Aves", horse: "Caballos", reptile: "Reptiles", rodent: "Roedores", other: "Otras mascotas" }, from: "desde",
   },
+};
+const plYears = (n: number) => `${n} ${n === 1 ? "rok" : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? "lata" : "lat"} doświadczenia`;
+PROFILE.pl = {
+  ...EN, kind: { clinic: "Klinika weterynaryjna", vet: "Weterynarz", home: "Weterynarz na wizytę domową" }, types: { video: "Przez wideo", home: "W domu", clinic: "W klinice", expertise: "Opinia eksperta" },
+  book: "Umów wizytę", bookFor: "Umów wizytę:", next: "Najbliższy termin", noSlot: "Zobacz dostępność", min: "min",
+  nav: { about: "O nas", team: "Zespół", services: "Konsultacje i ceny", hours: "Godziny otwarcia", access: "Dojazd", animals: "Leczone zwierzęta" },
+  about: "O nas", team: "Zespół", services: "Konsultacje i ceny", hours: "Godziny otwarcia", access: "Dojazd", animals: "Leczone zwierzęta", langs: "Języki", facilities: "Na miejscu", payments: "Formy płatności",
+  bio: "O mnie", specialties: "Specjalizacje", school: "Wykształcenie", years: "lat doświadczenia", yearsOf: plYears, seeProfile: "Zobacz profil", clinic: "Miejsce pracy:", others: "Pozostali weterynarze w tej klinice",
+  days: ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"], closed: "Zamknięte", call: "Zadzwoń", website: "Strona internetowa", directions: "Wyznacz trasę", home: "Strona główna", contact: "Zgłoś błąd na tej stronie", verified: "Profil w Televet",
+  fac: { parking: "Parking", wheelchair: "Dostęp dla wózków", pharmacy: "Apteka", lab: "Laboratorium", xray: "RTG", ultrasound: "USG", hospitalisation: "Hospitalizacja", emergency: "Nagłe przypadki", surgery: "Chirurgia" },
+  pay: { card: "Karta", cash: "Gotówka", cheque: "Czek", transfer: "Przelew", contactless: "Zbliżeniowo" },
+  sp: { dog: "Psy", cat: "Koty", rabbit: "Króliki", ferret: "Fretki", bird: "Ptaki", horse: "Konie", reptile: "Gady", rodent: "Gryzonie", other: "Inne zwierzęta" }, from: "od",
 };
 export const pc = (lang: string) => PROFILE[lang] ?? EN;
 

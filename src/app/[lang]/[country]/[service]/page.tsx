@@ -92,7 +92,7 @@ export default async function ServicePage({ params }: P) {
         <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › {t.h1[d.svc]}</nav>
         <h1>{g ? g.title : t.h1[d.svc]}</h1>
         <p className="lead-p">{g ? g.lead : t.intro[d.svc].replace("{c}", d.countryName)}</p>
-        <p><a className="btn" href={`${rel}/recherche?type=${d.svc}`}>{d.svc === "video" ? "Voir les vétérinaires en visio" : d.svc === "home" ? "Trouver un vétérinaire qui se déplace" : t.list} →</a></p>
+        <p><a className="btn" href={`${rel}/recherche?type=${d.svc}`}>{lang === "fr" && d.svc === "video" ? "Voir les vétérinaires en visio" : lang === "fr" && d.svc === "home" ? "Trouver un vétérinaire qui se déplace" : t.list} →</a></p>
       </PageHero>
       {d.list.length === 0
         ? (!g && <p>{t.empty.replace("{c}", d.countryName)} <a href="mailto:contact@televet.co">{t.ask}</a></p>)

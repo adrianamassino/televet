@@ -1,7 +1,7 @@
 import OwnerAccount from "@/components/OwnerAccount";
 
 export const dynamic = "force-dynamic";
-const TITLE: Record<string, string> = { fr: "Mon compte", it: "Il mio account", en: "My account", es: "Mi cuenta" };
+const TITLE: Record<string, string> = { fr: "Mon compte", it: "Il mio account", en: "My account", es: "Mi cuenta", pl: "Moje konto" };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

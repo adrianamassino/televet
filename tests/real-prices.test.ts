@@ -142,7 +142,7 @@ test("price placeholders are well formed everywhere, and an article reads well w
   const empty = (html: string) => (html.match(/<a\b[^>]*>\s*<\/a>|<(strong|em)>\s*<\/\1>/g) ?? []).length;
   const texts: [string, string][] = [
     ...walk(path.join("content", "blog")).filter((x) => x.endsWith(".md")).map((f): [string, string] => [f, readFileSync(f, "utf8")]),
-    ...["src/lib/site-copy.ts", "src/app/[lang]/[country]/[service]/guide-fr.ts", "content/faq/fr.json"].map((f): [string, string] => [f, readFileSync(f, "utf8")]),
+    ...["src/lib/site-copy.ts", "src/app/[lang]/[country]/[service]/guide-fr.ts", ...walk(path.join("content", "faq"))].map((f): [string, string] => [f, readFileSync(f, "utf8")]),
   ];
   let withPrices = 0;
   for (const [f, text] of texts) {

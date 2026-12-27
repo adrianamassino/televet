@@ -7,6 +7,7 @@ const C: Record<string, Record<string, string>> = {
   it: { join: "Entra nel video", early: "La stanza apre il {t}.", closed: "La videoconsulenza è terminata.", notConfirmed: "Appuntamento non confermato.", err: "Impossibile aprire il video. Riprova." },
   en: { join: "Join the video call", early: "The room opens on {t}.", closed: "The video consultation has ended.", notConfirmed: "Appointment not confirmed.", err: "Couldn't open the video call. Try again." },
   es: { join: "Entrar a la videollamada", early: "La sala abre el {t}.", closed: "La videoconsulta ha terminado.", notConfirmed: "Cita no confirmada.", err: "No se pudo abrir la videollamada. Inténtalo de nuevo." },
+  pl: { join: "Dołącz do rozmowy wideo", early: "Pokój zostanie otwarty: {t}.", closed: "Konsultacja wideo dobiegła końca.", notConfirmed: "Wizyta niepotwierdzona.", err: "Nie udało się otworzyć rozmowy wideo. Spróbuj ponownie." },
 };
 
 /** Opens the video room for a booking (owner or vet, signed in). Shows when the room opens if it is too early. */

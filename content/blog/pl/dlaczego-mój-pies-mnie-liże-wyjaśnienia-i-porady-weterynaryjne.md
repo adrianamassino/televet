@@ -1,6 +1,6 @@
 ---
 title: "Dlaczego mój pies mnie liże? Wyjaśnienia i porady weterynaryjne"
-description: "Découvrez pourquoi votre chien vous lèche et quand consulter un vétérinaire. Solutions de téléconseil vétérinaire et téléconsultation vétérinaire pour des conseils rapides et efficaces."
+description: "Dowiedz się, dlaczego pies Cię liże i kiedy warto skonsultować się z weterynarzem. Teleporada i telekonsultacja weterynaryjna: szybkie i rzetelne wskazówki."
 lang: pl
 slug: "dlaczego-mój-pies-mnie-liże-wyjaśnienia-i-porady-weterynaryjne"
 published: 2025-08-13T17:25:20.835Z

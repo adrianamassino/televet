@@ -5,19 +5,21 @@ import { COUNTRIES } from "./countries";
 import { reminderStage, daysUntil, type Stage } from "./pet-health";
 import { pushPetDue } from "./push";
 
-type L = { s: string; hi: string; intro: string; d30: string; d7: string; d0: string; late: string; cta: string; note: string; kinds: Record<string, string> };
+/** d1 / late1: "tomorrow" / "yesterday", for languages where "in 1 days" cannot be written with the plural (Polish). */
+type L = { s: string; hi: string; intro: string; d30: string; d7: string; d0: string; late: string; d1?: string; late1?: string; cta: string; note: string; kinds: Record<string, string> };
 const T: Record<string, L> = {
   fr: { s: "Rappel santé pour votre animal", hi: "Bonjour", intro: "D'après le carnet de santé enregistré dans votre espace Televet :", d30: "dans {n} jours", d7: "dans {n} jours", d0: "aujourd'hui", late: "il y a {n} jours", cta: "Voir le carnet et prendre rendez-vous", note: "Ces rappels sont indicatifs, d'après les dates saisies : demandez conseil à votre vétérinaire.", kinds: { vaccine: "Vaccin", antiparasitic: "Antiparasitaire", treatment: "Traitement", surgery: "Intervention", visit: "Visite", test: "Examen", other: "Soin" } },
   it: { s: "Promemoria salute per il tuo animale", hi: "Buongiorno", intro: "In base al libretto sanitario salvato nel tuo spazio Televet:", d30: "tra {n} giorni", d7: "tra {n} giorni", d0: "oggi", late: "{n} giorni fa", cta: "Vedi il libretto e prenota una visita", note: "I promemoria sono indicativi, in base alle date inserite: chiedi consiglio al tuo veterinario.", kinds: { vaccine: "Vaccino", antiparasitic: "Antiparassitario", treatment: "Trattamento", surgery: "Intervento", visit: "Visita", test: "Esame", other: "Cura" } },
   en: { s: "Health reminder for your pet", hi: "Hello", intro: "According to the health record saved in your Televet account:", d30: "in {n} days", d7: "in {n} days", d0: "today", late: "{n} days ago", cta: "View the record and book a visit", note: "These reminders are indicative, based on the dates entered: ask your vet for advice.", kinds: { vaccine: "Vaccine", antiparasitic: "Parasite treatment", treatment: "Treatment", surgery: "Procedure", visit: "Visit", test: "Test", other: "Care" } },
   es: { s: "Recordatorio de salud para tu mascota", hi: "Hola", intro: "Según la cartilla sanitaria guardada en tu espacio Televet:", d30: "en {n} días", d7: "en {n} días", d0: "hoy", late: "hace {n} días", cta: "Ver la cartilla y pedir cita", note: "Estos recordatorios son orientativos, según las fechas introducidas: consulta a tu veterinario.", kinds: { vaccine: "Vacuna", antiparasitic: "Antiparasitario", treatment: "Tratamiento", surgery: "Intervención", visit: "Visita", test: "Examen", other: "Cuidado" } },
+  pl: { s: "Przypomnienie o zdrowiu Twojego zwierzaka", hi: "Dzień dobry", intro: "Według książeczki zdrowia zapisanej na Twoim koncie Televet:", d30: "za {n} dni", d7: "za {n} dni", d0: "dzisiaj", late: "{n} dni temu", d1: "jutro", late1: "wczoraj", cta: "Zobacz książeczkę i umów wizytę", note: "Przypomnienia mają charakter orientacyjny i opierają się na wpisanych datach: poproś o radę swojego weterynarza.", kinds: { vaccine: "Szczepienie", antiparasitic: "Ochrona przed pasożytami", treatment: "Leczenie", surgery: "Zabieg", visit: "Wizyta", test: "Badanie", other: "Opieka" } },
 };
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 export type Item = { pet: string; petId: string; kind: string; name: string; due: string; days: number };
 
 export function petReminderEmail(lang: string, country: string, name: string, items: Item[]) {
   const t = T[lang] ?? T.en, l = T[lang] ? lang : "en", url = `${SITE}/${l}/${country.toLowerCase()}/compte`;
-  const when = (d: number) => (d === 0 ? t.d0 : d < 0 ? t.late.replace("{n}", String(-d)) : (d <= 7 ? t.d7 : t.d30).replace("{n}", String(d)));
+  const when = (d: number) => (d === 0 ? t.d0 : d === 1 && t.d1 ? t.d1 : d === -1 && t.late1 ? t.late1 : d < 0 ? t.late.replace("{n}", String(-d)) : (d <= 7 ? t.d7 : t.d30).replace("{n}", String(d)));
   const fmt = (iso: string) => new Intl.DateTimeFormat(l, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
   const html = `<!doctype html><html><body style="margin:0;background:#F6F8FB;font-family:Arial,Helvetica,sans-serif;color:#0F172A"><table role="presentation" width="100%"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" style="max-width:520px;background:#fff;border:1px solid #E3E8EF;border-radius:14px"><tr><td style="padding:26px">

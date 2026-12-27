@@ -1,0 +1,69 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { DIR } from "../src/app/[lang]/[country]/annuaire/copy";
+import { SR } from "../src/app/[lang]/[country]/recherche/copy";
+import { faqFor, faqLanguages } from "../src/lib/faq";
+import { PROFILE } from "../src/lib/profile-copy";
+import { LEGAL, PRICING } from "../src/lib/site-copy";
+
+// A language the site is offered in must be complete: no page half in English, no FAQ in French (Adriana, 27/12/2026,
+// about Polish). COMPLETE lists the languages that are; add a language here once every text below exists in it.
+const COMPLETE = ["pl"];
+
+type Tree = unknown;
+const leaves = (v: Tree, p = ""): [string, unknown][] =>
+  Array.isArray(v) ? v.flatMap((x, i) => leaves(x, `${p}[${i}]`))
+    : v && typeof v === "object" ? Object.entries(v).flatMap(([k, x]) => leaves(x, p ? `${p}.${k}` : k))
+      : [[p, v]];
+
+const COPY: Record<string, Record<string, Tree>> = { "search results (SR)": SR, "clinic and vet pages (PROFILE)": PROFILE, "pricing page (PRICING)": PRICING as never, "legal pages (LEGAL)": LEGAL, "directory (DIR)": DIR };
+// words that are the same in English and in the other language (a brand, a unit, a loan word)
+const SAME_OK = /^(Parking|min|Televet.*|Blog|FAQ)$/;
+
+for (const lang of COMPLETE) {
+  test(`${lang}: every text of the search, profile, pricing, legal and directory pages exists, and none is left in English`, () => {
+    for (const [name, copy] of Object.entries(COPY)) {
+      assert.ok(copy[lang], `${name}: no "${lang}"`);
+      const en = new Map(leaves(copy.en)), own = new Map(leaves(copy[lang]));
+      for (const [key, value] of en) {
+        assert.ok(own.has(key), `${name}: "${key}" is missing in ${lang}`);
+        const mine = own.get(key);
+        assert.equal(typeof mine, typeof value, `${name}: "${key}" has another shape in ${lang}`);
+        if (typeof value === "string" && value.length > 3 && !SAME_OK.test(value)) assert.notEqual(mine, value, `${name}: "${key}" is still in English in ${lang} ("${value}")`);
+      }
+    }
+  });
+
+  test(`${lang}: the FAQ exists in that language, question for question`, () => {
+    assert.ok(faqLanguages().includes(lang));
+    const fr = faqFor("fr").items, own = faqFor(lang);
+    assert.equal(own.translated, true);
+    assert.equal(own.items.length, fr.length, "as many questions as in French");
+    own.items.forEach((x, i) => { assert.ok(x.q.length > 8 && x.a.length > 20, `question ${i + 1}`); assert.notEqual(x.q, fr[i].q); assert.notEqual(x.a, fr[i].a); });
+    const page = readFileSync("src/app/[lang]/[country]/faq/page.tsx", "utf8");
+    for (const dict of ["TITLE", "DESC", "H1"]) assert.match(page, new RegExp(`const ${dict}: Record<string, string> = \\{[^\\n]*\\b${lang}: "`), `FAQ page ${dict} in ${lang}`);
+  });
+
+  test(`${lang}: account, payment, password, video call and reminder texts exist in that language`, () => {
+    for (const f of ["src/components/OwnerAccount.tsx", "src/app/booking/[id]/page.tsx", "src/components/AppPay.tsx", "src/components/ResetPassword.tsx", "src/components/JoinVideo.tsx", "src/lib/pet-reminder-mail.ts", "src/app/[lang]/[country]/compte/page.tsx", "src/app/[lang]/[country]/blog/page.tsx"])
+      assert.match(readFileSync(f, "utf8"), new RegExp(`(^|[{,\\s])${lang}: ?[{"]`, "m"), `${f}: no "${lang}"`);
+  });
+}
+
+test("Polish numbers: the word follows the number (1 rok, 3 lata, 5 lat; 1 klinika, 2 kliniki, 5 klinik)", () => {
+  const years = PROFILE.pl.yearsOf!, clinics = DIR.pl.clinics, found = SR.pl.found;
+  assert.deepEqual([1, 2, 4, 5, 12, 14, 21, 22, 25, 30].map(years), ["1 rok doświadczenia", "2 lata doświadczenia", "4 lata doświadczenia", "5 lat doświadczenia", "12 lat doświadczenia", "14 lat doświadczenia", "21 lat doświadczenia", "22 lata doświadczenia", "25 lat doświadczenia", "30 lat doświadczenia"]);
+  assert.deepEqual([1, 2, 5, 12, 22, 25].map(clinics), ["1 klinika", "2 kliniki", "5 klinik", "12 klinik", "22 kliniki", "25 klinik"]);
+  assert.deepEqual([1, 2, 5].map(found), ["1 weterynarz", "2 weterynarzy", "5 weterynarzy"]);
+});
+
+test("a page without a description of its own never shows the French one in another language", () => {
+  const layout = readFileSync("src/app/[lang]/[country]/layout.tsx", "utf8");
+  assert.match(layout, /export async function generateMetadata[\s\S]{0,300}description: pick\(HOME, lang, country\)\.desc/);
+  // service pages: the two French buttons are shown on French pages only
+  assert.doesNotMatch(readFileSync("src/app/[lang]/[country]/[service]/page.tsx", "utf8"), /\{d\.svc === "video" \? "Voir les vétérinaires en visio"/);
+  // the list of articles has a title and a description in the language of the page
+  const blog = readFileSync("src/app/[lang]/[country]/blog/page.tsx", "utf8");
+  for (const l of ["fr", "it", "en", "es", "pl", "pt", "de", "nl"]) assert.match(blog, new RegExp(`\\n  ${l}: \\{ title: "Blog — `), l);
+});

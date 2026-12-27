@@ -6,8 +6,9 @@ import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE } from 
 import PageHero from "@/components/PageHero";
 
 type P = { params: Promise<{ lang: string; country: string }> };
-const TITLE: Record<string, string> = { fr: "FAQ téléconseil, téléconsultation et vétérinaire à domicile | Televet" };
-const DESC: Record<string, string> = { fr: "Toutes les réponses sur le téléconseil vétérinaire, la téléconsultation, le vétérinaire à domicile, les tarifs, le paiement et les ordonnances." };
+const TITLE: Record<string, string> = { fr: "FAQ téléconseil, téléconsultation et vétérinaire à domicile | Televet", pl: "FAQ: teleporada i wizyta domowa weterynarza | Televet" };
+const DESC: Record<string, string> = { fr: "Toutes les réponses sur le téléconseil vétérinaire, la téléconsultation, le vétérinaire à domicile, les tarifs, le paiement et les ordonnances.", pl: "Odpowiedzi na pytania o teleporadę weterynaryjną, telekonsultację, wizyty domowe, ceny, płatności i recepty." };
+const H1: Record<string, string> = { fr: "Foire aux questions", it: "Domande frequenti", en: "Frequently asked questions", es: "Preguntas frecuentes", pl: "Najczęściej zadawane pytania", pt: "Perguntas frequentes", de: "Häufige Fragen", nl: "Veelgestelde vragen" };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country } = await params;
@@ -31,7 +32,7 @@ export default async function FaqPage({ params }: P) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <PageHero photo="faq">
         <nav aria-label="breadcrumb"><a href={`/${lang}/${country}/`}>Televet</a> › FAQ</nav>
-        <h1>Foire aux questions</h1>
+        <h1>{H1[lang] ?? H1.en}</h1>
       </PageHero>
       {items.map((x, i) => (
         <details className="qa" key={i} open={i === 0}>

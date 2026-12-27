@@ -1,6 +1,6 @@
 ---
 title: "🐶🍫 My dog ate chocolate: what should I do?"
-description: "Le chocolat est toxique pour les chiens et peut provoquer une intoxication grave. Ce guide vétérinaire complet explique les dangers selon le type de chocolat, les symptômes d’alerte, les traitements, les gestes d’urgence et les erreurs à éviter. Découvrez également comment les services de téléconsultation vétérinaire, de téléconseil vétérinaire et de télémédecine vétérinaire de Televet.co permettent d’obtenir rapidement un avis fiable d’un vétérinaire, même la nuit ou en l’absence de clinique "
+description: "Chocolate is toxic to dogs and can cause serious poisoning. This vet guide explains the risk by type of chocolate, the warning signs, what to do at once and the mistakes to avoid, and how a Televet vet can advise you by video."
 lang: en
 slug: "my-dog-ate-chocolate-what-should-i-do"
 published: 2025-11-28T19:36:36.535Z

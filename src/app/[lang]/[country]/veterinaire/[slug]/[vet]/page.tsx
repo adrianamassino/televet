@@ -69,7 +69,7 @@ export default async function VetPage({ params }: P) {
           {v.bio && <Section id="about" title={t.bio}><p style={{ whiteSpace: "pre-line" }}>{v.bio}</p></Section>}
           {(v.school || v.experience_years || v.languages?.length > 0) && <Section id="training" title={t.school}><ul className="facts">
             {v.school && <li><VI n="check" size={22} />{v.school}</li>}
-            {v.experience_years != null && <li><VI n="check" size={22} />{v.experience_years} {t.years}</li>}
+            {v.experience_years != null && <li><VI n="check" size={22} />{t.yearsOf ? t.yearsOf(v.experience_years) : `${v.experience_years} ${t.years}`}</li>}
             {v.languages?.length > 0 && <li><VI n="check" size={22} />{t.langs}: {names(v.languages)}</li>}</ul></Section>}
           {services.length > 0 && <Section id="services" title={t.services}><ul className="svc-list">{services.map((s, i) => (
             <li key={i} className="svc"><span className="ico"><VI n={SI[s.type as keyof typeof SI] ?? "stethoscope"} size={38} /></span>

@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { brazilian } from "@/lib/brazilian";
 import { pick } from "@/lib/pick";
 import { LEGAL_LABEL, MENU } from "@/lib/site-copy";
+import { HOME } from "./home-copy";
 import FooterLinks from "@/components/FooterLinks";
 import { StickyCta } from "@/components/ConversionCtas";
 
@@ -22,6 +23,12 @@ const NAV: Record<string, { vets: string; faq: string; blog: string; contact: st
 };
 
 NAV["pt-BR"] = brazilian(NAV.pt);
+
+/** Pages without a description of their own (account, booking steps) get the home page's one in their language, not a French default. */
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; country: string }> }) {
+  const { lang, country } = await params;
+  return { description: pick(HOME, lang, country).desc };
+}
 
 export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ lang: string; country: string }> }) {
   const { lang, country } = await params;
