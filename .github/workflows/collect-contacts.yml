@@ -1,0 +1,36 @@
+# Clinic contacts for the team's CRM: the e-mail a clinic has on OpenStreetMap, else the one on its own website.
+# Run by hand, from main (the site only accepts the token of a job of this repository's main branch).
+# No secret: the job proves who it is with its short-lived GitHub token. The log shows counts, never an address.
+name: Collect clinic contacts
+on:
+  workflow_dispatch:
+    inputs:
+      countries:
+        description: "Country codes open to collection (see src/lib/crm-collect.ts), e.g. PT BE"
+        required: true
+        default: "PT BE"
+      dry:
+        description: "1 = read and count, send nothing to the CRM"
+        required: false
+        default: "0"
+permissions:
+  id-token: write
+  contents: read
+concurrency: collect-contacts
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save tsx@4
+      - name: Collect
+        env:
+          COUNTRIES: ${{ github.event.inputs.countries }}
+          DRY: ${{ github.event.inputs.dry }}
+          APP_URL: ${{ vars.APP_URL || 'https://televet.co' }}
+        run: |
+          case "$COUNTRIES" in *[!A-Za-z\ ]*) echo "country codes only"; exit 1;; esac
+          npx tsx scripts/collect-contacts.ts $COUNTRIES

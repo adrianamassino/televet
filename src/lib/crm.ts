@@ -80,6 +80,36 @@ export async function addEvent(db: SupabaseClient, contactId: string, type: stri
   await db.from("crm_events").insert({ contact_id: contactId, type, detail: detail ?? null, campaign_id: campaignId ?? null });
 }
 
+/**
+ * Adds contacts that are not there yet (the e-mail address is the key) and, for the ones already known, only adds the
+ * new labels: a contact's status and history are never overwritten by an import. Every new contact gets an "imported"
+ * line in its history with where it came from.
+ */
+export async function importContacts(db: SupabaseClient, rows: ImportRow[], o: { country?: string | null; tags?: string[]; source?: string | null }) {
+  const country = (o.country ?? "").toUpperCase().slice(0, 2) || null, source = o.source?.trim() || "import";
+  const extra = (o.tags ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean);
+  const existing = new Map<string, { id: string; tags: string[] }>();
+  for (let i = 0; i < rows.length; i += 200) {
+    const { data } = await db.from("crm_contacts").select("id, email, tags").in("email", rows.slice(i, i + 200).map((r) => r.email));
+    for (const c of data ?? []) existing.set(c.email, c);
+  }
+  let added = 0, updated = 0;
+  const fresh = rows.filter((r) => !existing.has(r.email)).map((r) => ({ email: r.email, name: r.name ?? null, organization: r.organization ?? null, phone: r.phone ?? null, city: r.city ?? null, country: r.country || country, tags: [...new Set([...(r.tags ?? []), ...extra])], source }));
+  for (let i = 0; i < fresh.length; i += 500) {
+    const { data, error } = await db.from("crm_contacts").insert(fresh.slice(i, i + 500)).select("id");
+    if (error) throw new Error(error.message);
+    added += data?.length ?? 0;
+    if (data?.length) await db.from("crm_events").insert(data.map((c) => ({ contact_id: c.id, type: "imported", detail: o.source?.trim() || "Importazione" })));
+  }
+  for (const r of rows) {
+    const e = existing.get(r.email);
+    if (!e) continue;
+    const tags = [...new Set([...(e.tags ?? []), ...(r.tags ?? []), ...extra])];
+    if (tags.length !== (e.tags ?? []).length) { await db.from("crm_contacts").update({ tags }).eq("id", e.id); await addEvent(db, e.id, "imported", `Etichette aggiunte: ${tags.filter((t) => !(e.tags ?? []).includes(t)).join(", ")}`); updated++; }
+  }
+  return { added, updated, known: existing.size };
+}
+
 /** Contacts whose e-mail now belongs to a registered clinic become "signed_up" (with the date in their history). */
 export async function syncSignups(db: SupabaseClient): Promise<number> {
   const { data: cs } = await db.from("crm_contacts").select("id, email").is("practice_id", null).limit(5000);

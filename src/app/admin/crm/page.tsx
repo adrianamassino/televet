@@ -74,7 +74,71 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
   );
 }
 
+type ClinicRow = { name: string; address: string | null; postal_code: string | null; city: string | null; phone: string | null; website: string | null; email: string | null };
+type ClinicResult = { dry: boolean; country: string; read: number; skipped: number; duplicates: number; columns: string[]; sample: ClinicRow[]; listings: { added: number; known: number }; contacts: { added: number; known: number; updated: number; withEmail: number } };
+const nn = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const check = { display: "flex", alignItems: "center", gap: 8 } as const, box = { width: "auto", margin: 0 } as const;
+const COL: Record<string, string> = { name: "nome", address: "indirizzo", postal_code: "CAP", city: "città", phone: "telefono", website: "sito", email: "e-mail", lat: "latitudine", lng: "longitudine" };
+
+/** The two things that can be loaded: a list of e-mail addresses, or a table of clinics for the directory. */
 function Import({ onDone }: { onDone: () => void }) {
+  const [what, setWhat] = useState<"contacts" | "clinics">("contacts");
+  return (
+    <>
+      <div className="adm-filters" role="group" aria-label="Cosa importare" style={{ marginBottom: 12 }}>
+        <button className={`adm-btn${what === "contacts" ? " primary" : ""}`} aria-pressed={what === "contacts"} onClick={() => setWhat("contacts")}>Contatti (e-mail)</button>
+        <button className={`adm-btn${what === "clinics" ? " primary" : ""}`} aria-pressed={what === "clinics"} onClick={() => setWhat("clinics")}>Cliniche (annuario)</button>
+      </div>
+      {what === "contacts" ? <ImportContacts onDone={onDone} /> : <ImportClinics onDone={onDone} />}
+    </>
+  );
+}
+
+function ImportClinics({ onDone }: { onDone: () => void }) {
+  const { api } = useAdmin();
+  const [text, setText] = useState(""), [country, setCountry] = useState("FR"), [label, setLabel] = useState(""), [tags, setTags] = useState(""), [toDirectory, setDir] = useState(true), [toCrm, setCrm] = useState(true);
+  const [preview, setPreview] = useState<ClinicResult | null>(null), [done, setDone] = useState<ClinicResult | null>(null), [err, setErr] = useState(""), [busy, setBusy] = useState(false);
+  async function file(f?: File) { if (f) { setText(await f.text()); setPreview(null); setDone(null); } }
+  async function send(dry: boolean) {
+    setBusy(true); setErr("");
+    try {
+      const r = await api<ClinicResult>("/api/admin/crm/clinics", { method: "POST", body: { text, country, label, tags: tags.split(","), toDirectory, toCrm, dry } });
+      if (dry) { setPreview(r); setDone(null); } else { setDone(r); setPreview(null); setText(""); }
+    } catch (e) { setErr((e as Error).message); }
+    setBusy(false);
+  }
+  const changed = () => { setPreview(null); setDone(null); };
+  return (
+    <div className="adm-card">
+      <h2>Carica cliniche</h2>
+      <p className="adm-hint">Un file CSV con i titoli delle colonne nella prima riga: <b>nome</b> (obbligatorio), <b>indirizzo, CAP, città, telefono, sito, e-mail</b>. Le cliniche nuove entrano nell&apos;annuario del paese scelto; quelle che hanno un&apos;e-mail diventano anche contatti, con paese, città e origine. Una clinica già presente (stesso nome e stesso CAP o indirizzo) non viene duplicata.</p>
+      <Err m={err} />
+      {done && <p className="adm-ok">✓ {nn(done.listings.added, "clinica aggiunta", "cliniche aggiunte")} all&apos;annuario ({done.listings.known} già presenti), {nn(done.contacts.added, "nuovo contatto", "nuovi contatti")} ({done.contacts.known} già presenti). Le cliniche compaiono sul sito alla prossima pubblicazione. <button className="adm-btn" onClick={onDone}>Vedi i contatti</button></p>}
+      <p><input type="file" style={{ maxWidth: "100%" }} accept=".csv,.tsv,.txt,text/csv,text/plain" onChange={(e) => file(e.target.files?.[0])} aria-label="File CSV delle cliniche" /></p>
+      <textarea style={area} value={text} onChange={(e) => { setText(e.target.value); changed(); }} placeholder={"nome;indirizzo;CAP;città;telefono;sito;email\nClinique du Parc;12 rue des Lilas;69003;Lyon;04 00 00 00 00;cliniqueduparc.example;contact@cliniqueduparc.example"} aria-label="Tabella delle cliniche" />
+      <div className="adm-filters" style={{ marginTop: 12 }}>
+        <label>Paese <input style={{ width: 70 }} value={country} maxLength={2} onChange={(e) => { setCountry(e.target.value.toUpperCase()); changed(); }} /></label>
+        <label>Origine <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="es. Elenco DGAV 2026" /></label>
+        <label>Etichette dei contatti <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="clinica, annuario" /></label>
+      </div>
+      <div className="adm-filters">
+        <label style={check}><input type="checkbox" style={box} checked={toDirectory} onChange={(e) => { setDir(e.target.checked); changed(); }} /> Aggiungi all&apos;annuario</label>
+        <label style={check}><input type="checkbox" style={box} checked={toCrm} onChange={(e) => { setCrm(e.target.checked); changed(); }} /> Crea i contatti dalle e-mail</label>
+      </div>
+      {preview && <div style={{ margin: "12px 0" }}>
+        <p><b>{nn(preview.read, "clinica letta", "cliniche lette")}</b> ({nn(preview.skipped, "riga", "righe")} senza nome, {nn(preview.duplicates, "doppione", "doppioni")} nel file). Colonne riconosciute: {preview.columns.map((c) => COL[c] ?? c).join(", ")}.</p>
+        <p>{toDirectory && <>Annuario {preview.country}: <b>{preview.listings.added}</b> da aggiungere, {preview.listings.known} già presenti. </>}{toCrm && <>Contatti: <b>{preview.contacts.added}</b> da aggiungere, {preview.contacts.known} già presenti ({nn(preview.contacts.withEmail, "riga", "righe")} con e-mail).</>}</p>
+        <div style={{ overflowX: "auto" }}><table className="adm-table"><thead><tr><th>Nome</th><th>Città</th><th>Indirizzo</th><th>E-mail</th></tr></thead>
+          <tbody>{preview.sample.map((r, i) => <tr key={i}><td>{r.name}</td><td>{[r.postal_code, r.city].filter(Boolean).join(" ") || "—"}</td><td>{r.address ?? "—"}</td><td style={{ wordBreak: "break-all" }}>{r.email ?? "—"}</td></tr>)}</tbody></table></div>
+      </div>}
+      <button className="adm-btn" disabled={busy || !text.trim()} onClick={() => send(true)}>{busy && !preview ? "Controllo…" : "Controlla il file"}</button>{" "}
+      <button className="adm-btn primary" disabled={busy || !preview} onClick={() => send(false)}>{busy && preview ? "Caricamento…" : "Carica"}</button>
+      <p className="adm-hint" style={{ marginTop: 12 }}>Solo dati pubblici di cliniche e studi (registri ufficiali, OpenStreetMap, liste tue): niente dati copiati da Google Maps, niente nomi di persone private come nome della clinica. Il telefono e l&apos;e-mail non vengono mostrati sul sito: restano nel CRM.</p>
+    </div>
+  );
+}
+
+function ImportContacts({ onDone }: { onDone: () => void }) {
   const { api } = useAdmin();
   const [text, setText] = useState(""), [country, setCountry] = useState("FR"), [tags, setTags] = useState(""), [source, setSource] = useState(""), [msg, setMsg] = useState(""), [err, setErr] = useState(""), [busy, setBusy] = useState(false);
   async function file(f?: File) { if (f) setText(await f.text()); }
@@ -88,7 +152,7 @@ function Import({ onDone }: { onDone: () => void }) {
       <h2>Importa una lista</h2>
       <p className="adm-hint">Incolla le e-mail (una per riga) oppure un file CSV con intestazioni: <b>email, nome, clinica, telefono, città, paese, tags</b>. Chi è già in elenco non viene duplicato e mantiene la sua storia.</p>
       <Err m={err} />{msg && <p className="adm-ok">{msg} <button className="adm-btn" onClick={onDone}>Vedi i contatti</button></p>}
-      <p><input type="file" accept=".csv,.txt,text/csv,text/plain" onChange={(e) => file(e.target.files?.[0])} aria-label="File CSV" /></p>
+      <p><input type="file" style={{ maxWidth: "100%" }} accept=".csv,.txt,text/csv,text/plain" onChange={(e) => file(e.target.files?.[0])} aria-label="File CSV" /></p>
       <textarea style={area} value={text} onChange={(e) => setText(e.target.value)} placeholder={"email;nome;clinica;città\ndr.martin@exemple.fr;Dr Martin;Clinique du Parc;Lyon"} aria-label="Lista da importare" />
       <div className="adm-filters" style={{ marginTop: 12 }}>
         <label>Paese <input style={{ width: 70 }} value={country} maxLength={2} onChange={(e) => setCountry(e.target.value.toUpperCase())} /></label>

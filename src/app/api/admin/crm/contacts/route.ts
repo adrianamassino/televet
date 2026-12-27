@@ -1,6 +1,6 @@
 import { adminClient, handle, HttpError, json } from "@/lib/supabase";
 import { requireStaff } from "@/lib/admin";
-import { addEvent, parseContacts, syncSignups } from "@/lib/crm";
+import { importContacts, parseContacts, syncSignups } from "@/lib/crm";
 
 /** GET /api/admin/crm/contacts?q=&country=&tag=&status= — prospect contacts with their last contact date. */
 export const GET = handle(async (req) => {
@@ -28,27 +28,7 @@ export const POST = handle(async (req) => {
   const { rows, invalid } = parseContacts(String(b.text ?? ""));
   if (!rows.length) throw new HttpError(400, "Nessuna e-mail valida trovata");
   if (rows.length > 5000) throw new HttpError(400, "Massimo 5000 contatti per importazione");
-  const db = adminClient();
-  const country = (b.country ?? "").toUpperCase().slice(0, 2) || null;
-  const extra = (b.tags ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean);
-  const existing = new Map<string, { id: string; tags: string[] }>();
-  for (let i = 0; i < rows.length; i += 200) {
-    const { data } = await db.from("crm_contacts").select("id, email, tags").in("email", rows.slice(i, i + 200).map((r) => r.email));
-    for (const c of data ?? []) existing.set(c.email, c);
-  }
-  let added = 0, updated = 0;
-  const fresh = rows.filter((r) => !existing.has(r.email)).map((r) => ({ email: r.email, name: r.name ?? null, organization: r.organization ?? null, phone: r.phone ?? null, city: r.city ?? null, country: r.country || country, tags: [...new Set([...(r.tags ?? []), ...extra])], source: b.source?.trim() || "import" }));
-  for (let i = 0; i < fresh.length; i += 500) {
-    const { data, error } = await db.from("crm_contacts").insert(fresh.slice(i, i + 500)).select("id");
-    if (error) throw new HttpError(500, error.message);
-    added += data?.length ?? 0;
-    if (data?.length) await db.from("crm_events").insert(data.map((c) => ({ contact_id: c.id, type: "imported", detail: b.source?.trim() || "Importazione" })));
-  }
-  for (const r of rows) {
-    const e = existing.get(r.email);
-    if (!e) continue;
-    const tags = [...new Set([...(e.tags ?? []), ...(r.tags ?? []), ...extra])];
-    if (tags.length !== (e.tags ?? []).length) { await db.from("crm_contacts").update({ tags }).eq("id", e.id); await addEvent(db, e.id, "imported", `Etichette aggiunte: ${tags.filter((t) => !(e.tags ?? []).includes(t)).join(", ")}`); updated++; }
-  }
-  return json({ added, updated, known: existing.size, invalid });
+  let r;
+  try { r = await importContacts(adminClient(), rows, { country: b.country, tags: b.tags, source: b.source }); } catch (e) { throw new HttpError(500, (e as Error).message); }
+  return json({ ...r, invalid });
 });
