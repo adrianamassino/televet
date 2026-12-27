@@ -76,7 +76,7 @@ export default async function Layout({ children, params }: { children: ReactNode
           <nav aria-label={t.rights}>
             <a href={`${base}/annuaire`}>{t.dir}</a>
             <a href={`${base}/blog`}>{t.blog}</a>
-            <a href={`${base}/faq`}>{t.faq}</a>
+            <a href={`${base}/faq`} aria-label={t.faq}><span className="foot-long">{t.faq}</span><span className="foot-short">FAQ</span></a>
             <a href={`${base}/legal/privacy`}>{lg.privacy}</a>
             <a href={`${base}/legal/terms`}>{lg.terms}</a>
             <a href={`${base}/legal/medical`}>{lg.medical}</a>

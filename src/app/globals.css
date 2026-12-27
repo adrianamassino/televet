@@ -2176,3 +2176,16 @@ main.wrap.profile .anchor-nav a{min-height:44px}
  .foot-group h2 button{display:none}
  .foot-group h2 span,.foot-group ul[data-expanded=false]{display:block}
 }
+
+/* v92 — Blend decorative edges and leave guide titles accessible */
+@media(min-width:701px){
+ .foot-top::after{mask-image:linear-gradient(90deg,transparent,#000 22%)}
+ .foot-brand::after{mask-image:linear-gradient(90deg,transparent,#000 10%)}
+}
+@media(min-width:701px) and (max-width:1110px){
+ .foot-brand::before{height:clamp(72px,12vw,110px);bottom:-60%;right:40%;background:var(--foot-light);transform:rotate(-6deg)}
+}
+@media(max-width:700px){
+ .foot-end nav{gap:0 10px}
+ .foot-end nav a{font-size:clamp(12px,3.3vw,14px)}
+}
