@@ -1,5 +1,5 @@
-import { unstable_cache } from "next/cache";
-import { adminClient } from "./supabase";
+import { publicClient } from "./supabase";
+import { kept } from "./kept";
 import { listPosts, type Post } from "./blog";
 import { SERVICE_SLUGS } from "./seo";
 import { speciesSlug, pageName } from "./species";
@@ -21,15 +21,20 @@ export const LINK_COPY: Record<string, LinkCopy> = {
 };
 export const linkCopy = (lang: string) => LINK_COPY[lang.slice(0, 2)] ?? LINK_COPY.en;
 
-/** The biggest towns of a country in the directory (by number of clinics), cached half a day. */
-export const topCities = unstable_cache(async (cc: string, n: number): Promise<{ name: string; slug: string }[]> => {
-  try {
-    const { data } = await adminClient().from("cities").select("name, slug, directory_listings(count)").eq("country", cc).limit(5000);
-    return ((data ?? []) as unknown as { name: string; slug: string; directory_listings: { count: number }[] }[])
-      .map((c) => ({ name: c.name, slug: c.slug, n: c.directory_listings?.[0]?.count ?? 0 })).filter((c) => c.n > 0)
-      .sort((a, b) => b.n - a.n).slice(0, n).map(({ name, slug }) => ({ name, slug }));
-  } catch { return []; }
-}, ["top-cities"], { revalidate: 43200 });
+const HALF_DAY = 12 * 3600 * 1000;
+/** Towns of a country that have clinics in the directory, biggest first. The list is long (thousands of rows):
+ *  it is read from the database at most twice a day per server instance, never once per page. */
+export const cityCounts = (cc: string): Promise<{ name: string; slug: string; n: number }[]> => kept(`city-counts:${cc.toUpperCase()}`, HALF_DAY, async () => {
+  // public data, read with the public key: clinics taken off the directory are not counted, and no secret is needed to build the site
+  const { data, error } = await publicClient().from("cities").select("name, slug, directory_listings(count)").eq("country", cc.toUpperCase()).limit(5000);
+  if (error) throw error;
+  return ((data ?? []) as unknown as { name: string; slug: string; directory_listings: { count: number }[] }[])
+    .map((c) => ({ name: c.name, slug: c.slug, n: c.directory_listings?.[0]?.count ?? 0 })).filter((c) => c.n > 0).sort((a, b) => b.n - a.n);
+});
+/** The biggest towns of a country in the directory (by number of clinics). */
+export async function topCities(cc: string, n: number): Promise<{ name: string; slug: string }[]> {
+  try { return (await cityCounts(cc)).slice(0, n).map(({ name, slug }) => ({ name, slug })); } catch { return []; }
+}
 
 export const serviceHref = (base: string, lang: string, k: "video" | "home" | "clinic") => `${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}`;
 /** Main animal pages shown everywhere. */

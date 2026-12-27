@@ -27,16 +27,21 @@ const nextConfig = {
   // APP_URL must not end with a slash: every link is built as `${APP_URL}/path`, so "https://televet.co/" would give
   // "https://televet.co//fr/fr" in canonical tags, sitemaps, e-mails and OAuth callbacks. The cleaned value is used everywhere.
   ...(process.env.APP_URL ? { env: { APP_URL: process.env.APP_URL.replace(/\/+$/, "") } } : {}),
-  images: { formats: ["image/avif", "image/webp"] },
-  // While the site is served from a temporary address (app.televet.co, *.netlify.app) no page may be indexed: the old
-  // site still answers on televet.co and the two would compete. Lifted automatically once APP_URL is https://televet.co.
+  // Pictures are served as the files they are (already WebP, sized for the page): on Cloudflare static files cost nothing,
+  // while resizing on the fly would run code, or a paid image service, for every picture.
+  images: { unoptimized: true },
+  // Only https://televet.co may be indexed. Every other address the site answers on (the workers.dev test address,
+  // a preview, app.televet.co) carries "noindex", whatever APP_URL says: a copy must never compete with the real site.
   async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     const indexable = (process.env.APP_URL || "https://televet.co").replace(/\/$/, "") === "https://televet.co";
-    return indexable ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+    return indexable ? [{ source: "/:path*", missing: [{ type: "host", value: "televet.co" }], headers: noindex }] : [{ source: "/:path*", headers: noindex }];
   },
   // 301 redirects from the current Wix site so existing Google rankings are kept
   async redirects() {
     return [
+      // one address only: www.televet.co always answers with a permanent redirect to televet.co (same page)
+      { source: "/:path*", has: [{ type: "host", value: "www.televet.co" }], destination: "https://televet.co/:path*", permanent: true },
       { source: "/veterinaire", destination: "/fr/fr/pro", permanent: true },
       { source: "/services-veterinaires-1-2", destination: "/fr/fr/", permanent: true },
       { source: "/blog", destination: "/fr/fr/blog", permanent: true },

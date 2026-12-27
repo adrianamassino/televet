@@ -21,19 +21,17 @@ import "./home-brand.css";
 import "./home-light.css";
 import { HOME_LIGHT } from "./home-light-copy";
 import { DEP_CODES, FR_DEPARTMENTS, depSlug } from "@/lib/fr-departments";
-import { linkCopy } from "@/lib/site-links";
+import { cityCounts, linkCopy } from "@/lib/site-links";
 import { blogLanguages, listPosts } from "@/lib/blog";
 import { SPECIES_PAGES, SPECIES_LANGS, pageName } from "@/lib/species";
 import { MENU } from "@/lib/site-copy";
 import { speciesSlug } from "@/lib/species";
 import { SERVICE_SLUGS } from "@/lib/seo";
 
-/** Home: static page regenerated at most every 10 minutes (ISR), so the CDN serves it instantly even on a cold start. */
-export const revalidate = 600;
-/** The main homes are prerendered at build; every other language/country pair is generated on its first visit and then cached the same way. */
-export function generateStaticParams() {
-  return [["fr", "fr"], ["it", "it"], ["es", "es"], ["pt", "pt"], ["en", "gb"], ["pl", "pl"], ["de", "de"], ["nl", "be"]].map(([lang, country]) => ({ lang, country }));
-}
+/** Home: rendered on request, so a vet who joins or is taken offline shows at once. It costs two short reads
+ *  (six vets; the towns list is kept in memory, see cityCounts). On Cloudflare a page built ahead could only change
+ *  with the next publication: fine for articles, wrong for the list of vets. */
+export const dynamic = "force-dynamic";
 /** Classic filled paw of the references (four toes and a pad). */
 const Paw = (p: { className?: string }) => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}><ellipse cx="5" cy="10.2" rx="2.1" ry="2.7" transform="rotate(-18 5 10.2)" /><ellipse cx="9.4" cy="5.6" rx="2.2" ry="2.9" transform="rotate(-6 9.4 5.6)" /><ellipse cx="14.6" cy="5.6" rx="2.2" ry="2.9" transform="rotate(6 14.6 5.6)" /><ellipse cx="19" cy="10.2" rx="2.1" ry="2.7" transform="rotate(18 19 10.2)" /><path d="M12 11.2c-3 0-6 3.4-6 6.3 0 1.9 1.4 3 3.200 3 1.100 0 1.900-.5 2.800-.5s1.700.5 2.800.5c1.800 0 3.200-1.100 3.200-3 0-2.900-3-6.300-6-6.300z" /></svg>;
 type P = { params: Promise<{ lang: string; country: string }> };
@@ -51,11 +49,7 @@ export default async function OwnerHome({ params }: P) {
   let vets: { id: string; name: string; slug: string; kind: string; headline: string | null; address: string | null }[] = [];
   try { const { data } = await adminClient().from("practices").select("id, name, slug, kind, headline, address").eq("country", cc).eq("published", true).order("created_at", { ascending: false }).limit(6); vets = data ?? []; } catch { /* no data yet */ }
   let cities: { slug: string; name: string; n: number }[] = [];
-  try {
-    const { data } = await adminClient().from("cities").select("name, slug, directory_listings(count)").eq("country", cc).limit(5000);
-    cities = ((data ?? []) as unknown as { name: string; slug: string; directory_listings: { count: number }[] }[])
-      .map((c) => ({ slug: c.slug, name: c.name, n: c.directory_listings?.[0]?.count ?? 0 })).filter((c) => c.n > 0).sort((a, b) => b.n - a.n).slice(0, 12);
-  } catch { /* none */ }
+  try { cities = (await cityCounts(cc)).slice(0, 12); } catch { /* none */ }
   const D = DIR[lang] ?? DIR.en, F = pick(FOCUS, lang, country);
   const A = pick(ABOUT, lang, country), TVc = pick(TV, lang, country);
   const L = { ...pick(HOME_LIGHT, lang, country), book: pick(MENU, lang, country).book };

@@ -1,9 +1,9 @@
 import "server-only";
-import { unstable_cache } from "next/cache";
 import REGIONS from "./geo/regions.json";
 import SHAPES from "./geo/shapes.json";
 import { adminClient } from "./supabase";
 import { fetchAll } from "./fetch-all";
+import { kept } from "./kept";
 import { slugify } from "./seo";
 
 /** First-level areas of every country (provinces, states, cantons, departments…) and their towns.
@@ -30,20 +30,27 @@ export function regionOfPoint(cc: string, lat: number, lng: number): string | nu
 }
 
 export type Town = { slug: string; name: string; n: number; region: string | null };
-/** Every town of a country: those with listed clinics (placed by coordinates) plus the main towns of each area. */
-export const countryTowns = unstable_cache(async (cc: string): Promise<Town[]> => {
-  cc = cc.toUpperCase(); const m = new Map<string, Town & { votes: Record<string, number> }>();
-  try {
-    const { data } = await fetchAll<{ city: string | null; lat: number | null; lng: number | null }>((f, t) =>
+/** Every town of a country: those with listed clinics (placed by coordinates) plus the main towns of each area.
+ *  Thousands of rows and a point-in-area test for each: worked out at most twice a day per server instance. */
+async function towns(cc: string, withDirectory: boolean): Promise<Town[]> {
+  const m = new Map<string, Town & { votes: Record<string, number> }>();
+  if (withDirectory) {
+    const { data, error } = await fetchAll<{ city: string | null; lat: number | null; lng: number | null }>((f, t) =>
       adminClient().from("directory_listings").select("city, lat, lng").eq("country", cc).neq("status", "removed").order("id").range(f, t));
+    if (error) throw error;
     for (const r of data) { if (!r.city) continue; const k = slugify(r.city); if (!k) continue; const t = m.get(k) ?? { slug: k, name: r.city, n: 0, region: null, votes: {} }; t.n++;
       const code = r.lat != null && r.lng != null ? regionOfPoint(cc, r.lat, r.lng) : null; if (code) t.votes[code] = (t.votes[code] ?? 0) + 1; m.set(k, t); }
-  } catch { /* directory unavailable: main towns only */ }
+  }
   const out: Town[] = [...m.values()].map(({ votes, ...t }) => ({ ...t, region: Object.entries(votes).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null }));
   const seen = new Set(out.map((t) => t.slug));
   for (const r of regionsOf(cc)) for (const name of r.cities) { const k = slugify(name); if (k && !seen.has(k)) { seen.add(k); out.push({ slug: k, name, n: 0, region: r.code }); } }
   return out;
-}, ["country-towns-v2"], { revalidate: 43200 });
+}
+export async function countryTowns(country: string): Promise<Town[]> {
+  const cc = country.toUpperCase();
+  try { return await kept(`country-towns:${cc}`, 12 * 3600 * 1000, () => towns(cc, true)); }
+  catch { return towns(cc, false); } // directory unavailable: main towns only, and nothing is kept
+}
 
 export const AREA_COPY: Record<string, { byArea: string; towns: string; other: string; none: string; soon: (c: string) => string; clinics: (n: number) => string; lead: (a: string) => string }> = {
   fr: { byArea: "Vétérinaires par région", towns: "Villes", other: "Autres zones", none: "Aucune clinique répertoriée pour le moment dans cette zone. Un vétérinaire en visio peut déjà vous conseiller.", soon: (c) => `Aucune clinique n'est encore répertoriée à ${c}. Vous pouvez déjà consulter un vétérinaire en visio ou demander une visite à domicile.`, clinics: (n) => `${n} clinique${n > 1 ? "s" : ""}`, lead: (a) => `Trouvez un vétérinaire en ${a} : cliniques ville par ville, vétérinaires à domicile et consultation en visio.` },

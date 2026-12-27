@@ -3,17 +3,21 @@ import { pageName, speciesSlug } from "@/lib/species";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blogLanguages, listPosts, readPost } from "@/lib/blog";
+import { COUNTRIES } from "@/lib/countries";
 import { ArticleTracker, AvailableNow } from "@/components/ConversionCtas";
 import { SITE, blogCanonicalCountry, blogUrl, ldJson, breadcrumbLd } from "@/lib/seo";
 
 const abs = (u: string) => (u.startsWith("http") ? u : `${SITE}${u}`);
 
-/** Articles are files of the repository: they only change with a deploy. Static pages served by the CDN, refreshed at most once a day. */
-export const revalidate = 86400;
-/** Every article is built in advance on the canonical country of its language (the address Google sends visitors to);
- *  the same article under another country of that language is generated on its first visit, then kept the same way. */
+/** Articles are files of the repository: they only change with a deploy, so every page is built ahead and never
+ *  re-rendered while the site runs (on Cloudflare the running site has no content/ folder to read). */
+export const revalidate = false;
+export const dynamicParams = false;
+/** One page per article and per country where its language is spoken (the canonical address stays the language's home country). */
 export function generateStaticParams() {
-  return blogLanguages().flatMap((lang) => listPosts(lang).map((p) => ({ lang, country: blogCanonicalCountry(lang).toLowerCase(), slug: p.slug })));
+  const langs = new Set(blogLanguages());
+  return Object.values(COUNTRIES).flatMap((c) => c.languages.filter((l) => langs.has(l))
+    .flatMap((lang) => listPosts(lang).map((p) => ({ lang, country: c.code.toLowerCase(), slug: p.slug }))));
 }
 /** The slug arrives percent-encoded from a request and plain when the page is built in advance: one spelling for the addresses we print. */
 const enc = (slug: string) => encodeURI(decodeURIComponent(slug));

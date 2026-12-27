@@ -1,0 +1,1367 @@
+{
+ "langs": [
+  "en",
+  "es",
+  "fr",
+  "it",
+  "pl"
+ ],
+ "posts": {
+  "en": [
+   {
+    "slug": "my-dog-ate-chocolate-what-should-i-do",
+    "lang": "en",
+    "title": "🐶🍫 My dog ate chocolate: what should I do?",
+    "description": "Le chocolat est toxique pour les chiens et peut provoquer une intoxication grave. Ce guide vétérinaire complet explique les dangers selon le type de chocolat, les symptômes d’alerte, les traitements, les gestes d’urgence et les erreurs à éviter. Découvrez également comment les services de téléconsultation vétérinaire, de téléconseil vétérinaire et de télémédecine vétérinaire de Televet.co permettent d’obtenir rapidement un avis fiable d’un vétérinaire, même la nuit ou en l’absence de clinique ",
+    "published": "2025-11-28T19:36:36.535Z",
+    "modified": "2025-11-28T19:36:36.535Z",
+    "author": "Dr. Televet",
+    "category": "",
+    "cover": "/blog/my-dog-ate-chocolate-what-should-i-do/img-1.webp"
+   },
+   {
+    "slug": "why-is-my-dog-sneezing-understanding-the-causes-and-when-to-consult-a-vet",
+    "lang": "en",
+    "title": "Why is my dog sneezing? Understanding the causes and when to consult a vet",
+    "description": "Is your dog sneezing a lot? Discover all the possible causes — from harmless dust to infections — and when to book an online veterinary consultation at televet.co.",
+    "published": "2025-08-20T13:17:29.416Z",
+    "modified": "2025-08-20T13:31:21.090Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/why-is-my-dog-sneezing-understanding-the-causes-and-when-to-consult-a-vet/img-1.webp"
+   },
+   {
+    "slug": "why-is-my-dog-coughing-understanding-acting-and-preventing",
+    "lang": "en",
+    "title": "Why Is My Dog Coughing? Understanding, Acting, and Preventing 🐾",
+    "description": "Dog coughing can be harmless or a sign of illness. Learn the causes, warning signs, and treatments, plus how tele-veterinary care can help.",
+    "published": "2025-08-19T12:22:56.551Z",
+    "modified": "2025-08-20T15:56:30.497Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/why-is-my-dog-coughing-understanding-acting-and-preventing/img-1.webp"
+   },
+   {
+    "slug": "why-won-t-my-dog-eat-understanding-causes-and-finding-solutions-when-to-worry",
+    "lang": "en",
+    "title": "Why won’t my dog eat? Understanding causes and finding solutions 🌱 When to worry ?",
+    "description": "Learn why your dog may stop eating and how to respond. Explore temporary, digestive, chronic, and behavioral causes, plus practical tips to stimulate appetite. Discover when to seek professional help through televet consultation or at-home veterinary care to ensure your dog stays healthy, happy, and thriving.",
+    "published": "2025-08-18T13:36:17.466Z",
+    "modified": "2025-08-18T14:05:05.293Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/why-won-t-my-dog-eat-understanding-causes-and-finding-solutions-when-to-worry/img-1.webp"
+   },
+   {
+    "slug": "why-is-my-dog-vomiting-causes-solutions-and-veterinary-advice",
+    "lang": "en",
+    "title": "Why is my dog vomiting? Causes, solutions and veterinary advice",
+    "description": "Dog vomiting? Learn causes (from diet to emergencies), warning signs & solutions. Get 24/7 vet telehealth advice or emergency home vet care now.",
+    "published": "2025-08-14T16:19:59.362Z",
+    "modified": "2025-08-14T16:22:59.962Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/why-is-my-dog-vomiting-causes-solutions-and-veterinary-advice/img-1.webp"
+   }
+  ],
+  "es": [
+   {
+    "slug": "por-qué-estornuda-mi-perro-comprendiendo-las-causas-y-cuándo-consultar-a-un-veterinario",
+    "lang": "es",
+    "title": "¿Por qué estornuda mi perro? Comprendiendo las causas y cuándo consultar a un veterinario",
+    "description": "Descubre por qué tu perro estornuda y cuándo preocuparte. Consulta con un veterinario online, telemedicina veterinaria o veterinario a domicilio en minutos.",
+    "published": "2025-08-20T14:59:34.298Z",
+    "modified": "2025-08-20T15:09:20.257Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/por-qu%C3%A9-estornuda-mi-perro-comprendiendo-las-causas-y-cu%C3%A1ndo-consultar-a-un-veterinario/img-1.webp"
+   },
+   {
+    "slug": "por-qué-tose-mi-perro-comprender-actuar-y-prevenir",
+    "lang": "es",
+    "title": "¿Por qué tose mi perro? Comprender, actuar y prevenir 🐾",
+    "description": "La tos en perros puede ser leve o grave. Descubre causas, síntomas y tratamientos, y cómo la telemedicina veterinaria puede ayudarte a cuidar a tu mascota.",
+    "published": "2025-08-19T13:25:19.874Z",
+    "modified": "2025-08-20T15:46:16.316Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/por-qu%C3%A9-tose-mi-perro-comprender-actuar-y-prevenir/img-1.webp"
+   },
+   {
+    "slug": "por-qué-mi-perro-no-come-comprender-las-causas-y-encontrar-soluciones-cuándo-preocuparse",
+    "lang": "es",
+    "title": "¿Por qué mi perro no come? Comprender las causas y encontrar soluciones 🌱 ¿Cuándo preocuparse? Teleconsulto veterinario",
+    "description": "¿Tu perro no come? Aprende las causas de la pérdida de apetito, síntomas de alerta y cómo el teleconsulto veterinaria o un veterinario a domicilio pueden ayudar a tu mascota.",
+    "published": "2025-08-18T14:41:29.351Z",
+    "modified": "2025-08-18T14:41:29.351Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/por-qu%C3%A9-mi-perro-no-come-comprender-las-causas-y-encontrar-soluciones-cu%C3%A1ndo-preocuparse/img-1.webp"
+   },
+   {
+    "slug": "por-qué-mi-perro-pierde-pelo-causas-soluciones-y-consejos-veterinarios",
+    "lang": "es",
+    "title": "¿Por qué mi perro pierde pelo? Causas, soluciones y consejos veterinarios",
+    "description": "¿Tu perro pierde mucho pelo? 🐶 Descubre las causas: muda estacional, parásitos, alergias, deficiencias nutricionales, estrés o enfermedades hormonales. Aprende a diferenciar entre pérdida normal y anormal y cuándo consultar al veterinario. Gracias a la teleconsulta veterinaria, el teleconsejo veterinario y la telemedicina veterinaria, puedes obtener atención rápida, incluso con la visita de un veterinario a domicilio.",
+    "published": "2025-08-17T01:28:28.954Z",
+    "modified": "2025-08-17T01:31:31.104Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/por-qu%C3%A9-mi-perro-pierde-pelo-causas-soluciones-y-consejos-veterinarios/img-1.webp"
+   },
+   {
+    "slug": "por-qué-mi-perro-vomita-causas-soluciones-y-consejos-veterinarios",
+    "lang": "es",
+    "title": "¿Por qué mi perro vomita? Causas, soluciones y consejos veterinarios",
+    "description": "hasta emergencias como intoxicación u obstrucción intestinal), cuándo requerir ayuda veterinaria urgente y cómo la telemedicina veterinaria puede salvarte. Aprende primeros auxilios, síntomas alarmantes (sangre, decaimiento) y opciones como teleconsulta veterinaria 24/7 o veterinario a domicilio. Televet te ofrece soluciones rápidas sin salir de casa.",
+    "published": "2025-08-14T16:09:32.766Z",
+    "modified": "2025-08-14T16:09:32.766Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/por-qu%C3%A9-mi-perro-vomita-causas-soluciones-y-consejos-veterinarios/img-1.webp"
+   }
+  ],
+  "fr": [
+   {
+    "slug": "urgence-lapin-signes-et-conseils-vétérinaires",
+    "lang": "fr",
+    "title": "Urgence lapin: signes et conseils vétérinaires",
+    "description": "Stase digestive, torticolis, obstruction : reconnaissez les 15 urgences absolues du lapin et les bons gestes à faire avant l'arrivée du vétérinaire NAC.\n",
+    "published": "2026-07-06T14:51:15.000Z",
+    "modified": "2026-07-06T14:51:15.000Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/urgence-lapin-signes-et-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp"
+   },
+   {
+    "slug": "urgences-chat",
+    "lang": "fr",
+    "title": "Urgences absolues chat : 15 signes vitaux et gestes",
+    "description": "Certains signes chez le chat ne supportent aucun délai. Allers-retours répétés à la litière sans uriner, respiration bouche ouverte, paralysie soudaine des pattes arrière, gencives pâles ou bleutées : ces symptômes peuvent être mortels en quelques heures — parfois moins. Le chat dissimule sa douleur avec une maîtrise déconcertante, ce qui rend la reconnaissance des urgences particulièrement difficile pour les propriétaires.",
+    "published": "2026-07-06T13:48:54.000Z",
+    "modified": "2026-07-06T13:48:54.000Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/urgences-chat/img-1.webp"
+   },
+   {
+    "slug": "urgence-vétérinaire-reconnaître-les-signes-chez-le-chien",
+    "lang": "fr",
+    "title": "Urgence vétérinaire chien: reconnaître les signes",
+    "description": "Torsion gastrique, intoxication, détresse respiratoire : reconnaissez les urgences absolues du chien et les bons gestes à faire avant l'arrivée du vétérinaire.",
+    "published": "2026-07-05T17:30:21.002Z",
+    "modified": "2026-07-05T17:30:21.002Z",
+    "author": "Dr. Televet",
+    "category": "Santé chien",
+    "cover": "/blog/urgence-v%C3%A9t%C3%A9rinaire-reconna%C3%AEtre-les-signes-chez-le-chien/img-1.webp"
+   },
+   {
+    "slug": "consultation-vétérinaires-à-domicile-urgences-tout-savoir",
+    "lang": "fr",
+    "title": "Consultation vétérinaire à domicile, urgences: tout savoir",
+    "description": "Votre animal stressé par les déplacements, une urgence la nuit, un chien trop lourd à transporter, un chat impossible à mettre en cage : le vétérinaire à domicile est souvent la meilleure réponse — pas un compromis. Un praticien diplômé se déplace chez vous avec son matériel et réalise une consultation complète dans l'environnement naturel de votre animal. Moins de stress, diagnostic plus fiable, ordonnance incluse. Ce guide vous explique tout : comment ça fonctionne, combien ça coûte, dans quel",
+    "published": "2026-07-03T22:00:00.000Z",
+    "modified": "2026-07-05T16:34:31.400Z",
+    "author": "Dr. Televet",
+    "category": "Conseils vétérinaires",
+    "cover": "/blog/consultation-v%C3%A9t%C3%A9rinaires-%C3%A0-domicile-urgences-tout-savoir/img-1.webp"
+   },
+   {
+    "slug": "canicule-et-chat-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence",
+    "lang": "fr",
+    "title": "Canicule et chat : coup de chaleur, les gestes qui sauvent en urgence",
+    "description": "On pense souvent le chat à l'abri de la chaleur, mais chaque été des félins basculent en coup de chaleur sans que leur propriétaire ne voie rien venir. Halètement inhabituel, prostration, salivation — les signes sont discrets, parfois jusqu'au dernier moment. Ce guide vous explique comment reconnaître les signaux d'alerte chez le chat, quels gestes appliquer immédiatement, et pourquoi sa discrétion naturelle le rend particulièrement dangereux face à la chaleur.",
+    "published": "2026-07-02T15:30:41.000Z",
+    "modified": "2026-07-02T15:30:41.000Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/canicule-et-chat-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence/img-1.webp"
+   },
+   {
+    "slug": "canicule-et-chien-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence",
+    "lang": "fr",
+    "title": "Canicule et chien : coup de chaleur, les gestes qui sauvent en urgence",
+    "description": "Votre chien souffre de la chaleur ? Découvrez les signes du coup de chaleur, les gestes qui sauvent en urgence, et quand appeler un vétérinaire immédiatement.",
+    "published": "2026-06-30T15:36:45.475Z",
+    "modified": "2026-06-30T15:36:45.475Z",
+    "author": "Dr. Televet",
+    "category": "Santé chien",
+    "cover": "/blog/canicule-et-chien-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence/img-1.webp"
+   },
+   {
+    "slug": "mon-chien-convulse-premiers-gestes-d-urgence-le-guide-complet",
+    "lang": "fr",
+    "title": "Mon chien convulse — Premiers gestes d'urgence : le guide complet",
+    "description": "Votre chien convulse ? Découvrez les bons gestes à faire pendant et après la crise, les causes, les traitements et quand consulter un vétérinaire en urgence.",
+    "published": "2026-06-29T22:00:00.000Z",
+    "modified": "2026-06-29T22:00:00.000Z",
+    "author": "Dr. Televet",
+    "category": "Santé chien",
+    "cover": "/blog/mon-chien-convulse-premiers-gestes-d-urgence-le-guide-complet/img-1.webp"
+   },
+   {
+    "slug": "à-quelle-fréquence-faut-il-vermifuger-un-chien-guide-complet",
+    "lang": "fr",
+    "title": "À quelle fréquence faut-il vermifuger un chien ? Guide complet",
+    "description": "Découvrez à quelle fréquence vermifuger un chien selon son âge et son mode de vie, et comment la téléconsultation vétérinaire et les vétérinaires à domicile Televet facilitent le suivi. \n",
+    "published": "2026-06-20T22:00:00.000Z",
+    "modified": "2026-06-21T14:36:26.272Z",
+    "author": "Dr. Televet",
+    "category": "Santé chien",
+    "cover": "/blog/%C3%A0-quelle-fr%C3%A9quence-faut-il-vermifuger-un-chien-guide-complet/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-hamster-tremble-un-guide-complet",
+    "lang": "fr",
+    "title": "🐹 Pourquoi mon hamster tremble ? Un guide complet",
+    "description": "Votre hamster tremble et vous ne savez pas pourquoi ? Cet article détaillé explore toutes les causes possibles des tremblements, du froid au stress en passant par les maladies neurologiques ou métaboliques. Avec des conseils concrets, des signes d’alarme et l’importance de la téléconsultation vétérinaire ou du téléconseil vétérinaire pour agir vite. Pour vous et votre NAC, Televet vous guide avec expertise, y compris pour lapin et lapin nain.",
+    "published": "2025-12-28T02:51:53.693Z",
+    "modified": "2025-12-28T02:51:53.693Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-hamster-tremble-un-guide-complet/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-gratte-le-sol",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin gratte le sol ?",
+    "description": "Découvrez pourquoi votre lapin gratte le sol : significations, causes comportementales et solutions. Guide complet pour propriétaires de lapins, avec conseils santé, bien-être et quand consulter un vétérinaire.",
+    "published": "2025-12-27T02:55:40.886Z",
+    "modified": "2025-12-27T02:55:40.886Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-gratte-le-sol/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-éternue",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin éternue ?",
+    "description": "Pourquoi mon lapin éternue ? Causes, symptômes, diagnostic et solutions expliqués par un vétérinaire spécialiste NAC avec conseils en télémédecine vétérinaire.",
+    "published": "2025-12-27T02:35:27.921Z",
+    "modified": "2025-12-27T02:35:27.921Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-%C3%A9ternue/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-tousse-un-guide-complet-pour-comprendre-diagnostiquer-et-agir",
+    "lang": "fr",
+    "title": "🐇 Pourquoi mon lapin tousse ? Un guide complet pour comprendre, diagnostiquer et agir",
+    "description": "Pourquoi mon lapin tousse ? Causes, symptômes, diagnostic, traitement & quand consulter via téléconsultation vétérinaire, téléconseil vétérinaire ou vétérinaire à domicile.",
+    "published": "2025-12-27T01:40:28.342Z",
+    "modified": "2025-12-27T01:40:28.342Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-tousse-un-guide-complet-pour-comprendre-diagnostiquer-et-agir/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-me-mordille",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin me mordille ?",
+    "description": "Votre lapin vous mordille et vous ne comprenez pas pourquoi ? Entre exploration orale, communication, stress ou douleur, ce comportement a de multiples significations. Cet article vous aide à décrypter ces signes, propose des stratégies de modification comportementale, et vous guide vers les solutions de télémédecine vétérinaire, téléconsultation vétérinaire ou vétérinaire à domicile pour faire du bien-être de votre lapin une priorité.",
+    "published": "2025-12-15T04:20:45.421Z",
+    "modified": "2025-12-15T04:21:50.979Z",
+    "author": "Adriana de Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-me-mordille/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-me-lèche",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin me lèche ?",
+    "description": "Pourquoi mon lapin me lèche ? Découvrez les raisons comportementales, sociales et médicales du léchage chez le lapin, avec conseils vétérinaires en télémédecine.",
+    "published": "2025-12-15T03:49:54.737Z",
+    "modified": "2025-12-15T03:49:54.737Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-me-l%C3%A8che/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-gratte-la-couverture",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin gratte la couverture ?",
+    "description": "Pourquoi mon lapin gratte la couverture ? Causes comportementales et médicales expliquées, avec conseils pratiques et quand consulter en téléconsultation vétérinaire.",
+    "published": "2025-12-15T01:38:47.341Z",
+    "modified": "2025-12-15T01:38:47.341Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-gratte-la-couverture/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-grogne-comprendre-analyser-et-agir",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin grogne ? — Comprendre, analyser et agir",
+    "description": "Pourquoi votre lapin grogne ? Comprendre ce comportement, ses causes possibles, comment y répondre et quand consulter un vétérinaire (téléconsultation, téléconseil, vétérinaire NAC).",
+    "published": "2025-12-13T22:11:31.290Z",
+    "modified": "2025-12-13T22:11:31.290Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-grogne-comprendre-analyser-et-agir/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-perd-ses-poils-comprendre-diagnostiquer-et-agir",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin perd ses poils ? Comprendre, diagnostiquer et agir",
+    "description": "La perte de poils chez le lapin peut être naturelle ou révélatrice d’un problème de santé : parasites, stress, mycoses, carences ou troubles hormonaux. Dans cet article complet, découvrez comment distinguer une mue normale d’une pelade anormale, quels sont les signes d’alerte à surveiller, quels traitements existent et quand consulter un vétérinaire NAC. Grâce aux services de téléconsultation vétérinaire et de téléconseil proposés par Televet.co, obtenez rapidement un avis expert pour protéger l",
+    "published": "2025-12-12T23:23:50.000Z",
+    "modified": "2025-12-12T23:23:50.000Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-perd-ses-poils-comprendre-diagnostiquer-et-agir/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-tremble-un-guide-complet-pour-comprendre-identifier-et-réagir-face-aux-tremble",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin tremble ? Un guide complet pour comprendre, identifier et réagir face aux tremblements chez le lapin",
+    "description": "Les tremblements chez le lapin peuvent être impressionnants et inquiétants pour tout propriétaire. Douleur, stress, froid, maladies digestives, troubles neurologiques : les causes possibles sont nombreuses et parfois graves. Cet article détaille chaque piste, explique comment observer son lapin, comment réagir, quand consulter un vétérinaire et comment la téléconsultation ou le téléconseil vétérinaire via Televet peut vous aider rapidement et efficacement.",
+    "published": "2025-12-12T21:19:49.000Z",
+    "modified": "2025-12-12T21:19:49.000Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-tremble-un-guide-complet-pour-comprendre-identifier-et-r%C3%A9agir-face-aux-tremble/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-tape-du-pied-comprendre-le-comportement-de-votre-compagnon",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin tape du pied ? Comprendre le comportement de votre compagnon",
+    "description": "Le comportement du lapin qui tape du pied peut signaler stress, douleur ou frustration. Grâce aux services de télémédecine vétérinaire et de téléconseil vétérinaire de Televet, nos experts en NAC et lapins vous guident pour identifier la cause et améliorer le bien-être de votre animal. Profitez également de nos consultations à domicile pour un suivi complet et personnalisé.",
+    "published": "2025-12-12T20:01:05.917Z",
+    "modified": "2025-12-12T20:54:18.428Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-tape-du-pied-comprendre-le-comportement-de-votre-compagnon/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-ne-boit-pas-comprendre-prévenir-et-agir-grâce-aux-conseils-d-experts-en-télé",
+    "lang": "fr",
+    "title": "🐰 Pourquoi mon lapin ne boit pas ?Comprendre, prévenir et agir grâce aux conseils d’experts en télémédecine vétérinaire",
+    "description": "Votre lapin ne boit plus ? Découvrez toutes les causes possibles, les solutions, les urgences et l’aide de la téléconsultation vétérinaire.",
+    "published": "2025-12-11T21:11:33.000Z",
+    "modified": "2025-12-11T21:11:33.000Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-ne-boit-pas-comprendre-pr%C3%A9venir-et-agir-gr%C3%A2ce-aux-conseils-d-experts-en-t%C3%A9l%C3%A9/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-ne-fait-pas-caca",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin ne fait pas caca?",
+    "description": "Arrêt du transit chez le lapin : causes, symptômes, urgences et solutions. Guide complet avec conseils experts et aide via téléconsultation vétérinaire Televet.",
+    "published": "2025-12-11T20:46:15.921Z",
+    "modified": "2025-12-11T20:46:15.921Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-ne-fait-pas-caca/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-ne-mange-plus-comprendre-anticiper-et-agir-grâce-aux-conseils-vétérinaires",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin ne mange plus ? Causes, urgences, conseils et prévention. Découvrez comment réagir rapidement grâce à la téléconsultation vétérinaire Televet.",
+    "description": "Lorsqu’un lapin cesse de manger, l’urgence est réelle. Cet article complet explore les causes possibles — dents, stress, maladies digestives, douleur, chaleur — et propose des solutions détaillées pour agir rapidement. Découvrez comment la téléconsultation vétérinaire, le téléconseil vétérinaire et les services de Televet.co peuvent vous guider en cas d’urgence et aider à prévenir les problèmes digestifs chez le lapin.",
+    "published": "2025-12-11T20:01:21.471Z",
+    "modified": "2025-12-11T20:01:21.471Z",
+    "author": "Dr. Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-ne-mange-plus-comprendre-anticiper-et-agir-gr%C3%A2ce-aux-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-lapin-ne-sort-pas-de-sa-cage-comprendre-analyser-et-agir-pour-son-bien-être",
+    "lang": "fr",
+    "title": "Pourquoi mon lapin ne sort pas de sa cage ? Comprendre, analyser et agir pour son bien-être",
+    "description": "Pourquoi votre lapin refuse-t-il de sortir de sa cage ? Comprenez les causes, solutions et conseils vétérinaires, avec l’aide de la téléconsultation Televet.",
+    "published": "2025-12-11T19:08:02.614Z",
+    "modified": "2025-12-11T19:23:35.426Z",
+    "author": "Adriana de Televet",
+    "category": "NAC",
+    "cover": "/blog/pourquoi-mon-lapin-ne-sort-pas-de-sa-cage-comprendre-analyser-et-agir-pour-son-bien-%C3%AAtre/img-1.webp"
+   },
+   {
+    "slug": "quels-signes-montrent-qu-un-chat-senior-a-besoin-d-une-visite-vétérinaire",
+    "lang": "fr",
+    "title": "Quels signes montrent qu’un chat senior a besoin d’une visite vétérinaire ?",
+    "description": "Quels signes révèlent qu’un chat senior doit consulter un vétérinaire ? Guide complet pour repérer les symptômes et agir grâce à la téléconsultation vétérinaire.",
+    "published": "2025-12-11T18:37:22.132Z",
+    "modified": "2025-12-11T18:37:22.132Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/quels-signes-montrent-qu-un-chat-senior-a-besoin-d-une-visite-v%C3%A9t%C3%A9rinaire/img-1.webp"
+   },
+   {
+    "slug": "comment-voyager-avec-un-chat",
+    "lang": "fr",
+    "title": "Comment voyager avec un chat ?",
+    "description": "Voyager avec un chat demande préparation, sérénité et conseils adaptés. Découvrez un guide complet et l’aide de la téléconsultation vétérinaire pour partir en confiance.",
+    "published": "2025-12-11T14:32:56.863Z",
+    "modified": "2025-12-11T14:32:56.863Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/comment-voyager-avec-un-chat/img-1.webp"
+   },
+   {
+    "slug": "comment-reconnaître-l-hyperthyroïdie-ou-le-diabète-chez-le-chat",
+    "lang": "fr",
+    "title": "Comment reconnaître l’hyperthyroïdie ou le diabète chez le chat ?",
+    "description": "Comment reconnaître l’hyperthyroïdie et le diabète chez le chat : signes, diagnostic, prise en charge et rôle de la téléconsultation vétérinaire.",
+    "published": "2025-12-11T14:08:16.733Z",
+    "modified": "2025-12-11T14:08:16.733Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/comment-reconna%C3%AEtre-l-hyperthyro%C3%AFdie-ou-le-diab%C3%A8te-chez-le-chat/img-1.webp"
+   },
+   {
+    "slug": "à-quelle-fréquence-dois-je-emmener-mon-chat-chez-le-vétérinaire",
+    "lang": "fr",
+    "title": "À quelle fréquence dois-je emmener mon chat chez le vétérinaire ?",
+    "description": "Quelle est la fréquence idéale des visites vétérinaires pour un chat ? Guide complet, prévention, téléconsultation vétérinaire et conseils pratiques.",
+    "published": "2025-12-10T19:22:33.830Z",
+    "modified": "2025-12-10T19:22:33.830Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/%C3%A0-quelle-fr%C3%A9quence-dois-je-emmener-mon-chat-chez-le-v%C3%A9t%C3%A9rinaire/img-1.webp"
+   },
+   {
+    "slug": "comment-prendre-soin-d-un-chat-âgé-guide-complet-pour-accompagner-son-chat-senior-avec-douceur-co",
+    "lang": "fr",
+    "title": "Comment prendre soin d’un chat âgé ? Guide complet pour accompagner son chat senior avec douceur, compréhension et expertise vétérinaire",
+    "description": "Découvrez comment prendre soin d’un chat âgé grâce à des conseils pratiques, validés par des vétérinaires. Prévention, alimentation, confort et suivi médical, incluant l’aide précieuse de la téléconsultation vétérinaire proposée par Televet",
+    "published": "2025-12-10T19:12:31.967Z",
+    "modified": "2025-12-10T19:12:31.967Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/comment-prendre-soin-d-un-chat-%C3%A2g%C3%A9-guide-complet-pour-accompagner-son-chat-senior-avec-douceur-co/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-se-cache-t-il",
+    "lang": "fr",
+    "title": "Pourquoi mon chat se cache-t-il ?",
+    "description": "Découvrez pourquoi votre chat se cache, comment comprendre ses comportements, et quand consulter via la téléconsultation vétérinaire sur Televet",
+    "published": "2025-12-10T18:51:32.389Z",
+    "modified": "2025-12-10T18:51:32.389Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-se-cache-t-il/img-1.webp"
+   },
+   {
+    "slug": "comment-savoir-si-mon-chat-est-stressé-le-guide-complet-pour-comprendre-identifier-et-apaiser",
+    "lang": "fr",
+    "title": "🐾 Comment savoir si mon chat est stressé ? Le guide complet pour comprendre, identifier et apaiser le stress chez le chat",
+    "description": "Découvrez comment reconnaître le stress chez votre chat, ses causes, ses symptômes et les solutions — y compris la téléconsultation vétérinaire — pour l’apaiser.",
+    "published": "2025-12-10T18:37:53.069Z",
+    "modified": "2025-12-10T18:37:53.069Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/comment-savoir-si-mon-chat-est-stress%C3%A9-le-guide-complet-pour-comprendre-identifier-et-apaiser/img-1.webp"
+   },
+   {
+    "slug": "quels-vaccins-sont-nécessaires-pour-un-chat-le-guide-complet",
+    "lang": "fr",
+    "title": "🐾 Quels vaccins sont nécessaires pour un chat ? Le guide complet",
+    "description": "Découvrez quels vaccins sont essentiels pour protéger votre chat, pourquoi ils sont indispensables et comment la télémédecine vétérinaire facilite leur suivi.",
+    "published": "2025-12-10T18:25:51.156Z",
+    "modified": "2025-12-10T18:25:51.156Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/quels-vaccins-sont-n%C3%A9cessaires-pour-un-chat-le-guide-complet/img-1.webp"
+   },
+   {
+    "slug": "à-quelle-fréquence-faut-il-vermifuger-un-chat",
+    "lang": "fr",
+    "title": "Vermifuge chat : à quelle fréquence vermifuger son chat ? Le calendrier par âge",
+    "description": "Vermifuge chat : tous les combien ? Chaton, chat d'intérieur ou qui sort : le calendrier par âge, les erreurs à éviter et quand demander l'avis d'un vétérinaire.",
+    "published": "2025-12-10T18:10:39.000Z",
+    "modified": "2026-12-02T08:30:00.000Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chat",
+    "cover": "/blog/%C3%A0-quelle-fr%C3%A9quence-faut-il-vermifuger-un-chat/img-1.webp"
+   },
+   {
+    "slug": "quels-sont-les-symptômes-d-une-maladie-rénale-chez-le-chat",
+    "lang": "fr",
+    "title": "Quels sont les symptômes d’une maladie rénale chez le chat ?",
+    "description": "Découvrez les symptômes d’une maladie rénale chez le chat, leur évolution et l’importance d’une téléconsultation vétérinaire pour un diagnostic rapide et fiable.",
+    "published": "2025-12-10T17:29:06.617Z",
+    "modified": "2025-12-10T17:29:06.617Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/quels-sont-les-sympt%C3%B4mes-d-une-maladie-r%C3%A9nale-chez-le-chat/img-1.webp"
+   },
+   {
+    "slug": "comment-prendre-soin-des-dents-de-mon-chat-guide-ultime",
+    "lang": "fr",
+    "title": "Comment prendre soin des dents de mon chat ? Guide ultime",
+    "description": "Découvrez comment prendre soin des dents de votre chat grâce à ce guide complet : prévention, hygiène, alimentation, signes d’alerte et solutions vétérinaires.",
+    "published": "2025-12-10T16:30:48.784Z",
+    "modified": "2025-12-10T16:30:48.784Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/comment-prendre-soin-des-dents-de-mon-chat-guide-ultime/img-1.webp"
+   },
+   {
+    "slug": "comment-savoir-si-mon-chat-est-en-surpoids",
+    "lang": "fr",
+    "title": "Comment savoir si mon chat est en surpoids ?",
+    "description": "Découvrez comment reconnaître le surpoids chez votre chat grâce à un guide complet et les conseils de Televet, expert en téléconsultation vétérinaire.",
+    "published": "2025-12-10T16:10:22.022Z",
+    "modified": "2025-12-10T16:10:22.022Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chat",
+    "cover": "/blog/comment-savoir-si-mon-chat-est-en-surpoids/img-1.webp"
+   },
+   {
+    "slug": "comment-faire-maigrir-un-chat-en-sécurité",
+    "lang": "fr",
+    "title": "🐱 Comment faire maigrir un chat en sécurité ?",
+    "description": "Découvrez comment faire maigrir votre chat en toute sécurité avec des conseils vétérinaires fiables, des stratégies validées et l’accompagnement de Televet.",
+    "published": "2025-12-10T15:48:09.581Z",
+    "modified": "2025-12-10T15:48:09.581Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/comment-faire-maigrir-un-chat-en-s%C3%A9curit%C3%A9/img-1.webp"
+   },
+   {
+    "slug": "combien-de-repas-par-jour-pour-un-chat-le-guide-complet-pour-comprendre-et-bien-nourrir-son-félin",
+    "lang": "fr",
+    "title": "Combien de repas par jour pour un chat ? Le guide complet pour comprendre et bien nourrir son félin",
+    "description": "Découvrez combien de repas par jour donner à votre chat, selon son âge, son comportement et sa santé, avec les conseils experts de Televet et la télémédecine vétérinaire.",
+    "published": "2025-12-09T18:42:21.520Z",
+    "modified": "2025-12-09T18:42:21.520Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/combien-de-repas-par-jour-pour-un-chat-le-guide-complet-pour-comprendre-et-bien-nourrir-son-f%C3%A9lin/img-1.webp"
+   },
+   {
+    "slug": "quels-aliments-sont-dangereux-ou-toxiques-pour-les-chats",
+    "lang": "fr",
+    "title": "Quels aliments sont dangereux ou toxiques pour les chats ?",
+    "description": "Quels aliments ne jamais donner à un chat : chocolat, oignon, café, raisins, produits laitiers… Ce guide complet vous aide à assurer sécurité et santé de votre félin.",
+    "published": "2025-12-09T18:06:32.057Z",
+    "modified": "2025-12-09T18:06:32.057Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/quels-aliments-sont-dangereux-ou-toxiques-pour-les-chats/img-1.webp"
+   },
+   {
+    "slug": "mon-chat-boit-beaucoup-très-peu-est-ce-inquiétant-analyse-complète",
+    "lang": "fr",
+    "title": "🐾 Mon chat boit beaucoup / très peu : est-ce inquiétant ? Analyse complète",
+    "description": "Découvrez pourquoi votre chat boit trop ou pas assez, quand s'inquiéter et comment agir, avec l’aide des services vétérinaires en ligne de Televet.co.",
+    "published": "2025-12-08T22:31:20.409Z",
+    "modified": "2025-12-08T22:31:20.409Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/mon-chat-boit-beaucoup-tr%C3%A8s-peu-est-ce-inqui%C3%A9tant-analyse-compl%C3%A8te/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-est-il-agressif-soudainement",
+    "lang": "fr",
+    "title": "Pourquoi mon chat est-il agressif soudainement ?",
+    "description": "Découvrez pourquoi un chat devient subitement agressif et comment réagir. Causes, solutions et conseils experts grâce aux services de téléconsultation vétérinaire Televet.",
+    "published": "2025-12-08T21:41:17.042Z",
+    "modified": "2025-12-08T21:41:17.042Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-est-il-agressif-soudainement/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-a-t-il-de-la-diarrhée-ou-des-selles-molles",
+    "lang": "fr",
+    "title": "Pourquoi mon chat a-t-il de la diarrhée ou des selles molles ?",
+    "description": "Découvrez les causes possibles de la diarrhée chez le chat et comment réagir. Conseils vétérinaires et options de téléconsultation vétérinaire avec Televet.",
+    "published": "2025-12-08T20:53:44.948Z",
+    "modified": "2025-12-08T20:56:11.124Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-a-t-il-de-la-diarrh%C3%A9e-ou-des-selles-molles/img-1.webp"
+   },
+   {
+    "slug": "mon-chat-a-du-mal-à-uriner-que-faire-urgence-fréquente",
+    "lang": "fr",
+    "title": "Mon chat a du mal à uriner : que faire ? (urgence fréquente)",
+    "description": "Votre chat a du mal à uriner ? Symptômes, causes, urgences, gestes immédiats et rôle de la téléconsultation vétérinaire pour agir rapidement. Guide complet.",
+    "published": "2025-12-08T20:41:19.163Z",
+    "modified": "2025-12-08T20:41:19.163Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/mon-chat-a-du-mal-%C3%A0-uriner-que-faire-urgence-fr%C3%A9quente/img-1.webp"
+   },
+   {
+    "slug": "mon-chat-a-mauvaise-haleine-est-ce-normal-causes-solutions-et-rôle-de-la-téléconsultation-vétér",
+    "lang": "fr",
+    "title": "Mon chat a mauvaise haleine : est-ce normal ? Causes, solutions et rôle de la téléconsultation vétérinaire",
+    "description": "Découvrez pourquoi votre chat a mauvaise haleine, quand s’inquiéter et comment la téléconsultation vétérinaire peut vous aider rapidement.",
+    "published": "2025-12-08T20:17:55.078Z",
+    "modified": "2025-12-08T20:17:55.078Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/mon-chat-a-mauvaise-haleine-est-ce-normal-causes-solutions-et-r%C3%B4le-de-la-t%C3%A9l%C3%A9consultation-v%C3%A9t%C3%A9r/img-1.webp"
+   },
+   {
+    "slug": "mon-chat-perd-du-poids-quelles-peuvent-être-les-causes",
+    "lang": "fr",
+    "title": "Mon chat perd du poids : quelles peuvent être les causes ?",
+    "description": "Mon chat perd du poids : causes possibles, signes à surveiller et solutions, avec l’aide de la téléconsultation vétérinaire Televet.",
+    "published": "2025-12-08T20:06:58.000Z",
+    "modified": "2026-06-25T11:36:34.518Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/mon-chat-perd-du-poids-quelles-peuvent-%C3%AAtre-les-causes/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-est-il-léthargique-ou-dort-il-plus-que-d-habitude",
+    "lang": "fr",
+    "title": "Chat léthargique ou somnolent ? Découvrez les causes possibles et comment réagir, avec l’aide rapide et fiable de la téléconsultation vétérinaire Televet",
+    "description": "Chat léthargique ou somnolent ? Découvrez les causes possibles et comment réagir, avec l’aide rapide et fiable de la téléconsultation vétérinaire Televet",
+    "published": "2025-12-08T19:25:18.000Z",
+    "modified": "2026-06-25T11:40:02.317Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-est-il-l%C3%A9thargique-ou-dort-il-plus-que-d-habitude/img-1.webp"
+   },
+   {
+    "slug": "noël-les-meilleurs-cadeaux-pour-votre-chien",
+    "lang": "fr",
+    "title": "🎄 Noël : les meilleurs cadeaux pour votre chien 🐶🎅",
+    "description": "Noël est l’occasion idéale pour offrir à votre chien des cadeaux utiles, durables et adaptés à ses besoins. Jouets éducatifs, couchages ergonomiques, friandises naturelles, accessoires de santé, technologies connectées, chaque option peut contribuer à renforcer son bien-être et votre relation.",
+    "published": "2025-12-04T20:46:51.195Z",
+    "modified": "2025-12-04T20:48:32.664Z",
+    "author": "Dr. Televet",
+    "category": "Santé chien",
+    "cover": ""
+   },
+   {
+    "slug": "noël-2025-les-meilleurs-cadeaux-à-offrir-à-votre-chat",
+    "lang": "fr",
+    "title": "🎄Noël 2025 : les cadeaux pour votre chat 🐱🎅",
+    "description": "Découvrez les meilleurs cadeaux de Noël pour votre chat : jouets, couchages, alimentation, bien-être et conseils vétérinaires en ligne grâce à Televet.",
+    "published": "2025-12-04T20:35:48.530Z",
+    "modified": "2025-12-04T20:35:48.530Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/no%C3%ABl-2025-les-meilleurs-cadeaux-%C3%A0-offrir-%C3%A0-votre-chat/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-ne-mange-pas-comprendre-analyser-agir-le-guide-le-plus-complet-pour-propriét",
+    "lang": "fr",
+    "title": "Pourquoi mon chat ne mange pas ? Comprendre, analyser, agir : le guide le plus complet pour propriétaires de chats",
+    "description": "Pourquoi mon chat ne mange pas ? Causes, solutions, signes d’urgence et conseils vétérinaires. Guide complet + téléconsultation vétérinaire avec Televet.",
+    "published": "2025-12-03T20:06:06.000Z",
+    "modified": "2025-12-03T20:06:06.000Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-ne-mange-pas-comprendre-analyser-agir-le-guide-le-plus-complet-pour-propri%C3%A9t/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-miaule-comprendre-son-langage-vocal-pour-mieux-l-aider",
+    "lang": "fr",
+    "title": "Chat qui miaule tout le temps : pourquoi, et que faire ? (jour, nuit, chaton, chat âgé)",
+    "description": "Pourquoi mon chat miaule tout le temps, fort ou la nuit ? Les causes (faim, ennui, stress, douleur), les signes qui doivent alerter et les solutions qui marchent.",
+    "published": "2025-12-01T06:08:25.000Z",
+    "modified": "2026-12-02T10:30:00.000Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-miaule-comprendre-son-langage-vocal-pour-mieux-l-aider/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-bave-comprendre-les-causes-les-risques-et-les-solutions",
+    "lang": "fr",
+    "title": "Pourquoi mon chat bave ? Comprendre les causes, les risques et les solutions",
+    "description": "Votre chat bave et vous ne savez pas pourquoi ? Cet article complet examine les causes bénignes ou graves de la salivation chez le chat : stress, maladies dentaires, intoxications, troubles internes ou douleurs. Découvrez comment reconnaître les signes d’urgence et comment la téléconsultation vétérinaire et les services de télémédecine de Televet.co peuvent vous guider pour agir rapidement et protéger votre félin.",
+    "published": "2025-12-01T05:30:29.079Z",
+    "modified": "2025-12-01T05:30:29.079Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-bave-comprendre-les-causes-les-risques-et-les-solutions/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-se-gratte-comprendre-en-profondeur-les-causes-les-mécanismes-et-les-solutions",
+    "lang": "fr",
+    "title": "Pourquoi mon chat se gratte ? Comprendre en profondeur les causes, les mécanismes et les solutions",
+    "description": "Découvrez pourquoi votre chat se gratte, quelles en sont les causes possibles et comment les diagnostiquer grâce aux services de téléconsultation vétérinaire Televet.",
+    "published": "2025-12-01T04:52:11.944Z",
+    "modified": "2025-12-01T04:52:11.944Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-se-gratte-comprendre-en-profondeur-les-causes-les-m%C3%A9canismes-et-les-solutions/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-fait-pipi-partout-comprendre-analyser-et-résoudre-un-problème-fréquent",
+    "lang": "fr",
+    "title": "Pourquoi mon chat fait pipi partout ? Comprendre, analyser et résoudre un problème fréquent",
+    "description": "Lorsqu’un chat commence à faire pipi en dehors de sa litière, de nombreux propriétaires se retrouvent désemparés. Ce comportement, souvent perçu comme un signe de rébellion ou de « malpropreté », est en réalité bien plus complexe. Il s'agit d'un signal, parfois subtil, parfois urgent, que l’animal envoie pour exprimer un malaise, une douleur ou un changement dans son environnement. Comprendre les raisons pour lesquelles un chat urine partout est essentiel pour résoudre le problème.",
+    "published": "2025-12-01T03:19:01.235Z",
+    "modified": "2025-12-01T04:27:43.655Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-fait-pipi-partout-comprendre-analyser-et-r%C3%A9soudre-un-probl%C3%A8me-fr%C3%A9quent/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-tremble-comprendre-les-causes-les-signes-d-alerte-et-les-solutions-possibles",
+    "lang": "fr",
+    "title": "Pourquoi mon chat tremble ? Comprendre les causes, les signes d’alerte et les solutions possibles",
+    "description": "Pourquoi mon chat tremble ? Causes, symptômes d’urgence et solutions. Découvrez quand consulter et comment la téléconsultation vétérinaire Televet peut aider.",
+    "published": "2025-12-01T02:12:51.000Z",
+    "modified": "2025-12-01T02:12:51.000Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-tremble-comprendre-les-causes-les-signes-d-alerte-et-les-solutions-possibles/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-tousse-comprendre-interpréter-et-agir",
+    "lang": "fr",
+    "title": "Pourquoi mon chat tousse ? Comprendre, interpréter et agir",
+    "description": "Découvrez les causes de la toux chez le chat, comment réagir et quand consulter via téléconsultation vétérinaire avec les services professionnels de Televet.",
+    "published": "2025-11-30T07:09:50.012Z",
+    "modified": "2025-11-30T07:23:41.239Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-tousse-comprendre-interpr%C3%A9ter-et-agir/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-éternue-un-guide-complet-argumenté-et-détaillé-sur-les-causes-risques-et-solut",
+    "lang": "fr",
+    "title": "Pourquoi mon chat éternue ? Causes, risques et solutions – et quand consulter un vétérinaire",
+    "description": "Pourquoi mon chat éternue ? Causes, solutions, conseils et quand consulter via la téléconsultation vétérinaire ou les services Televet.co.",
+    "published": "2025-11-30T06:44:55.658Z",
+    "modified": "2025-11-30T06:52:55.300Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-%C3%A9ternue-un-guide-complet-argument%C3%A9-et-d%C3%A9taill%C3%A9-sur-les-causes-risques-et-solut/img-1.webp"
+   },
+   {
+    "slug": "comment-comprendre-si-mon-chat-est-malade",
+    "lang": "fr",
+    "title": "Comment comprendre si mon chat est malade ?",
+    "description": "Votre chat cache souvent sa douleur, ce qui rend difficile la détection des maladies. Ce guide complet vous aide à reconnaître les signes physiques, comportementaux et alimentaires révélant un problème de santé. Découvrez aussi comment la téléconsultation vétérinaire, le téléconseil et les services Televet.co permettent d’agir rapidement, d’éviter les complications et de mieux comprendre l’état réel de votre chat.",
+    "published": "2025-11-29T04:59:04.277Z",
+    "modified": "2025-11-29T05:05:55.011Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/comment-comprendre-si-mon-chat-est-malade/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chat-vomit-comprendre-les-causes-les-solutions-et-quand-consulter",
+    "lang": "fr",
+    "title": "Pourquoi mon chat vomit ? Comprendre les causes, les solutions et quand consulter",
+    "description": "Découvrez les causes possibles des vomissements chez le chat, les solutions utiles et quand consulter grâce à la téléconsultation vétérinaire Televet.",
+    "published": "2025-11-29T04:17:52.000Z",
+    "modified": "2025-11-29T04:17:52.000Z",
+    "author": "Dr. Televet",
+    "category": "Santé chat",
+    "cover": "/blog/pourquoi-mon-chat-vomit-comprendre-les-causes-les-solutions-et-quand-consulter/img-1.webp"
+   },
+   {
+    "slug": "mon-chien-a-mangé-du-chocolat-quoi-faire",
+    "lang": "fr",
+    "title": "🐶🍫 Mon chien a mangé du chocolat : quoi faire ?",
+    "description": "Votre chien a mangé du chocolat ? Découvrez les risques, les symptômes et les gestes d’urgence. Obtenez un téléconseil vétérinaire immédiat sur Televet.",
+    "published": "2025-11-27T20:29:01.739Z",
+    "modified": "2025-11-28T19:50:12.248Z",
+    "author": "Dr. Televet",
+    "category": "Santé chien",
+    "cover": "/blog/mon-chien-a-mang%C3%A9-du-chocolat-quoi-faire/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chien-se-gratte-comprendre-agir-et-soulager-son-compagnon",
+    "lang": "fr",
+    "title": "🐶 Pourquoi mon chien se gratte ? Comprendre, agir et soulager son compagnon",
+    "description": "Votre chien se gratte sans cesse ? Découvrez les causes possibles, les solutions et l’importance de la téléconsultation vétérinaire avec Televet.co.",
+    "published": "2025-08-19T22:00:00.000Z",
+    "modified": "2025-08-20T16:54:46.274Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chien",
+    "cover": "/blog/pourquoi-mon-chien-se-gratte-comprendre-agir-et-soulager-son-compagnon/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chien-éternue-comprendre-les-causes-et-savoir-quand-consulter",
+    "lang": "fr",
+    "title": "Pourquoi mon chien éternue ? Comprendre les causes et savoir quand consulter",
+    "description": "Votre chien éternue souvent ? Découvrez les causes possibles et quand recourir à une téléconsultation vétérinaire sur televet.co.",
+    "published": "2025-08-19T16:41:46.000Z",
+    "modified": "2025-08-19T16:41:46.000Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chien",
+    "cover": "/blog/pourquoi-mon-chien-%C3%A9ternue-comprendre-les-causes-et-savoir-quand-consulter/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chien-tousse-symptômes-causes-et-conseils-vétérinaires",
+    "lang": "fr",
+    "title": "Pourquoi mon chien tousse ? Symptômes, causes et conseils vétérinaires",
+    "description": "La toux canine peut être causée par des infections respiratoires, allergies, problèmes cardiaques ou digestifs. Apprenez à reconnaître les signes d’alerte, à prévenir et à traiter la toux efficacement grâce à la téléconsultation vétérinaire, le téléconseil vétérinaire, la télémédecine vétérinaire et le vétérinaire à domicile.",
+    "published": "2025-08-18T16:49:28.000Z",
+    "modified": "2025-08-18T16:49:28.000Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chien",
+    "cover": "/blog/pourquoi-mon-chien-tousse-sympt%C3%B4mes-causes-et-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chien-mange-t-il-de-l-herbe-comprendre-ce-comportement-canin",
+    "lang": "fr",
+    "title": "🌿 Pourquoi mon chien mange-t-il de l’herbe ? Comprendre ce comportement canin",
+    "description": "Pourquoi mon chien mange-t-il de l’herbe ? Découvrez les causes, quand s’inquiéter et comment agir grâce à la télémédecine vétérinaire.",
+    "published": "2025-08-18T15:08:35.979Z",
+    "modified": "2025-08-18T15:14:10.254Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chien",
+    "cover": "/blog/pourquoi-mon-chien-mange-t-il-de-l-herbe-comprendre-ce-comportement-canin/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chien-ne-mange-pas-comprendre-et-agir-avec-l-aide-d-un-vétérinaire",
+    "lang": "fr",
+    "title": "Pourquoi mon chien ne mange pas ? Comprendre et agir avec l’aide d’un vétérinaire",
+    "description": "Pourquoi mon chien ne mange pas ? 🐾 Découvrez les causes, solutions et l’importance de la téléconsultation vétérinaire et du vétérinaire à domicile.",
+    "published": "2025-08-17T02:10:47.000Z",
+    "modified": "2025-08-17T02:10:47.000Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chien",
+    "cover": "/blog/pourquoi-mon-chien-ne-mange-pas-comprendre-et-agir-avec-l-aide-d-un-v%C3%A9t%C3%A9rinaire/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chien-perd-ses-poils-causes-solutions-et-conseils-vétérinaire",
+    "lang": "fr",
+    "title": "Pourquoi mon chien perd ses poils ?Causes, solutions et conseils vétérinaire",
+    "description": "Pourquoi mon chien perd ses poils ? 🐾 Causes, solutions et conseils avec téléconsultation vétérinaire, téléconseil et vétérinaire à domicile.",
+    "published": "2025-08-17T00:12:16.596Z",
+    "modified": "2025-08-17T00:32:03.017Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chien",
+    "cover": "/blog/pourquoi-mon-chien-perd-ses-poils-causes-solutions-et-conseils-v%C3%A9t%C3%A9rinaire/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chien-vomit-causes-solutions-et-conseils-vétérinaires",
+    "lang": "fr",
+    "title": "Chien qui vomit : causes, couleurs du vomi, quand s'inquiéter et que faire",
+    "description": "Votre chien vomit ? Mousse blanche, bile jaune, sang, nourriture non digérée : les causes, les signes d'urgence et les bons gestes à la maison, expliqués pas à pas.",
+    "published": "2025-08-14T14:49:14.876Z",
+    "modified": "2026-12-02T11:30:00.000Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chien",
+    "cover": "/blog/pourquoi-mon-chien-vomit-causes-solutions-et-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chien-me-lèche-explications-et-conseils-vétérinaires",
+    "lang": "fr",
+    "title": "Pourquoi mon chien me lèche ? Explications et conseils vétérinaires",
+    "description": "Votre chien vous lèche souvent et vous vous demandez ce que cela signifie ? Ce comportement, bien que courant, peut avoir plusieurs explications",
+    "published": "2025-08-13T17:23:41.271Z",
+    "modified": "2025-08-19T17:01:13.793Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chien",
+    "cover": "/blog/pourquoi-mon-chien-me-l%C3%A8che-explications-et-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp"
+   },
+   {
+    "slug": "pourquoi-mon-chien-tremble-causes-signes-et-solutions",
+    "lang": "fr",
+    "title": "Pourquoi mon chien tremble ? Causes, signes et solutions",
+    "description": "Pourquoi mon chien tremble ? Découvrez les causes, signes et solutions pour comprendre et aider votre compagnon à se sentir mieux.",
+    "published": "2025-08-13T16:27:15.000Z",
+    "modified": "2025-08-13T16:27:15.000Z",
+    "author": "Adriana de Televet",
+    "category": "Santé chien",
+    "cover": "/blog/pourquoi-mon-chien-tremble-causes-signes-et-solutions/img-1.webp"
+   }
+  ],
+  "it": [
+   {
+    "slug": "perché-il-mio-gatto-non-mangia-capire-analizzare-agire-la-guida-più-completa-per-i-proprietari-d",
+    "lang": "it",
+    "title": "Perché il mio gatto non mangia? Capire, analizzare, agire: la guida più completa per i proprietari di gatti",
+    "description": "Perché il tuo gatto non mangia più? Questa guida estremamente completa esplora tutte le possibili cause: stress, dolore, malattie, disturbi digestivi, problemi dentali, invecchiamento o fattori ambientali. Scopri come reagire, quali segnali monitorare, quali misure adottare e quando ricorrere a un teleconsulto veterinario, a un teleconsiglio veterinario o a un veterinario a domicilio grazie ai servizi esperti di Televet.",
+    "published": "2026-03-21T01:17:13.217Z",
+    "modified": "2026-03-21T01:17:13.217Z",
+    "author": "Dr. Televet",
+    "category": "",
+    "cover": "/blog/perch%C3%A9-il-mio-gatto-non-mangia-capire-analizzare-agire-la-guida-pi%C3%B9-completa-per-i-proprietari-d/img-1.webp"
+   },
+   {
+    "slug": "perché-il-mio-gatto-è-letargico-o-dorme-più-del-solito",
+    "lang": "it",
+    "title": "Perché il mio gatto è letargico o dorme più del solito?",
+    "description": "\n\n\n\nIl tuo gatto sembra dormire più del solito, ha poca energia o appare apatico? La letargia felina può essere benigna oppure indicare un problema di salute che richiede una reazione rapida. Questo articolo completo esplora le possibili cause, i segnali di allarme, gli errori da evitare e le soluzioni più adatte — inclusa l’assistenza immediata di un servizio di teleconsulto veterinario come Televet.co per ottenere una valutazione affidabile senza stress.\n\n",
+    "published": "2026-03-21T01:10:40.980Z",
+    "modified": "2026-03-21T01:10:40.980Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/perch%C3%A9-il-mio-gatto-%C3%A8-letargico-o-dorme-pi%C3%B9-del-solito/img-1.webp"
+   },
+   {
+    "slug": "perché-il-mio-gatto-trema-capire-le-cause-i-segnali-d-allarme-e-le-possibili-soluzioni",
+    "lang": "it",
+    "title": "Perché il mio gatto trema? Capire le cause, i segnali d'allarme e le possibili soluzioni",
+    "description": "Il tuo gatto trema e non sai perché? Questo articolo completo esplora le possibili cause: freddo, stress, dolore, intossicazione, disturbi neurologici o malattie interne. Scopri i segnali da tenere sotto controllo, i comportamenti da adottare e quando consultare un veterinario. Grazie ai servizi di teleconsulto e telemedicina veterinaria di Televet, puoi ottenere rapidamente un parere rassicurante per proteggere il tuo compagno.",
+    "published": "2026-03-20T20:05:27.415Z",
+    "modified": "2026-03-21T01:03:25.093Z",
+    "author": "Dr. Televet",
+    "category": "",
+    "cover": "/blog/perch%C3%A9-il-mio-gatto-trema-capire-le-cause-i-segnali-d-allarme-e-le-possibili-soluzioni/img-1.webp"
+   },
+   {
+    "slug": "perché-il-mio-cane-starnutisce-cause-segnali-da-non-ignorare-e-quando-consultare-un-veterinario",
+    "lang": "it",
+    "title": "Perché il mio cane starnutisce? Cause, segnali da non ignorare e quando consultare un veterinario",
+    "description": "Perché il mio cane starnutisce? Scopri cause, rimedi e quando contattare un veterinario online o a domicilio con i servizi di telemedicina veterinaria Televet.",
+    "published": "2025-08-20T13:52:36.269Z",
+    "modified": "2025-08-20T15:01:15.008Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/perch%C3%A9-il-mio-cane-starnutisce-cause-segnali-da-non-ignorare-e-quando-consultare-un-veterinario/img-1.webp"
+   },
+   {
+    "slug": "perché-il-mio-cane-tossisce-capire-agire-e-prevenire",
+    "lang": "it",
+    "title": "Perché il mio cane tossisce? Capire, agire e prevenire 🐾",
+    "description": "La tosse nei cani può sembrare innocua ma nasconde cause serie. Scopri sintomi, trattamenti e prevenzione, con l’aiuto della telemedicina veterinaria.",
+    "published": "2025-08-19T12:39:25.354Z",
+    "modified": "2025-08-20T15:35:30.768Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/perch%C3%A9-il-mio-cane-tossisce-capire-agire-e-prevenire/img-1.webp"
+   },
+   {
+    "slug": "perché-il-mio-cane-mangia-l-erba",
+    "lang": "it",
+    "title": "Perché il mio cane mangia l’erba? 🌱",
+    "description": "Il tuo cane mangia l’erba? 🌱 Scopri cause naturali e mediche, segnali di allarme e come aiutare il tuo cane grazie a teleconsulto veterinario, telemedicina veterinaria e veterinario a domicilio.",
+    "published": "2025-08-18T16:03:11.676Z",
+    "modified": "2025-08-18T16:03:11.676Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/perch%C3%A9-il-mio-cane-mangia-l-erba/img-1.webp"
+   },
+   {
+    "slug": "perché-il-mio-cane-non-mangia-comprendere-le-cause-e-trovare-soluzioni-quando-preoccuparsi",
+    "lang": "it",
+    "title": "Perché il mio cane non mangia? Comprendere le cause e trovare soluzioni 🌱 Quando preoccuparsi?",
+    "description": "Il tuo cane non mangia? Scopri cause, sintomi e come una teleconsultazione veterinaria o il veterinario a domicilio possono aiutare a ristabilire salute e appetito.",
+    "published": "2025-08-18T13:48:38.811Z",
+    "modified": "2025-08-18T13:58:11.520Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/perch%C3%A9-il-mio-cane-non-mangia-comprendere-le-cause-e-trovare-soluzioni-quando-preoccuparsi/img-1.webp"
+   },
+   {
+    "slug": "perché-il-mio-cane-perde-il-pelo-cause-soluzioni-e-consigli-veterinari",
+    "lang": "it",
+    "title": "Perché il mio cane perde il pelo? Cause, soluzioni e consigli veterinari",
+    "description": "Perché il mio cane perde il pelo? 🐾 Cause, soluzioni e importanza di teleconsulenza veterinaria, teleconsiglio e veterinario a domicilio.",
+    "published": "2025-08-17T01:15:32.317Z",
+    "modified": "2025-08-17T01:15:32.317Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/perch%C3%A9-il-mio-cane-perde-il-pelo-cause-soluzioni-e-consigli-veterinari/img-1.webp"
+   },
+   {
+    "slug": "perché-il-mio-cane-vomita-cause-soluzioni-e-consigli-del-veterinario-telemedicina-veterinaria",
+    "lang": "it",
+    "title": "Perché il cane vomita? Cause, soluzioni e consigli del veterinario",
+    "description": "Perché il cane vomita? Cause, consigli e quando preoccuparsi. Ottieni consigli online da un veterinario grazie al teleconsulto\n\n",
+    "published": "2025-08-14T15:49:54.497Z",
+    "modified": "2025-08-14T15:51:22.779Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/perch%C3%A9-il-mio-cane-vomita-cause-soluzioni-e-consigli-del-veterinario-telemedicina-veterinaria/img-1.webp"
+   },
+   {
+    "slug": "perché-il-mio-cane-trema-cause-segnali-e-soluzioni",
+    "lang": "it",
+    "title": "Perché il mio cane trema? Cause, segnali e soluzioni",
+    "description": "I tremori nei cani possono essere motivo di preoccupazione per qualsiasi proprietario attento. Che siano lievi o intensi, occasionali o persistenti, non dovrebbero mai essere ignorati. Quindi, perché un cane trema? In questo articolo, i nostri veterinari online di Televet spiegano le possibili cause, i segnali d'allarme e come la consulenza veterinaria a distanza o una teleconsultazione veterinaria possono aiutare a reagire rapidamente.1. Cause benigne dei tremori nei caniIn alcuni casi, i tremo",
+    "published": "2025-08-13T16:47:47.567Z",
+    "modified": "2025-08-13T16:47:47.567Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/perch%C3%A9-il-mio-cane-trema-cause-segnali-e-soluzioni/img-1.webp"
+   }
+  ],
+  "pl": [
+   {
+    "slug": "dlaczego-mój-pies-kicha-teleporada-weterynaryjna",
+    "lang": "pl",
+    "title": "Dlaczego mój pies kicha? Przyczyny, objawy i telekonsultacja weterynaryjna online",
+    "description": "Twój pies często kicha? Dowiedz się, jakie są możliwe przyczyny i kiedy warto skorzystać z telekonsultacji weterynaryjnej na televet.co.",
+    "published": "2025-08-19T17:14:35.044Z",
+    "modified": "2026-05-08T04:03:07.119Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/dlaczego-m%C3%B3j-pies-kicha-teleporada-weterynaryjna/img-1.webp"
+   },
+   {
+    "slug": "dlaczego-mój-pies-kaszle-zrozumieć-reagować-i-zapobiegać",
+    "lang": "pl",
+    "title": "Dlaczego mój pies kaszle? Zrozumieć, reagować i zapobiegać 🐾",
+    "description": "Kaszel u psów może być błahy lub groźny. Poznaj przyczyny, objawy i leczenie oraz dowiedz się, jak pomaga telemedycyna weterynaryjna.",
+    "published": "2025-08-19T13:39:58.738Z",
+    "modified": "2026-05-07T19:38:22.631Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/dlaczego-m%C3%B3j-pies-kaszle-zrozumie%C4%87-reagowa%C4%87-i-zapobiega%C4%87/img-1.webp"
+   },
+   {
+    "slug": "dlaczego-mój-pies-gubi-sierść-przyczyny-rozwiązania-i-porady-weterynaryjne",
+    "lang": "pl",
+    "title": "Dlaczego mój pies gubi sierść? Przyczyny, rozwiązania i porady weterynaryjne",
+    "description": "Dlaczego mój pies gubi sierść? 🐾 Przyczyny, rozwiązania i znaczenie telekonsultacji weterynaryjnej, teleporady i weterynarza do domu.",
+    "published": "2025-08-17T00:40:46.813Z",
+    "modified": "2026-05-08T04:30:49.808Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/dlaczego-m%C3%B3j-pies-gubi-sier%C5%9B%C4%87-przyczyny-rozwi%C4%85zania-i-porady-weterynaryjne/img-1.webp"
+   },
+   {
+    "slug": "dlaczego-mój-pies-wymiotuje-przyczyny-rozwiązania-i-porady-weterynaryjne",
+    "lang": "pl",
+    "title": "Dlaczego mój pies wymiotuje? Przyczyny, rozwiązania i porady weterynaryjne",
+    "description": "Twój pies wymiotuje? Poznaj przyczyny, rozwiązania i pomoc teleporady, telekonsultacji lub weterynarza do domu dzięki Televet.\n",
+    "published": "2025-08-14T14:55:46.422Z",
+    "modified": "2026-05-08T04:31:58.252Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/dlaczego-m%C3%B3j-pies-wymiotuje-przyczyny-rozwi%C4%85zania-i-porady-weterynaryjne/img-1.webp"
+   },
+   {
+    "slug": "dlaczego-mój-pies-się-trzęsie-przyczyny-objawy-i-rozwiązania",
+    "lang": "pl",
+    "title": "Dlaczego mój pies się trzęsie? Przyczyny, objawy i rozwiązania",
+    "description": "Drżenie u psów może być powodem do niepokoju dla każdego uważnego właściciela. Niezależnie od tego, czy jest łagodne, czy intensywne, sporadyczne czy uporczywe, nigdy nie należy go ignorować. Dlaczego więc pies drży? W tym artykule nasi lekarze weterynarii online z Televet wyjaśniają możliwe przyczyny, sygnały ostrzegawcze i jak zdalna porada weterynaryjna lub telekonsultacja weterynaryjna mogą pomóc w szybkiej reakcji.1. Łagodne przyczyny drżenia u psówW niektórych przypadkach drżenie jest norm",
+    "published": "2025-08-13T17:25:43.493Z",
+    "modified": "2026-05-08T04:32:23.411Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/dlaczego-m%C3%B3j-pies-si%C4%99-trz%C4%99sie-przyczyny-objawy-i-rozwi%C4%85zania/img-1.webp"
+   },
+   {
+    "slug": "dlaczego-mój-pies-mnie-liże-wyjaśnienia-i-porady-weterynaryjne",
+    "lang": "pl",
+    "title": "Dlaczego mój pies mnie liże? Wyjaśnienia i porady weterynaryjne",
+    "description": "Découvrez pourquoi votre chien vous lèche et quand consulter un vétérinaire. Solutions de téléconseil vétérinaire et téléconsultation vétérinaire pour des conseils rapides et efficaces.",
+    "published": "2025-08-13T17:25:20.835Z",
+    "modified": "2026-05-08T04:32:55.589Z",
+    "author": "Adriana de Televet",
+    "category": "",
+    "cover": "/blog/dlaczego-m%C3%B3j-pies-mnie-li%C5%BCe-wyja%C5%9Bnienia-i-porady-weterynaryjne/img-1.webp"
+   }
+  ]
+ },
+ "images": {
+  "en": {
+   "my-dog-ate-chocolate-what-should-i-do": [
+    "/blog/my-dog-ate-chocolate-what-should-i-do/img-1.webp"
+   ],
+   "why-is-my-dog-coughing-understanding-acting-and-preventing": [
+    "/blog/why-is-my-dog-coughing-understanding-acting-and-preventing/img-1.webp",
+    "/blog/why-is-my-dog-coughing-understanding-acting-and-preventing/img-2.webp"
+   ],
+   "why-is-my-dog-sneezing-understanding-the-causes-and-when-to-consult-a-vet": [
+    "/blog/why-is-my-dog-sneezing-understanding-the-causes-and-when-to-consult-a-vet/img-1.webp",
+    "/blog/why-is-my-dog-sneezing-understanding-the-causes-and-when-to-consult-a-vet/img-2.webp"
+   ],
+   "why-is-my-dog-vomiting-causes-solutions-and-veterinary-advice": [
+    "/blog/why-is-my-dog-vomiting-causes-solutions-and-veterinary-advice/img-1.webp"
+   ],
+   "why-won-t-my-dog-eat-understanding-causes-and-finding-solutions-when-to-worry": [
+    "/blog/why-won-t-my-dog-eat-understanding-causes-and-finding-solutions-when-to-worry/img-1.webp"
+   ]
+  },
+  "es": {
+   "por-qué-estornuda-mi-perro-comprendiendo-las-causas-y-cuándo-consultar-a-un-veterinario": [
+    "/blog/por-qu%C3%A9-estornuda-mi-perro-comprendiendo-las-causas-y-cu%C3%A1ndo-consultar-a-un-veterinario/img-1.webp",
+    "/blog/por-qu%C3%A9-estornuda-mi-perro-comprendiendo-las-causas-y-cu%C3%A1ndo-consultar-a-un-veterinario/img-2.webp"
+   ],
+   "por-qué-mi-perro-no-come-comprender-las-causas-y-encontrar-soluciones-cuándo-preocuparse": [
+    "/blog/por-qu%C3%A9-mi-perro-no-come-comprender-las-causas-y-encontrar-soluciones-cu%C3%A1ndo-preocuparse/img-1.webp"
+   ],
+   "por-qué-mi-perro-pierde-pelo-causas-soluciones-y-consejos-veterinarios": [
+    "/blog/por-qu%C3%A9-mi-perro-pierde-pelo-causas-soluciones-y-consejos-veterinarios/img-1.webp"
+   ],
+   "por-qué-mi-perro-vomita-causas-soluciones-y-consejos-veterinarios": [
+    "/blog/por-qu%C3%A9-mi-perro-vomita-causas-soluciones-y-consejos-veterinarios/img-1.webp"
+   ],
+   "por-qué-tose-mi-perro-comprender-actuar-y-prevenir": [
+    "/blog/por-qu%C3%A9-tose-mi-perro-comprender-actuar-y-prevenir/img-1.webp",
+    "/blog/por-qu%C3%A9-tose-mi-perro-comprender-actuar-y-prevenir/img-2.webp"
+   ]
+  },
+  "fr": {
+   "canicule-et-chat-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence": [
+    "/blog/canicule-et-chat-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence/img-1.webp"
+   ],
+   "canicule-et-chien-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence": [
+    "/blog/canicule-et-chien-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence/img-1.webp"
+   ],
+   "combien-de-repas-par-jour-pour-un-chat-le-guide-complet-pour-comprendre-et-bien-nourrir-son-félin": [
+    "/blog/combien-de-repas-par-jour-pour-un-chat-le-guide-complet-pour-comprendre-et-bien-nourrir-son-f%C3%A9lin/img-1.webp"
+   ],
+   "comment-comprendre-si-mon-chat-est-malade": [
+    "/blog/comment-comprendre-si-mon-chat-est-malade/img-1.webp",
+    "/blog/comment-comprendre-si-mon-chat-est-malade/img-2.webp"
+   ],
+   "comment-faire-maigrir-un-chat-en-sécurité": [
+    "/blog/comment-faire-maigrir-un-chat-en-s%C3%A9curit%C3%A9/img-1.webp"
+   ],
+   "comment-prendre-soin-d-un-chat-âgé-guide-complet-pour-accompagner-son-chat-senior-avec-douceur-co": [
+    "/blog/comment-prendre-soin-d-un-chat-%C3%A2g%C3%A9-guide-complet-pour-accompagner-son-chat-senior-avec-douceur-co/img-1.webp"
+   ],
+   "comment-prendre-soin-des-dents-de-mon-chat-guide-ultime": [
+    "/blog/comment-prendre-soin-des-dents-de-mon-chat-guide-ultime/img-1.webp"
+   ],
+   "comment-reconnaître-l-hyperthyroïdie-ou-le-diabète-chez-le-chat": [
+    "/blog/comment-reconna%C3%AEtre-l-hyperthyro%C3%AFdie-ou-le-diab%C3%A8te-chez-le-chat/img-1.webp"
+   ],
+   "comment-savoir-si-mon-chat-est-en-surpoids": [
+    "/blog/comment-savoir-si-mon-chat-est-en-surpoids/img-1.webp",
+    "https://images.unsplash.com/photo-1712502527564-1614b2e98b69?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max"
+   ],
+   "comment-savoir-si-mon-chat-est-stressé-le-guide-complet-pour-comprendre-identifier-et-apaiser": [
+    "/blog/comment-savoir-si-mon-chat-est-stress%C3%A9-le-guide-complet-pour-comprendre-identifier-et-apaiser/img-1.webp"
+   ],
+   "comment-voyager-avec-un-chat": [
+    "/blog/comment-voyager-avec-un-chat/img-1.webp"
+   ],
+   "consultation-vétérinaires-à-domicile-urgences-tout-savoir": [
+    "/blog/consultation-v%C3%A9t%C3%A9rinaires-%C3%A0-domicile-urgences-tout-savoir/img-1.webp"
+   ],
+   "mon-chat-a-du-mal-à-uriner-que-faire-urgence-fréquente": [
+    "/blog/mon-chat-a-du-mal-%C3%A0-uriner-que-faire-urgence-fr%C3%A9quente/img-1.webp"
+   ],
+   "mon-chat-a-mauvaise-haleine-est-ce-normal-causes-solutions-et-rôle-de-la-téléconsultation-vétér": [
+    "/blog/mon-chat-a-mauvaise-haleine-est-ce-normal-causes-solutions-et-r%C3%B4le-de-la-t%C3%A9l%C3%A9consultation-v%C3%A9t%C3%A9r/img-1.webp"
+   ],
+   "mon-chat-boit-beaucoup-très-peu-est-ce-inquiétant-analyse-complète": [
+    "/blog/mon-chat-boit-beaucoup-tr%C3%A8s-peu-est-ce-inqui%C3%A9tant-analyse-compl%C3%A8te/img-1.webp"
+   ],
+   "mon-chat-perd-du-poids-quelles-peuvent-être-les-causes": [
+    "/blog/mon-chat-perd-du-poids-quelles-peuvent-%C3%AAtre-les-causes/img-1.webp"
+   ],
+   "mon-chien-a-mangé-du-chocolat-quoi-faire": [
+    "/blog/mon-chien-a-mang%C3%A9-du-chocolat-quoi-faire/img-1.webp",
+    "https://images.unsplash.com/photo-1562317305-58a17fe2c09e?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max"
+   ],
+   "mon-chien-convulse-premiers-gestes-d-urgence-le-guide-complet": [
+    "/blog/mon-chien-convulse-premiers-gestes-d-urgence-le-guide-complet/img-1.webp"
+   ],
+   "noël-2025-les-meilleurs-cadeaux-à-offrir-à-votre-chat": [
+    "/blog/no%C3%ABl-2025-les-meilleurs-cadeaux-%C3%A0-offrir-%C3%A0-votre-chat/img-1.webp"
+   ],
+   "noël-les-meilleurs-cadeaux-pour-votre-chien": [],
+   "pourquoi-mon-chat-a-t-il-de-la-diarrhée-ou-des-selles-molles": [
+    "/blog/pourquoi-mon-chat-a-t-il-de-la-diarrh%C3%A9e-ou-des-selles-molles/img-1.webp"
+   ],
+   "pourquoi-mon-chat-bave-comprendre-les-causes-les-risques-et-les-solutions": [
+    "/blog/pourquoi-mon-chat-bave-comprendre-les-causes-les-risques-et-les-solutions/img-1.webp",
+    "/blog/pourquoi-mon-chat-bave-comprendre-les-causes-les-risques-et-les-solutions/img-2.webp"
+   ],
+   "pourquoi-mon-chat-est-il-agressif-soudainement": [
+    "/blog/pourquoi-mon-chat-est-il-agressif-soudainement/img-1.webp"
+   ],
+   "pourquoi-mon-chat-est-il-léthargique-ou-dort-il-plus-que-d-habitude": [
+    "/blog/pourquoi-mon-chat-est-il-l%C3%A9thargique-ou-dort-il-plus-que-d-habitude/img-1.webp",
+    "/blog/pourquoi-mon-chat-est-il-l%C3%A9thargique-ou-dort-il-plus-que-d-habitude/img-2.webp"
+   ],
+   "pourquoi-mon-chat-fait-pipi-partout-comprendre-analyser-et-résoudre-un-problème-fréquent": [
+    "/blog/pourquoi-mon-chat-fait-pipi-partout-comprendre-analyser-et-r%C3%A9soudre-un-probl%C3%A8me-fr%C3%A9quent/img-1.webp"
+   ],
+   "pourquoi-mon-chat-miaule-comprendre-son-langage-vocal-pour-mieux-l-aider": [
+    "/blog/pourquoi-mon-chat-miaule-comprendre-son-langage-vocal-pour-mieux-l-aider/img-1.webp",
+    "https://images.unsplash.com/photo-1638947693941-669835e07b4c?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max",
+    "https://images.unsplash.com/photo-1478098711619-5ab0b478d6e6?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max",
+    "/blog/pourquoi-mon-chat-miaule-comprendre-son-langage-vocal-pour-mieux-l-aider/img-2.webp"
+   ],
+   "pourquoi-mon-chat-ne-mange-pas-comprendre-analyser-agir-le-guide-le-plus-complet-pour-propriét": [
+    "/blog/pourquoi-mon-chat-ne-mange-pas-comprendre-analyser-agir-le-guide-le-plus-complet-pour-propri%C3%A9t/img-1.webp"
+   ],
+   "pourquoi-mon-chat-se-cache-t-il": [
+    "/blog/pourquoi-mon-chat-se-cache-t-il/img-1.webp"
+   ],
+   "pourquoi-mon-chat-se-gratte-comprendre-en-profondeur-les-causes-les-mécanismes-et-les-solutions": [
+    "/blog/pourquoi-mon-chat-se-gratte-comprendre-en-profondeur-les-causes-les-m%C3%A9canismes-et-les-solutions/img-1.webp",
+    "/blog/pourquoi-mon-chat-se-gratte-comprendre-en-profondeur-les-causes-les-m%C3%A9canismes-et-les-solutions/img-2.webp"
+   ],
+   "pourquoi-mon-chat-tousse-comprendre-interpréter-et-agir": [
+    "/blog/pourquoi-mon-chat-tousse-comprendre-interpr%C3%A9ter-et-agir/img-1.webp"
+   ],
+   "pourquoi-mon-chat-tremble-comprendre-les-causes-les-signes-d-alerte-et-les-solutions-possibles": [
+    "/blog/pourquoi-mon-chat-tremble-comprendre-les-causes-les-signes-d-alerte-et-les-solutions-possibles/img-1.webp",
+    "https://images.unsplash.com/photo-1543201245-c9031909fe6f?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max",
+    "/blog/pourquoi-mon-chat-tremble-comprendre-les-causes-les-signes-d-alerte-et-les-solutions-possibles/img-2.webp"
+   ],
+   "pourquoi-mon-chat-vomit-comprendre-les-causes-les-solutions-et-quand-consulter": [
+    "/blog/pourquoi-mon-chat-vomit-comprendre-les-causes-les-solutions-et-quand-consulter/img-1.webp",
+    "https://images.unsplash.com/photo-1580238169544-86bf7cd8c84c?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max",
+    "https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max",
+    "/blog/pourquoi-mon-chat-vomit-comprendre-les-causes-les-solutions-et-quand-consulter/img-2.webp"
+   ],
+   "pourquoi-mon-chat-éternue-un-guide-complet-argumenté-et-détaillé-sur-les-causes-risques-et-solut": [
+    "/blog/pourquoi-mon-chat-%C3%A9ternue-un-guide-complet-argument%C3%A9-et-d%C3%A9taill%C3%A9-sur-les-causes-risques-et-solut/img-1.webp"
+   ],
+   "pourquoi-mon-chien-mange-t-il-de-l-herbe-comprendre-ce-comportement-canin": [
+    "/blog/pourquoi-mon-chien-mange-t-il-de-l-herbe-comprendre-ce-comportement-canin/img-1.webp"
+   ],
+   "pourquoi-mon-chien-me-lèche-explications-et-conseils-vétérinaires": [
+    "/blog/pourquoi-mon-chien-me-l%C3%A8che-explications-et-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp"
+   ],
+   "pourquoi-mon-chien-ne-mange-pas-comprendre-et-agir-avec-l-aide-d-un-vétérinaire": [
+    "/blog/pourquoi-mon-chien-ne-mange-pas-comprendre-et-agir-avec-l-aide-d-un-v%C3%A9t%C3%A9rinaire/img-1.webp"
+   ],
+   "pourquoi-mon-chien-perd-ses-poils-causes-solutions-et-conseils-vétérinaire": [
+    "/blog/pourquoi-mon-chien-perd-ses-poils-causes-solutions-et-conseils-v%C3%A9t%C3%A9rinaire/img-1.webp"
+   ],
+   "pourquoi-mon-chien-se-gratte-comprendre-agir-et-soulager-son-compagnon": [
+    "/blog/pourquoi-mon-chien-se-gratte-comprendre-agir-et-soulager-son-compagnon/img-1.webp",
+    "/blog/pourquoi-mon-chien-se-gratte-comprendre-agir-et-soulager-son-compagnon/img-2.webp"
+   ],
+   "pourquoi-mon-chien-tousse-symptômes-causes-et-conseils-vétérinaires": [
+    "/blog/pourquoi-mon-chien-tousse-sympt%C3%B4mes-causes-et-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp",
+    "/blog/pourquoi-mon-chien-tousse-sympt%C3%B4mes-causes-et-conseils-v%C3%A9t%C3%A9rinaires/img-2.webp"
+   ],
+   "pourquoi-mon-chien-tremble-causes-signes-et-solutions": [
+    "/blog/pourquoi-mon-chien-tremble-causes-signes-et-solutions/img-1.webp",
+    "https://images.unsplash.com/photo-1575325174646-c572dfdc5357?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max"
+   ],
+   "pourquoi-mon-chien-vomit-causes-solutions-et-conseils-vétérinaires": [
+    "/blog/pourquoi-mon-chien-vomit-causes-solutions-et-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp",
+    "https://images.unsplash.com/photo-1667657705828-81f122acfa3c?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max",
+    "https://images.unsplash.com/photo-1695023267262-7f4ab64152b2?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max",
+    "https://images.unsplash.com/photo-1598134493136-7b63ebbd7b64?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max"
+   ],
+   "pourquoi-mon-chien-éternue-comprendre-les-causes-et-savoir-quand-consulter": [
+    "/blog/pourquoi-mon-chien-%C3%A9ternue-comprendre-les-causes-et-savoir-quand-consulter/img-1.webp",
+    "/blog/pourquoi-mon-chien-%C3%A9ternue-comprendre-les-causes-et-savoir-quand-consulter/img-2.webp"
+   ],
+   "pourquoi-mon-hamster-tremble-un-guide-complet": [
+    "/blog/pourquoi-mon-hamster-tremble-un-guide-complet/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-gratte-la-couverture": [
+    "/blog/pourquoi-mon-lapin-gratte-la-couverture/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-gratte-le-sol": [
+    "/blog/pourquoi-mon-lapin-gratte-le-sol/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-grogne-comprendre-analyser-et-agir": [
+    "/blog/pourquoi-mon-lapin-grogne-comprendre-analyser-et-agir/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-me-lèche": [
+    "/blog/pourquoi-mon-lapin-me-l%C3%A8che/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-me-mordille": [
+    "/blog/pourquoi-mon-lapin-me-mordille/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-ne-boit-pas-comprendre-prévenir-et-agir-grâce-aux-conseils-d-experts-en-télé": [
+    "/blog/pourquoi-mon-lapin-ne-boit-pas-comprendre-pr%C3%A9venir-et-agir-gr%C3%A2ce-aux-conseils-d-experts-en-t%C3%A9l%C3%A9/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-ne-fait-pas-caca": [
+    "/blog/pourquoi-mon-lapin-ne-fait-pas-caca/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-ne-mange-plus-comprendre-anticiper-et-agir-grâce-aux-conseils-vétérinaires": [
+    "/blog/pourquoi-mon-lapin-ne-mange-plus-comprendre-anticiper-et-agir-gr%C3%A2ce-aux-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp",
+    "https://images.unsplash.com/photo-1686733847349-a5436853d823?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max"
+   ],
+   "pourquoi-mon-lapin-ne-sort-pas-de-sa-cage-comprendre-analyser-et-agir-pour-son-bien-être": [
+    "/blog/pourquoi-mon-lapin-ne-sort-pas-de-sa-cage-comprendre-analyser-et-agir-pour-son-bien-%C3%AAtre/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-perd-ses-poils-comprendre-diagnostiquer-et-agir": [
+    "/blog/pourquoi-mon-lapin-perd-ses-poils-comprendre-diagnostiquer-et-agir/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-tape-du-pied-comprendre-le-comportement-de-votre-compagnon": [
+    "/blog/pourquoi-mon-lapin-tape-du-pied-comprendre-le-comportement-de-votre-compagnon/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-tousse-un-guide-complet-pour-comprendre-diagnostiquer-et-agir": [
+    "/blog/pourquoi-mon-lapin-tousse-un-guide-complet-pour-comprendre-diagnostiquer-et-agir/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-tremble-un-guide-complet-pour-comprendre-identifier-et-réagir-face-aux-tremble": [
+    "/blog/pourquoi-mon-lapin-tremble-un-guide-complet-pour-comprendre-identifier-et-r%C3%A9agir-face-aux-tremble/img-1.webp"
+   ],
+   "pourquoi-mon-lapin-éternue": [
+    "/blog/pourquoi-mon-lapin-%C3%A9ternue/img-1.webp"
+   ],
+   "quels-aliments-sont-dangereux-ou-toxiques-pour-les-chats": [
+    "/blog/quels-aliments-sont-dangereux-ou-toxiques-pour-les-chats/img-1.webp"
+   ],
+   "quels-signes-montrent-qu-un-chat-senior-a-besoin-d-une-visite-vétérinaire": [
+    "/blog/quels-signes-montrent-qu-un-chat-senior-a-besoin-d-une-visite-v%C3%A9t%C3%A9rinaire/img-1.webp"
+   ],
+   "quels-sont-les-symptômes-d-une-maladie-rénale-chez-le-chat": [
+    "/blog/quels-sont-les-sympt%C3%B4mes-d-une-maladie-r%C3%A9nale-chez-le-chat/img-1.webp"
+   ],
+   "quels-vaccins-sont-nécessaires-pour-un-chat-le-guide-complet": [
+    "/blog/quels-vaccins-sont-n%C3%A9cessaires-pour-un-chat-le-guide-complet/img-1.webp"
+   ],
+   "urgence-lapin-signes-et-conseils-vétérinaires": [
+    "/blog/urgence-lapin-signes-et-conseils-v%C3%A9t%C3%A9rinaires/img-1.webp"
+   ],
+   "urgence-vétérinaire-reconnaître-les-signes-chez-le-chien": [
+    "/blog/urgence-v%C3%A9t%C3%A9rinaire-reconna%C3%AEtre-les-signes-chez-le-chien/img-1.webp"
+   ],
+   "urgences-chat": [
+    "/blog/urgences-chat/img-1.webp"
+   ],
+   "à-quelle-fréquence-dois-je-emmener-mon-chat-chez-le-vétérinaire": [
+    "/blog/%C3%A0-quelle-fr%C3%A9quence-dois-je-emmener-mon-chat-chez-le-v%C3%A9t%C3%A9rinaire/img-1.webp"
+   ],
+   "à-quelle-fréquence-faut-il-vermifuger-un-chat": [
+    "/blog/%C3%A0-quelle-fr%C3%A9quence-faut-il-vermifuger-un-chat/img-1.webp",
+    "https://images.unsplash.com/photo-1560114928-40f1f1eb26a0?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max",
+    "https://images.unsplash.com/photo-1725409796872-8b41e8eca929?ixlib=rb-4.1.0&w=1200&fm=webp&q=72&fit=max"
+   ],
+   "à-quelle-fréquence-faut-il-vermifuger-un-chien-guide-complet": [
+    "/blog/%C3%A0-quelle-fr%C3%A9quence-faut-il-vermifuger-un-chien-guide-complet/img-1.webp"
+   ]
+  },
+  "it": {
+   "perché-il-mio-cane-mangia-l-erba": [
+    "/blog/perch%C3%A9-il-mio-cane-mangia-l-erba/img-1.webp"
+   ],
+   "perché-il-mio-cane-non-mangia-comprendere-le-cause-e-trovare-soluzioni-quando-preoccuparsi": [
+    "/blog/perch%C3%A9-il-mio-cane-non-mangia-comprendere-le-cause-e-trovare-soluzioni-quando-preoccuparsi/img-1.webp"
+   ],
+   "perché-il-mio-cane-perde-il-pelo-cause-soluzioni-e-consigli-veterinari": [
+    "/blog/perch%C3%A9-il-mio-cane-perde-il-pelo-cause-soluzioni-e-consigli-veterinari/img-1.webp"
+   ],
+   "perché-il-mio-cane-starnutisce-cause-segnali-da-non-ignorare-e-quando-consultare-un-veterinario": [
+    "/blog/perch%C3%A9-il-mio-cane-starnutisce-cause-segnali-da-non-ignorare-e-quando-consultare-un-veterinario/img-1.webp",
+    "/blog/perch%C3%A9-il-mio-cane-starnutisce-cause-segnali-da-non-ignorare-e-quando-consultare-un-veterinario/img-2.webp"
+   ],
+   "perché-il-mio-cane-tossisce-capire-agire-e-prevenire": [
+    "/blog/perch%C3%A9-il-mio-cane-tossisce-capire-agire-e-prevenire/img-1.webp",
+    "/blog/perch%C3%A9-il-mio-cane-tossisce-capire-agire-e-prevenire/img-2.webp"
+   ],
+   "perché-il-mio-cane-trema-cause-segnali-e-soluzioni": [
+    "/blog/perch%C3%A9-il-mio-cane-trema-cause-segnali-e-soluzioni/img-1.webp"
+   ],
+   "perché-il-mio-cane-vomita-cause-soluzioni-e-consigli-del-veterinario-telemedicina-veterinaria": [
+    "/blog/perch%C3%A9-il-mio-cane-vomita-cause-soluzioni-e-consigli-del-veterinario-telemedicina-veterinaria/img-1.webp"
+   ],
+   "perché-il-mio-gatto-non-mangia-capire-analizzare-agire-la-guida-più-completa-per-i-proprietari-d": [
+    "/blog/perch%C3%A9-il-mio-gatto-non-mangia-capire-analizzare-agire-la-guida-pi%C3%B9-completa-per-i-proprietari-d/img-1.webp"
+   ],
+   "perché-il-mio-gatto-trema-capire-le-cause-i-segnali-d-allarme-e-le-possibili-soluzioni": [
+    "/blog/perch%C3%A9-il-mio-gatto-trema-capire-le-cause-i-segnali-d-allarme-e-le-possibili-soluzioni/img-1.webp",
+    "/blog/perch%C3%A9-il-mio-gatto-trema-capire-le-cause-i-segnali-d-allarme-e-le-possibili-soluzioni/img-2.webp"
+   ],
+   "perché-il-mio-gatto-è-letargico-o-dorme-più-del-solito": [
+    "/blog/perch%C3%A9-il-mio-gatto-%C3%A8-letargico-o-dorme-pi%C3%B9-del-solito/img-1.webp",
+    "/blog/perch%C3%A9-il-mio-gatto-%C3%A8-letargico-o-dorme-pi%C3%B9-del-solito/img-2.webp"
+   ]
+  },
+  "pl": {
+   "dlaczego-mój-pies-gubi-sierść-przyczyny-rozwiązania-i-porady-weterynaryjne": [
+    "/blog/dlaczego-m%C3%B3j-pies-gubi-sier%C5%9B%C4%87-przyczyny-rozwi%C4%85zania-i-porady-weterynaryjne/img-1.webp"
+   ],
+   "dlaczego-mój-pies-kaszle-zrozumieć-reagować-i-zapobiegać": [
+    "/blog/dlaczego-m%C3%B3j-pies-kaszle-zrozumie%C4%87-reagowa%C4%87-i-zapobiega%C4%87/img-1.webp",
+    "/blog/dlaczego-m%C3%B3j-pies-kaszle-zrozumie%C4%87-reagowa%C4%87-i-zapobiega%C4%87/img-2.webp"
+   ],
+   "dlaczego-mój-pies-kicha-teleporada-weterynaryjna": [
+    "/blog/dlaczego-m%C3%B3j-pies-kicha-teleporada-weterynaryjna/img-1.webp",
+    "/blog/dlaczego-m%C3%B3j-pies-kicha-teleporada-weterynaryjna/img-2.webp"
+   ],
+   "dlaczego-mój-pies-mnie-liże-wyjaśnienia-i-porady-weterynaryjne": [
+    "/blog/dlaczego-m%C3%B3j-pies-mnie-li%C5%BCe-wyja%C5%9Bnienia-i-porady-weterynaryjne/img-1.webp"
+   ],
+   "dlaczego-mój-pies-się-trzęsie-przyczyny-objawy-i-rozwiązania": [
+    "/blog/dlaczego-m%C3%B3j-pies-si%C4%99-trz%C4%99sie-przyczyny-objawy-i-rozwi%C4%85zania/img-1.webp"
+   ],
+   "dlaczego-mój-pies-wymiotuje-przyczyny-rozwiązania-i-porady-weterynaryjne": [
+    "/blog/dlaczego-m%C3%B3j-pies-wymiotuje-przyczyny-rozwi%C4%85zania-i-porady-weterynaryjne/img-1.webp"
+   ]
+  }
+ }
+}

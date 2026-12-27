@@ -7,6 +7,17 @@ export function adminClient(): SupabaseClient {
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
+/**
+ * Server-side client with the public key: it reads only what any visitor may read (row-level security applies).
+ * Use it for public lists shown on pages built ahead (towns of the directory in the footer): the machine that builds
+ * the site then needs no secret key at all.
+ */
+export function publicClient(): SupabaseClient {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) throw new Error("Supabase is not configured (see .env.example)");
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+
 /** Returns the signed-in user from the `Authorization: Bearer <jwt>` header, or null. */
 export async function userFromRequest(req: Request): Promise<User | null> {
   const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");

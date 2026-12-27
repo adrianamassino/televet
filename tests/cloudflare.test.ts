@@ -1,0 +1,93 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { forgetKept, kept } from "../src/lib/kept";
+import { visitorLocale } from "../src/lib/visitor-locale";
+
+// What the site needs to run on Cloudflare Workers: no project folder at request time, no shared timed cache,
+// Cloudflare's own request headers, and the payment signature check that works on that runtime.
+
+test("blog index: the committed list of articles matches content/blog (run `node scripts/build-blog-index.mjs`)", async () => {
+  const { blogLanguages, listPosts, readPost } = await import("../src/lib/blog");
+  const index = JSON.parse(readFileSync("src/generated/blog-index.json", "utf8")) as { langs: string[]; posts: Record<string, { slug: string }[]>; images: Record<string, Record<string, string[]>> };
+  assert.deepEqual(index.langs, blogLanguages(), "languages");
+  for (const lang of index.langs) {
+    const fresh = listPosts(lang);
+    assert.deepEqual(index.posts[lang], fresh, `articles of ${lang}: titles, dates, covers and order`);
+    for (const p of fresh) assert.deepEqual(index.images[lang][p.slug], readPost(lang, p.slug)!.images.map((i) => i.url), `pictures of ${lang}/${p.slug}`);
+  }
+});
+
+test("blog: every article is built ahead for each country of its language, and nothing else is rendered later", () => {
+  const src = readFileSync("src/app/[lang]/[country]/blog/[slug]/page.tsx", "utf8");
+  assert.match(src, /export const dynamicParams = false;/);
+  assert.match(src, /export const revalidate = false;/);
+  assert.match(src, /Object\.values\(COUNTRIES\)\.flatMap/);
+});
+
+test("kept: one read per period, a fresh one afterwards, and a failure is never kept", async () => {
+  forgetKept();
+  let clock = 1_000_000, reads = 0;
+  const read = async () => ++reads;
+  assert.equal(await kept("k", 1000, read, () => clock), 1);
+  assert.equal(await kept("k", 1000, read, () => clock), 1, "second call inside the period reuses the result");
+  clock += 999;
+  assert.equal(await kept("k", 1000, read, () => clock), 1);
+  clock += 2;
+  assert.equal(await kept("k", 1000, read, () => clock), 2, "after the period it is read again");
+  assert.equal(await kept("other", 1000, read, () => clock), 3, "another key has its own result");
+  let fail = true;
+  const flaky = async () => { if (fail) throw new Error("database down"); return "ok"; };
+  await assert.rejects(kept("flaky", 1000, flaky, () => clock));
+  fail = false;
+  assert.equal(await kept("flaky", 1000, flaky, () => clock), "ok", "the failure was not kept");
+});
+
+test("visitor country: Cloudflare's header sends each visitor to their own country", () => {
+  const h = (o: Record<string, string>) => new Headers(o);
+  assert.deepEqual(visitorLocale(h({ "cf-ipcountry": "CO", "accept-language": "es-CO,es;q=0.9" })), { lang: "es", country: "co" });
+  assert.deepEqual(visitorLocale(h({ "cf-ipcountry": "IT", "accept-language": "it-IT,it;q=0.9" })), { lang: "it", country: "it" });
+  assert.deepEqual(visitorLocale(h({ "cf-ipcountry": "BE", "accept-language": "nl-BE,nl;q=0.9,fr;q=0.8" })), { lang: "nl", country: "be" });
+  // XX and T1 are Cloudflare's "unknown" and Tor values: fall back to the language
+  assert.deepEqual(visitorLocale(h({ "cf-ipcountry": "XX", "accept-language": "pl" })), { lang: "pl", country: "pl" });
+});
+
+test("Stripe webhook: the signature is checked with the asynchronous call (the synchronous one throws on Cloudflare Workers)", () => {
+  const src = readFileSync("src/app/api/webhooks/stripe/route.ts", "utf8");
+  assert.match(src, /await stripe\(\)\.webhooks\.constructEventAsync\(body, sig, secret\)/);
+  assert.doesNotMatch(src, /webhooks\.constructEvent\(/);
+});
+
+test("only https://televet.co is indexable: every other address carries noindex, and www redirects to it", async () => {
+  const saved = process.env.APP_URL; delete process.env.APP_URL;
+  try {
+    // @ts-expect-error next.config.mjs is plain JavaScript, with no type declarations
+    const cfg = (await import("../next.config.mjs")).default as { headers: () => Promise<{ source: string; missing?: { type: string; value: string }[]; headers: { key: string; value: string }[] }[]>; redirects: () => Promise<{ source: string; has?: { type: string; value: string }[]; destination: string; permanent: boolean }[]> };
+    const [rule] = await cfg.headers();
+    assert.deepEqual(rule.missing, [{ type: "host", value: "televet.co" }], "noindex applies to every address but televet.co");
+    assert.deepEqual(rule.headers, [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]);
+    const [www] = await cfg.redirects();
+    assert.deepEqual(www, { source: "/:path*", has: [{ type: "host", value: "www.televet.co" }], destination: "https://televet.co/:path*", permanent: true });
+    process.env.APP_URL = "https://app.televet.co";
+    const [all] = await cfg.headers();
+    assert.equal(all.missing, undefined, "a site configured for another address is noindex everywhere");
+  } finally { if (saved === undefined) delete process.env.APP_URL; else process.env.APP_URL = saved; }
+});
+
+test("building the site needs no secret key: public lists are read with the public key, the Stripe key at run time", () => {
+  const links = readFileSync("src/lib/site-links.ts", "utf8");
+  assert.match(links, /publicClient\(\)\.from\("cities"\)/);
+  assert.doesNotMatch(links, /adminClient/);
+  assert.match(readFileSync("src/app/m/pay/page.tsx", "utf8"), /export const dynamic = "force-dynamic";/);
+});
+
+test("Cloudflare config: nothing billed by use is bound to the site", () => {
+  const cfg = readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, "");
+  const j = JSON.parse(cfg) as Record<string, unknown>;
+  assert.equal(j.main, ".open-next/worker.js");
+  assert.ok((j.compatibility_flags as string[]).includes("nodejs_compat"));
+  assert.equal(j.keep_vars, true, "a publication must not erase the settings entered in the dashboard");
+  assert.equal(j.vars, undefined, "no setting is written in the public repository");
+  for (const k of ["r2_buckets", "kv_namespaces", "d1_databases", "durable_objects", "images", "queues", "ai"]) assert.equal(j[k], undefined, `${k} would add a usage-based service`);
+  assert.match(readFileSync("next.config.mjs", "utf8"), /images: \{ unoptimized: true \}/);
+});

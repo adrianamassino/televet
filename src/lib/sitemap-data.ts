@@ -1,8 +1,8 @@
-import { unstable_cache } from "next/cache";
 import { adminClient } from "./supabase";
 import { fetchAll } from "./fetch-all";
 import { faqLanguages } from "./faq";
-import { blogLanguages, listPosts, readPost } from "./blog";
+import { blogLanguages, listPosts, postImageUrls } from "./blog";
+import { kept } from "./kept";
 import { buildEntries, splitFiles, type Entry, type SitemapData } from "./sitemap";
 
 async function load(): Promise<SitemapData> {
@@ -19,11 +19,11 @@ async function load(): Promise<SitemapData> {
   return {
     countries: (countries ?? []).map((c) => c.code),
     faqLangs: faqLanguages(),
-    blog: blogLanguages().map((lang) => ({ lang, posts: listPosts(lang).map((p) => ({ slug: p.slug, modified: p.modified || p.published, images: readPost(lang, p.slug)?.images.map((i) => i.url) })) })),
+    blog: blogLanguages().map((lang) => ({ lang, posts: listPosts(lang).map((p) => ({ slug: p.slug, modified: p.modified || p.published, images: postImageUrls(lang, p.slug) })) })),
     practices: (practices ?? []) as unknown as SitemapData["practices"],
     directoryCities: (dir.data ?? []) as SitemapData["directoryCities"],
   };
 }
 
-/** All sitemap files, rebuilt at most every 30 minutes (Google reads the index, then each file). */
-export const sitemapFiles = unstable_cache(async (): Promise<[string, Entry[]][]> => [...splitFiles(buildEntries(await load())).entries()], ["sitemap-files"], { revalidate: 1800 });
+/** All sitemap files, rebuilt at most every 30 minutes per server instance (Google reads the index, then each file). */
+export const sitemapFiles = (): Promise<[string, Entry[]][]> => kept("sitemap-files", 30 * 60 * 1000, async () => [...splitFiles(buildEntries(await load())).entries()]);

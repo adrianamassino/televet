@@ -1,0 +1,22 @@
+// Televet su Cloudflare Workers (adattatore OpenNext).
+// Costo: piano Workers a pagamento, 5 $ al mese fissi. I file statici (JS, CSS, immagini, font) sono serviti senza
+// limiti e senza costo; il codice gira solo per le pagine e le API. Nessun servizio a consumo in più: niente R2,
+// niente KV, niente Cloudflare Images. Aggiungerne uno cambia il conto: va deciso con Adriana.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "televet",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	// Il codice gira vicino al database (Supabase, Irlanda) invece che vicino al visitatore: meno attesa per pagina.
+	"placement": { "mode": "smart" },
+	// Keys and settings are entered once in the Cloudflare dashboard (Worker > Settings > Variables and Secrets) and
+	// are never written in this public repository: a publication must leave them as they are.
+	"keep_vars": true,
+	"observability": { "enabled": true },
+	"upload_source_maps": true
+}

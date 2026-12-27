@@ -3,7 +3,7 @@ import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 
 OUT = sys.argv[1]
-BASE = "http://localhost:3000"
+BASE = os.environ.get("QA_BASE", "http://localhost:3000")
 URL = BASE + "/fr/fr/reserver/cabinet-veterinaire-du-marais"
 OWNER = {"id": "11111111-1111-4111-8111-111111111111", "aud": "authenticated", "role": "authenticated", "email": "x@exemple.fr", "app_metadata": {}, "user_metadata": {}}
 SESSION = json.dumps({"access_token": "owner", "token_type": "bearer", "expires_in": 999999, "expires_at": 4102444800, "refresh_token": "r", "user": OWNER})

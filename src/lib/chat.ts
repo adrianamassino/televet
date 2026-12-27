@@ -214,7 +214,7 @@ export function ipHash(ip: string): string {
   const secret = process.env.CHAT_HASH_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "dev";
   return createHmac("sha256", secret).update(ip).digest("base64url").slice(0, 22);
 }
-export const clientIp = (req: Request) => (req.headers.get("x-forwarded-for")?.split(",")[0] ?? req.headers.get("x-real-ip") ?? "unknown").trim();
+export const clientIp = (req: Request) => (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0] ?? req.headers.get("x-real-ip") ?? "unknown").trim();
 
 /** Calls Claude (Anthropic Messages API). Requires ANTHROPIC_API_KEY. */
 export async function askClaude(system: string, messages: ChatMsg[]): Promise<string> {

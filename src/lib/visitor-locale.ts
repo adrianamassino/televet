@@ -11,7 +11,7 @@ function geoCountry(h: Headers): string | null {
       if (code) return String(code).toUpperCase();
     }
   } catch {}
-  const c = h.get("x-country") || h.get("x-vercel-ip-country");
+  const c = h.get("cf-ipcountry") || h.get("x-country") || h.get("x-vercel-ip-country");
   return c ? c.toUpperCase() : null;
 }
 

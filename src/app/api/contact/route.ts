@@ -17,7 +17,7 @@ const hits = new Map<string, number[]>();
 export const POST = handle(async (req) => {
   const b = Body.parse(await req.json().catch(() => ({})));
   if (b.website) return json({ ok: true }); // bots get a silent success
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "anon";
+  const ip = (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0])?.trim() ?? "anon";
   const now = Date.now(), recent = (hits.get(ip) ?? []).filter((t) => now - t < 3600_000);
   if (recent.length >= 5) throw new HttpError(429, "Too many messages, try again later.");
   hits.set(ip, [...recent, now]);
