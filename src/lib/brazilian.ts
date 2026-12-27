@@ -45,6 +45,9 @@ const R: Rule[] = [
   [new RegExp(`${B}([Vv]ai|[Vv]ão|[Vv]em|[Vv]êm|[Ii]r|[Vv]ir|[Ii]rá|[Vv]irá|[Vv]á|[Vv]enha|[Dd]esloca-se|[Dd]eslocam-se) a sua casa${E}`, "gu"), "$1 até sua casa"],
   [/vai ter consigo(?![\p{L}])/gu, "vai até você"], [/(?<![Nn]ão )(?<![Ee]u )(?<![\p{L}])consigo(?![\p{L}])/gu, "com você"], // never "não consigo" (I cannot)
   [/estão a juntar-se/g, "estão se juntando"], [/aconselhá-lo e orientá-lo/g, "aconselhar e orientar você"], [/diz-lhe se/g, "diz se"], [/Entretanto,/g, "Enquanto isso,"],
+  // seen on the Brazilian home on 27/12, once online: forms a Brazilian reader does not use
+  [/dizem-lhe se/g, "dizem se"], [/entrega-lhe/g, "entrega a você"], [/Porquê (?=\p{Ll})/gu, "Por que "],
+  [/Escolhe o formato/g, "Você escolhe o formato"], [/Marca um horário/g, "Você agenda um horário"], [/marca um horário/g, "agenda um horário"], [/marca online/g, "agenda online"],
   [/perto de si(?![\p{L}])/gu, "perto de você"], [/junto de si(?![\p{L}])/gu, "perto de você"], [/para si(?![\p{L}])/gu, "para você"],
   // "aceder a" takes no preposition in Brazil: "Aceda à área" → "Acesse a área"
   [/Aceda à(?![\p{L}])/gu, "Acesse a"], [/aceda à(?![\p{L}])/gu, "acesse a"], [/Aceda ao(?![\p{L}])/gu, "Acesse o"], [/aceda ao(?![\p{L}])/gu, "acesse o"], [/aceder à(?![\p{L}])/gu, "acessar a"], [/aceder ao(?![\p{L}])/gu, "acessar o"],
@@ -77,6 +80,8 @@ const R: Rule[] = [
   regender("ecrã", "tela", M2F), regender("ecrãs", "telas", M2F),
   regender("internamento", "internação", M2F), regender("alojamento", "hospedagem", M2F), regender("apagamento", "eliminação", M2F),
   regender("deslocação", "deslocamento", F2M), regender("deslocações", "deslocamentos", F2M), regender("aplicação", "aplicativo", F2M), regender("aplicações", "aplicativos", F2M),
+  // "faz-se" after the gender changes, so the participle agrees with the word Brazil reads: «A marcação faz-se» → «O agendamento é feito»
+  [new RegExp(`${B}([Aa]) (\\p{L}+) faz-se${E}`, "gu"), "$1 $2 é feita"], [new RegExp(`${B}([Oo]) (\\p{L}+) faz-se${E}`, "gu"), "$1 $2 é feito"], [/faz-se/g, "se faz"],
 
   // ── single words ─────────────────────────────────────────────────────────────────────────────────────────────────
   ...cap("telemóvel", "celular"), ...cap("telemóveis", "celulares"),
@@ -92,7 +97,7 @@ const R: Rule[] = [
   ...cap("consoante", "conforme"), ...cap("libertado", "liberado"), ...cap("libertada", "liberada"), ...cap("aceites", "aceitos"), ...cap("enviámos", "enviamos"),
   ...cap("guarde", "salve"), ...cap("marcam", "agendam"), ...cap("encriptada", "criptografada"), ...cap("encriptadas", "criptografadas"), ...cap("encriptado", "criptografado"), ...cap("encriptados", "criptografados"),
   ...cap("partilhado", "compartilhado"), ...cap("partilhada", "compartilhada"), ...cap("levantada", "retirada"), ...cap("levantado", "retirado"), ...cap("definições", "configurações"), ...cap("autocarro", "ônibus"), ...cap("sénior", "sênior"), ...cap("guardado", "salvo"), ...cap("guardada", "salva"), ...cap("guardados", "salvos"), ...cap("guardadas", "salvas"), ...cap("registados", "registrados"), ...cap("registadas", "registradas"), ...cap("palavras-passe", "senhas"), ...cap("registado", "registrado"), ...cap("registada", "registrada"),
-  ...cap("eletrónico", "eletrônico"), ...cap("eletrónica", "eletrônica"), ...cap("eletrónicos", "eletrônicos"), ...cap("cómodo", "cômodo"), ...cap("vómitos", "vômitos"),
+  ...cap("eletrónico", "eletrônico"), ...cap("eletrónica", "eletrônica"), ...cap("eletrónicos", "eletrônicos"), ...cap("cómodo", "cômodo"), ...cap("fiável", "confiável"), ...cap("fiáveis", "confiáveis"), ...cap("vómitos", "vômitos"),
 
   // ── possessives without article ("o seu animal" → "seu animal") ──────────────────────────────────────────────────
   [/(?<![\p{L}])([Oo]) seu(?![\p{L}])/gu, (_m: string, o: string) => (o === "O" ? "Seu" : "seu")],
