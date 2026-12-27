@@ -158,12 +158,15 @@ test("lists of vets read a vet's agenda once, whatever the number of services", 
   const src = (f: string) => readFileSync(f, "utf8");
   for (const f of ["src/lib/slot-preview.ts", "src/lib/next-slot.ts"]) {
     const code = src(f);
-    assert.match(code, /agendaOf\(s\.practitioner_id!, from, to\)/, `${f} takes the agenda from the shared read`);
+    assert.match(code, /const agendaOf = agendaReader\(from, to\);/, `${f} takes the agenda from the shared read, one reader per computation`);
     assert.match(code, /await Promise\.all\(\(svcs \?\? \[\]\)\.map/, `${f} works the services out together`);
     assert.doesNotMatch(code, /busyFor\(|from\("opening_rules"\)|from\("practitioners"\)/, `${f} no longer reads the agenda once per service`);
   }
   const agenda = src("src/lib/agenda-reads.ts");
-  assert.match(agenda, /READING\.get\(practitionerId\)/, "requests arriving together share one read");
+  // On Cloudflare Workers a request must never wait for a promise started by another request: if the first visitor
+  // leaves, its unfinished work is abandoned and the second waits for ever. Nothing pending is kept in the module.
+  assert.doesNotMatch(agenda.replace(/\/\*[\s\S]*?\*\//g, ""), /^const \w+ = new Map<string, Promise/m, "no pending read is kept between requests");
+  assert.match(agenda, /const mine = new Map<string, Promise<Agenda>>\(\);/, "the services of one practice share the read inside one computation");
   assert.match(agenda, /if \(rules\.error\) throw/, "a database that does not answer is not taken for a vet without opening hours");
   for (const f of ["src/app/api/availability/route.ts", "src/app/api/bookings/route.ts"]) assert.doesNotMatch(src(f), /agenda-reads/, `${f}: booking reads the agenda afresh`);
 });

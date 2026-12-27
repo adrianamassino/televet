@@ -1,7 +1,7 @@
 import { kept } from "./kept";
 import { adminClient } from "./supabase";
 import { computeSlots, filterWeekdays, type Slot } from "./availability";
-import { agendaOf, busyIn } from "./agenda-reads";
+import { agendaReader, busyIn } from "./agenda-reads";
 
 export type SlotPreview = { serviceId: string; first: string; days: { day: string; slots: string[] }[] };
 
@@ -25,8 +25,9 @@ async function computeSlotPreview(practiceId: string, tz: string, type: string |
     if (error) throw new Error(error.message);   // "the database did not answer" must not be kept as "no free time"
     const from = new Date(), to = new Date(from.getTime() + 8 * 86400000);
     // the services are worked out together, and a vet's agenda is read once for all of them (agenda-reads.ts)
+    const agendaOf = agendaReader(from, to);
     const worked: { id: string; slots: Slot[] }[] = await Promise.all((svcs ?? []).map(async (s) => {
-      const a = await agendaOf(s.practitioner_id!, from, to);
+      const a = await agendaOf(s.practitioner_id!);
       return { id: s.id, slots: filterWeekdays(computeSlots({ rules: a.rules, timeZone: tz, durationMin: s.duration_min, from, days: 7, busy: busyIn(a, s.type === "home"), leadTimeMin: a.leadTimeMin }), s.weekdays) };
     }));
     let best: { id: string; slots: Slot[] } | null = null;

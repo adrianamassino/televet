@@ -15,11 +15,15 @@ import { withTravel, type BusyItem } from "./travel";
  * number of services, and the services of a practice are worked out together: about 7 reads and 3 round trips.
  *
  * Booking itself does not use this: /api/availability and /api/bookings read the agenda afresh every time.
+ *
+ * The read under way is shared only inside ONE computation (the services of one practice, worked out together). It is
+ * never shared between two requests: on Cloudflare Workers a request must not wait for a promise started by another
+ * one, because if the first visitor leaves, its unfinished work is abandoned and the second would wait for ever. Two
+ * requests arriving together on a cold instance therefore each read once; after that the finished result is shared.
  */
 export type Agenda = { rules: { weekday: number; start_time: string; end_time: string; slot_min: number }[]; leadTimeMin: number; travelMin: number; items: BusyItem[] };
 
 const TTL_MS = 30_000;
-const READING = new Map<string, Promise<Agenda>>();
 
 async function read(practitionerId: string, from: Date, to: Date): Promise<Agenda> {
   const db = adminClient();
@@ -33,14 +37,18 @@ async function read(practitionerId: string, from: Date, to: Date): Promise<Agend
   return { rules: (rules.data ?? []) as Agenda["rules"], leadTimeMin: (prac.data as { lead_time_min: number | null } | null)?.lead_time_min ?? 120, travelMin, items };
 }
 
-/** The agenda of a vet for the coming days. Requests arriving together share one read. */
-export function agendaOf(practitionerId: string, from: Date, to: Date): Promise<Agenda> {
-  let p = READING.get(practitionerId);
-  if (!p) {
-    p = kept(`agenda:${practitionerId}`, TTL_MS, () => read(practitionerId, from, to)).finally(() => READING.delete(practitionerId));
-    READING.set(practitionerId, p);
-  }
-  return p;
+/**
+ * Returns the function that gives a vet's agenda for the coming days, for ONE computation: call it once per practice
+ * worked out, then ask it for each service. Services of the same vet share the one read; nothing pending outlives the
+ * computation (see above).
+ */
+export function agendaReader(from: Date, to: Date): (practitionerId: string) => Promise<Agenda> {
+  const mine = new Map<string, Promise<Agenda>>();
+  return (practitionerId) => {
+    let p = mine.get(practitionerId);
+    if (!p) { p = kept(`agenda:${practitionerId}`, TTL_MS, () => read(practitionerId, from, to)); mine.set(practitionerId, p); }
+    return p;
+  };
 }
 
 /** Busy intervals as seen by a new appointment of the given kind (a home visit needs the travel time around the others). */
