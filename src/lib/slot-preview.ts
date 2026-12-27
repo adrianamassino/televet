@@ -1,3 +1,4 @@
+import { kept } from "./kept";
 import { adminClient } from "./supabase";
 import { computeSlots, filterWeekdays, type Slot } from "./availability";
 import { busyFor } from "./busy";
@@ -9,11 +10,19 @@ export type SlotPreview = { serviceId: string; first: string; days: { day: strin
  * (every day of the window is returned, empty days included, so the columns line up between cards). Best-effort: errors → null.
  */
 export async function slotPreview(practiceId: string, tz: string, type?: string, days = 5): Promise<SlotPreview | null> {
-  try {
+  // Computed at most once a minute per practice (some twenty database reads each time): a results page asked a hundred
+  // times in a minute costs one computation, and the last known times are shown if the database does not answer.
+  try { return await kept(`slot-preview:${practiceId}:${type ?? ""}:${days}:${tz}`, 60_000, () => computeSlotPreview(practiceId, tz, type, days), { staleMs: 10 * 60_000 }); }
+  catch { return null; }
+}
+
+async function computeSlotPreview(practiceId: string, tz: string, type: string | undefined, days: number): Promise<SlotPreview | null> {
+  {
     const db = adminClient();
     let sq = db.from("services").select("id, practitioner_id, duration_min, weekdays, type").eq("practice_id", practiceId).eq("active", true).not("practitioner_id", "is", null);
     if (type) sq = sq.eq("type", type);
-    const { data: svcs } = await sq.limit(4);
+    const { data: svcs, error } = await sq.limit(4);
+    if (error) throw new Error(error.message);   // "the database did not answer" must not be kept as "no free time"
     const from = new Date(), to = new Date(from.getTime() + 8 * 86400000);
     let best: { id: string; slots: Slot[] } | null = null;
     for (const s of svcs ?? []) {
@@ -26,7 +35,7 @@ export async function slotPreview(practiceId: string, tz: string, type?: string,
     }
     if (!best) return null;
     return { serviceId: best.id, first: best.slots[0].start, days: dayWindow(tz, days).map((day) => ({ day, slots: best!.slots.filter((x) => x.day === day).map((x) => x.start) })) };
-  } catch { return null; }
+  }
 }
 
 /** The next `n` calendar days (YYYY-MM-DD) in a time zone, starting today. */

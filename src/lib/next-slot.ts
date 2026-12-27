@@ -1,14 +1,22 @@
+import { kept } from "./kept";
 import { adminClient } from "./supabase";
 import { computeSlots, filterWeekdays } from "./availability";
 import { busyFor } from "./busy";
 
 /** First free slot (next 7 days) of a practice for a service type; null when none or booking disabled. Best-effort: errors → null. */
 export async function nextSlot(practiceId: string, tz: string, type?: string): Promise<{ start: string; serviceId: string } | null> {
-  try {
+  // at most one computation a minute per practice (see slot-preview.ts): lists of vets are asked far more often than agendas change
+  try { return await kept(`next-slot:${practiceId}:${type ?? ""}:${tz}`, 60_000, () => computeNextSlot(practiceId, tz, type), { staleMs: 10 * 60_000 }); }
+  catch { return null; }
+}
+
+async function computeNextSlot(practiceId: string, tz: string, type?: string): Promise<{ start: string; serviceId: string } | null> {
+  {
     const db = adminClient();
     let sq = db.from("services").select("id, practitioner_id, duration_min, weekdays, type").eq("practice_id", practiceId).eq("active", true).not("practitioner_id", "is", null);
     if (type) sq = sq.eq("type", type);
-    const { data: svcs } = await sq.limit(4);
+    const { data: svcs, error } = await sq.limit(4);
+    if (error) throw new Error(error.message);
     const from = new Date(), to = new Date(from.getTime() + 8 * 86400000);
     let best: { start: string; serviceId: string } | null = null;
     for (const s of svcs ?? []) {
@@ -20,5 +28,5 @@ export async function nextSlot(practiceId: string, tz: string, type?: string): P
       if (slots[0] && (!best || slots[0].start < best.start)) best = { start: slots[0].start, serviceId: s.id };
     }
     return best;
-  } catch { return null; }
+  }
 }

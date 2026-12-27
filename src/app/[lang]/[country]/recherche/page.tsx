@@ -4,6 +4,7 @@ import { pick } from "@/lib/pick";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { byFeaturedThenSoonest } from "@/lib/featured";
+import { kept } from "@/lib/kept";
 import { isOffered } from "@/lib/real-prices";
 import { VI } from "@/components/VI";
 import { adminClient } from "@/lib/supabase";
@@ -38,8 +39,13 @@ export default async function Results({ params, searchParams }: P) {
   const db = adminClient();
   let list: Row[] = [];
   try {
-    const { data } = await db.from("practices").select("id, name, slug, kind, headline, address, postal_code, city, timezone, country, logo_url, cover_url, languages, species, lat, lng, booking_enabled, commission_pct, commission_fixed_cents, featured_rank, services(type, active, price_cents, currency, online_payment), service_zones(*)").eq("country", cc).eq("published", true).limit(500);
-    list = (data ?? []) as unknown as Row[];
+    // The vets of a country are read once a minute, not on every request: a wave of visits (or of robots) then costs
+    // one read, and the last known list is shown if the database does not answer. The rows are shared: never modify them.
+    list = await kept(`search:practices:${cc}`, 60_000, async () => {
+      const { data, error } = await db.from("practices").select("id, name, slug, kind, headline, address, postal_code, city, timezone, country, logo_url, cover_url, languages, species, lat, lng, booking_enabled, commission_pct, commission_fixed_cents, featured_rank, services(type, active, price_cents, currency, online_payment), service_zones(*)").eq("country", cc).eq("published", true).limit(500);
+      if (error) throw new Error(error.message);
+      return (data ?? []) as unknown as Row[];
+    }, { staleMs: 15 * 60_000 });
   } catch { /* none */ }
   // filters: language spoken and animal treated narrow the list; "available today / within 3 days" is applied once the free times are known
   const SP = PORTRAITS;

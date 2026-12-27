@@ -4,6 +4,7 @@ import { Calendar, CircleCheck, FolderPlus } from "lucide-react";
 import { areaCopy, regionName, regionsOf } from "@/lib/regions";
 import { pick } from "@/lib/pick";
 import { faqWithPrices } from "@/lib/faq";
+import { kept } from "@/lib/kept";
 import { SPECIALTIES_FR } from "./specialties-fr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -47,7 +48,14 @@ export default async function OwnerHome({ params }: P) {
   const w = pick(welcome, lang, country);
   const base = `/${lang}/${country}`;
   let vets: { id: string; name: string; slug: string; kind: string; headline: string | null; address: string | null }[] = [];
-  try { const { data } = await adminClient().from("practices").select("id, name, slug, kind, headline, address").eq("country", cc).eq("published", true).order("featured_rank", { ascending: true, nullsFirst: false }).order("created_at", { ascending: false }).limit(6); vets = data ?? []; } catch { /* no data yet */ }
+  // read once a minute per country (the page is asked far more often than vets change), last known list if the database does not answer
+  try {
+    vets = await kept(`home:vets:${cc}`, 60_000, async () => {
+      const { data, error } = await adminClient().from("practices").select("id, name, slug, kind, headline, address").eq("country", cc).eq("published", true).order("featured_rank", { ascending: true, nullsFirst: false }).order("created_at", { ascending: false }).limit(6);
+      if (error) throw new Error(error.message);
+      return data ?? [];
+    }, { staleMs: 15 * 60_000 });
+  } catch { /* no data yet */ }
   let cities: { slug: string; name: string; n: number }[] = [];
   try { cities = (await cityCounts(cc)).slice(0, 12); } catch { /* none */ }
   const D = DIR[lang] ?? DIR.en, F = pick(FOCUS, lang, country);

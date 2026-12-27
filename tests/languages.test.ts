@@ -35,6 +35,10 @@ for (const lang of COMPLETE) {
     }
   });
 
+}
+
+// The FAQ page of a language shows that language (it used to show French everywhere but in France).
+for (const lang of ["it", "en", "es", "pl"]) {
   test(`${lang}: the FAQ exists in that language, question for question`, () => {
     assert.ok(faqLanguages().includes(lang));
     const fr = faqFor("fr").items, own = faqFor(lang);
@@ -44,12 +48,22 @@ for (const lang of COMPLETE) {
     const page = readFileSync("src/app/[lang]/[country]/faq/page.tsx", "utf8");
     for (const dict of ["TITLE", "DESC", "H1"]) assert.match(page, new RegExp(`const ${dict}: Record<string, string> = \\{[^\\n]*\\b${lang}: "`), `FAQ page ${dict} in ${lang}`);
   });
+}
+
+for (const lang of COMPLETE) {
 
   test(`${lang}: account, payment, password, video call and reminder texts exist in that language`, () => {
     for (const f of ["src/components/OwnerAccount.tsx", "src/app/booking/[id]/page.tsx", "src/components/AppPay.tsx", "src/components/ResetPassword.tsx", "src/components/JoinVideo.tsx", "src/lib/pet-reminder-mail.ts", "src/app/[lang]/[country]/compte/page.tsx", "src/app/[lang]/[country]/blog/page.tsx"])
       assert.match(readFileSync(f, "utf8"), new RegExp(`(^|[{,\\s])${lang}: ?[{"]`, "m"), `${f}: no "${lang}"`);
   });
 }
+
+test("legal pages exist in Spanish and Polish too (they showed English)", () => {
+  for (const lang of ["es", "pl"]) {
+    const en = leaves(LEGAL.en), own = new Map(leaves(LEGAL[lang]));
+    for (const [key, value] of en) { assert.ok(own.has(key), `${lang}: ${key}`); assert.notEqual(own.get(key), value, `${lang}: ${key} is still in English`); }
+  }
+});
 
 test("Polish numbers: the word follows the number (1 rok, 3 lata, 5 lat; 1 klinika, 2 kliniki, 5 klinik)", () => {
   const years = PROFILE.pl.yearsOf!, clinics = DIR.pl.clinics, found = SR.pl.found;

@@ -69,7 +69,7 @@ export const LEGAL_LABEL = addAR({
   nl: { privacy: "Privacy", terms: "Gebruiksvoorwaarden", medical: "Medische disclaimer" },
 });
 
-/** Draft legal texts (FR/IT/EN/PL). Other languages fall back to English. To be reviewed by a lawyer before launch. */
+/** Draft legal texts (FR/IT/EN/ES/PL). Other languages fall back to English. To be reviewed by a lawyer before launch. */
 export const LEGAL = {
   fr: {
     draft: "Version provisoire à valider par un juriste avant la mise en ligne.",
@@ -135,6 +135,33 @@ export const LEGAL = {
       ["Emergency", "Trouble breathing, heavy bleeding, trauma, seizures, poisoning, severe pain: go to an emergency veterinary clinic immediately."]],
   },
 } as Record<string, Record<string, any>>;
+LEGAL.es = {
+  draft: "Versión provisional, pendiente de revisión por un abogado antes del lanzamiento.",
+  privacy: [
+    ["Quiénes somos", "Televet está operado por [denominación social y domicilio por completar], París, Francia. Contacto: contact@televet.co."],
+    ["Datos que recogemos", "Cuenta (nombre, correo electrónico), animales (nombre, especie, raza, edad), citas, dirección para las visitas a domicilio, mensajes enviados al chat y al formulario de contacto. Para los veterinarios: datos profesionales y de cobro."],
+    ["Para qué", "Para prestar el servicio (reserva, pago, video, informe), enviar confirmaciones y recordatorios, responder a tus solicitudes, proteger la plataforma y cumplir las obligaciones legales."],
+    ["Videoconsulta e informe", "Solo se crea una transcripción con el consentimiento del propietario. Se usa únicamente para preparar un borrador de informe que el veterinario revisa y valida, y después se elimina."],
+    ["Destinatarios", "El veterinario que elijas, nuestros proveedores técnicos (alojamiento, correo electrónico, pagos, video, calendario) y, cuando la ley lo exija, las autoridades. No vendemos tus datos."],
+    ["Conservación", "Mientras exista tu cuenta y después durante los plazos legales. Las conversaciones del chat se eliminan automáticamente tras un periodo limitado."],
+    ["Tus derechos", "Acceso, rectificación, supresión, limitación, oposición y portabilidad escribiendo a contact@televet.co. Puedes presentar una reclamación ante la autoridad de protección de datos de tu país."],
+  ],
+  terms: [
+    ["Objeto", "Televet pone en contacto a propietarios de animales con veterinarios y clínicas independientes para visitas a domicilio, videoconsultas y citas en clínica."],
+    ["Papel de Televet", "Televet es una plataforma técnica de reserva, pago y videollamada. Los actos veterinarios se realizan bajo la exclusiva responsabilidad de los veterinarios."],
+    ["Cuenta y reserva", "Garantizas que la información que facilitas es exacta. El precio, la duración y las condiciones de cancelación se muestran antes de reservar."],
+    ["Pago", "El pago en línea lo gestionan nuestros proveedores (Stripe, Mercado Pago); Televet no almacena los datos de tu tarjeta."],
+    ["Cancelación", "Las condiciones de cancelación y cambio de cita se muestran al reservar y en el correo de confirmación."],
+    ["Responsabilidad", "Televet no es un servicio de urgencias. Si la vida de tu animal corre peligro, acude de inmediato a una clínica de urgencias."],
+    ["Ley aplicable", "Derecho francés. Los consumidores conservan los derechos imperativos de su país de residencia."],
+  ],
+  medical: [
+    ["Lo que la plataforma no es", "No es un servicio de urgencias ni sustituye un examen clínico cuando es necesario."],
+    ["Teleconsejo", "Solo orientación general: no es un diagnóstico personalizado ni una receta."],
+    ["Teleconsulta", "Acto veterinario regulado por la ley, reservado a los animales que el profesional ya atiende, en las condiciones vigentes. El veterinario puede derivarte a una consulta presencial."],
+    ["Urgencia", "Dificultad para respirar, hemorragia importante, traumatismo, convulsiones, intoxicación, dolor intenso: acude de inmediato a una clínica veterinaria de urgencias."],
+  ],
+};
 LEGAL.pl = {
   draft: "Wersja robocza — do weryfikacji przez prawnika przed uruchomieniem.",
   privacy: [

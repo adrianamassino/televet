@@ -1,10 +1,22 @@
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 
+/**
+ * A read that the database does not answer gives up after 10 seconds instead of keeping the page (and the visitor)
+ * waiting for as long as the connection stays open. Writes are never cut short: a booking or a payment record that is
+ * on its way must not be reported as failed when it may have been saved.
+ */
+const READ_TIMEOUT_MS = 10_000;
+export const readTimeoutFetch: typeof fetch = (input, init) => {
+  const method = (init?.method ?? (typeof input === "object" && "method" in input ? input.method : "GET")).toUpperCase();
+  if ((method !== "GET" && method !== "HEAD") || init?.signal) return fetch(input, init);
+  return fetch(input, { ...init, signal: AbortSignal.timeout(READ_TIMEOUT_MS) });
+};
+
 /** Server-only client with full access. Never import this in client components. */
 export function adminClient(): SupabaseClient {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error("Supabase is not configured (see .env.example)");
-  return createClient(url, key, { auth: { persistSession: false } });
+  return createClient(url, key, { auth: { persistSession: false }, global: { fetch: readTimeoutFetch } });
 }
 
 /**
@@ -15,7 +27,7 @@ export function adminClient(): SupabaseClient {
 export function publicClient(): SupabaseClient {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) throw new Error("Supabase is not configured (see .env.example)");
-  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: readTimeoutFetch } });
 }
 
 /** Returns the signed-in user from the `Authorization: Bearer <jwt>` header, or null. */

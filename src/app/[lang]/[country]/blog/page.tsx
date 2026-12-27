@@ -28,7 +28,7 @@ const BLOG_META: Record<string, { title: string; desc: string }> = {
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country } = await params;
   const m = BLOG_META[lang] ?? BLOG_META.en;
-  return pageMetadata({ title: m.title, description: m.desc, lang, country, path: (l, c) => `/${l}/${c}/blog`, onlyCountry: country.toUpperCase(), index: listPosts(lang).length > 0 });
+  return pageMetadata({ title: m.title, description: m.desc, lang, country, path: (l, c) => `/${l}/${c.toLowerCase()}/blog`, onlyCountry: country.toUpperCase(), index: listPosts(lang).length > 0 });
 }
 
 export default async function BlogIndex({ params }: P) {

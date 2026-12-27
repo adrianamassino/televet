@@ -6,8 +6,8 @@ import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE } from 
 import PageHero from "@/components/PageHero";
 
 type P = { params: Promise<{ lang: string; country: string }> };
-const TITLE: Record<string, string> = { fr: "FAQ téléconseil, téléconsultation et vétérinaire à domicile | Televet", pl: "FAQ: teleporada i wizyta domowa weterynarza | Televet" };
-const DESC: Record<string, string> = { fr: "Toutes les réponses sur le téléconseil vétérinaire, la téléconsultation, le vétérinaire à domicile, les tarifs, le paiement et les ordonnances.", pl: "Odpowiedzi na pytania o teleporadę weterynaryjną, telekonsultację, wizyty domowe, ceny, płatności i recepty." };
+const TITLE: Record<string, string> = { fr: "FAQ téléconseil, téléconsultation et vétérinaire à domicile | Televet", it: "FAQ: veterinario online e a domicilio | Televet", en: "FAQ: online vet advice and home-visit vets | Televet", es: "FAQ: veterinario online y a domicilio | Televet", pl: "FAQ: teleporada i wizyta domowa weterynarza | Televet" };
+const DESC: Record<string, string> = { fr: "Toutes les réponses sur le téléconseil vétérinaire, la téléconsultation, le vétérinaire à domicile, les tarifs, le paiement et les ordonnances.", it: "Tutte le risposte su teleconsiglio veterinario, videoconsulto, veterinario a domicilio, tariffe, pagamento e ricette.", en: "Answers about veterinary tele-advice, video consultations, home-visit vets, prices, payment and prescriptions.", es: "Todas las respuestas sobre el teleconsejo veterinario, la teleconsulta, el veterinario a domicilio, los precios, el pago y las recetas.", pl: "Odpowiedzi na pytania o teleporadę weterynaryjną, telekonsultację, wizyty domowe, ceny, płatności i recepty." };
 const H1: Record<string, string> = { fr: "Foire aux questions", it: "Domande frequenti", en: "Frequently asked questions", es: "Preguntas frecuentes", pl: "Najczęściej zadawane pytania", pt: "Perguntas frequentes", de: "Häufige Fragen", nl: "Veelgestelde vragen" };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
