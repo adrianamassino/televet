@@ -93,6 +93,12 @@ Adriana non vuole pagine metà in inglese, né la FAQ in francese fuori dalla Fr
 - **Testi tenuti come elenchi in ordine di lingua** (`[fr, it, en, es, pl]`: dashboard e iscrizione dei veterinari, visite a domicilio, libretto di salute): portoghese, tedesco e olandese (e il polacco del libretto) stanno in `src/lib/more-languages.ts`, chiave per chiave; il componente chiede prima lì (`more("vet", lang, k, country) ?? …`). Una chiave nuova in uno di quegli elenchi va aggiunta anche lì: il test lo pretende.
 - Le e-mail automatiche (`src/lib/email/templates.ts`) sono in otto lingue; in portoghese usano le parole del Portogallo anche per il Brasile (l'e-mail non conosce il paese).
 
+## Bozze degli articoli: sul sito, ma non pubblicate (dal 28 dicembre 2026)
+Richiesta di Adriana: gli articoli nuovi (`content/blog-drafts`, 2.085 bozze in otto lingue) stanno sul sito «come bozze», perché lei e un veterinario di Televet possano rileggerli prima della pubblicazione.
+- Pagine: `/<lingua>/<paese>/blog/brouillons` (elenco) e `/…/blog/brouillons/<indirizzo>` (la bozza come apparirà, con l'avviso in alto). Calcolate a ogni richiesta da `public/draft-data`, che `scripts/build-drafts.mjs` scrive alla build (mai nel repository).
+- **Una bozza non è un articolo**: `noindex`, nessun `canonical` verso il blog, nessun dato strutturato, mai in sitemap, in `llms.txt` o nell'indice del blog, e **nessuna pagina del sito porta un link verso le bozze** (un test lo controlla). Niente contatore di visite né riquadri di prenotazione su quelle pagine.
+- Pubblicare = spostare il file da `content/blog-drafts/<lingua>/` a `content/blog/<lingua>/` dopo la rilettura di un veterinario (`content/blog-drafts/README.md`). Mai pubblicare in blocco senza rilettura: sono contenuti di salute.
+
 ## CRM del team: contatti, cliniche, raccolta (dal 27 dicembre 2026)
 Adriana vuole un solo posto, nell'admin, per i contatti di veterinari e cliniche, le campagne e-mail con rilancio e la storia di ogni contatto.
 - Dove: `/admin/crm` (solo chi è in `ADMIN_EMAILS`), tabelle `crm_*` (le legge solo il server), libreria `src/lib/crm.ts`. **Nessuna e-mail parte senza il sì di Adriana**: le campagne restano bozze finché non le avvia lei.

@@ -21,6 +21,12 @@
   X-Robots-Tag: noindex, nofollow
   Cache-Control: private, no-store
 
+# Bozze degli articoli, scritte alla build: le legge il codice del sito per le pagine /blog/brouillons.
+# Non sono articoli pubblicati: i motori di ricerca non devono indicizzarle.
+/draft-data/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, no-store
+
 # Lettura del testo dalle foto (file grandi, copiati dalla libreria a ogni build)
 /ocr/*
   Cache-Control: public, max-age=2592000
