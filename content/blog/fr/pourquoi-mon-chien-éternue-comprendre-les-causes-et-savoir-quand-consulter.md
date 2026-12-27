@@ -19,9 +19,9 @@ _🐶_ **_Votre chien éternue souvent et vous vous interrogez ?_**
 
 _Nos vétérinaires répondent en quelques minutes par téléconseil — sans déplacement, sans stress pour votre animal._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -57,9 +57,9 @@ _🌫️_ **_Environnement poussiéreux, fumée, irritants ? Un doute sur les é
 
 _Nos vétérinaires vous confirment en quelques minutes si la situation est bénigne ou nécessite un suivi._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -71,9 +71,9 @@ _🌸_ **_Allergie saisonnière ou simple irritation ? Faites la différence ave
 
 _Un vétérinaire Televet vous oriente immédiatement vers le bon traitement antiallergique._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -95,9 +95,9 @@ _🦠_ **_Éternuements avec toux, fatigue ou sécrétions épaisses ?_**
 
 _C'est le signe d'une infection respiratoire à ne pas laisser évoluer. Nos vétérinaires évaluent la situation maintenant._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -109,9 +109,9 @@ _🚨_ **_Corps étranger dans le nez ? Éternuements violents et soudains ?_**
 
 _C'est une urgence. Contactez nos vétérinaires immédiatement pour connaître la marche à suivre._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -123,9 +123,9 @@ _🦷_ **_Infection dentaire, sinusite, éternuements chroniques ?_**
 
 _Ces problèmes sont souvent liés. Nos vétérinaires établissent le lien et vous orientent vers la bonne prise en charge._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -137,9 +137,9 @@ _⚠️_ **_Éternuements chroniques avec saignements nasaux ?_**
 
 _Ne tardez pas. Nos vétérinaires vous donnent un premier avis immédiat et vous disent si une consultation urgente s'impose._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -166,9 +166,9 @@ _🔴_ **_Votre chien présente un ou plusieurs de ces signes d'alerte ?_**
 
 _Agissez maintenant. Nos vétérinaires sont disponibles soir et week-end pour vous guider en quelques minutes._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
 _Sans déplacement, sans attente, sans stress pour votre chien._
 
@@ -199,9 +199,9 @@ _✅_ **_La télémédecine vétérinaire, c'est simple, rapide et accessible._*
 
 _Téléconseil depuis chez vous ou vétérinaire qui se déplace — vous choisissez ce qui convient le mieux à votre chien._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -271,9 +271,9 @@ _💬_ **_Votre chien éternue beaucoup ? Ne laissez pas s'installer une cause s
 
 _Nos vétérinaires identifient la cause en quelques minutes par téléconseil._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -287,9 +287,9 @@ _🌿_ **_Allergie chronique confirmée ? Nos vétérinaires vous accompagnent s
 
 _Suivi à distance, ajustement des traitements, conseils saisonniers — tout depuis chez vous._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -316,9 +316,9 @@ _🩸_ **_Éternuements avec sang : urgence absolue._**
 
 _Contactez nos vétérinaires maintenant — ils vous guident immédiatement sur la conduite à tenir avant la clinique._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -343,9 +343,9 @@ _🔁_ **_Votre chien éternue constamment ? C'est un signal à ne pas ignorer._
 
 _Une téléconsultation permet d'identifier la cause chronique et de mettre en place un suivi adapté._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -359,9 +359,9 @@ _😄_ **_Éternuement de joie ou début d'allergie ? Difficile à distinguer se
 
 _Nos vétérinaires vous aident à faire la différence en quelques questions — rapidement et sereinement._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -384,9 +384,9 @@ _🤔_ **_Votre chien éternue à chaque caresse ? Sensibilité ou allergie cuta
 
 _Un vétérinaire Televet analyse ce comportement précis et vous propose des solutions concrètes._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -400,9 +400,9 @@ _😮‍💨_ **_Toux ET éternuements ensemble ? Ne sous-estimez pas ce duo._**
 
 _Infection respiratoire, bronchite, allergie : nos vétérinaires évaluent la situation et vous orientent sans délai._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -416,9 +416,9 @@ Dans ce cas, obtenir un **conseil vétérinaire en ligne** via T permet d’év
 
 Nos vétérinaires vous disent si c'est une allergie à traiter ou une affection nasale à explorer.
 
-💬 [**Téléconseil vétérinaire**](/fr/fr/teleconsultation-veterinaire) [— dès 20€](/fr/fr/teleconsultation-veterinaire)
+💬 [**Téléconseil vétérinaire**](/fr/fr/teleconsultation-veterinaire){? [— dès {video}](/fr/fr/teleconsultation-veterinaire)?}
 
-🏠 [**Vétérinaire à domicile**](/fr/fr/veterinaire-a-domicile) [— dès 80€](/fr/fr/veterinaire-a-domicile)
+🏠 [**Vétérinaire à domicile**](/fr/fr/veterinaire-a-domicile){? [— dès {home}](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -432,6 +432,6 @@ _😮_ **_Éternuement inversé fréquent ? Mieux vaut vérifier._**
 
 _Bénin dans la plupart des cas, mais parfois révélateur d'une anomalie respiratoire. Nos vétérinaires font le point avec vous._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}

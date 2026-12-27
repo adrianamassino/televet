@@ -1,6 +1,6 @@
 # Scheduler independent of the hosting: calls the site's cron endpoints.
 # No secret to configure: each run proves it is this repository's job with a short-lived GitHub token (OIDC).
-# Optional: variable APP_URL (default https://televet.netlify.app; set https://televet.co after the domain switch).
+# The site is https://televet.co (Cloudflare Workers since 27/12/2026). Optional: variable APP_URL to call another address.
 name: cron
 on:
   schedule:
@@ -17,7 +17,7 @@ jobs:
     steps:
       - name: Call cron endpoints
         env:
-          APP_URL: ${{ vars.APP_URL || 'https://televet.netlify.app' }}
+          APP_URL: ${{ vars.APP_URL || 'https://televet.co' }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           SCHEDULE: ${{ github.event.schedule }}
         run: |

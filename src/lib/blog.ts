@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 import INDEX from "@/generated/blog-index.json";
+import { fillPrices, type Floors } from "@/lib/real-prices";
 
 const ROOT = path.join(process.cwd(), "content", "blog");
 
@@ -72,10 +73,13 @@ export function postImages(content: string, cover: string): PostImage[] {
   if (cover && !seen.has(cover)) out.unshift({ url: isUnsplash(cover) ? unsplashAt(cover, 1200) : cover, alt: "" });
   return out;
 }
-/** Markdown → HTML with the image markup above (a picture alone on its line becomes a <figure>). */
-export function renderPost(content: string, lang: string): string {
+/** Real prices of the country the article is shown in (see src/lib/real-prices.ts). Without them every price part is dropped. */
+export type PostPrices = { floors: Floors | null; locale: string };
+/** Markdown → HTML with the image markup above (a picture alone on its line becomes a <figure>).
+ *  Prices are put in first: an article never carries an amount typed by hand, only {video} / {home}. */
+export function renderPost(content: string, lang: string, prices?: PostPrices): string {
   let n = 0;
-  const md = content.replace(/^[ \t]*!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)[ \t]*$/gm, (_m, alt: string, src: string, cap?: string) => `\n${figure(src, alt, cap ?? null, n++, lang)}\n`);
+  const md = fillPrices(content, prices?.floors, prices?.locale ?? lang).replace(/^[ \t]*!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)[ \t]*$/gm, (_m, alt: string, src: string, cap?: string) => `\n${figure(src, alt, cap ?? null, n++, lang)}\n`);
   return marked.parse(md, { async: false }) as string;
 }
 
@@ -115,10 +119,10 @@ export function postImageUrls(lang: string, slug: string): string[] | undefined 
   return readPost(lang, slug)?.images.map((i) => i.url);
 }
 
-export function readPost(lang: string, slug: string): (Post & { html: string; images: PostImage[] }) | null {
+export function readPost(lang: string, slug: string, prices?: PostPrices): (Post & { html: string; images: PostImage[] }) | null {
   const file = path.join(ROOT, lang, `${slug}.md`);
   if (!path.resolve(file).startsWith(ROOT) || !fs.existsSync(file)) return null;
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
-  return { ...postMeta(lang, slug, data), html: renderPost(content, lang), images: postImages(content, String(data.cover ?? "")) };
+  return { ...postMeta(lang, slug, data), html: renderPost(content, lang, prices), images: postImages(content, String(data.cover ?? "")) };
 }
 

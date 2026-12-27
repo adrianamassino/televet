@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COUNTRIES } from "@/lib/countries";
-import { faqFor, faqLanguages } from "@/lib/faq";
+import { faqFor, faqLanguages, faqWithPrices } from "@/lib/faq";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 
@@ -23,7 +23,7 @@ export default async function FaqPage({ params }: P) {
   const { lang, country } = await params;
   const cc = country.toUpperCase();
   if (!COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang)) notFound();
-  const { items } = faqFor(lang);
+  const { items } = await faqWithPrices(lang, cc);
   const url = `${SITE}/${lang}/${country}/faq`;
   const ld = [organizationLd(), faqLd(items), breadcrumbLd([{ name: "Televet", url: `${SITE}/${lang}/${country}/` }, { name: "FAQ", url }])];
   return (

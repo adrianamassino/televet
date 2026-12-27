@@ -1,0 +1,33 @@
+# Keeps the prices announced on the pages built ahead (articles, pricing, FAQ) equal to what vets really offer.
+# Every hour: reads the lowest prices the running site computes from the vets' agendas. When one changed, the new
+# src/generated/price-floors.json is committed on main, and that commit publishes the site again (Cloudflare builds
+# main), so every page shows the new price. Pages rendered on request (home, search, service pages) follow by
+# themselves within ten minutes. Nothing is committed when no price changed.
+# No secret: the address is public and the commit uses this run's own GitHub token. Rule and notation: src/lib/real-prices.ts
+name: prices
+on:
+  schedule:
+    - cron: "23 * * * *"   # GitHub does not guarantee the exact minute
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: prices, cancel-in-progress: false }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the lowest prices vets offer today
+        run: |
+          set -e
+          curl -fsS -m 60 --retry 2 "https://televet.co/api/price-floors" -o "$RUNNER_TEMP/floors.json"
+          node scripts/price-floors.mjs "$RUNNER_TEMP/floors.json"
+      - name: Publish the site again when a price changed
+        run: |
+          set -e
+          git diff --quiet -- src/generated/price-floors.json && { echo "prices unchanged: nothing to publish"; exit 0; }
+          git config user.name "televet-bot"; git config user.email "bot@televet.co"
+          git commit -q -m "Prezzi reali aggiornati dalle agende dei veterinari ($(date -u +%F)) [skip netlify]" -- src/generated/price-floors.json
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"

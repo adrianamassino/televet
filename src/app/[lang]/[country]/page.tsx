@@ -3,7 +3,7 @@ import { welcome } from "@/lib/welcome-copy";
 import { Calendar, CircleCheck, FolderPlus } from "lucide-react";
 import { areaCopy, regionName, regionsOf } from "@/lib/regions";
 import { pick } from "@/lib/pick";
-import { faqFor } from "@/lib/faq";
+import { faqWithPrices } from "@/lib/faq";
 import { SPECIALTIES_FR } from "./specialties-fr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -52,6 +52,7 @@ export default async function OwnerHome({ params }: P) {
   try { cities = (await cityCounts(cc)).slice(0, 12); } catch { /* none */ }
   const D = DIR[lang] ?? DIR.en, F = pick(FOCUS, lang, country);
   const A = pick(ABOUT, lang, country), TVc = pick(TV, lang, country);
+  const faqItems = lang === "fr" ? (await faqWithPrices("fr", cc)).items : A.faq;   // prices in the answers: those vets really offer in this country
   const L = { ...pick(HOME_LIGHT, lang, country), book: pick(MENU, lang, country).book };
   const LK = linkCopy(lang), latest = blogLanguages().includes(lang) ? listPosts(lang).slice(0, 12) : [];
   const C = pick(CONSULT, lang, country), CP = { home: "vet-family", video: "vet-white-cat", clinic: "vet-dachshund" } as const;
@@ -175,7 +176,7 @@ export default async function OwnerHome({ params }: P) {
 
       <section className="tv-sec tv-faq" aria-labelledby="faq-h">
         <header className="tv-head"><h2 id="faq-h">{A.faqH}</h2></header>
-        {(lang === "fr" ? faqFor("fr").items : A.faq).map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
+        {faqItems.map((x) => <details key={x.q}><summary>{x.q}</summary><p>{x.a}</p></details>)}
       </section>
 
       <section className="tv-sec tv-dir" aria-labelledby="dir-h">

@@ -3,6 +3,7 @@ import { pageName, speciesSlug } from "@/lib/species";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blogLanguages, listPosts, readPost } from "@/lib/blog";
+import { priceFloors } from "@/lib/real-prices";
 import { COUNTRIES } from "@/lib/countries";
 import { ArticleTracker, AvailableNow } from "@/components/ConversionCtas";
 import { SITE, blogCanonicalCountry, blogUrl, ldJson, breadcrumbLd } from "@/lib/seo";
@@ -39,7 +40,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function BlogPost({ params }: P) {
   const { lang, country, slug } = await params;
-  const post = readPost(lang, decodeURIComponent(slug));
+  // prices in the text are those vets really offer in this country, at the time the page is built
+  const post = readPost(lang, decodeURIComponent(slug), { floors: await priceFloors(country), locale: `${lang}-${country.toUpperCase()}` });
   if (!post) notFound();
   const url = `${SITE}/${lang}/${country}/blog/${enc(slug)}`;
   const ld = {

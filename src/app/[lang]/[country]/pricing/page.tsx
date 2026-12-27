@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { COUNTRIES } from "@/lib/countries";
 import { pick } from "@/lib/pick";
+import { fillDeep, priceFloors } from "@/lib/real-prices";
 import { PRICING } from "@/lib/site-copy";
 import { breadcrumbLd, ldJson, pageMetadata, SITE } from "@/lib/seo";
 import "../home-brand.css";
@@ -19,7 +20,8 @@ export default async function PricingPage({ params }: P) {
   const { lang, country } = await params;
   const cc = country.toUpperCase();
   if (!COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang)) notFound();
-  const c = pick(PRICING, lang, country), base = `/${lang}/${country}`;
+  // the amounts on the cards are the lowest prices vets really offer in this country; no amount where none does
+  const c = fillDeep(pick(PRICING, lang, country), await priceFloors(cc), `${lang}-${cc}`), base = `/${lang}/${country}`;
   const ld = [breadcrumbLd([{ name: "Televet", url: `${SITE}${base}/` }, { name: c.title, url: `${SITE}${base}/pricing` }])];
   return (
     <main className="tv tv-page">

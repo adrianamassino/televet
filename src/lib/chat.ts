@@ -12,7 +12,7 @@ import { createHmac } from "node:crypto";
 import facts from "../../content/chat/facts.json";
 import { COUNTRIES } from "./countries";
 import type { Coverage } from "./coverage";
-import { faqFor } from "./faq";
+import { faqWithoutPrices } from "./faq";
 import { SERVICE_SLUGS } from "./seo";
 
 export type Audience = "owner" | "vet" | "unknown";
@@ -99,7 +99,7 @@ export function availabilityBlock(cov: Coverage | null | undefined, country: str
 }
 
 export function buildSystemPrompt(p: { lang: string; country: string; page: string; coverage?: Coverage | null }): string {
-  const faq = faqFor(p.lang).items.filter((x) => !/compléter|€|\beuros?\b/i.test(x.a + x.q)).map((x) => `Q: ${x.q}\nA: ${x.a}`).join("\n\n").slice(0, 14000);
+  const faq = faqWithoutPrices(p.lang).filter((x) => !/compléter|€|\beuros?\b/i.test(x.a + x.q)).map((x) => `Q: ${x.q}\nA: ${x.a}`).join("\n\n").slice(0, 14000);
   return `You are the website assistant of Televet, a veterinary telemedicine platform. You talk with visitors in a small chat window.
 You are an AI assistant, not a veterinarian. If asked, say so.
 

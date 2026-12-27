@@ -157,7 +157,9 @@ test("a price of 0 € or 1 € left in an agenda is a placeholder: it is never 
   assert.equal(PRICE_FLOOR_CENTS, 500);
   for (const c of [0, 100, 499, null, undefined]) assert.equal(isRealPrice(c as number), false, String(c));
   for (const c of [500, 1000, 8500]) assert.equal(isRealPrice(c), true, String(c));
-  assert.match(readFileSync("src/app/[lang]/[country]/recherche/page.tsx", "utf8"), /svcs\.filter\(\(x\) => isRealPrice\(x\.price_cents\)\)/);
+  // every list of vets uses the same rule for the "from" price on a card (see tests/real-prices.test.ts for the rule itself)
+  for (const f of ["src/app/[lang]/[country]/recherche/page.tsx", "src/app/[lang]/[country]/[service]/[city]/page.tsx", "src/app/[lang]/[country]/[service]/[city]/idf-page.tsx"])
+    assert.match(readFileSync(f, "utf8"), /isOffered/, f);
 });
 
 test("towns of a country are read page by page (the API stops at 1,000 rows per request)", () => {

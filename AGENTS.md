@@ -24,6 +24,16 @@ Il sito non è più su Netlify (il piano gratuito l'ha messo in pausa il 27/12 p
 - Solo `https://televet.co` è indicizzabile: ogni altro indirizzo (workers.dev, anteprime) risponde `noindex` e `Disallow: /` da solo, e `www` reindirizza a `televet.co`.
 - Prova in locale sul motore di Cloudflare: `npm run cf:build`, poi `npm run cf:preview`. Le prove prima di una pull request restano `npx tsc --noEmit`, `TZ=UTC npm test`, `npx next build`.
 
+## Prezzi: seguono quelli reali dei veterinari (dal 27 dicembre 2026)
+Richiesta di Adriana: i prezzi annunciati sul sito devono essere quelli che i veterinari propongono davvero su Televet, paese per paese; dove nessuno propone un servizio, il prezzo non si scrive.
+- **Mai un importo scritto a mano** in testi, pagine o articoli. Si scrive un segnaposto: `{video}` = prezzo minimo che il cliente paga per un consulto video nel paese della pagina, `{home}` = per una visita a domicilio. Il segnaposto sta sempre dentro `{? … ?}`, così tutta la frase sparisce se il prezzo non esiste:
+  - `Téléconseil{? — dès {video}?}` → «Téléconseil — dès 20 €» in Francia, «Téléconseil» dove non c'è nessun veterinario.
+  - `{?À partir de {home}||Fixé par le vétérinaire?}` → il testo dopo `||` compare quando il prezzo non c'è.
+- Per riempirli: `fillPrices(testo, await priceFloors(paese), locale)` oppure `fillDeep(oggetto, …)` per un intero blocco di testi (`src/lib/real-prices.ts`). Già collegati: articoli del blog, pagina prezzi, FAQ (home e pagina), guida dei servizi, pagine Île-de-France, schede della ricerca.
+- **Cosa conta come prezzo reale** (`isOffered`, `floorsFrom`): servizio attivo, almeno 5 € (0 € e 1 € sono segnaposto lasciati nelle agende), studio pubblicato con prenotazione aperta; un consulto video conta solo se si paga online su Televet e lo studio può incassare. L'importo è quello che paga il cliente, commissione fissa compresa.
+- Le pagine calcolate a ogni richiesta leggono le agende (memoria di 10 minuti). Quelle costruite in anticipo (articoli, prezzi, FAQ) prendono il valore alla pubblicazione: `.github/workflows/prices.yml` controlla ogni ora `/api/price-floors` e, se un minimo è cambiato, aggiorna `src/generated/price-floors.json` su `main`, cosa che ripubblica il sito. Quel file è anche il valore di riserva se le agende non si leggono. Non modificarlo a mano.
+- Due test lo fanno rispettare (`tests/real-prices.test.ts`): nessun importo nei testi del sito, nessun prezzo Televet negli articoli. Le cifre di mercato dei vecchi articoli (quanto costa in generale una clinica o un farmaco) sono elencate lì, riga per riga.
+
 ## Cosa non toccare senza accordo
 - Prenotazioni, pagamenti e disponibilità: `src/app/api/bookings`, `src/lib/payments`, `src/lib/availability.ts`, `src/lib/busy.ts`, `src/lib/travel.ts`, webhook Stripe/Mercado Pago.
 - Database: `supabase/migrations` (le migrazioni già applicate non si modificano mai; se serve, se ne aggiunge una nuova).
@@ -35,7 +45,8 @@ Il sito non è più su Netlify (il piano gratuito l'ha messo in pausa il 27/12 p
 - Font: Manrope (titoli) e Inter (testo), già caricati in `src/app/layout.tsx`.
 - Tono blu, gradienti, sobrio. Messi in avanti **videoconsulto e visita a domicilio**; la clinica viene dopo.
 - Il sito è multilingue: indirizzi `/{lingua}/{paese}/…` (es. `/fr/fr/`, `/it/it/`). **Nessun testo scritto fisso in una sola lingua**: i testi stanno nei file di copia (`src/lib/*copy*.ts`, `content/`) con almeno fr, it, en, es; le altre lingue ricadono sull'inglese.
-- Francia: il téléconseil non è una diagnosi né una prescrizione; il prezzo pubblico è «à partir de 20 €». Non promettere diagnosi o ricette online.
+- Francia: il téléconseil non è una diagnosi né una prescrizione. Non promettere diagnosi o ricette online.
+- **Nessun prezzo scritto a mano** (né «20 €» né «à partir de 80 €»): vedi «Prezzi» qui sotto.
 - Accessibilità: contrasto sufficiente, focus visibile, testo alternativo alle immagini, rispetto di `prefers-reduced-motion`.
 - Ogni pagina deve funzionare su telefono (larghezza 360 px) senza scorrimento orizzontale.
 - Annuario: le schede delle cliniche importate mostrano dati pubblici (SIRENE, OpenStreetMap con la dicitura «© OpenStreetMap»); mai nomi di persone private come nome di una clinica, mai dati copiati da Google Maps.
