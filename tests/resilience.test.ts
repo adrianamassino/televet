@@ -5,6 +5,7 @@ import { NextRequest } from "next/server";
 import { forgetKept, kept } from "../src/lib/kept";
 import { readTimeoutFetch } from "../src/lib/supabase";
 import { middleware } from "../src/middleware";
+import { CRAWL_MAX_PAGES, CRAWL_WINDOW_MS, crawlerName, forgetCrawlers, overCrawlBudget } from "../src/lib/crawl-budget";
 
 // 27/12/2026: a crawler asked for the search page 36,000 times in an hour. Each request read the database about
 // fifty times, the database went down, and every page with live data hung. What keeps that from happening again.
@@ -79,4 +80,72 @@ test("one address per page: upper-case language or country is sent to the lower-
   // the list of articles announces its translations in lower case (it was the source of the upper-case addresses)
   assert.match(readFileSync("src/app/[lang]/[country]/blog/page.tsx", "utf8"), /path: \(l, c\) => `\/\$\{l\}\/\$\{c\.toLowerCase\(\)\}\/blog`/);
   for (const f of ["src/app/[lang]/[country]/recherche/page.tsx", "src/app/[lang]/[country]/pricing/page.tsx"]) assert.doesNotMatch(readFileSync(f, "utf8"), /path: \(l, [ck]\) => `\/\$\{l\}\/\$\{[ck]\}\//, f);
+});
+
+// 27/12/2026, evening: a crawler for an AI search index loaded 300 to 450 pages a minute. It is not blocked: above its
+// budget it is told to come back later, which its documentation says it obeys.
+const SHAP = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBot/0.1.0";
+
+test("a crawler in a hurry is asked to slow down, and gets its pages again in the next window", () => {
+  forgetCrawlers();
+  for (let i = 0; i < CRAWL_MAX_PAGES; i++) assert.equal(overCrawlBudget(SHAP, 1000 + i), false, `page ${i + 1} is served`);
+  assert.equal(overCrawlBudget(SHAP, 2000), true, "the next one is refused");
+  assert.equal(overCrawlBudget("Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)", 2000), false, "another crawler has its own budget");
+  assert.equal(overCrawlBudget(SHAP, 1000 + CRAWL_WINDOW_MS), false, "a new window starts");
+});
+
+test("people, search engines, link previews and AI assistants are never slowed", () => {
+  forgetCrawlers();
+  const free = [
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Linux; Android 11; CUBOT KINGKONG 5 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+    "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +claude-user@anthropic.com)",
+    "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
+    "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+    "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+    "WhatsApp/2.23.20.0", "", null,
+  ];
+  for (const ua of free) { assert.equal(crawlerName(ua), null, String(ua)); for (let i = 0; i < 40; i++) assert.equal(overCrawlBudget(ua, 5000), false, String(ua)); }
+  for (const [ua, name] of [[SHAP, "shapbot"], ["Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "gptbot"], ["LinkupBot/1.0 (LinkupBot for web indexing; https://linkup.so/bot; bot@linkup.so)", "linkupbot"], ["Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com)", "bytespider"]] as const) assert.equal(crawlerName(ua), name);
+});
+
+test("the site answers a crawler over its budget with 429 and Retry-After, before any page is built", () => {
+  forgetCrawlers();
+  const go = (ua: string) => middleware(new NextRequest("https://televet.co/fr/fr/annuaire/lyon", { headers: { "user-agent": ua } }));
+  for (let i = 0; i < CRAWL_MAX_PAGES; i++) assert.notEqual(go(SHAP).status, 429);
+  const refused = go(SHAP);
+  assert.equal(refused.status, 429);
+  assert.equal(refused.headers.get("retry-after"), "60");
+  assert.notEqual(go("Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1").status, 429, "a person is served meanwhile");
+  forgetCrawlers();
+});
+
+test("pages that crawlers walk by the thousand read the database through the timed memo, and dead links are not written", () => {
+  const src = (f: string) => readFileSync(f, "utf8");
+  const town = src("src/app/[lang]/[country]/[service]/[city]/page.tsx");
+  assert.match(town, /practicesOffering\(cc, svc\)/, "a town page takes the practices from the shared one-minute list");
+  assert.doesNotMatch(town, /from\("practices"\)/, "and never reads the whole table itself");
+  const listing = src("src/app/[lang]/[country]/annuaire/[city]/[listing]/page.tsx");
+  assert.match(listing, /kept\(`dir:listing:/, "a clinic of the directory is read once, not on every request");
+  assert.match(listing, /d\.townPages\.home &&/, "the link to a town page is written only where that page exists");
+  assert.match(src("src/app/[lang]/[country]/annuaire/[city]/page.tsx"), /kept\(`dir:town:/);
+  assert.doesNotMatch(src("src/app/[lang]/[country]/[service]/page.tsx"), /directory_listings\(count\)/, "the service page no longer counts the clinics of every town on each request");
+});
+
+test("robots.txt: booking pages are closed, crawlers are asked for a pause, ShapBot for a longer one", async () => {
+  const { robotsFor } = await import("../src/app/robots");
+  const rules = robotsFor("televet.co").rules as { userAgent: string; disallow: string[]; crawlDelay?: number }[];
+  const all = rules.find((r) => r.userAgent === "*")!, shap = rules.find((r) => r.userAgent === "ShapBot")!;
+  assert.ok(all.disallow.includes("/*/reserver/"));
+  assert.equal(all.crawlDelay, 2);
+  assert.equal(shap.crawlDelay, 10);
+  assert.deepEqual(shap.disallow, all.disallow, "a group of its own replaces the general one: the closed paths are repeated");
+});
+
+test("a browser asking for /favicon.ico gets a file, not a page built by the server", () => {
+  const b = readFileSync("public/favicon.ico");
+  assert.ok(b.length > 500 && b[0] === 0 && b[1] === 0 && b[2] === 1 && b[3] === 0, "an .ico file");
 });

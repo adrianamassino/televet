@@ -165,7 +165,7 @@ ABOUT.pl = {
     { t: "Żywienie", d: "Dieta dopasowana do wieku, rasy i stanu zdrowia, nadwaga, alergie pokarmowe, karma sucha lub domowe posiłki: jasny plan żywieniowy i opieka w czasie." },
     { t: "Zachowanie", d: "Lęk separacyjny, szczekanie, załatwianie się w domu, agresja, lęki: zrozumienie źródła problemu i konkretne rozwiązania z weterynarzem znającym się na zachowaniu." },
     { t: "Naturopatia", d: "Uzupełniające podejście do codziennego wsparcia zwierzaka: styl życia, dieta, komfort i profilaktyka, obok opieki weterynaryjnej." },
-    { t: "Zwierzęta egzotyczne (NAC)", d: "Króliki, fretki, ptaki, złote rybki i inne nowe zwierzęta domowe: weterynarze, którzy znają ich specyfikę, a których często trudno znaleźć w okolicy." },
+    { t: "Zwierzęta egzotyczne", d: "Króliki, fretki, ptaki, złote rybki i inne nowe zwierzęta domowe: weterynarze, którzy znają ich specyfikę, a których często trudno znaleźć w okolicy." },
     { t: "Konie", d: "Konie i osły: porady, kontrola i wskazówki na odległość, by oszczędzić czas i uniknąć wizyt, gdy nie są potrzebne." },
   ],
   faqH: "Najczęstsze pytania",

@@ -1,3 +1,5 @@
+import { practicesOffering, servesTown } from "@/lib/city-services";
+import { kept } from "@/lib/kept";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
@@ -43,15 +45,12 @@ async function load(lang: string, country: string, service: string, city: string
   const svc = serviceFromSlug(lang, service);
   if (!COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang) || !svc) return null;
   const db = adminClient();
-  const { data } = await db.from("practices")
-    .select("id, name, slug, headline, address, postal_code, city, languages, phone, timezone, country, booking_enabled, commission_pct, commission_fixed_cents, services!inner(type, active, price_cents, currency, online_payment), service_zones(postal_codes)")
-    .eq("country", cc).eq("published", true).eq("services.type", svc).eq("services.active", true);
-  const inCity = (p: { city: string | null; address: string | null; postal_code: string | null }) =>
-    p.city ? slugify(p.city) === city : slugify(`${p.address ?? ""} ${p.postal_code ?? ""}`).includes(city);
-  const list = (data ?? []).filter((p) => svc === "video" || inCity(p)
-    || (p.service_zones ?? []).some((z: { postal_codes: string[] }) => (z.postal_codes ?? []).some((pc) => slugify(pc) === city)));
-  // the city as written by the clinics themselves (accents, capitals), not rebuilt from the address
-  const { data: c } = await db.from("cities").select("name, names").eq("country", cc).eq("slug", city).maybeSingle(); // absent before migration 0018: falls back
+  // the practices of the country are read once a minute (city-services.ts), not on every request: most town addresses
+  // asked by crawlers have no vet, and each of them used to cost two full reads of the table
+  const data = await practicesOffering(cc, svc).catch(() => []);
+  const list = data.filter((p) => servesTown(p, svc, city));
+  // the city as written by the clinics themselves (accents, capitals), not rebuilt from the address; not read for a town without a vet (the page is a 404)
+  const c = list.length ? await kept(`city-name:${cc}:${city}`, 10 * 60_000, async () => (await db.from("cities").select("name, names").eq("country", cc).eq("slug", city).maybeSingle()).data, { staleMs: 6 * 3600_000 }).catch(() => null) : null; // absent before migration 0018: falls back
   const named = (c?.names as Record<string, string> | null)?.[lang.split("-")[0]] ?? c?.name ?? list.find((p) => p.city && slugify(p.city) === city)?.city;
   return { cc, svc, list, cityName: named ?? city.replace(/-/g, " ").replace(/\b\p{L}/gu, (m) => m.toUpperCase()) };
 }

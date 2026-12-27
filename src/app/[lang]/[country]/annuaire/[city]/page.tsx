@@ -1,3 +1,4 @@
+import { kept } from "@/lib/kept";
 import { areaCopy, countryTowns, regionName, regionsOf } from "@/lib/regions";
 import { linkCopy, serviceHref } from "@/lib/site-links";
 import { FR_DEPARTMENTS, depSlug, frDepartment } from "@/lib/fr-departments";
@@ -17,9 +18,14 @@ export function generateStaticParams() { return []; }
 /** Directory by city: /fr/fr/annuaire/lyon — every clinic, with online booking first. */
 type P = { params: Promise<{ lang: string; country: string; city: string }> };
 
-async function load(country: string, city: string) {
+/** Asked twice per visit (title, then content) and walked by crawlers: kept ten minutes per server instance, and the
+ *  last known result is shown for six hours if the database does not answer. */
+const load = (country: string, city: string) => {
   const cc = country.toUpperCase();
-  if (!COUNTRIES[cc]) return null;
+  if (!COUNTRIES[cc]) return Promise.resolve(null);
+  return kept(`dir:town:${cc}:${city}`, 10 * 60_000, () => read(cc, city), { staleMs: 6 * 3600_000 }).catch(() => null);
+};
+async function read(cc: string, city: string) {
   const db = adminClient();
   const { data: c } = await db.from("cities").select("id, name").eq("country", cc).eq("slug", city).maybeSingle();
   // narrow on the server (a country holds thousands of clinics), then keep exact matches of the city slug

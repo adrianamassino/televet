@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
+import { kept } from "@/lib/kept";
+import { townHasService } from "@/lib/city-services";
 import { ClaimListing } from "@/components/ClaimListing";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUGS, SITE, slugify } from "@/lib/seo";
 import { DIR } from "../../copy";
@@ -18,17 +20,25 @@ const L: Record<string, Record<string, string>> = {
   en: { unclaimed: "Unclaimed listing", source: "Source: INSEE SIRENE register (public data), checked on", map: "Map", nearby: "Vets bookable online in", others: "Other clinics in", title: "{n} in {c}: address and map", desc: "{n}, vet clinic in {c} ({a}). Address, map and vets in {c} you can book online on Televet.", home: "Home visit vets in", clinic: "Bookable clinics in" },
 };
 
-async function load(country: string, city: string, listing: string) {
+/** The page is asked twice per visit (title, then content) and many times by crawlers: its three reads are kept ten
+ *  minutes per server instance, and the last known result is shown for six hours if the database does not answer. */
+const load = (country: string, _city: string, listing: string) => {
   const cc = country.toUpperCase();
-  if (!COUNTRIES[cc]) return null;
+  if (!COUNTRIES[cc]) return Promise.resolve(null);
+  return kept(`dir:listing:${cc}:${listing}`, 10 * 60_000, () => read(cc, listing), { staleMs: 6 * 3600_000 }).catch(() => null);
+};
+async function read(cc: string, listing: string) {
   const db = adminClient();
   const { data: x } = await db.from("directory_listings").select("id, name, address, postal_code, city, lat, lng, status, slug, practice_id, source, last_checked_at, updated_at, practices!directory_listings_practice_id_fkey(slug, published)").eq("country", cc).eq("slug", listing).neq("status", "removed").maybeSingle();
   if (!x) return null;
-  const [{ data: others }, { data: bookable }] = await Promise.all([
+  const town = slugify(x.city ?? "");
+  const [{ data: others }, { data: bookable }, homeHere, clinicHere] = await Promise.all([
     db.from("directory_listings").select("name, slug, city").eq("country", cc).eq("city", x.city ?? "").neq("id", x.id).neq("status", "removed").limit(12),
     db.from("practices").select("name, slug").eq("country", cc).eq("published", true).ilike("city", x.city ?? "-").limit(6),
+    town ? townHasService(cc, "home", town) : false, town ? townHasService(cc, "clinic", town) : false,
   ]);
-  return { cc, x, others: others ?? [], bookable: bookable ?? [] };
+  // a link to /{service}/{town} only where that page exists: for most towns it does not, and the dead links sent crawlers to thousands of 404 pages
+  return { cc, x, others: others ?? [], bookable: bookable ?? [], townPages: { home: homeHere, clinic: clinicHere } };
 }
 /** Indexed only with a full public address: otherwise the page is shown but kept out of search engines. */
 const indexable = (x: { address: string | null; postal_code: string | null; city: string | null; status: string }) => !!(x.address && x.postal_code && x.city) && x.status !== "removed";
@@ -75,8 +85,8 @@ export default async function Listing({ params }: P) {
       {d.bookable.length > 0 && <section style={{ marginTop: 24 }}><h2 style={{ fontSize: 20 }}>{t.nearby} {x.city}</h2>
         <ul>{d.bookable.map((b) => <li key={b.slug}><a href={`${rel}/veterinaire/${b.slug}`}>{b.name}</a></li>)}</ul></section>}
       <p style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-        {svc("home") && citySlug && <a href={`${rel}/${svc("home")}/${citySlug}`}>{t.home} {x.city}</a>}
-        {svc("clinic") && citySlug && <a href={`${rel}/${svc("clinic")}/${citySlug}`}>{t.clinic} {x.city}</a>}
+        {svc("home") && citySlug && d.townPages.home && <a href={`${rel}/${svc("home")}/${citySlug}`}>{t.home} {x.city}</a>}
+        {svc("clinic") && citySlug && d.townPages.clinic && <a href={`${rel}/${svc("clinic")}/${citySlug}`}>{t.clinic} {x.city}</a>}
       </p>
       <ClaimListing lang={lang} country={country} listingId={x.id} />
       {d.others.length > 0 && <section style={{ marginTop: 24 }}><h2 style={{ fontSize: 20 }}>{t.others} {x.city}</h2>

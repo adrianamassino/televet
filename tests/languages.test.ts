@@ -81,3 +81,10 @@ test("a page without a description of its own never shows the French one in anot
   const blog = readFileSync("src/app/[lang]/[country]/blog/page.tsx", "utf8");
   for (const l of ["fr", "it", "en", "es", "pl", "pt", "de", "nl"]) assert.match(blog, new RegExp(`\\n  ${l}: \\{ title: "Blog — `), l);
 });
+
+test("Polish pages do not show the French abbreviation NAC", () => {
+  const src = readFileSync("src/app/[lang]/[country]/about-copy.ts", "utf8");
+  const pl = src.split("\n").filter((line) => /[ąćęłńśźż]/.test(line));
+  assert.ok(pl.length > 3, "the Polish lines are found");
+  for (const line of pl) assert.doesNotMatch(line, /\bNAC\b/, line.slice(0, 80));
+});

@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUGS, serviceFromSlug, SITE, slugify, veterinaryCareLd } from "@/lib/seo";
+import { kept } from "@/lib/kept";
 import { fillDeep, priceFloors } from "@/lib/real-prices";
+import { topCities } from "@/lib/site-links";
 import { GUIDE_FR } from "./guide-fr";
 import { AREAS } from "@/lib/idf";
 import SpeciesPage, { speciesMetadata, speciesPageFor } from "./species-page";
@@ -46,10 +48,15 @@ async function guideFor(lang: string, cc: string, svc: Svc) {
 async function load(lang: string, country: string, service: string) {
   const cc = country.toUpperCase(), svc = serviceFromSlug(lang, service);
   if (!COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang) || !svc) return null;
-  const { data } = await adminClient().from("practices")
-    .select("id, name, slug, headline, address, postal_code, languages, phone, services!inner(type, active)")
-    .eq("country", cc).eq("published", true).eq("services.type", svc).eq("services.active", true).order("name").limit(60);
-  return { cc, svc, list: data ?? [], countryName: new Intl.DisplayNames([lang], { type: "region" }).of(cc) ?? cc };
+  // the vets offering a service in a country: read once a minute, and the last known list if the database does not answer
+  const list = await kept(`service:practices:${cc}:${svc}`, 60_000, async () => {
+    const { data, error } = await adminClient().from("practices")
+      .select("id, name, slug, headline, address, postal_code, languages, phone, services!inner(type, active)")
+      .eq("country", cc).eq("published", true).eq("services.type", svc).eq("services.active", true).order("name").limit(60);
+    if (error) throw new Error(error.message);
+    return data ?? [];
+  }, { staleMs: 15 * 60_000 }).catch(() => []);
+  return { cc, svc, list, countryName: new Intl.DisplayNames([lang], { type: "region" }).of(cc) ?? cc };
 }
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -77,11 +84,9 @@ export default async function ServicePage({ params }: P) {
   const base = `${SITE}/${lang}/${country}`, rel = `/${lang}/${country}`;
   // biggest towns of the directory, for the home-visit guide (internal links to the city pages)
   let towns: { name: string; slug: string }[] = [];
-  if (g?.cities) {
-    const { data } = await adminClient().from("cities").select("name, slug, directory_listings(count)").eq("country", d.cc).limit(400);
-    towns = ((data ?? []) as unknown as { name: string; slug: string; directory_listings: { count: number }[] }[])
-      .sort((a, b) => (b.directory_listings?.[0]?.count ?? 0) - (a.directory_listings?.[0]?.count ?? 0)).slice(0, 24).map((x) => ({ name: x.name, slug: x.slug || slugify(x.name) }));
-  }
+  // from the list written when the site is built (no database read: counting the clinics of every town on each request
+  // was the heaviest read of the site, repeated hundreds of times by crawlers on 27/12/2026)
+  if (g?.cities) towns = await topCities(d.cc, 24);
   const ld = [organizationLd(), breadcrumbLd([{ name: "Televet", url: `${base}/` }, { name: t.h1[d.svc], url: `${base}/${service}` }]),
     ...(g ? [faqLd(g.faq), { "@context": "https://schema.org", "@type": "Service", serviceType: t.h1[d.svc], provider: { "@type": "Organization", name: "Televet", url: SITE }, areaServed: { "@type": "Country", name: d.countryName } }] : []),
     ...d.list.map((p) => veterinaryCareLd({ name: p.name, url: `${base}/veterinaire/${p.slug}`, description: p.headline ?? undefined, address: p.address ?? undefined, postalCode: p.postal_code ?? undefined, country: d.cc, phone: p.phone ?? undefined, languages: p.languages }))];
