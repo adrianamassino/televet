@@ -1,7 +1,7 @@
 import { kept } from "./kept";
 import { adminClient } from "./supabase";
 import { computeSlots, filterWeekdays, type Slot } from "./availability";
-import { busyFor } from "./busy";
+import { agendaOf, busyIn } from "./agenda-reads";
 
 export type SlotPreview = { serviceId: string; first: string; days: { day: string; slots: string[] }[] };
 
@@ -10,7 +10,7 @@ export type SlotPreview = { serviceId: string; first: string; days: { day: strin
  * (every day of the window is returned, empty days included, so the columns line up between cards). Best-effort: errors → null.
  */
 export async function slotPreview(practiceId: string, tz: string, type?: string, days = 5): Promise<SlotPreview | null> {
-  // Computed at most once a minute per practice (some twenty database reads each time): a results page asked a hundred
+  // Computed at most once a minute per practice (some seven database reads each time): a results page asked a hundred
   // times in a minute costs one computation, and the last known times are shown if the database does not answer.
   try { return await kept(`slot-preview:${practiceId}:${type ?? ""}:${days}:${tz}`, 60_000, () => computeSlotPreview(practiceId, tz, type, days), { staleMs: 10 * 60_000 }); }
   catch { return null; }
@@ -24,15 +24,13 @@ async function computeSlotPreview(practiceId: string, tz: string, type: string |
     const { data: svcs, error } = await sq.limit(4);
     if (error) throw new Error(error.message);   // "the database did not answer" must not be kept as "no free time"
     const from = new Date(), to = new Date(from.getTime() + 8 * 86400000);
+    // the services are worked out together, and a vet's agenda is read once for all of them (agenda-reads.ts)
+    const worked: { id: string; slots: Slot[] }[] = await Promise.all((svcs ?? []).map(async (s) => {
+      const a = await agendaOf(s.practitioner_id!, from, to);
+      return { id: s.id, slots: filterWeekdays(computeSlots({ rules: a.rules, timeZone: tz, durationMin: s.duration_min, from, days: 7, busy: busyIn(a, s.type === "home"), leadTimeMin: a.leadTimeMin }), s.weekdays) };
+    }));
     let best: { id: string; slots: Slot[] } | null = null;
-    for (const s of svcs ?? []) {
-      const [{ data: rules }, { data: prac }] = await Promise.all([
-        db.from("opening_rules").select("weekday, start_time, end_time, slot_min").eq("practitioner_id", s.practitioner_id!),
-        db.from("practitioners").select("lead_time_min").eq("id", s.practitioner_id!).single(),
-      ]);
-      const slots = filterWeekdays(computeSlots({ rules: rules ?? [], timeZone: tz, durationMin: s.duration_min, from, days: 7, busy: await busyFor(s.practitioner_id!, from, to, s.type === "home"), leadTimeMin: prac?.lead_time_min ?? 120 }), s.weekdays);
-      if (slots[0] && (!best || slots[0].start < best.slots[0].start)) best = { id: s.id, slots };
-    }
+    for (const w of worked) if (w.slots[0] && (!best || w.slots[0].start < best.slots[0].start)) best = w;   // the earliest; the first listed when two are equal
     if (!best) return null;
     return { serviceId: best.id, first: best.slots[0].start, days: dayWindow(tz, days).map((day) => ({ day, slots: best!.slots.filter((x) => x.day === day).map((x) => x.start) })) };
   }

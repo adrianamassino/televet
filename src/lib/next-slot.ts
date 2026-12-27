@@ -1,7 +1,7 @@
 import { kept } from "./kept";
 import { adminClient } from "./supabase";
 import { computeSlots, filterWeekdays } from "./availability";
-import { busyFor } from "./busy";
+import { agendaOf, busyIn } from "./agenda-reads";
 
 /** First free slot (next 7 days) of a practice for a service type; null when none or booking disabled. Best-effort: errors → null. */
 export async function nextSlot(practiceId: string, tz: string, type?: string): Promise<{ start: string; serviceId: string } | null> {
@@ -19,14 +19,12 @@ async function computeNextSlot(practiceId: string, tz: string, type?: string): P
     if (error) throw new Error(error.message);
     const from = new Date(), to = new Date(from.getTime() + 8 * 86400000);
     let best: { start: string; serviceId: string } | null = null;
-    for (const s of svcs ?? []) {
-      const [{ data: rules }, { data: prac }] = await Promise.all([
-        db.from("opening_rules").select("weekday, start_time, end_time, slot_min").eq("practitioner_id", s.practitioner_id!),
-        db.from("practitioners").select("lead_time_min").eq("id", s.practitioner_id!).single(),
-      ]);
-      const slots = filterWeekdays(computeSlots({ rules: rules ?? [], timeZone: tz, durationMin: s.duration_min, from, days: 7, busy: await busyFor(s.practitioner_id!, from, to, s.type === "home"), leadTimeMin: prac?.lead_time_min ?? 120 }), s.weekdays);
-      if (slots[0] && (!best || slots[0].start < best.start)) best = { start: slots[0].start, serviceId: s.id };
-    }
+    // the services are worked out together, and a vet's agenda is read once for all of them (agenda-reads.ts)
+    const firsts = await Promise.all((svcs ?? []).map(async (s) => {
+      const a = await agendaOf(s.practitioner_id!, from, to);
+      return { serviceId: s.id, start: filterWeekdays(computeSlots({ rules: a.rules, timeZone: tz, durationMin: s.duration_min, from, days: 7, busy: busyIn(a, s.type === "home"), leadTimeMin: a.leadTimeMin }), s.weekdays)[0]?.start };
+    }));
+    for (const f of firsts) if (f.start && (!best || f.start < best.start)) best = { start: f.start, serviceId: f.serviceId };
     return best;
   }
 }

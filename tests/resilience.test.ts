@@ -149,3 +149,19 @@ test("a browser asking for /favicon.ico gets a file, not a page built by the ser
   const b = readFileSync("public/favicon.ico");
   assert.ok(b.length > 500 && b[0] === 0 && b[1] === 0 && b[2] === 1 && b[3] === 0, "an .ico file");
 });
+
+// 27/12/2026, 18:55: the search page took 25 seconds for a person while crawlers kept the database busy, because the
+// next free time of each practice cost about 25 reads, one after the other.
+test("lists of vets read a vet's agenda once, whatever the number of services", () => {
+  const src = (f: string) => readFileSync(f, "utf8");
+  for (const f of ["src/lib/slot-preview.ts", "src/lib/next-slot.ts"]) {
+    const code = src(f);
+    assert.match(code, /agendaOf\(s\.practitioner_id!, from, to\)/, `${f} takes the agenda from the shared read`);
+    assert.match(code, /await Promise\.all\(\(svcs \?\? \[\]\)\.map/, `${f} works the services out together`);
+    assert.doesNotMatch(code, /busyFor\(|from\("opening_rules"\)|from\("practitioners"\)/, `${f} no longer reads the agenda once per service`);
+  }
+  const agenda = src("src/lib/agenda-reads.ts");
+  assert.match(agenda, /READING\.get\(practitionerId\)/, "requests arriving together share one read");
+  assert.match(agenda, /if \(rules\.error\) throw/, "a database that does not answer is not taken for a vet without opening hours");
+  for (const f of ["src/app/api/availability/route.ts", "src/app/api/bookings/route.ts"]) assert.doesNotMatch(src(f), /agenda-reads/, `${f}: booking reads the agenda afresh`);
+});
