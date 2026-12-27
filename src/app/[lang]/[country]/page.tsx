@@ -100,13 +100,14 @@ export default async function OwnerHome({ params }: P) {
             <img src="/brand/care.webp" alt="" width={1536} height={1024} fetchPriority="high" />
           </picture>
         </div>
-        <nav className="care-pets" aria-label={w.animals}>
+        <nav id="animals" className="care-pets" aria-label={w.animals}>
           <h2>{w.animals}</h2>
           <p>{L.animalGuide}</p>
           <div>{["dog","cat","rabbit","bird","reptile","equine"].map(code =>
-            <a key={code} href={`${base}/recherche?sp=${code}`}>
-              <img loading="lazy" src={`/illus/tech-soft-pastel/${code}.webp`} width={158} height={127} alt="" /><span>{pageName(code === "equine" ? "horse" : code, lang)}</span><ArrowRight size={16} aria-hidden />
+            <a key={code} href={code === "rabbit" ? "#small-pets" : `${base}/recherche?sp=${code}`}>
+              <img loading="lazy" src={`/illus/tech-soft-pastel/${code}.webp`} width={158} height={127} alt="" /><span>{code === "rabbit" ? L.rabbits : pageName(code === "equine" ? "horse" : code, lang)}</span><ArrowRight size={16} aria-hidden />
             </a>)}</div>
+          <div id="small-pets">{["rabbit", "rodent"].map(code => <a key={code} href={`${base}/recherche?sp=${code}`}>{pageName(code, lang)}</a>)}</div>
         </nav>
       </section>
 
@@ -119,12 +120,12 @@ export default async function OwnerHome({ params }: P) {
 
       <section id="services" className="tl-sec tl-svc" aria-labelledby="svc2-h"><div className="tv-wrap tl-svc-grid">
         <div className="tl-intro"><h2 id="svc2-h">{L.svcH}</h2><p>{L.svcP}</p><a className="tl-ul" href={`${base}/recherche`}>{L.explore}<ArrowRight aria-hidden /></a></div>
-        <ul className="tl-cards">{L.cards.map((x, i) => { const img = ["vet-dachshund", "vet-cat", "vet-pomeranian", "vet-family"][i]; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/recherche`, `${base}/recherche?type=video`, `${base}/${speciesSlug("exotic", lang)}`][i]; return <li key={x}><a href={to}><Image sizes="(max-width: 860px) 45vw, 23vw" src={`/photos/${img}.jpg`} alt="" loading="lazy" width={733} height={733} /><span>{x}<ArrowRight aria-hidden /></span></a></li>; })}</ul>
+        <ul className="tl-cards">{L.cards.map((x, i) => { const Icon = [Stethoscope, Syringe, Salad, Brain][i]; return <li key={x}><a href={`${base}/recherche`}><Icon size={42} aria-hidden /><span>{x}<ArrowRight aria-hidden /></span></a></li>; })}</ul>
       </div></section>
 
-      {lang === "fr" && <section className="tv-sec" aria-labelledby="spec-h">
+      {lang === "fr" && <section className="tv-sec home-specialties" aria-labelledby="spec-h">
         <header className="tv-head"><h2 id="spec-h">{L.specialtyHeading}</h2><p>Leur bien-être, notre passion : des vétérinaires partenaires pour chaque besoin, en téléconseil.</p></header>
-        <ul className="tv-spec-grid">{SPECIALTIES_FR.map((x) => <li key={x.t}><span aria-hidden>{x.e}</span><h3>{x.t}</h3><p>{x.d}</p><a href={`${base}/recherche?type=video`}>Prendre RDV →</a></li>)}</ul>
+        <ul className="tv-spec-grid">{SPECIALTIES_FR.map((x,i) => {const Icon = [HeartPulse,Salad,Brain,Leaf,Rabbit,PawPrint][i] ?? Stethoscope; return <li key={x.t}><Icon aria-hidden /><h3>{x.t}</h3><p>{x.d}</p><a href={`${base}/recherche?type=video`}>Prendre RDV →</a></li>})}</ul>
       </section>}
 
       <section className="tl-tm" aria-labelledby="tm-h">

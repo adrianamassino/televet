@@ -44,10 +44,11 @@ export default async function Layout({ children, params }: { children: ReactNode
             <a href={`${base}/recherche`}>{m.book}</a><a href={`${base}/annuaire`}>{t.dir}</a>
           </div></details>
           <details name="televet-nav"><summary>{m.services}<ChevronDown /></summary><div>
-            <a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a>
+            <a href={`${base}/#services`}>{m.services}</a><a href={`${base}/#how`}>{how}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/pricing`}>{m.pricing}</a>
             <a href={`${base}/pro`}>{t.vets}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a>
           </div></details>
-          <a href={`${base}/#how`}>{how}</a><a href={`${base}/blog`}>{t.blog}</a>
+          <a href={`${base}/#animals`}>{pick(welcome, lang, country).animals}</a>
+          <a href={`${base}/faq`}>FAQ</a>
         </nav>
         <details name="televet-nav" className="care-lang">
           <summary><Globe />{lang.toUpperCase()}<ChevronDown /></summary>
@@ -58,7 +59,7 @@ export default async function Layout({ children, params }: { children: ReactNode
         </details>
         <div className="care-login"><a href={`${base}/compte`}>{login}</a><a href={`${base}/bienvenue`}>{register}</a></div>
         <details name="televet-nav" className="site-burger"><summary aria-label="Menu"><i /><i /><i /></summary>
-          <nav aria-label="Menu"><div className="care-mobile"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/compte`}>{login}</a><a href={`${base}/bienvenue`}>{register}</a><a href={`${base}/#how`}>{how}</a><a href={`${base}/blog`}>{t.blog}</a></div><a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a><a className="cta" href={`${base}/recherche`}>{m.book}</a></nav>
+          <nav aria-label="Menu"><div className="care-mobile"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/compte`}>{login}</a><a href={`${base}/bienvenue`}>{register}</a><a href={`${base}/#animals`}>{pick(welcome, lang, country).animals}</a><a href={`${base}/faq`}>FAQ</a></div><a href={`${base}/#services`}>{m.services}</a><a href={`${base}/#how`}>{how}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a><a className="cta" href={`${base}/recherche`}>{m.book}</a></nav>
         </details></div></header>
       {children}
       <StickyCta lang={lang} country={country} />

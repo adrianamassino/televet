@@ -12,6 +12,12 @@ const T: Record<string, Record<string, string>> = {
 /** Claim a directory listing (vet) or ask to be told when it opens online booking (pet owner). */
 export function ClaimListing({ lang, country, listingId, name }: { name: string; lang: string; country: string; listingId: string }) {
   const t = T[lang.split("-")[0]] ?? T.en, rel = `/${lang}/${country}`;
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(document.getElementById("claim-profile")!);
+    return () => observer.disconnect();
+  }, []);
   const [dismissed, dismiss] = useState(false);
   const [signed, setSigned] = useState<boolean | null>(null), [email, setEmail] = useState(""), [order, setOrder] = useState("");
   const [msg, setMsg] = useState<{ m: string; bad?: boolean } | null>(null), [busy, setBusy] = useState(false), [done, setDone] = useState(false);
@@ -31,7 +37,7 @@ export function ClaimListing({ lang, country, listingId, name }: { name: string;
   return <>
     <p className="link-row">{[t.report,t.remove].map(label =>
       <a key={label} href={`mailto:contact@televet.co?subject=${encodeURIComponent(label + " · " + name + " (" + listingId + ")")}`}>{label}</a>)}</p>
-    {!done && !dismissed && <div className="claim-dock">
+    {!done && !dismissed && !visible && <div className="claim-dock">
       <a href="#claim-profile">{t.claim}</a>
       <button onClick={() => dismiss(true)} aria-label={t.close}>×</button>
     </div>}

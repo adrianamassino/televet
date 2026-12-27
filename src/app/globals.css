@@ -1991,3 +1991,49 @@ body:has(.bk-page) #chat-entry{display:none}
 .svc-page .svc-faq summary{min-height:44px;cursor:pointer;color:var(--care-blue)}
 .svc-page .svc-steps li,.species-page .species-modes li{border-radius:16px;background:var(--tp-ice);padding:14px}
 .svc-page .svc-steps li:nth-child(2),.species-page .species-modes li:nth-child(2){background:var(--care-lilac)}
+
+/* v88 — Narrow viewport and keyboard review */
+#small-pets:not(:target){display:none}
+#small-pets:target{display:flex;justify-content:center;gap:12px;padding:12px;scroll-margin:45vh}
+#small-pets a{padding:14px 20px}
+.care-actions a strong{max-width:10em;align-self:center}
+.tl .tl-steps{grid-template-columns:1fr;gap:18px}
+.tl .tl-steps li{flex-direction:row;text-align:left}
+.tl .tl-steps li span{max-width:none}
+.tl .tl-steps li+li::before{display:none}
+.tl .tl-steps b{background:var(--care-berry);flex:none}
+.tl #services .tl-intro{display:block;text-align:center;max-width:none}
+.tl #services .tl-intro p{margin:10px auto}
+.tl #services .tl-cards a{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 6px;background:var(--tp-ice);height:100%;text-align:center}
+.tl #services .tl-cards li:nth-child(2) a{background:var(--care-pink)}
+.tl #services .tl-cards li:nth-child(3) a{background:var(--care-peach)}
+.tl #services .tl-cards li:nth-child(4) a{background:var(--care-lilac)}
+.tl #services .tl-cards span{flex-direction:column;padding:10px 0;font:800 clamp(16px,1.5vw,22px)/1.15 var(--display)}
+.tl .home-specialties{background:var(--care-lilac);padding:clamp(22px,5vw,64px) var(--care-pad);text-align:center}
+.tl .home-specialties .tv-spec-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));max-width:1120px;margin:auto}
+.tl .home-specialties .tv-head,.tl .home-specialties .tv-head p{margin-inline:auto;text-align:center}
+.tl .home-specialties li>svg{color:var(--care-berry)}
+.tl .home-specialties li{text-align:center}
+main .claim-dock a{color:white}
+main .claim-dock{position:fixed;top:auto;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;margin:0}
+main #claim-profile{background:var(--care-lilac)}
+body:has(#claim-profile) #chat-entry .tvc-fab span{display:none}
+.rs .rs-top .rs-bar summary{font-size:.875rem}
+.rs .rs-sec{margin-top:8px}
+.rs .rs-head{margin:0}
+@media(max-width:760px){
+ .rs .rs-days li:not(.empty)~li,.rs .rs-time.more,.rs .rs-next{display:none}
+ .rs .rs-times{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rs .rs-id,.rs .rs-info,.rs .rs-act{padding:10px 12px}
+ .rs .rs-kinds{gap:4px}
+ .rs .rs-kinds li{font-size:12px;padding:5px}
+ .rs .rs-sub{font-size:14px}
+ .reservation .bk-sum[data-step=svc],.reservation .bk-sum .bk-who{display:none}
+ .reservation .bk-sum dl{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0;gap:6px}
+ .reservation .bk-sum dl>div{border:0;padding:0}
+ .reservation .bk-sum .bk-total{margin:0}
+ .reservation .bk-sum dt svg{display:none}
+ .reservation .bk-sum .bk-change{margin-top:4px}
+ .reservation .bk-sum dl dd{margin:0;font-size:14px}
+ .reservation .bk-sum{position:static}
+}

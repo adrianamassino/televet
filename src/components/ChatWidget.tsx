@@ -52,6 +52,18 @@ export default function ChatWidget() {
   const lang = m ? m[1].toLowerCase() : T[nav] ? nav : "en", country = m ? m[2].toUpperCase() : "";
   const t = T[lang] ?? T.en;
 
+  const [compact, setCompact] = useState(false);
+  const [covered, setCovered] = useState(false);
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setCompact(true), 5000);
+    const collapse = () => setCompact(true);
+    window.addEventListener("scroll", collapse, {once:true});
+    const observer = new IntersectionObserver(entries => setCovered(entries.some(e => e.isIntersecting)));
+    const home = document.querySelector(".care");
+    if (home) observer.observe(home);
+    else setCovered(false);
+    return () => { observer.disconnect(); clearTimeout(timeout); window.removeEventListener("scroll",collapse); };
+  }, [path]);
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
@@ -94,11 +106,11 @@ export default function ChatWidget() {
   };
 
   const launcher = <button className="tvc-fab" aria-label={String(t.open)} onClick={() => setOpen(true)}><MessageCircle aria-hidden size={29} fill="white" /><PawPrint className="chat-paw" aria-hidden size={22} fill="currentColor" />
-    {!path.includes("/reserver/") && !msgs.length && <span>{t.fab}</span>}</button>;
+    {!compact && !path.includes("/reserver/") && !msgs.length && <span>{t.fab}</span>}</button>;
   return (
     <>
       <style>{CSS}</style>
-      {!open && <div id="chat-entry">{launcher}</div>}
+      {!open && !covered && <div id="chat-entry">{launcher}</div>}
       {open && (
         <section className="tvc-panel" role="dialog" aria-label={String(t.title)}>
           <div className="tvc-head"><b>{t.title}</b><span className="tvc-badge">{t.ai}</span><button className="tvc-x" aria-label={String(t.close)} onClick={() => setOpen(false)}>×</button></div>
