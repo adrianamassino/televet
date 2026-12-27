@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { fetchAll } from "@/lib/fetch-all";
+import { kept } from "@/lib/kept";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SITE, slugify } from "@/lib/seo";
 import { DEP_CODES, FR_DEPARTMENTS, depSlug, frDepartment } from "@/lib/fr-departments";
 import { linkCopy, serviceHref } from "@/lib/site-links";
@@ -19,8 +20,13 @@ const codeOf = (slug: string) => Object.keys(FR_DEPARTMENTS).find((c) => depSlug
 async function load(code: string) {
   // postcodes of a department start with its code (Corsica: 20; overseas: 97x)
   const prefix = code.startsWith("2A") || code.startsWith("2B") ? "20" : code;
-  const { data } = await fetchAll<{ city: string | null; postal_code: string | null; status: string }>((f, t) =>
-    adminClient().from("directory_listings").select("city, postal_code, status").eq("country", "FR").neq("status", "removed").like("postal_code", `${prefix}%`).order("id").range(f, t));
+  // read once every ten minutes per department, and the last known list if the database does not answer
+  const data = await kept(`annuaire:dep:${code}`, 10 * 60_000, async () => {
+    const r = await fetchAll<{ city: string | null; postal_code: string | null; status: string }>((f, t) =>
+      adminClient().from("directory_listings").select("city, postal_code, status").eq("country", "FR").neq("status", "removed").like("postal_code", `${prefix}%`).order("id").range(f, t));
+    if (r.error) throw new Error(r.error.message);
+    return r.data;
+  }, { staleMs: 6 * 3600_000 });
   const m = new Map<string, { name: string; n: number; online: number }>();
   for (const r of data) { if (!r.city || frDepartment(r.postal_code) !== code) continue; const k = slugify(r.city); const c = m.get(k) ?? { name: r.city, n: 0, online: 0 }; c.n++; if (r.status === "claimed") c.online++; m.set(k, c); }
   return [...m.entries()].sort((a, b) => b[1].n - a[1].n || a[1].name.localeCompare(b[1].name, "fr"));

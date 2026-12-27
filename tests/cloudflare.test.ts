@@ -81,9 +81,11 @@ test("only https://televet.co is indexable: every other address carries noindex,
 });
 
 test("building the site needs no secret key: public lists are read with the public key, the Stripe key at run time", () => {
-  const links = readFileSync("src/lib/site-links.ts", "utf8");
-  assert.match(links, /publicClient\(\)\.from\("cities"\)/, "towns are public data: read with the public key");
-  assert.doesNotMatch(links, /adminClient/);
+  // towns are public data, read with the public key by the build script; the price list is read with the public key too
+  assert.match(readFileSync("scripts/build-top-towns.mjs", "utf8"), /NEXT_PUBLIC_SUPABASE_ANON_KEY/);
+  assert.doesNotMatch(readFileSync("scripts/build-top-towns.mjs", "utf8"), /SERVICE_ROLE/);
+  assert.doesNotMatch(readFileSync("src/lib/site-links.ts", "utf8"), /adminClient/);
+  assert.match(readFileSync("src/lib/real-prices.ts", "utf8"), /publicClient\(\)/);
   assert.match(readFileSync("src/app/m/pay/page.tsx", "utf8"), /export const dynamic = "force-dynamic";/);
 });
 
@@ -162,10 +164,20 @@ test("a price of 0 € or 1 € left in an agenda is a placeholder: it is never 
     assert.match(readFileSync(f, "utf8"), /isOffered/, f);
 });
 
-test("towns of a country are read page by page (the API stops at 1,000 rows per request)", () => {
+test("towns of the footer and the home: written when the site is built, never counted in the database while it runs", async () => {
   const src = readFileSync("src/lib/site-links.ts", "utf8");
-  assert.match(src, /fetchAll<[^>]+>\(\(f, t\) =>\s*publicClient\(\)\.from\("cities"\)/);
-  assert.doesNotMatch(src, /\.limit\(5000\)/);
+  assert.match(src, /import TOWNS from "@\/generated\/top-towns\.json"/);
+  assert.doesNotMatch(src, /publicClient|adminClient|fetchAll|\.from\("cities"\)/, "no database read for the towns");
+  const towns = JSON.parse(readFileSync("src/generated/top-towns.json", "utf8")) as Record<string, { name: string; slug: string; n: number }[]>;
+  assert.deepEqual(towns.FR.slice(0, 4).map((t) => t.slug), ["paris", "marseille", "toulouse", "lyon"], "the biggest towns come first (they were names in A to C when one request stopped at 1,000 rows)");
+  for (const [cc, list] of Object.entries(towns)) { assert.match(cc, /^[A-Z]{2}$/); assert.ok(list.length > 0 && list.length <= 24); for (let i = 1; i < list.length; i++) assert.ok(list[i - 1].n >= list[i].n, `${cc}: sorted by number of clinics`); }
+  const { cityCounts, topCities } = await import("../src/lib/site-links");
+  assert.deepEqual((await topCities("fr", 3)).map((t) => t.name), ["Paris", "Marseille", "Toulouse"]);
+  assert.deepEqual(await cityCounts("zz"), []);
+  // the build script reads in pages (the API stops at 1,000 rows), never empties the list, and leaves it alone for a local test database
+  const script = readFileSync("scripts/build-top-towns.mjs", "utf8");
+  assert.match(script, /offset=\$\{from\}&limit=1000/); assert.match(script, /the committed list is kept/); assert.match(script, /localhost\|127/);
+  assert.match(readFileSync("package.json", "utf8"), /"prebuild": "[^"]*build-top-towns\.mjs/);
 });
 
 test("the site answers on televet.co and www only: no workers.dev or preview address", () => {

@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/copy-ocr.mjs && node scripts/build-blog-index.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-ocr.mjs && node scripts/build-blog-index.mjs",
+    "prebuild": "node scripts/copy-ocr.mjs && node scripts/build-blog-index.mjs && node scripts/build-top-towns.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",

@@ -1,6 +1,4 @@
-import { publicClient } from "./supabase";
-import { kept } from "./kept";
-import { fetchAll } from "./fetch-all";
+import TOWNS from "@/generated/top-towns.json";
 import { listPosts, type Post } from "./blog";
 import { SERVICE_SLUGS } from "./seo";
 import { speciesSlug, pageName } from "./species";
@@ -22,18 +20,14 @@ export const LINK_COPY: Record<string, LinkCopy> = {
 };
 export const linkCopy = (lang: string) => LINK_COPY[lang.slice(0, 2)] ?? LINK_COPY.en;
 
-const HALF_DAY = 12 * 3600 * 1000;
-/** Towns of a country that have clinics in the directory, biggest first. The list is long (thousands of rows):
- *  it is read from the database at most twice a day per server instance, never once per page. */
-export const cityCounts = (cc: string): Promise<{ name: string; slug: string; n: number }[]> => kept(`city-counts:${cc.toUpperCase()}`, HALF_DAY, async () => {
-  // public data, read with the public key: clinics taken off the directory are not counted, and no secret is needed to build the site.
-  // Read page by page: the API returns at most 1,000 rows per request, and a country can have several thousand towns
-  // (with a single request the "biggest towns" were only the biggest of the first thousand, in practice names in A to C).
-  const { data, error } = await fetchAll<{ name: string; slug: string; directory_listings: { count: number }[] }>((f, t) =>
-    publicClient().from("cities").select("name, slug, directory_listings(count)").eq("country", cc.toUpperCase()).order("id").range(f, t) as unknown as PromiseLike<{ data: { name: string; slug: string; directory_listings: { count: number }[] }[] | null; error: { message: string } | null }>);
-  if (error) throw error;
-  return data.map((c) => ({ name: c.name, slug: c.slug, n: c.directory_listings?.[0]?.count ?? 0 })).filter((c) => c.n > 0).sort((a, b) => b.n - a.n);
-});
+/**
+ * Towns of a country that have clinics in the directory, biggest first (the 24 biggest).
+ * The list is written when the site is built (scripts/build-top-towns.mjs → src/generated/top-towns.json): the running
+ * site reads no database for it. It used to be counted in the database by every new server instance, a heavy read
+ * that kept the database busy while a crawler was flooding the site (27/12/2026).
+ */
+export const cityCounts = async (cc: string): Promise<{ name: string; slug: string; n: number }[]> =>
+  ((TOWNS as Record<string, { name: string; slug: string; n: number }[]>)[cc.toUpperCase()] ?? []).slice();
 /** The biggest towns of a country in the directory (by number of clinics). */
 export async function topCities(cc: string, n: number): Promise<{ name: string; slug: string }[]> {
   try { return (await cityCounts(cc)).slice(0, n).map(({ name, slug }) => ({ name, slug })); } catch { return []; }
