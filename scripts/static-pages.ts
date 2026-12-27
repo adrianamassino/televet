@@ -23,15 +23,17 @@
  * directory), every page of a country that is not put forward (UNLISTED: its "noindex" header comes from
  * next.config), and any page that was built as "not found" or as a redirect.
  *
- * Off until Adriana says yes: PUBLISH below. `STATIC_PAGES=1` (or `0`) overrides it for a local preview.
+ * On since 27/12/2026, 21:01: Adriana said yes ("Sì, pubblica"). PUBLISH below is the switch; `STATIC_PAGES=0`
+ * (or `1`) overrides it for a local preview. To go back: PUBLISH = false and one publication — the site's code still
+ * holds every one of these pages and serves them again at once.
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { UNLISTED } from "../src/lib/countries";
 
-/** The switch. Turning it on changes how every visitor receives these pages at the next publication. */
-export const PUBLISH = false;
+/** The switch. It changes how every visitor receives these pages, at the next publication. */
+export const PUBLISH = true;
 
 const APP = ".next/server/app";
 const ASSETS = ".open-next/assets";

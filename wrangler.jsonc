@@ -14,7 +14,7 @@
 	},
 	// Just before each upload (and when a local preview starts) wrangler runs this script. When its switch is on, it
 	// puts the pages built ahead (articles, FAQ, pricing, legal, contact) among the static files above, so that
-	// Cloudflare serves them without running the site's code. Off until Adriana says yes: see the script.
+	// Cloudflare serves them without running the site's code (on since 27/12/2026; the switch is in the script).
 	// If the script cannot run at all, the publication goes on: the site's code serves these pages as before.
 	"build": { "command": "npx tsx scripts/static-pages.ts || echo \"static pages: the script could not run; the site's code serves these pages\"" },
 	// Il codice gira vicino al database (Supabase, Irlanda) invece che vicino al visitatore: meno attesa per pagina.
