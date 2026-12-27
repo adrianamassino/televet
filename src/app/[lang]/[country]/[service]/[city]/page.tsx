@@ -116,7 +116,7 @@ export default async function CityPage({ params }: P) {
   return (
     <main className="wrap narrow">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <PageHero photo={d.svc}>
+      <PageHero lang={lang} country={country} photo={d.svc}>
         <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${service}`}>{pick(H1, base(lang), country)[d.svc].replace(/(?:\s+(?:à|a|in|en|em))?\s*:?\s*\{c\}$/, "")}</a> › {d.cityName}</nav>
         <h1>{h1}</h1>
         <p className="lead-p">{u.count(d.list.length)}</p>

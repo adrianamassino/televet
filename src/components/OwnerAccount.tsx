@@ -54,9 +54,13 @@ export default function OwnerAccount({ lang, country }: { lang: string; country?
   if (!user) return <section><h2>{t.login}</h2><div className="oauth">
     <button className="btn btn-ghost oauth-btn" onClick={() => signInWithProvider("google", window.location.pathname)}>{t.google}</button>
     <button className="btn btn-ghost oauth-btn" onClick={() => signInWithProvider("apple", window.location.pathname)}>{t.apple}</button></div></section>;
-  return <div>
+  const now = Date.now();
+  const next = bookings.filter(b => b.status === "confirmed" && Date.parse(b.ends_at) > now)
+    .sort((a,b) => Date.parse(a.starts_at) - Date.parse(b.starts_at))[0];
+  const ordered = next ? [next, ...bookings.filter(b => b !== next)] : bookings;
+  return <div className="owner-overview">
     <section><h2>{t.bookings}</h2>
-      {bookings.length === 0 ? <p>{t.none}</p> : <ul className="acct-list">{bookings.map((b) => <li key={b.id}>
+      {bookings.length === 0 ? <p>{t.none}</p> : <ul className="acct-list">{ordered.map((b) => <li key={b.id} className={b === next ? "next-visit" : undefined}>
         <span className="ico sm"><VI n={ICON[b.type] ?? "calendar"} size={30} /></span>
         <span><strong>{b.practices?.name}</strong><br /><small>{fmt(b.starts_at)}{b.pets?.name ? ` · ${b.pets.name}` : ""}</small></span>
         <span className={`pill st-${b.status}`}>{t.st[b.status]}</span>{b.status === "confirmed" && (b.type === "video" || b.type === "expertise") && new Date(b.ends_at).getTime() + 3600000 > Date.now() && <JoinVideo bookingId={b.id} lang={lang} />}</li>)}</ul>}

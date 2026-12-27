@@ -1,5 +1,5 @@
 import { welcome } from "@/lib/welcome-copy";
-import { Globe, ChevronDown } from "lucide-react";
+import { Globe, ChevronDown, Mail } from "lucide-react";
 import { BLOG_HOME } from "@/lib/seo";
 import { COUNTRIES } from "@/lib/countries";
 import { ShapeDefs } from "@/components/ShapeDefs";
@@ -8,6 +8,7 @@ import { brazilian } from "@/lib/brazilian";
 import { pick } from "@/lib/pick";
 import { LEGAL_LABEL, MENU } from "@/lib/site-copy";
 import { HOME } from "./home-copy";
+import { FooterSocial } from "@/components/FooterSocial";
 import FooterLinks from "@/components/FooterLinks";
 import { StickyCta } from "@/components/ConversionCtas";
 
@@ -44,10 +45,11 @@ export default async function Layout({ children, params }: { children: ReactNode
             <a href={`${base}/recherche`}>{m.book}</a><a href={`${base}/annuaire`}>{t.dir}</a>
           </div></details>
           <details name="televet-nav"><summary>{m.services}<ChevronDown /></summary><div>
-            <a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a>
+            <a href={`${base}/#services`}>{m.services}</a><a href={`${base}/#how`}>{how}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/pricing`}>{m.pricing}</a>
             <a href={`${base}/pro`}>{t.vets}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a>
           </div></details>
-          <a href={`${base}/#how`}>{how}</a><a href={`${base}/blog`}>{t.blog}</a>
+          <a href={`${base}/#animals`}>{pick(welcome, lang, country).animals}</a>
+          <a href={`${base}/faq`}>FAQ</a>
         </nav>
         <details name="televet-nav" className="care-lang">
           <summary><Globe />{lang.toUpperCase()}<ChevronDown /></summary>
@@ -58,13 +60,31 @@ export default async function Layout({ children, params }: { children: ReactNode
         </details>
         <div className="care-login"><a href={`${base}/compte`}>{login}</a><a href={`${base}/bienvenue`}>{register}</a></div>
         <details name="televet-nav" className="site-burger"><summary aria-label="Menu"><i /><i /><i /></summary>
-          <nav aria-label="Menu"><div className="care-mobile"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/compte`}>{login}</a><a href={`${base}/bienvenue`}>{register}</a><a href={`${base}/#how`}>{how}</a><a href={`${base}/blog`}>{t.blog}</a></div><a href={`${base}/#services`}>{m.services}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a><a className="cta" href={`${base}/recherche`}>{m.book}</a></nav>
+          <nav aria-label="Menu"><div className="care-mobile"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/compte`}>{login}</a><a href={`${base}/bienvenue`}>{register}</a><a href={`${base}/#animals`}>{pick(welcome, lang, country).animals}</a><a href={`${base}/faq`}>FAQ</a></div><a href={`${base}/#services`}>{m.services}</a><a href={`${base}/#how`}>{how}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/pricing`}>{m.pricing}</a><a href={`${base}/#about-h`}>{m.about}</a><a href={`${base}/contact`}>{m.contact}</a><a href={`${base}/pro`}>{t.vets}</a><a className="cta" href={`${base}/recherche`}>{m.book}</a></nav>
         </details></div></header>
       {children}
       <StickyCta lang={lang} country={country} />
-      <footer className="site-footer"><FooterLinks lang={lang} country={country} /><div className="in"><span><img src="/logo-white.svg" alt="" height={26} style={{ height: 26, width: "auto", display: "block", marginBottom: 6 }} />{t.rights}</span>
-        <nav className="foot-links" aria-label="Footer"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/faq`}>{t.faq}</a><a href={`${base}/compte`}>{({ fr: "Mon compte", it: "Account", es: "Mi cuenta", pl: "Moje konto", pt: "A minha conta", de: "Mein Konto", nl: "Mijn account" } as Record<string, string>)[lang] ?? "Account"}</a><a href={`${base}/legal/privacy`}>{lg.privacy}</a><a href={`${base}/legal/terms`}>{lg.terms}</a><a href={`${base}/legal/medical`}>{lg.medical}</a></nav>
-        <span><a href="mailto:contact@televet.co">{t.contact}</a> · televet.co</span></div></footer>
+      <footer className="site-footer tv-footer">
+        <div className="foot-top">
+          <div className="foot-brand">
+            <a href={`${base}/`}><img src="/logo-white.svg" alt="Televet" width={188} height={44} /></a>
+            <p>{t.rights}</p>
+          </div>
+          <FooterLinks lang={lang} country={country} />
+        </div>
+        <div className="foot-end">
+          <nav aria-label={t.rights}>
+            <a href={`${base}/annuaire`}>{t.dir}</a>
+            <a href={`${base}/blog`}>{t.blog}</a>
+            <a href={`${base}/faq`} aria-label={t.faq}><span className="foot-long">{t.faq}</span><span className="foot-short">FAQ</span></a>
+            <a href={`${base}/legal/privacy`}>{lg.privacy}</a>
+            <a href={`${base}/legal/terms`}>{lg.terms}</a>
+            <a href={`${base}/legal/medical`}>{lg.medical}</a>
+          </nav>
+          <div className="foot-contact"><a href="mailto:contact@televet.co"><Mail aria-hidden />{t.contact}</a><a href={`${base}/`}>televet.co</a></div>
+          <FooterSocial />
+        </div>
+      </footer>
     </>
   );
 }

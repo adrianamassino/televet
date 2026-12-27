@@ -11,7 +11,7 @@ import { absUrl, breadcrumbLd, ldJson, pageMetadata, SITE } from "@/lib/seo";
 
 /** Vet page: /{lang}/{country}/veterinaire/{clinic-slug}/{vet-slug}. Doctolib-style practitioner page; empty sections are hidden. */
 export const dynamic = "force-dynamic";
-type P = { params: Promise<{ lang: string; country: string; slug: string; vet: string }> };
+type P = { searchParams: Promise<{type?: string}>; params: Promise<{ lang: string; country: string; slug: string; vet: string }> };
 
 async function load(lang: string, country: string, slug: string, vet: string) {
   const cc = country.toUpperCase();
@@ -34,7 +34,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   });
 }
 
-export default async function VetPage({ params }: P) {
+export default async function VetPage({ params, searchParams }: P) {
+  const mode = encodeURIComponent((await searchParams).type ?? "");
   const { lang, country, slug, vet } = await params;
   const d = await load(lang, country, slug, vet);
   if (!d) notFound();
@@ -82,7 +83,7 @@ export default async function VetPage({ params }: P) {
               {c.specialties?.length > 0 && <small>{c.specialties.join(" · ")}</small>}<a href={`${rel}/veterinaire/${p.slug}/${c.slug}`}>{t.seeProfile}</a></div></li>))}</ul></Section>}
         </div>
         <aside className="book-card">
-          {canBook ? <><strong>{t.bookFor} {name}</strong><a className="btn btn-lg" href={`${rel}/reserver/${p.slug}?vet=${v.id}`}>{t.book}</a></> : <p className="muted">{t.verified}</p>}
+          {canBook ? <><strong>{t.bookFor} {name}</strong><a className="btn btn-lg" href={`${rel}/reserver/${p.slug}?vet=${v.id}&type=${mode}`}>{t.book}</a></> : <p className="muted">{t.verified}</p>}
           <ul className="contact-list"><li><VI n="clinic" size={22} /><a href={`${rel}/veterinaire/${p.slug}`}>{p.name}</a></li>{addr && <li><VI n="pin" size={22} />{addr}</li>}</ul>
         </aside>
       </div>

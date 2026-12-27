@@ -1,3 +1,4 @@
+import { bookingCopy, bookingFrame } from "../src/lib/booking-copy";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -69,14 +70,15 @@ test("booking: the animal typed before signing in is not created twice", () => {
   assert.equal(petChoice(pets, "new", "   "), null, "nothing picked, nothing typed");
 });
 
-test("booking flow: signing in is the last step before confirmation, in every language of the form", () => {
+test("booking flow: authentication precedes animal details and never submits a request", () => {
   const src = readFileSync("src/components/BookingFlow.tsx", "utf8");
-  const rows = [...src.matchAll(/steps: \[("[^\]]+")\]/g)].map((m) => JSON.parse(`[${m[1]}]`) as string[]);
-  assert.ok(rows.length >= 8, "step labels found in the eight languages");
-  const account = new Set(["Compte", "Account", "Cuenta", "Konto", "Conta"]);
-  for (const r of rows) {
-    assert.equal(r.length, 4);
-    assert.ok(account.has(r[2]), `account is the third step: ${r.join(" → ")}`);
+  const account: Record<string, string> = { fr: "Compte", en: "Account", it: "Account", es: "Cuenta", de: "Konto", nl: "Account", pl: "Konto", pt: "Conta" };
+  assert.deepEqual(Object.keys(bookingCopy).sort(), Object.keys(account).sort());
+  for (const [locale, label] of Object.entries(account)) {
+    assert.equal(bookingFrame[locale].steps[1], label);
   }
-  assert.match(src, /details: 1, auth: 2, pay: 3/, "the progress bar follows the same order");
+  assert.match(src, /details: 2, auth: 1, pay: 3/);
+  assert.match(src, /setStep\(signedIn \? "details" : "auth"\)/);
+  assert.match(src, /saveDraft\(tabStore\(\), .*send: false/);
+  assert.doesNotMatch(src, /if \(user && d.send\)/);
 });

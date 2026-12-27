@@ -1,3 +1,4 @@
+import { PetPortrait, portraitCode } from "@/components/AnimalPortrait";
 import { blogLanguages } from "@/lib/blog";
 import { linkCopy, postsAbout } from "@/lib/site-links";
 import type { Metadata } from "next";
@@ -66,11 +67,11 @@ export default async function SpeciesPage({ lang, cc, code }: { lang: string; cc
   return (
     <main className="wrap narrow svc-page species-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <PageHero photo={speciesPhoto(code, cat)}>
+      <PageHero lang={lang} country={cc} photo={speciesPhoto(code, cat)}>
         <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a>{cat && <> › <a href={`${rel}/${speciesSlug(cat, lang)}`}>{pageName(cat, lang)}</a></>} › {pageName(code, lang)}</nav>
-        <h1>{title}</h1>
+        <h1><PetPortrait species={code} /> {title}</h1>
         <p className="lead-p">{fill(f.intro, pl, countryName)}</p>
-        <p><a className="btn" href={`${rel}/recherche`}>{f.seeAll} →</a></p>
+        <p><a className="btn" href={`${rel}/recherche?sp=${portraitCode(code) ?? ""}`}>{f.seeAll} →</a></p>
       </PageHero>
       {note && <aside className="species-note"><strong>{f.good}</strong><p>{note}</p></aside>}
 
