@@ -4,6 +4,7 @@ node_modules
 *.tsbuildinfo
 public/ocr
 public/dir-data
+public/draft-data
 *.traineddata
 
 # Cloudflare (OpenNext)
