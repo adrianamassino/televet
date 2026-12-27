@@ -90,4 +90,17 @@ test("Cloudflare config: nothing billed by use is bound to the site", () => {
   assert.equal(j.vars, undefined, "no setting is written in the public repository");
   for (const k of ["r2_buckets", "kv_namespaces", "d1_databases", "durable_objects", "images", "queues", "ai"]) assert.equal(j[k], undefined, `${k} would add a usage-based service`);
   assert.match(readFileSync("next.config.mjs", "utf8"), /images: \{ unoptimized: true \}/);
+  const logs = (j.observability as { logs?: { invocation_logs?: boolean } }).logs;
+  assert.equal(logs?.invocation_logs, false, "one log line per request would grow with the traffic");
+});
+
+test("static files: Next's hashed files are kept a year by the browser", () => {
+  const h = readFileSync("public/_headers", "utf8");
+  assert.match(h, /^\/_next\/static\/\*\n  Cache-Control: public, max-age=31536000, immutable$/m);
+});
+
+test("pages rendered on request are not written to the read-only store, and that is not logged as an error", () => {
+  const cfg = readFileSync("open-next.config.ts", "utf8");
+  assert.match(cfg, /async set\(\) \{\}/);
+  assert.match(cfg, /queue: \{ name: "none"/);
 });

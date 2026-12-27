@@ -17,6 +17,8 @@
 	// Keys and settings are entered once in the Cloudflare dashboard (Worker > Settings > Variables and Secrets) and
 	// are never written in this public repository: a publication must leave them as they are.
 	"keep_vars": true,
-	"observability": { "enabled": true },
+	// Logs: only what the site itself writes (errors), not one line per request. The volume stays tiny whatever
+	// the traffic, far inside what the plan includes (logs are billed by size beyond 50 GB a month).
+	"observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 } },
 	"upload_source_maps": true
 }
