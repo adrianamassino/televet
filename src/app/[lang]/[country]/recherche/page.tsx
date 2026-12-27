@@ -214,7 +214,7 @@ export default async function Results({ params, searchParams }: P) {
           <h1 className="rs-h1">{heading}</h1>
           <p className="rs-sub">{unique ? `${s.found(unique)} · ${s.sortNext}` : s.sortNext}</p>
           <div className="rs-bar">
-            <details className="mode-choice"><summary>{type ? t.tabs[type] : s.all}</summary>
+            <details className="mode-choice"><summary>{type ? t.tabs[type as keyof typeof t.tabs] : s.all}</summary>
             <nav className="rs-modes" aria-label={s.modes}>
               {MODES.map((k) => <a key={k || "all"} href={link(k)} className={type === k ? "on" : undefined} aria-current={type === k ? "page" : undefined}>{k ? <><VI n={ICON[k]} size={20} />{t.tabs[k]}</> : s.all}</a>)}
             </nav></details>

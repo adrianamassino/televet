@@ -7,11 +7,11 @@ import { COUNTRIES } from "@/lib/countries";
 import { clientPricer } from "@/lib/client-price";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
-type P = { params: Promise<{ lang: string; country: string; slug: string }>; searchParams: Promise<{ service?: string; vet?: string; at?: string }> };
+type P = { params: Promise<{ lang: string; country: string; slug: string }>; searchParams: Promise<{ type?: string; service?: string; vet?: string; at?: string }> };
 
 export default async function Page({ params, searchParams }: P) {
   const { lang, country, slug } = await params;
-  const { service, vet, at } = await searchParams;
+  const { type, service, vet, at } = await searchParams;
   const c = COUNTRIES[country.toUpperCase()];
   if (!c || !c.languages.includes(lang)) notFound();
   const db = adminClient();
@@ -25,7 +25,7 @@ export default async function Page({ params, searchParams }: P) {
   return (
     <main className="wrap bk-page">
       <h1 className="sr-only">{p.name}</h1>
-      <BookingFlow lang={lang} country={c.code} slug={slug} practiceName={p.name} practitionerId={pr.id} timezone={p.timezone} services={services} preselect={service} preslot={at} logo={p.logo_url} place={[p.postal_code, p.city].filter(Boolean).join(" ") || null} stripeKey={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY} />
+      <BookingFlow lang={lang} country={c.code} slug={slug} practiceName={p.name} practitionerId={pr.id} timezone={p.timezone} mode={type} services={services} preselect={service} preslot={at} logo={p.logo_url} place={[p.postal_code, p.city].filter(Boolean).join(" ") || null} stripeKey={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY} />
     </main>
   );
 }

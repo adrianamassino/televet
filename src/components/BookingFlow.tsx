@@ -1,4 +1,5 @@
 "use client";
+import { BookingDialog } from "./BookingDialog";
 import { Video, House, Hospital, Stethoscope, ChevronRight } from "lucide-react";
 import { SpeciesSelect } from "@/components/SpeciesPicker";
 import { useEffect, useMemo, useState } from "react";
@@ -16,7 +17,7 @@ import { clearDraft, loadDraft, petChoice, saveDraft, tabStore } from "@/lib/boo
  * Google or Apple, see booking-draft.ts). Server re-checks availability, zone and payment (/api/bookings).
  */
 export interface SvcIn { id: string; type: "video" | "home" | "clinic" | "expertise"; name: string | null; duration: number; price: number; currency: string; onlinePayment: boolean }
-interface Props { lang: string; country: string; slug: string; practiceName: string; practitionerId: string; timezone: string; services: SvcIn[]; preselect?: string; stripeKey?: string; preslot?: string; logo?: string | null; place?: string | null }
+interface Props { lang: string; country: string; slug: string; practiceName: string; practitionerId: string; timezone: string; services: SvcIn[]; mode?: string; preselect?: string; stripeKey?: string; preslot?: string; logo?: string | null; place?: string | null }
 type Slot = { start: string; end: string; day: string };
 type Pet = { id: string; name: string; species: string };
 /** Everything a request needs, as filled in by the owner. */
@@ -24,24 +25,24 @@ type Filled = { svc: SvcIn; slot: Slot; petId: string; petName: string; species:
 
 const T = {
   fr: { svc: "Choisissez la consultation", slot: "Choisissez un horaire", none: "Aucun créneau disponible pour le moment.", more: "Jours suivants", account: "Connectez-vous pour réserver", name: "Votre nom", email: "E-mail", pass: "Mot de passe (8 caractères minimum)", create: "Créer mon compte", login: "Me connecter", have: "J'ai déjà un compte", google: "Continuer avec Google", apple: "Continuer avec Apple", or: "ou avec votre e-mail", checkMail: "E-mail de confirmation envoyé : cliquez sur le lien puis revenez ici.",
-    pet: "Votre animal", newPet: "Nouvel animal", petName: "Nom", species: { dog: "Chien", cat: "Chat", rabbit: "Lapin", ferret: "Furet", bird: "Oiseau", horse: "Cheval", other: "Autre" }, motive: "Motif de la consultation", address: "Adresse de la visite", access: "Code, étage, indications d'accès", consent: "J'accepte que l'échange soit enregistré et transcrit pour préparer le compte rendu (facultatif).",
-    go: "Continuer", back: "Retour", pay: "Payer et envoyer la demande", send: "Envoyer la demande", paying: "Un instant…", total: "Total", notCharged: "Le vétérinaire doit accepter le rendez-vous : s'il le refuse, vous n'êtes pas débité (ou vous êtes remboursé).",
+    pet: "Votre animal", newPet: "Nouvel animal", petName: "Nom", species: { dog: "Chien", cat: "Chat", rabbit: "Lapin", ferret: "Furet", bird: "Oiseau", horse: "Cheval", other: "Autre" }, motive: "Un message pour votre vétérinaire ? (facultatif)", hint: "Décrivez les éventuels symptômes de votre animal ou ajoutez un message…", retry: "Impossible de terminer la réservation. Vérifiez vos rendez-vous avant de réessayer.", change: "Changer de consultation", appointments: "Mes rendez-vous", address: "Adresse de la visite", access: "Code, étage, indications d'accès", consent: "J'accepte que l'échange soit enregistré et transcrit pour préparer le compte rendu (facultatif).",
+    go: "Continuer", back: "Retour", pay: "Payer et envoyer la demande", send: "Envoyer la demande", paying: "Un instant…", total: "Total",
     doneT: "Demande envoyée", done: "Le vétérinaire va confirmer votre rendez-vous. Vous recevrez un e-mail de confirmation.", err: "Un problème est survenu : ", taken: "Ce créneau vient d'être pris, choisissez-en un autre.", zone: "Ce vétérinaire ne se déplace pas à cette adresse.", nopay: "Ce vétérinaire n'a pas encore activé les paiements en ligne.", home: "Retour à l'accueil", types: { video: "En visio", home: "À domicile", clinic: "En clinique", expertise: "Avis d'expert" } },
   it: { svc: "Scegli la visita", slot: "Scegli un orario", none: "Nessun orario disponibile al momento.", more: "Giorni successivi", account: "Accedi per prenotare", name: "Il tuo nome", email: "E-mail", pass: "Password (minimo 8 caratteri)", create: "Crea il mio account", login: "Accedi", have: "Ho già un account", google: "Continua con Google", apple: "Continua con Apple", or: "oppure con la tua e-mail", checkMail: "E-mail di conferma inviata: clicca il link e torna qui.",
-    pet: "Il tuo animale", newPet: "Nuovo animale", petName: "Nome", species: { dog: "Cane", cat: "Gatto", rabbit: "Coniglio", ferret: "Furetto", bird: "Uccello", horse: "Cavallo", other: "Altro" }, motive: "Motivo della visita", address: "Indirizzo della visita", access: "Citofono, piano, indicazioni", consent: "Accetto che la conversazione sia registrata e trascritta per preparare il referto (facoltativo).",
-    go: "Continua", back: "Indietro", pay: "Paga e invia la richiesta", send: "Invia la richiesta", paying: "Un momento…", total: "Totale", notCharged: "Il veterinario deve accettare l'appuntamento: se lo rifiuta, non vieni addebitato (o vieni rimborsato).",
+    pet: "Il tuo animale", newPet: "Nuovo animale", petName: "Nome", species: { dog: "Cane", cat: "Gatto", rabbit: "Coniglio", ferret: "Furetto", bird: "Uccello", horse: "Cavallo", other: "Altro" }, motive: "Un messaggio per il veterinario? (facoltativo)", hint: "Descrivi eventuali sintomi o aggiungi un messaggio…", retry: "Prenotazione non completata. Controlla gli appuntamenti prima di riprovare.", change: "Cambia visita", appointments: "I miei appuntamenti", address: "Indirizzo della visita", access: "Citofono, piano, indicazioni", consent: "Accetto che la conversazione sia registrata e trascritta per preparare il referto (facoltativo).",
+    go: "Continua", back: "Indietro", pay: "Paga e invia la richiesta", send: "Invia la richiesta", paying: "Un momento…", total: "Totale",
     doneT: "Richiesta inviata", done: "Il veterinario confermerà il tuo appuntamento. Riceverai un'e-mail di conferma.", err: "Si è verificato un problema: ", taken: "Questo orario è appena stato preso, sceglierne un altro.", zone: "Questo veterinario non si sposta a questo indirizzo.", nopay: "Questo veterinario non ha ancora attivato i pagamenti online.", home: "Torna alla home", types: { video: "In video", home: "A domicilio", clinic: "In clinica", expertise: "Parere esperto" } },
   en: { svc: "Choose the consultation", slot: "Choose a time", none: "No time slots available right now.", more: "Next days", account: "Sign in to book", name: "Your name", email: "E-mail", pass: "Password (8 characters minimum)", create: "Create my account", login: "Sign in", have: "I already have an account", google: "Continue with Google", apple: "Continue with Apple", or: "or with your e-mail", checkMail: "Confirmation e-mail sent: click the link, then come back here.",
-    pet: "Your pet", newPet: "New pet", petName: "Name", species: { dog: "Dog", cat: "Cat", rabbit: "Rabbit", ferret: "Ferret", bird: "Bird", horse: "Horse", other: "Other" }, motive: "Reason for the visit", address: "Visit address", access: "Door code, floor, access notes", consent: "I agree to the conversation being recorded and transcribed to prepare the report (optional).",
-    go: "Continue", back: "Back", pay: "Pay and send the request", send: "Send the request", paying: "One moment…", total: "Total", notCharged: "The vet has to accept the appointment: if they decline, you are not charged (or you are refunded).",
+    pet: "Your pet", newPet: "New pet", petName: "Name", species: { dog: "Dog", cat: "Cat", rabbit: "Rabbit", ferret: "Ferret", bird: "Bird", horse: "Horse", other: "Other" }, motive: "A message for your vet? (optional)", hint: "Describe any symptoms or add a message…", retry: "Unable to complete booking. Check your appointments before retrying.", change: "Change consultation type", appointments: "My appointments", address: "Visit address", access: "Door code, floor, access notes", consent: "I agree to the conversation being recorded and transcribed to prepare the report (optional).",
+    go: "Continue", back: "Back", pay: "Pay and send the request", send: "Send the request", paying: "One moment…", total: "Total",
     doneT: "Request sent", done: "The vet will confirm your appointment. You'll get a confirmation e-mail.", err: "Something went wrong: ", taken: "That slot was just taken, please pick another one.", zone: "This vet doesn't visit that address.", nopay: "This vet hasn't enabled online payments yet.", home: "Back to home", types: { video: "By video", home: "At home", clinic: "At the clinic", expertise: "Expert opinion" } },
   es: { svc: "Elige la consulta", slot: "Elige un horario", none: "No hay horarios disponibles por ahora.", more: "Días siguientes", account: "Entra para reservar", name: "Tu nombre", email: "E-mail", pass: "Contraseña (mínimo 8 caracteres)", create: "Crear mi cuenta", login: "Entrar", have: "Ya tengo cuenta", google: "Continuar con Google", apple: "Continuar con Apple", or: "o con tu e-mail", checkMail: "E-mail de confirmación enviado: haz clic en el enlace y vuelve aquí.",
-    pet: "Tu mascota", newPet: "Nueva mascota", petName: "Nombre", species: { dog: "Perro", cat: "Gato", rabbit: "Conejo", ferret: "Hurón", bird: "Ave", horse: "Caballo", other: "Otro" }, motive: "Motivo de la consulta", address: "Dirección de la visita", access: "Portero, piso, indicaciones", consent: "Acepto que la conversación se grabe y transcriba para preparar el informe (opcional).",
-    go: "Continuar", back: "Atrás", pay: "Pagar y enviar la solicitud", send: "Enviar la solicitud", paying: "Un momento…", total: "Total", notCharged: "El veterinario debe aceptar la cita: si la rechaza, no se te cobra (o se te reembolsa).",
+    pet: "Tu mascota", newPet: "Nueva mascota", petName: "Nombre", species: { dog: "Perro", cat: "Gato", rabbit: "Conejo", ferret: "Hurón", bird: "Ave", horse: "Caballo", other: "Otro" }, motive: "¿Un mensaje para tu veterinario? (opcional)", hint: "Describe los síntomas o añade un mensaje…", retry: "No se pudo completar la reserva. Revisa tus citas antes de volver a intentarlo.", change: "Cambiar consulta", appointments: "Mis citas", address: "Dirección de la visita", access: "Portero, piso, indicaciones", consent: "Acepto que la conversación se grabe y transcriba para preparar el informe (opcional).",
+    go: "Continuar", back: "Atrás", pay: "Pagar y enviar la solicitud", send: "Enviar la solicitud", paying: "Un momento…", total: "Total",
     doneT: "Solicitud enviada", done: "El veterinario confirmará tu cita. Recibirás un e-mail de confirmación.", err: "Hubo un problema: ", taken: "Ese horario acaba de ocuparse, elige otro.", zone: "Este veterinario no atiende en esa dirección.", nopay: "Este veterinario aún no activó los pagos online.", home: "Volver al inicio", types: { video: "Por video", home: "A domicilio", clinic: "En clínica", expertise: "Opinión experta" } },
   pl: { svc: "Wybierz konsultację", slot: "Wybierz godzinę", none: "Obecnie brak wolnych terminów.", more: "Kolejne dni", account: "Zaloguj się, aby zarezerwować", name: "Imię i nazwisko", email: "E-mail", pass: "Hasło (min. 8 znaków)", create: "Utwórz konto", login: "Zaloguj się", have: "Mam już konto", google: "Kontynuuj z Google", apple: "Kontynuuj z Apple", or: "lub e-mailem", checkMail: "Wysłaliśmy e-mail z potwierdzeniem: kliknij link i wróć tutaj.",
-    pet: "Twoje zwierzę", newPet: "Nowe zwierzę", petName: "Imię", species: { dog: "Pies", cat: "Kot", rabbit: "Królik", ferret: "Fretka", bird: "Ptak", horse: "Koń", other: "Inne" }, motive: "Powód wizyty", address: "Adres wizyty", access: "Kod do domofonu, piętro, wskazówki", consent: "Zgadzam się na nagranie i transkrypcję rozmowy w celu przygotowania raportu (opcjonalnie).",
-    go: "Dalej", back: "Wstecz", pay: "Zapłać i wyślij prośbę", send: "Wyślij prośbę", paying: "Chwileczkę…", total: "Razem", notCharged: "Weterynarz musi przyjąć wizytę: jeśli ją odrzuci, nie zostaniesz obciążony (lub dostaniesz zwrot).",
+    pet: "Twoje zwierzę", newPet: "Nowe zwierzę", petName: "Imię", species: { dog: "Pies", cat: "Kot", rabbit: "Królik", ferret: "Fretka", bird: "Ptak", horse: "Koń", other: "Inne" }, motive: "Wiadomość do weterynarza (opcjonalnie)", hint: "Opisz objawy lub dodaj wiadomość…", retry: "Nie udało się dokończyć rezerwacji. Sprawdź wizyty przed ponowną próbą.", change: "Zmień typ wizyty", appointments: "Moje wizyty", address: "Adres wizyty", access: "Kod do domofonu, piętro, wskazówki", consent: "Zgadzam się na nagranie i transkrypcję rozmowy w celu przygotowania raportu (opcjonalnie).",
+    go: "Dalej", back: "Wstecz", pay: "Zapłać i wyślij prośbę", send: "Wyślij prośbę", paying: "Chwileczkę…", total: "Razem",
     doneT: "Prośba wysłana", done: "Weterynarz potwierdzi Twoją wizytę. Otrzymasz e-mail z potwierdzeniem.", err: "Wystąpił problem: ", taken: "Ten termin został właśnie zajęty, wybierz inny.", zone: "Ten weterynarz nie dojeżdża pod ten adres.", nopay: "Ten weterynarz nie włączył jeszcze płatności online.", home: "Wróć na stronę główną", types: { video: "Wideo", home: "W domu", clinic: "W klinice", expertise: "Opinia eksperta" } },
 } as const;
 
@@ -60,13 +61,16 @@ function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void
   return <form onSubmit={async (e) => { e.preventDefault(); if (!stripe || !elements) return; setBusy(true);
     const { error } = await stripe.confirmPayment({ elements, redirect: "if_required", confirmParams: { return_url: window.location.href } });
     setBusy(false); if (error) onErr(error.message ?? "payment"); else onDone(); }}>
-    <PaymentElement /><p style={{ fontSize: 14 }}>{t.notCharged}</p>
+    <PaymentElement />
     <button className="btn" disabled={busy || !stripe}>{busy ? t.paying : t.pay}</button></form>;
 }
 
-export default function BookingFlow({ lang, country, practiceName, practitionerId, timezone, services, preselect, stripeKey, preslot, logo, place }: Props) {
+export default function BookingFlow({ lang, country, slug, practiceName, practitionerId, timezone, services, mode, preselect, stripeKey, preslot, logo, place }: Props) {
   const t = (T[lang as keyof typeof T] ?? T.en) as (typeof T)["en"];
   const x = X[lang] ?? X.en;
+  const [allModes, setAllModes] = useState(false);
+  const matching = services.filter(s => s.type === mode);
+  const choices = !allModes && matching.length ? matching : services;
   const svc0 = services.length === 1 ? services[0] : services.find((s) => s.id === preselect);
   // a time picked on the results page: the slot step is skipped (the server checks again that it is still free)
   const slot0: Slot | null = svc0 && preslot && !Number.isNaN(Date.parse(preslot)) && Date.parse(preslot) > Date.now()
@@ -161,9 +165,10 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
       const r = await fetch("/api/bookings", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${s.session.access_token}` },
         body: JSON.stringify({ serviceId: v.svc.id, practitionerId, start: v.slot.start, petId: pid, motive: v.motive || undefined, address: v.svc.type === "home" ? v.address : undefined, accessNotes: v.access || undefined, transcriptConsent: v.svc.type === "video" ? v.consent : undefined }) });
       const j = await r.json();
-      if (!r.ok) { setBusy(false); setStep("details"); return setMsg(j.error === "slot_unavailable" ? t.taken : j.error === "out_of_zone" ? t.zone : j.error === "payments_not_enabled" ? t.nopay : t.err + (j.error ?? r.status)); }
+      if (!r.ok) { setBusy(false); setStep("details"); return setMsg(j.error === "slot_unavailable" ? t.taken : j.error === "out_of_zone" ? t.zone : j.error === "payments_not_enabled" ? t.nopay : t.retry); }
       track("booking_sent", { service: v.svc.type }); // request created (the payment, if any, comes next)
-      if (!j.payment) setStep("done");
+      if (!j.bookingId) setMsg(t.retry);
+      else if (!j.payment) setStep("done");
       else if (j.payment.provider === "stripe") { setSecret(j.payment.clientSecret); setPrice(typeof j.total === "number" ? j.total : v.svc.price); setStep("pay"); }
       else window.location.href = j.payment.redirectUrl;
     } catch (e) { err(errText(e)); setStep("details"); }
@@ -179,13 +184,15 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   const detailsOk = !!svc && (petId && petId !== "new" ? true : petName.trim().length > 0) && (svc.type !== "home" || address.trim().length > 5);
   const priority = { video: 0, home: 1, clinic: 2, expertise: 3 };
   return (
+    <BookingDialog name={practiceName} back={t.back} profile={`/${lang}/${country.toLowerCase()}/veterinaire/${slug}`}>
     <div className="bk">
       <div className="bk-main">
       {step !== "done" && <ol className="bk-steps" aria-label={x.sum}>{x.steps.map((label, i) => { const at = ({ svc: 0, slot: 0, details: 1, auth: 2, pay: 3, done: 4 } as const)[step]; return <li key={label} className={i < at ? "done" : i === at ? "on" : ""} aria-current={i === at ? "step" : undefined}><i aria-hidden>{i < at ? "✓" : i + 1}</i><span>{label}</span></li>; })}</ol>}
       {step === "svc" && <section>
         <h2>{t.svc}</h2>
+        {choices.length < services.length && <button className="btn btn-quiet" onClick={() => setAllModes(true)}>{t.change}</button>}
         <div className="bk-options">
-          {[...services].sort((a, b) => priority[a.type] - priority[b.type]).map(s => {
+          {[...choices].sort((a, b) => priority[a.type] - priority[b.type]).map(s => {
             const Icon = { video: Video, home: House, clinic: Hospital, expertise: Stethoscope }[s.type];
             return <button type="button" key={s.id} data-service={s.type} onClick={() => { setSvc(s); setStep("slot"); }}>
               <Icon aria-hidden />
@@ -220,15 +227,17 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
         {pets.length > 0 && <select className="field" value={petId || "new"} onChange={(e) => setPetId(e.target.value)}>{pets.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}<option value="new">{t.newPet}</option></select>}
         {(petId === "new" || pets.length === 0) && <div className="row" style={{ marginTop: 8 }}><input className="field" placeholder={t.petName} value={petName} onChange={(e) => setPetName(e.target.value)} />
           <SpeciesSelect lang={lang} value={species} onChange={setSpecies} /></div>}
-        <label className="label">{t.motive}</label><textarea className="field" style={{ minHeight: 80 }} maxLength={1000} value={motive} onChange={(e) => setMotive(e.target.value)} />
+        <label className="label" htmlFor="booking-message">{t.motive}</label><textarea id="booking-message" placeholder={t.hint} className="field" style={{ minHeight: 80 }} maxLength={1000} value={motive} onChange={(e) => setMotive(e.target.value)} />
         {svc.type === "home" && <><label className="label">{t.address}</label><input className="field" value={address} onChange={(e) => setAddress(e.target.value)} /><label className="label">{t.access}</label><input className="field" maxLength={300} value={access} onChange={(e) => setAccess(e.target.value)} /></>}
         {svc.type === "video" && <label style={{ display: "block", margin: "14px 0" }}><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> {t.consent}</label>}
-        {needsPay && <p style={{ fontSize: 14 }}>{t.notCharged}</p>}
+
         <p><button className="btn btn-ghost" onClick={() => setStep("slot")}>{t.back}</button> <button className="btn" disabled={busy || !detailsOk} onClick={next}>{busy ? t.paying : needsPay || !signedIn ? t.go : t.send}</button></p></section>}
       {step === "pay" && stripePromise && secret && <section><h2>{t.total}: {money(price, svc!.currency)}</h2>
         <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={() => { track("booking_paid", { service: svc?.type }); setStep("done"); }} onErr={err} /></Elements></section>}
-      {step === "pay" && !stripePromise && <p role="alert">{t.err}NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</p>}
-      {step === "done" && <section><h2>{t.doneT}</h2><p>{t.done}</p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
+      {step === "pay" && !stripePromise && <p role="alert">{t.retry}</p>}
+      {step === "done" && <section><h2>{t.doneT}</h2><p>{practiceName} · {petName}</p>
+        {slot && <time dateTime={slot.start}>{new Date(slot.start).toLocaleString(lang, {timeZone: timezone})}</time>}
+        <p><a className="btn" href={`/${lang}/${country.toLowerCase()}/compte`}>{t.appointments}</a></p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
       {msg && <p role="alert" className="alert">{msg}</p>}
       </div>
       {step !== "done" && <aside className="bk-sum" aria-label={x.sum}>
@@ -240,8 +249,9 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
           <div className="bk-total"><dt>{t.total}</dt><dd><b>{money(svc.price, svc.currency)}</b></dd></div>
         </dl> : <p><small>{t.svc}</small></p>}
         {slot && step !== "pay" && step !== "slot" && <button className="bk-change" onClick={() => { setSlot(null); setStep("slot"); }}>{x.change}</button>}
-        {needsPay && <p className="bk-note">{t.notCharged}</p>}
+
       </aside>}
     </div>
+    </BookingDialog>
   );
 }

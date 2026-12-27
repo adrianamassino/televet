@@ -1947,3 +1947,22 @@ img.animal-art{object-fit:cover;border-radius:16px}
  .rs .rs-field{min-width:0}
  .rs .rs-go{width:auto;flex:none;padding:8px}
 }
+
+/* v85 — Booking route */
+html:has(.reservation[open]){overflow:hidden}
+.reservation{width:min(980px,94vw);max-width:100%;max-height:92dvh;border:0;border-radius:26px;background:var(--tp-ice);color:var(--care-ink);padding:0 20px 20px;margin:auto}
+.reservation::backdrop{background:rgb(8 35 79 / .48)}
+.reservation header{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px}
+.reservation header button{display:grid;place-items:center;cursor:pointer;background:white;border:0;color:inherit;border-radius:50%;width:44px;height:44px;flex:none}
+.reservation .bk{margin:0 auto;gap:14px}
+.reservation .bk-main,.reservation .bk-sum{padding:18px}
+.reservation .bk-steps{margin-bottom:14px}
+.reservation .bk-options button{min-height:62px}
+@media(max-width:760px){
+ .reservation{width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding:0 10px max(16px,env(safe-area-inset-bottom))}
+ .reservation .bk-main,.reservation .bk-sum{padding:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes tv-in{from{opacity:0;transform:translateY(6px)}}
+ .reservation[open],.reservation .bk-main section,.tvc-panel{animation:tv-in .2s ease-out}
+}
