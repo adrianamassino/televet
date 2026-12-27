@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import ReturnToApp from "@/components/ReturnToApp";
+import { brazilian } from "@/lib/brazilian";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Televet", robots: { index: false, follow: false } };
@@ -13,7 +14,11 @@ const T: Record<string, Record<string, string>> = {
   en: { ok: "Payment received", okP: "Your appointment request is saved. You'll get a confirmation e-mail.", wait: "Payment being verified", waitP: "We're waiting for the payment to be confirmed. You'll get an e-mail as soon as it is.", ko: "The payment didn't go through", koP: "Nothing was charged. You can try again from your account.", account: "See my appointments", app: "Back to the app" },
   es: { ok: "Pago recibido", okP: "Tu solicitud de cita está registrada. Recibirás un e-mail de confirmación.", wait: "Pago en verificación", waitP: "Estamos esperando la confirmación del pago. Recibirás un e-mail en cuanto se valide.", ko: "El pago no se completó", koP: "No se cobró nada. Puedes volver a intentarlo desde tu espacio.", account: "Ver mis citas", app: "Volver a la app" },
   pl: { ok: "Płatność otrzymana", okP: "Twoja prośba o wizytę została zapisana. Otrzymasz e-mail z potwierdzeniem.", wait: "Płatność jest weryfikowana", waitP: "Czekamy na potwierdzenie płatności. Otrzymasz e-mail, gdy tylko zostanie potwierdzona.", ko: "Płatność nie powiodła się", koP: "Nic nie zostało pobrane. Możesz spróbować ponownie ze swojego konta.", account: "Zobacz moje wizyty", app: "Wróć do aplikacji" },
+  pt: { ok: "Pagamento recebido", okP: "O seu pedido de consulta ficou registado. Vai receber um e-mail de confirmação.", wait: "Pagamento em verificação", waitP: "Aguardamos a confirmação do pagamento. Receberá um e-mail assim que estiver confirmado.", ko: "O pagamento não foi concluído", koP: "Nada foi cobrado. Pode tentar de novo a partir da sua conta.", account: "Ver as minhas consultas", app: "Voltar à aplicação" },
+  de: { ok: "Zahlung eingegangen", okP: "Ihre Terminanfrage ist gespeichert. Sie erhalten eine Bestätigung per E-Mail.", wait: "Zahlung wird geprüft", waitP: "Wir warten auf die Bestätigung der Zahlung. Sie erhalten eine E-Mail, sobald sie bestätigt ist.", ko: "Die Zahlung ist fehlgeschlagen", koP: "Es wurde nichts abgebucht. Sie können es in Ihrem Konto erneut versuchen.", account: "Meine Termine ansehen", app: "Zurück zur App" },
+  nl: { ok: "Betaling ontvangen", okP: "Uw afspraakverzoek is opgeslagen. U ontvangt een bevestiging per e-mail.", wait: "Betaling wordt gecontroleerd", waitP: "We wachten op de bevestiging van de betaling. U krijgt een e-mail zodra die er is.", ko: "De betaling is niet gelukt", koP: "Er is niets afgeschreven. U kunt het opnieuw proberen vanuit uw account.", account: "Mijn afspraken bekijken", app: "Terug naar de app" },
 };
+T["pt-BR"] = brazilian(T.pt); // Brazil reads the Portuguese texts in its own Portuguese
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type P = { params: Promise<{ id: string }>; searchParams: Promise<{ paid?: string; app?: string }> };
 
@@ -27,7 +32,7 @@ export default async function Page({ params, searchParams }: P) {
   const { data: o } = await db.from("owners").select("language").eq("id", b.owner_id).maybeSingle();
   const cc = ((b as unknown as { practices: { country: string } | null }).practices?.country ?? "FR").toUpperCase();
   const lang = T[o?.language ?? ""] ? (o!.language as string) : T[COUNTRIES[cc]?.languages[0] ?? ""] ? COUNTRIES[cc].languages[0] : "en";
-  const t = T[lang];
+  const t = T[`${lang}-${cc}`] ?? T[lang];
   const paid = b.payment_status === "authorized" || b.payment_status === "captured" || sp.paid === "1";
   const failed = !paid && (b.payment_status === "failed" || sp.paid === "0");
   const state = paid ? "ok" : failed ? "ko" : "wait";

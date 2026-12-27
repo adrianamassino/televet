@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { blogLanguages, listPosts, localSize, unsplashAt } from "@/lib/blog";
 import { COUNTRIES } from "@/lib/countries";
 import PageHero from "@/components/PageHero";
@@ -22,7 +21,7 @@ const BLOG_META: Record<string, { title: string; desc: string }> = {
   pl: { title: "Blog — Porady weterynaryjne | Televet", desc: "Poradniki i wskazówki weterynarzy dotyczące zdrowia psa, kota i małych zwierząt." },
   pt: { title: "Blog — Conselhos veterinários | Televet", desc: "Guias e conselhos de veterinários para a saúde do seu cão, gato ou pequeno animal." },
   de: { title: "Blog — Tierärztliche Ratgeber | Televet", desc: "Ratgeber und Tipps von Tierärzten für die Gesundheit von Hund, Katze und Kleintier." },
-  nl: { title: "Blog — Advies van dierenartsen | Televet", desc: "Gidsen en advies van dierenartsen voor de gezondheid van je hond, kat of kleine huisdier." },
+  nl: { title: "Blog — Advies van dierenartsen | Televet", desc: "Gidsen en advies van dierenartsen voor de gezondheid van uw hond, kat of kleine huisdier." },
 };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -51,7 +50,7 @@ export default async function BlogIndex({ params }: P) {
               {src && <img src={src} alt="" width={local?.[0] ?? 640} height={local?.[1] ?? 400} loading={i < 2 ? "eager" : "lazy"} decoding="async" />}
               <div className="post-card-txt">
                 <small className="post-meta">{p.category && <span className="post-chip">{p.category}</span>}<time dateTime={p.published}>{new Date(p.published).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" })}</time></small>
-                <h3><Link prefetch={false} href={`/${lang}/${country}/blog/${p.slug}`}>{p.title}</Link></h3>
+                <h3><a href={`/${lang}/${country}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></h3>
                 <p>{p.description}</p>
               </div>
             </li>

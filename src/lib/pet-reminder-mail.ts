@@ -4,6 +4,8 @@ import { SITE } from "./seo";
 import { COUNTRIES } from "./countries";
 import { reminderStage, daysUntil, type Stage } from "./pet-health";
 import { pushPetDue } from "./push";
+import { brazilian } from "./brazilian";
+import { pick } from "./pick";
 
 /** d1 / late1: "tomorrow" / "yesterday", for languages where "in 1 days" cannot be written with the plural (Polish). */
 type L = { s: string; hi: string; intro: string; d30: string; d7: string; d0: string; late: string; d1?: string; late1?: string; cta: string; note: string; kinds: Record<string, string> };
@@ -13,12 +15,16 @@ const T: Record<string, L> = {
   en: { s: "Health reminder for your pet", hi: "Hello", intro: "According to the health record saved in your Televet account:", d30: "in {n} days", d7: "in {n} days", d0: "today", late: "{n} days ago", cta: "View the record and book a visit", note: "These reminders are indicative, based on the dates entered: ask your vet for advice.", kinds: { vaccine: "Vaccine", antiparasitic: "Parasite treatment", treatment: "Treatment", surgery: "Procedure", visit: "Visit", test: "Test", other: "Care" } },
   es: { s: "Recordatorio de salud para tu mascota", hi: "Hola", intro: "Según la cartilla sanitaria guardada en tu espacio Televet:", d30: "en {n} días", d7: "en {n} días", d0: "hoy", late: "hace {n} días", cta: "Ver la cartilla y pedir cita", note: "Estos recordatorios son orientativos, según las fechas introducidas: consulta a tu veterinario.", kinds: { vaccine: "Vacuna", antiparasitic: "Antiparasitario", treatment: "Tratamiento", surgery: "Intervención", visit: "Visita", test: "Examen", other: "Cuidado" } },
   pl: { s: "Przypomnienie o zdrowiu Twojego zwierzaka", hi: "Dzień dobry", intro: "Według książeczki zdrowia zapisanej na Twoim koncie Televet:", d30: "za {n} dni", d7: "za {n} dni", d0: "dzisiaj", late: "{n} dni temu", d1: "jutro", late1: "wczoraj", cta: "Zobacz książeczkę i umów wizytę", note: "Przypomnienia mają charakter orientacyjny i opierają się na wpisanych datach: poproś o radę swojego weterynarza.", kinds: { vaccine: "Szczepienie", antiparasitic: "Ochrona przed pasożytami", treatment: "Leczenie", surgery: "Zabieg", visit: "Wizyta", test: "Badanie", other: "Opieka" } },
+  pt: { s: "Lembrete de saúde para o seu animal", hi: "Olá", intro: "De acordo com o histórico de saúde guardado na sua conta Televet:", d30: "dentro de {n} dias", d7: "dentro de {n} dias", d0: "hoje", late: "há {n} dias", d1: "amanhã", late1: "ontem", cta: "Ver o histórico e marcar uma consulta", note: "Estes lembretes são indicativos e baseiam-se nas datas indicadas: peça conselho ao seu veterinário.", kinds: { vaccine: "Vacina", antiparasitic: "Antiparasitário", treatment: "Tratamento", surgery: "Intervenção", visit: "Consulta", test: "Exame", other: "Cuidados" } },
+  de: { s: "Gesundheitserinnerung für Ihr Tier", hi: "Guten Tag", intro: "Laut der Gesundheitsakte in Ihrem Televet-Konto:", d30: "in {n} Tagen", d7: "in {n} Tagen", d0: "heute", late: "vor {n} Tagen", d1: "morgen", late1: "gestern", cta: "Akte ansehen und Termin buchen", note: "Diese Erinnerungen sind unverbindlich und beruhen auf den eingetragenen Daten: Fragen Sie Ihren Tierarzt um Rat.", kinds: { vaccine: "Impfung", antiparasitic: "Parasitenbehandlung", treatment: "Behandlung", surgery: "Eingriff", visit: "Termin", test: "Untersuchung", other: "Pflege" } },
+  nl: { s: "Gezondheidsherinnering voor uw huisdier", hi: "Hallo", intro: "Volgens het gezondheidsdossier in uw Televet-account:", d30: "over {n} dagen", d7: "over {n} dagen", d0: "vandaag", late: "{n} dagen geleden", d1: "morgen", late1: "gisteren", cta: "Dossier bekijken en een afspraak maken", note: "Deze herinneringen zijn indicatief en gebaseerd op de ingevulde data: vraag uw dierenarts om advies.", kinds: { vaccine: "Vaccinatie", antiparasitic: "Parasietenbehandeling", treatment: "Behandeling", surgery: "Ingreep", visit: "Consult", test: "Onderzoek", other: "Zorg" } },
 };
+T["pt-BR"] = brazilian(T.pt);
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 export type Item = { pet: string; petId: string; kind: string; name: string; due: string; days: number };
 
 export function petReminderEmail(lang: string, country: string, name: string, items: Item[]) {
-  const t = T[lang] ?? T.en, l = T[lang] ? lang : "en", url = `${SITE}/${l}/${country.toLowerCase()}/compte`;
+  const t = pick(T, lang, country), l = T[lang] ? lang : "en", url = `${SITE}/${l}/${country.toLowerCase()}/compte`;
   const when = (d: number) => (d === 0 ? t.d0 : d === 1 && t.d1 ? t.d1 : d === -1 && t.late1 ? t.late1 : d < 0 ? t.late.replace("{n}", String(-d)) : (d <= 7 ? t.d7 : t.d30).replace("{n}", String(d)));
   const fmt = (iso: string) => new Intl.DateTimeFormat(l, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
   const html = `<!doctype html><html><body style="margin:0;background:#F6F8FB;font-family:Arial,Helvetica,sans-serif;color:#0F172A"><table role="presentation" width="100%"><tr><td align="center" style="padding:24px 12px">

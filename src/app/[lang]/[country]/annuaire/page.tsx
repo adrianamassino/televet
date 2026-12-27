@@ -1,9 +1,11 @@
+import { pick } from "@/lib/pick";
 import { areaCopy, regionName, regionsOf } from "@/lib/regions";
 import { depSlug } from "@/lib/fr-departments";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { fetchAll } from "@/lib/fetch-all";
+import { builtDirectory, claimedNow, withClaims } from "@/lib/directory-built";
 import { kept } from "@/lib/kept";
 import { COUNTRIES } from "@/lib/countries";
 import { VI } from "@/components/VI";
@@ -20,17 +22,20 @@ export function generateStaticParams() { return []; }
 type P = { params: Promise<{ lang: string; country: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { lang, country } = await params; const t = DIR[lang] ?? DIR.en;
+  const { lang, country } = await params; const t = pick(DIR, lang, country);
   return pageMetadata({ title: t.title, description: t.desc, lang, country: country.toUpperCase(), onlyCountry: country.toUpperCase(), path: (l, c) => `/${l}/${c.toLowerCase()}/annuaire` });
 }
 
 export default async function DirectoryIndex({ params }: P) {
-  const { lang, country } = await params; const cc = country.toUpperCase(), t = DIR[lang] ?? DIR.en, base = `/${lang}/${country}`;
+  const { lang, country } = await params; const cc = country.toUpperCase(), t = pick(DIR, lang, country), base = `/${lang}/${country}`;
   if (!COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang)) notFound();
   let rows: { city: string | null; status: string; postal_code: string | null }[] = [];
   // thousands of rows read in pages: once every ten minutes per country, and the last known list if the database does not answer
   try {
     rows = await kept(`annuaire:towns:${cc}`, 10 * 60_000, async () => {
+      // from the directory written at build time when it is there: no database read at all
+      const dir = await builtDirectory(cc);
+      if (dir) return withClaims(dir.all, await claimedNow(cc)).map(({ city, status, postal_code }) => ({ city, status, postal_code }));
       const r = await fetchAll<{ city: string | null; status: string; postal_code: string | null }>((f, t) => adminClient().from("directory_listings").select("city, status, postal_code").eq("country", cc).neq("status", "removed").order("id").range(f, t));
       if (r.error) throw new Error(r.error.message);
       return r.data;
@@ -58,7 +63,7 @@ export default async function DirectoryIndex({ params }: P) {
       <h2><span className="h2i"><VI n="pin" size={26} /></span>{t.cities}</h2>
       {cities.length ? <ul className="city-grid">{cities.map(([slug, c]) => (
         <li key={slug}><a href={`${base}/annuaire/${slug}`}><span className="ico" aria-hidden><VI n="clinic" size={34} /></span><span><strong>{c.name}</strong><small>{t.clinics(c.n)}{c.online ? ` · ${c.online} ${t.online.toLowerCase()}` : ""}</small></span></a></li>))}</ul> : <p className="muted">{t.empty}</p>}
-      {cc !== "FR" && regionsOf(cc).length > 0 && <section><h2>{areaCopy(lang).byArea}</h2><ul className="link-grid">{regionsOf(cc).map((r) => <li key={r.code}><a href={`${base}/annuaire/departement/${r.slug}`}>{regionName(r, lang)}</a></li>)}</ul></section>}
+      {cc !== "FR" && regionsOf(cc).length > 0 && <section><h2>{areaCopy(lang, cc).byArea}</h2><ul className="link-grid">{regionsOf(cc).map((r) => <li key={r.code}><a href={`${base}/annuaire/departement/${r.slug}`}>{regionName(r, lang)}</a></li>)}</ul></section>}
       {deps.length > 0 && <section className="dir-deps">
         <h2>{cc === "FR" ? (lang === "fr" ? "Toutes les villes, par département" : "Every town, by department") : t.cities}</h2>
         {deps.map(([d, g]) => {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { COUNTRIES } from "./countries";
+import { COUNTRIES, UNLISTED } from "./countries";
 
 /** Never ends with a slash: links are built as `${SITE}/path`, and "https://televet.co/" would give "https://televet.co//fr/fr" in canonical tags and sitemaps. */
 export const SITE = (process.env.APP_URL || "https://televet.co").replace(/\/+$/, "");
@@ -32,10 +32,10 @@ export function serviceFromSlug(lang: string, slug: string) {
 
 export const slugify = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** All published locale combinations as hreflang codes (e.g. "fr-FR", "es-AR"). */
+/** All locale combinations put forward, as hreflang codes (e.g. "fr-FR", "es-AR"): every country but the unlisted ones. */
 export function localeCombos(onlyCountry?: string) {
   return Object.values(COUNTRIES)
-    .filter((c) => !onlyCountry || c.code === onlyCountry)
+    .filter((c) => !UNLISTED.has(c.code) && (!onlyCountry || c.code === onlyCountry))
     .flatMap((c) => c.languages.map((l) => ({ lang: l, country: c.code, hreflang: `${l}-${c.code}` })));
 }
 
@@ -55,7 +55,7 @@ export function pageMetadata(p: { title: string; description: string; lang: stri
     title: p.title,
     description: p.description,
     alternates: alternates(p.lang, p.country, p.path, p.onlyCountry),
-    robots: p.index === false ? { index: false, follow: false } : { index: true, follow: true, "max-image-preview": "large" },
+    robots: p.index === false ? { index: false, follow: false } : UNLISTED.has(p.country.toUpperCase()) ? { index: false, follow: true } : { index: true, follow: true, "max-image-preview": "large" },
     openGraph: { title: p.title, description: p.description, url, siteName: "Televet", locale: `${p.lang}_${p.country}`, type: "website", images: [{ url: p.image ?? `${SITE}/og/televet-${p.lang}.jpg`, width: 1200, height: 630, alt: p.title }] },
     twitter: { card: "summary_large_image", title: p.title, description: p.description },
   };

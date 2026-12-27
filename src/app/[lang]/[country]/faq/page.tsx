@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COUNTRIES } from "@/lib/countries";
 import { faqFor, faqLanguages, faqWithPrices } from "@/lib/faq";
+import { pick } from "@/lib/pick";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 
 type P = { params: Promise<{ lang: string; country: string }> };
-const TITLE: Record<string, string> = { fr: "FAQ téléconseil, téléconsultation et vétérinaire à domicile | Televet", it: "FAQ: veterinario online e a domicilio | Televet", en: "FAQ: online vet advice and home-visit vets | Televet", es: "FAQ: veterinario online y a domicilio | Televet", pl: "FAQ: teleporada i wizyta domowa weterynarza | Televet" };
-const DESC: Record<string, string> = { fr: "Toutes les réponses sur le téléconseil vétérinaire, la téléconsultation, le vétérinaire à domicile, les tarifs, le paiement et les ordonnances.", it: "Tutte le risposte su teleconsiglio veterinario, videoconsulto, veterinario a domicilio, tariffe, pagamento e ricette.", en: "Answers about veterinary tele-advice, video consultations, home-visit vets, prices, payment and prescriptions.", es: "Todas las respuestas sobre el teleconsejo veterinario, la teleconsulta, el veterinario a domicilio, los precios, el pago y las recetas.", pl: "Odpowiedzi na pytania o teleporadę weterynaryjną, telekonsultację, wizyty domowe, ceny, płatności i recepty." };
+const TITLE: Record<string, string> = { fr: "FAQ téléconseil, téléconsultation et vétérinaire à domicile | Televet", it: "FAQ: veterinario online e a domicilio | Televet", en: "FAQ: online vet advice and home-visit vets | Televet", es: "FAQ: veterinario online y a domicilio | Televet", pl: "FAQ: teleporada i wizyta domowa weterynarza | Televet", pt: "FAQ: veterinário online e ao domicílio | Televet", "pt-BR": "FAQ: veterinário online e a domicílio | Televet", de: "FAQ: Online-Tierarzt und Tierarzt für Hausbesuche | Televet", nl: "FAQ: online dierenarts en dierenarts aan huis | Televet" };
+const DESC: Record<string, string> = { fr: "Toutes les réponses sur le téléconseil vétérinaire, la téléconsultation, le vétérinaire à domicile, les tarifs, le paiement et les ordonnances.", it: "Tutte le risposte su teleconsiglio veterinario, videoconsulto, veterinario a domicilio, tariffe, pagamento e ricette.", en: "Answers about veterinary tele-advice, video consultations, home-visit vets, prices, payment and prescriptions.", es: "Todas las respuestas sobre el teleconsejo veterinario, la teleconsulta, el veterinario a domicilio, los precios, el pago y las recetas.", pl: "Odpowiedzi na pytania o teleporadę weterynaryjną, telekonsultację, wizyty domowe, ceny, płatności i recepty.", pt: "Todas as respostas sobre o teleaconselhamento veterinário, a teleconsulta, o veterinário ao domicílio, os preços, o pagamento e as receitas.", "pt-BR": "Todas as respostas sobre o teleaconselhamento veterinário, a teleconsulta, o veterinário a domicílio, os preços, o pagamento e as receitas.", de: "Antworten zu tierärztlicher Videoberatung, Videosprechstunde, Hausbesuchen, Preisen, Zahlung und Rezepten.", nl: "Antwoorden over videoadvies, videoconsulten, de dierenarts aan huis, tarieven, betaling en recepten." };
 const H1: Record<string, string> = { fr: "Foire aux questions", it: "Domande frequenti", en: "Frequently asked questions", es: "Preguntas frecuentes", pl: "Najczęściej zadawane pytania", pt: "Perguntas frequentes", de: "Häufige Fragen", nl: "Veelgestelde vragen" };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country } = await params;
   const { translated } = faqFor(lang);
   return pageMetadata({
-    title: TITLE[lang] ?? TITLE.fr, description: DESC[lang] ?? DESC.fr, lang, country: country.toUpperCase(),
+    title: pick(TITLE, lang, country, "fr"), description: pick(DESC, lang, country, "fr"), lang, country: country.toUpperCase(),
     path: (l, c) => `/${l}/${c.toLowerCase()}/faq`,
     index: translated, // untranslated fallbacks are not indexed (avoid duplicate content)
   });

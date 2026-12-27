@@ -3,6 +3,7 @@ import { PetPortrait, portraitCode } from "./AnimalPortrait";
 import { SpeciesSelect } from "@/components/SpeciesPicker";
 import { categoryOf, speciesName } from "@/lib/species";
 import JoinVideo from "@/components/JoinVideo";
+import { brazilian } from "@/lib/brazilian";
 import { useEffect, useState } from "react";
 import { signInWithProvider, signOut, supabaseBrowser } from "@/lib/auth-client";
 import { VI } from "@/components/VI";
@@ -13,16 +14,20 @@ const T = {
   en: { title: "My account", login: "Sign in to see your appointments", google: "Continue with Google", apple: "Continue with Apple", bookings: "My appointments", none: "No appointments yet.", pets: "My pets", noPets: "No pets saved.", add: "Add", name: "Name", out: "Sign out", st: { pending: "Pending", confirmed: "Confirmed", declined: "Declined", cancelled: "Cancelled" }, sp: { dog: "Dog", cat: "Cat", rabbit: "Rabbit", ferret: "Ferret", bird: "Bird", horse: "Horse", other: "Other" } },
   es: { title: "Mi cuenta", login: "Entra para ver tus citas", google: "Continuar con Google", apple: "Continuar con Apple", bookings: "Mis citas", none: "Aún no hay citas.", pets: "Mis mascotas", noPets: "No hay mascotas guardadas.", add: "Añadir", name: "Nombre", out: "Cerrar sesión", st: { pending: "Pendiente", confirmed: "Confirmada", declined: "Rechazada", cancelled: "Cancelada" }, sp: { dog: "Perro", cat: "Gato", rabbit: "Conejo", ferret: "Hurón", bird: "Ave", horse: "Caballo", other: "Otro" } },
   pl: { title: "Moje konto", login: "Zaloguj się, aby zobaczyć swoje wizyty", google: "Kontynuuj z Google", apple: "Kontynuuj z Apple", bookings: "Moje wizyty", none: "Nie masz jeszcze żadnych wizyt.", pets: "Moje zwierzęta", noPets: "Nie zapisano żadnych zwierząt.", add: "Dodaj", name: "Imię", out: "Wyloguj się", st: { pending: "Oczekuje", confirmed: "Potwierdzona", declined: "Odrzucona", cancelled: "Anulowana" }, sp: { dog: "Pies", cat: "Kot", rabbit: "Królik", ferret: "Fretka", bird: "Ptak", horse: "Koń", other: "Inne" } },
+  pt: { title: "A minha conta", login: "Inicie sessão para ver as suas consultas", google: "Continuar com o Google", apple: "Continuar com a Apple", bookings: "As minhas consultas", none: "Ainda não tem consultas.", pets: "Os meus animais", noPets: "Ainda não tem animais guardados.", add: "Adicionar", name: "Nome", out: "Terminar sessão", st: { pending: "Pendente", confirmed: "Confirmada", declined: "Recusada", cancelled: "Cancelada" }, sp: { dog: "Cão", cat: "Gato", rabbit: "Coelho", ferret: "Furão", bird: "Ave", horse: "Cavalo", other: "Outro" } },
+  de: { title: "Mein Konto", login: "Melden Sie sich an, um Ihre Termine zu sehen", google: "Weiter mit Google", apple: "Weiter mit Apple", bookings: "Meine Termine", none: "Noch keine Termine.", pets: "Meine Tiere", noPets: "Noch kein Tier gespeichert.", add: "Hinzufügen", name: "Name", out: "Abmelden", st: { pending: "Ausstehend", confirmed: "Bestätigt", declined: "Abgelehnt", cancelled: "Storniert" }, sp: { dog: "Hund", cat: "Katze", rabbit: "Kaninchen", ferret: "Frettchen", bird: "Vogel", horse: "Pferd", other: "Anderes" } },
+  nl: { title: "Mijn account", login: "Log in om uw afspraken te zien", google: "Doorgaan met Google", apple: "Doorgaan met Apple", bookings: "Mijn afspraken", none: "Nog geen afspraken.", pets: "Mijn huisdieren", noPets: "Nog geen huisdieren opgeslagen.", add: "Toevoegen", name: "Naam", out: "Uitloggen", st: { pending: "In afwachting", confirmed: "Bevestigd", declined: "Geweigerd", cancelled: "Geannuleerd" }, sp: { dog: "Hond", cat: "Kat", rabbit: "Konijn", ferret: "Fret", bird: "Vogel", horse: "Paard", other: "Anders" } },
 } as const;
 type L = keyof typeof T;
+const BR = brazilian(T.pt); // Brazil reads the Portuguese texts in its own Portuguese
 interface B { id: string; starts_at: string; ends_at: string; type: string; status: keyof typeof T["fr"]["st"]; practices: { name: string } | null; pets: { name: string } | null }
 interface P { id: string; name: string; species: string }
-const CARNET: Record<string, string> = { fr: "Carnet de santé", it: "Libretto sanitario", en: "Health record", es: "Cartilla sanitaria", pl: "Książeczka zdrowia" };
+const CARNET: Record<string, string> = { fr: "Carnet de santé", it: "Libretto sanitario", en: "Health record", es: "Cartilla sanitaria", pl: "Książeczka zdrowia", pt: "Histórico de saúde", de: "Gesundheitsakte", nl: "Gezondheidsdossier" };
 const ICON: Record<string, string> = { video: "monitor", home: "housePaw", clinic: "clinic", expertise: "stethoscope" };
 const PET: Record<string, string> = { dog: "dog", cat: "cat", rabbit: "rabbit", bird: "bird", ferret: "paw", horse: "paw", other: "paw" };
 
-export default function OwnerAccount({ lang }: { lang: string }) {
-  const t = T[(lang in T ? lang : "en") as L];
+export default function OwnerAccount({ lang, country }: { lang: string; country?: string }) {
+  const t = lang === "pt" && country?.toUpperCase() === "BR" ? BR : T[(lang in T ? lang : "en") as L];
   const [user, setUser] = useState<boolean | null>(null);
   const [bookings, setBookings] = useState<B[]>([]);
   const [pets, setPets] = useState<P[]>([]);

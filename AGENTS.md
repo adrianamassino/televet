@@ -34,17 +34,71 @@ Richiesta di Adriana: i prezzi annunciati sul sito devono essere quelli che i ve
 - Le pagine calcolate a ogni richiesta leggono le agende (memoria di 10 minuti). Quelle costruite in anticipo (articoli, prezzi, FAQ) prendono il valore alla pubblicazione: `.github/workflows/prices.yml` controlla ogni ora `/api/price-floors` e, se un minimo è cambiato, aggiorna `src/generated/price-floors.json` su `main`, cosa che ripubblica il sito. Quel file è anche il valore di riserva se le agende non si leggono. Non modificarlo a mano.
 - Due test lo fanno rispettare (`tests/real-prices.test.ts`): nessun importo nei testi del sito, nessun prezzo Televet negli articoli. Le cifre di mercato dei vecchi articoli (quanto costa in generale una clinica o un farmaco) sono elencate lì, riga per riga.
 
+## Crawler e carico: le pagine pubbliche non devono pesare sul database (dal 27 dicembre 2026)
+
+Il 27/12 i crawler hanno fatto cadere il database (36.000 ricerche in un'ora) e poi lo hanno tenuto occupato per ore
+(300-450 pagine al minuto sull'annuario): ricerca e prenotazione, per le persone, impiegavano fino a 25 secondi.
+Regole per ogni pagina che si apre senza login:
+
+- **Niente lettura del database a ogni richiesta.** Le letture stanno dentro `kept(chiave, durata, lettura, { staleMs })`
+  (`src/lib/kept.ts`): una lettura ogni tanto per istanza, e l'ultimo risultato se il database non risponde.
+- **Mai una tabella intera mentre il sito gira.** Gli elenchi grandi si scrivono alla build: `src/generated/`
+  (`top-towns.json`, `country-towns.json`) e `public/dir-data/` (l'annuario: `scripts/build-directory.ts`, letto da
+  `src/lib/directory-built.ts`). Le pagine dell'annuario e le sitemap non leggono il database.
+- **Mai aspettare una promessa avviata da un'altra richiesta** (registri di promesse a livello di modulo): su
+  Cloudflare Workers, se il primo visitatore se ne va il suo lavoro viene abbandonato e chi aspetta resta bloccato.
+  Tra richieste si condividono solo risultati finiti (`kept`).
+- **Liste di veterinari con orari:** `slotPreview` / `nextSlot`, che leggono l'agenda con `src/lib/agenda-reads.ts`
+  (una volta per veterinario). Non richiamare `busyFor` in un ciclo sulle prestazioni.
+- **Nessun link verso una pagina che può non esistere** (es. `/{servizio}/{città}`): prima `townHasService()` di
+  `src/lib/city-services.ts`. I link morti mandano i crawler su migliaia di 404.
+- **Crawler:** nessuno è bloccato nel codice. `src/middleware.ts` + `src/lib/crawl-budget.ts` rispondono 429 con
+  `Retry-After` a un crawler dichiarato che supera 6 pagine in 10 s per istanza; Google, Bing, Apple, anteprime dei
+  link e assistenti IA (`…-User`) non vengono mai rallentati. Farsi trovare dalle IA è una priorità di Adriana:
+  `robots.txt` resta aperto a tutti e `/llms.txt` (`src/lib/llms.ts`) descrive il sito con dati reali.
+- **Ogni push su `main` è una build che legge il database** (script di prebuild e pagine statiche): un solo push per
+  blocco di lavoro, non uno per correzione.
+
+## Pagine pronte: le pagine costruite in anticipo servite come file (dal 27 dicembre 2026)
+Obiettivo di Adriana: «tipo Wix», pagine pubbliche che non costano e non rallentano quando i robot le caricano. `scripts/static-pages.ts`, che wrangler lancia prima di ogni pubblicazione (`wrangler.jsonc` → `build.command`), copia tra i file statici le pagine che Next costruisce in anticipo (articoli, indice del blog, FAQ, prezzi, pagine legali, contatti: 743 oggi) e Cloudflare le serve senza far girare il codice del sito: stessa pagina, byte per byte. **Acceso il 27/12 con il sì di Adriana** (`PUBLISH = true` nello script; per tornare indietro basta `false` e una pubblicazione: il codice conserva tutte quelle pagine). Prova in locale: `npm run cf:preview`, poi `python3 scripts/design-preview/qa-static-pages.py`; `STATIC_PAGES=0` per provare senza.
+Cosa vale per quelle pagine (i test in `tests/cloudflare.test.ts` lo controllano):
+- stessa pagina per tutti: niente `searchParams`, `cookies()`, `headers()`, niente server action (un file non riceve un POST: risponde 405). I moduli chiamano `/api/…`.
+- `middleware` e `next.config` non girano su di loro: nessun header da lì. Le pagine dei paesi non proposti (`UNLISTED`) non vengono copiate, così il loro `noindex` resta al codice. Con l'interruttore acceso `www.televet.co` non reindirizza più quelle pagine: serve una regola di reindirizzamento su Cloudflare (impostazione della zona, la decide Adriana); nel frattempo il `canonical` punta a `televet.co`.
+- link interni semplici (`<a href>`), come in tutto il sito: un `<Link>` di Next verso una pagina-file la scarica due volte.
+- indirizzi degli articoli: solo lettere, cifre e trattini (l'indirizzo che manda il browser è quello a cui il file è servito).
+- OpenNext rifiuta `run_worker_first` senza `html_handling: "none"`: non usarli.
+
+**La home si scrive senza barra finale** (`/fr/fr`, non `/fr/fr/`): con la barra Next risponde con un reindirizzamento in più. Vale per sitemap, `llms.txt`, reindirizzamenti dei vecchi indirizzi e link interni.
+
+## Paesi: una versione del sito per paese (dal 27 dicembre 2026)
+Adriana vuole che ogni paese abbia la sua versione (`/es/pe/`, `/en/au/`, `/pt/br/`…) e che compaia nelle ricerche del posto. Oggi i paesi sono 36: tutti quelli di lingua spagnola hanno la loro (Cuba no: i pagamenti non sono possibili).
+- **Aprire un paese**: una riga in `COUNTRIES` (`src/lib/countries.ts`: valuta, lingue, fuso, fornitore di pagamento, codice postale), la stessa riga nella tabella `countries` con una migrazione (le chiavi esterne di `practices`, `owners`, `cities`, `directory_listings` la richiedono) e nella tabella dell'app (`mobile/src/copy/index.ts`: un test tiene uguali app e sito). L'hreflang, il reindirizzamento della home secondo il paese del visitatore e le sitemap seguono da soli.
+- **Pubblicato** (`countries.published`) = nelle sitemap e in `llms.txt`. Lo decide Adriana, paese per paese.
+- **Non proposti** (`UNLISTED` in `countries.ts`: Madagascar e Bermuda, decisione di Adriana del 27/12): la versione esiste e un veterinario può iscriversi, ma i motori di ricerca non ne sanno nulla (nessun hreflang, `noindex`, mai in sitemap). `next.config.mjs` ripete i due codici: un test controlla che restino allineati.
+- **Pagamenti**: Stripe apre conti solo nei paesi del suo elenco, Mercado Pago in AR, BR, CL, CO, MX, PE, UY. Negli altri (gran parte dell'America centrale, EC, BO, VE, PY, PR, IL) il veterinario può iscriversi ma l'incasso online va organizzato a parte: non prometterlo nei testi.
+
 ## Cosa non toccare senza accordo
 - Prenotazioni, pagamenti e disponibilità: `src/app/api/bookings`, `src/lib/payments`, `src/lib/availability.ts`, `src/lib/busy.ts`, `src/lib/travel.ts`, webhook Stripe/Mercado Pago.
 - Database: `supabase/migrations` (le migrazioni già applicate non si modificano mai; se serve, se ne aggiunge una nuova).
 - SEO tecnico: `src/lib/seo.ts`, `src/lib/sitemap*.ts`, `robots.ts`, `llms.txt`, gli indirizzi (slug) delle pagine. Cambiare un indirizzo fa perdere posizioni su Google.
 - Liste condivise: `src/lib/species.ts`, `src/lib/consult-catalog.ts` (copiate anche in `mobile/src/lib/shared/`: un test controlla che siano uguali).
 
+## Lingue: otto lingue complete, e la variante del paese (dal 27 dicembre 2026)
+Adriana non vuole pagine metà in inglese, né la FAQ in francese fuori dalla Francia (27/12, sul polacco), e vuole che ogni paese legga la sua variante (portoghese del Brasile e del Portogallo, spagnolo per paese).
+- **Lingue complete**: fr, it, en, es, pl, pt, de, nl. `tests/languages.test.ts` (`COMPLETE`) fallisce se un testo di ricerca, profili, prezzi, pagine legali, annuario, FAQ, area cliente, pagamento, password, videochiamata o promemoria manca in una di queste lingue o è rimasto uguale all'inglese. Un testo nuovo si scrive in tutte e otto.
+- **Registro**: tedesco «Sie», olandese «u», francese «vous», portoghese in terza persona; italiano, spagnolo e polacco danno del tu. Vale anche per l'assistente del sito e per le pagine dei veterinari. Un testo tedesco con «du» o olandese con «je» accanto agli altri è un errore.
+- **Nomi dei servizi**, uno per lingua: téléconseil = «Teleaconselhamento», «Videoberatung», «Videoadvies»; teleconsulto = «Teleconsulta», «Videosprechstunde», «Videoconsult». Un secondo nome sembra un secondo servizio.
+- **Varianti per paese**: il portoghese si scrive una volta, per il Portogallo; il Brasile lo legge attraverso `brazilian()` (`src/lib/brazilian.ts`: parole, grafia, pronomi, e l'accordo quando cambia il genere: «a sua marcação» → «seu agendamento»). L'Argentina legge lo spagnolo attraverso `voseo()`. Si registra la variante accanto al testo (`T["pt-BR"] = brazilian(T.pt)`) e si sceglie con `pick(mappa, lingua, paese)` (`src/lib/pick.ts`) oppure con la funzione del file (`sr(lang, country)`, `pc(lang, country)`, `linkCopy(lang, country)`, `areaCopy(lang, country)`). **Mai `MAPPA[lang]` da solo in una pagina che conosce il paese.** Un testo costruito da una funzione va convertito sul risultato (`(n) => brazilian(pt.desc(n))`).
+- Scrivendo in portoghese: evitare «a» preposizione subito prima di «essa/esta/sua + morada/marcação», e una parola nuova del Portogallo senza regola (controllo: nessuna parola del Portogallo deve restare sulle pagine `/pt/br/`).
+- **Testi tenuti come elenchi in ordine di lingua** (`[fr, it, en, es, pl]`: dashboard e iscrizione dei veterinari, visite a domicilio, libretto di salute): portoghese, tedesco e olandese (e il polacco del libretto) stanno in `src/lib/more-languages.ts`, chiave per chiave; il componente chiede prima lì (`more("vet", lang, k, country) ?? …`). Una chiave nuova in uno di quegli elenchi va aggiunta anche lì: il test lo pretende.
+- Le e-mail automatiche (`src/lib/email/templates.ts`) sono in otto lingue; in portoghese usano le parole del Portogallo anche per il Brasile (l'e-mail non conosce il paese).
+
+
 ## Frontend: stile e contenuti
 - Colori e misure sono variabili CSS in `src/app/globals.css` (`:root`): usare quelle, non colori scritti a mano. Gli stili nuovi vanno in fondo al file, in un blocco con commento di versione (`/* vNN — … */`).
 - Font: Manrope (titoli) e Inter (testo), già caricati in `src/app/layout.tsx`.
 - Tono blu, gradienti, sobrio. Messi in avanti **videoconsulto e visita a domicilio**; la clinica viene dopo.
-- Il sito è multilingue: indirizzi `/{lingua}/{paese}/…` (es. `/fr/fr/`, `/it/it/`). **Nessun testo scritto fisso in una sola lingua**: i testi stanno nei file di copia (`src/lib/*copy*.ts`, `content/`) con almeno fr, it, en, es; le altre lingue ricadono sull'inglese.
+- Il sito è multilingue: indirizzi `/{lingua}/{paese}/…` (es. `/fr/fr/`, `/it/it/`). **Nessun testo scritto fisso in una sola lingua**: i testi stanno nei file di copia (`src/lib/*copy*.ts`, `content/`) nelle otto lingue del sito (vedi «Lingue»).
 - Francia: il téléconseil non è una diagnosi né una prescrizione. Non promettere diagnosi o ricette online.
 - **Nessun prezzo scritto a mano** (né «20 €» né «à partir de 80 €»): vedi «Prezzi» qui sotto.
 - Accessibilità: contrasto sufficiente, focus visibile, testo alternativo alle immagini, rispetto di `prefers-reduced-motion`.

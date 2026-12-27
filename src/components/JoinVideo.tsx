@@ -8,6 +8,9 @@ const C: Record<string, Record<string, string>> = {
   en: { join: "Join the video call", early: "The room opens on {t}.", closed: "The video consultation has ended.", notConfirmed: "Appointment not confirmed.", err: "Couldn't open the video call. Try again." },
   es: { join: "Entrar a la videollamada", early: "La sala abre el {t}.", closed: "La videoconsulta ha terminado.", notConfirmed: "Cita no confirmada.", err: "No se pudo abrir la videollamada. Inténtalo de nuevo." },
   pl: { join: "Dołącz do rozmowy wideo", early: "Pokój zostanie otwarty: {t}.", closed: "Konsultacja wideo dobiegła końca.", notConfirmed: "Wizyta niepotwierdzona.", err: "Nie udało się otworzyć rozmowy wideo. Spróbuj ponownie." },
+  pt: { join: "Entrar na videochamada", early: "Abertura da sala: {t}.", closed: "A consulta por vídeo já terminou.", notConfirmed: "Consulta não confirmada.", err: "Não foi possível abrir a videochamada. Tente novamente." },
+  de: { join: "Videoanruf beitreten", early: "Der Raum öffnet am {t}.", closed: "Die Videosprechstunde ist beendet.", notConfirmed: "Termin nicht bestätigt.", err: "Der Videoanruf konnte nicht geöffnet werden. Versuchen Sie es erneut." },
+  nl: { join: "Deelnemen aan het videogesprek", early: "De ruimte gaat open op {t}.", closed: "Het videoconsult is afgelopen.", notConfirmed: "Afspraak niet bevestigd.", err: "Het videogesprek kon niet worden geopend. Probeer het opnieuw." },
 };
 
 /** Opens the video room for a booking (owner or vet, signed in). Shows when the room opens if it is too early. */
@@ -19,10 +22,10 @@ export default function JoinVideo({ bookingId, lang }: { bookingId: string; lang
     it: "Controlla videocamera e microfono. Tieni il tuo animale vicino.",
     en: "Check your camera and microphone. Keep your pet close.",
     es: "Comprueba la cámara y el micrófono. Ten a tu mascota cerca.",
-    pt: "Verifique a câmara e o microfone. Mantenha o seu animal por perto.",
-    de: "Prüfe Kamera und Mikrofon. Halte dein Tier in deiner Nähe.",
+    pt: "Verifique a imagem e o microfone. Mantenha o seu animal por perto.",
+    de: "Prüfen Sie Kamera und Mikrofon. Halten Sie Ihr Tier in Ihrer Nähe.",
     pl: "Sprawdź kamerę i mikrofon. Miej zwierzę przy sobie.",
-    nl: "Controleer je camera en microfoon. Houd je dier dichtbij.",
+    nl: "Controleer uw camera en microfoon. Houd uw dier dichtbij.",
   };
   async function go() {
     setBusy(true); setMsg("");

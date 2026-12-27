@@ -1,4 +1,6 @@
+import { pick } from "@/lib/pick";
 import { kept } from "@/lib/kept";
+import { builtDirectory, claimedNow, withClaims } from "@/lib/directory-built";
 import { areaCopy, countryTowns, regionName, regionsOf } from "@/lib/regions";
 import { linkCopy, serviceHref } from "@/lib/site-links";
 import { FR_DEPARTMENTS, depSlug, frDepartment } from "@/lib/fr-departments";
@@ -20,11 +22,25 @@ type P = { params: Promise<{ lang: string; country: string; city: string }> };
 
 /** Asked twice per visit (title, then content) and walked by crawlers: kept ten minutes per server instance, and the
  *  last known result is shown for six hours if the database does not answer. */
-const load = (country: string, city: string) => {
+const load = async (country: string, city: string) => {
   const cc = country.toUpperCase();
-  if (!COUNTRIES[cc]) return Promise.resolve(null);
+  if (!COUNTRIES[cc]) return null;
+  // the directory written at build time answers from memory, without the database (directory-built.ts)
+  const dir = await builtDirectory(cc);
+  if (dir) return shape(cc, city, withClaims(dir.byTown.get(city) ?? [], await claimedNow(cc)), await countryTowns(cc));
   return kept(`dir:town:${cc}:${city}`, 10 * 60_000, () => read(cc, city), { staleMs: 6 * 3600_000 }).catch(() => null);
 };
+type Row = { id: string; name: string; address: string | null; postal_code: string | null; city: string | null; status: string; slug: string; practice_id: string | null; source: string | null };
+/** What the page shows for a town: its clinics (those bookable on Televet first), its name and the area above it. */
+function shape(cc: string, city: string, rows: Row[], towns: Awaited<ReturnType<typeof countryTowns>>) {
+  const list = rows.slice().sort((a, b) => Number(b.status === "claimed") - Number(a.status === "claimed"));
+  const town = towns.find((t) => t.slug === city) ?? null;
+  if (!list.length && !town) return null;
+  const region = cc === "FR" ? null : regionsOf(cc).find((r) => r.code === town?.region) ?? null;
+  const dep = cc === "FR" ? frDepartment(list.find((x) => x.postal_code)?.postal_code ?? null) : null;
+  return { cc, list, cityName: list[0]?.city ?? town?.name ?? city, region, dep: dep && FR_DEPARTMENTS[dep] ? dep : null };
+}
+/** Without the built directory (local development, a build that could not read the database): from the database. */
 async function read(cc: string, city: string) {
   const db = adminClient();
   const { data: c } = await db.from("cities").select("id, name").eq("country", cc).eq("slug", city).maybeSingle();
@@ -32,26 +48,21 @@ async function read(cc: string, city: string) {
   const pattern = c?.name ?? city.replace(/-/g, "%");
   const { data } = await db.from("directory_listings").select("id, name, address, postal_code, city, status, slug, practice_id, source")
     .eq("country", cc).neq("status", "removed").ilike("city", pattern).order("name").limit(1000);
-  const list = (data ?? []).filter((d) => slugify(d.city ?? "") === city).sort((a, b) => Number(b.status === "claimed") - Number(a.status === "claimed"));
-  const town = (await countryTowns(cc)).find((t) => t.slug === city) ?? null;
-  if (!list.length && !town) return null;
-  const region = cc === "FR" ? null : regionsOf(cc).find((r) => r.code === town?.region) ?? null;
-  const dep = cc === "FR" ? frDepartment(list.find((x) => x.postal_code)?.postal_code ?? null) : null;
-  return { cc, list, cityName: list[0]?.city ?? town?.name ?? city, region, dep: dep && FR_DEPARTMENTS[dep] ? dep : null };
+  return shape(cc, city, ((data ?? []) as Row[]).filter((d) => slugify(d.city ?? "") === city), await countryTowns(cc));
 }
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { lang, country, city } = await params; const t = DIR[lang] ?? DIR.en;
+  const { lang, country, city } = await params; const t = pick(DIR, lang, country);
   const d = await load(country, city);
   if (!d) return {};
-  return pageMetadata({ title: d.list.length ? `${t.h1} — ${d.cityName} (${d.list.length}) | Televet` : `${linkCopy(lang).vetIn.replace("{c}", d.cityName)} | Televet`, description: d.list.length ? `${t.clinics(d.list.length)} · ${d.cityName}. ${t.desc}` : areaCopy(lang).soon(d.cityName), lang, country: d.cc, onlyCountry: d.cc, index: true, path: (l, c) => `/${l}/${c.toLowerCase()}/annuaire/${city}` });
+  return pageMetadata({ title: d.list.length ? `${t.h1} — ${d.cityName} (${d.list.length}) | Televet` : `${linkCopy(lang, country).vetIn.replace("{c}", d.cityName)} | Televet`, description: d.list.length ? `${t.clinics(d.list.length)} · ${d.cityName}. ${t.desc}` : areaCopy(lang, country).soon(d.cityName), lang, country: d.cc, onlyCountry: d.cc, index: true, path: (l, c) => `/${l}/${c.toLowerCase()}/annuaire/${city}` });
 }
 
 export default async function DirectoryCity({ params }: P) {
-  const { lang, country, city } = await params; const t = DIR[lang] ?? DIR.en;
+  const { lang, country, city } = await params; const t = pick(DIR, lang, country);
   const d = await load(country, city);
   if (!d || !COUNTRIES[d.cc].languages.includes(lang)) notFound();
-  const A = areaCopy(lang), L = linkCopy(lang);
+  const A = areaCopy(lang, country), L = linkCopy(lang, country);
   const up = d.region ? { href: `/${lang}/${country}/annuaire/departement/${d.region.slug}`, name: regionName(d.region, lang) } : d.dep && ["fr", "en"].includes(lang) ? { href: `/${lang}/${country}/annuaire/departement/${depSlug(d.dep)}`, name: `${FR_DEPARTMENTS[d.dep]} (${d.dep})` } : null;
   const base = `${SITE}/${lang}/${country}`, rel = `/${lang}/${country}`;
   const ld = [organizationLd(), breadcrumbLd([{ name: "Televet", url: `${base}/` }, { name: t.back, url: `${base}/annuaire` }, { name: d.cityName, url: `${base}/annuaire/${city}` }]),

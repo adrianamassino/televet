@@ -149,9 +149,20 @@ test("pictures kept with the site get a full address for the apps and for struct
   } finally { if (saved !== undefined) process.env.APP_URL = saved; }
 });
 
-test("blog index: articles are not preloaded as they scroll into view (dozens of requests per visit otherwise)", () => {
+test("blog index: articles are plain links, like every other link of the site (no preload while scrolling, one request per click)", () => {
+  // A Next <Link> asks for the article's data first. Preloaded, that was dozens of requests per visit; and once
+  // articles are served as files (scripts/static-pages.ts) the answer to that request is the whole page, loaded twice.
   const src = readFileSync("src/app/[lang]/[country]/blog/page.tsx", "utf8");
-  assert.equal((src.match(/<Link /g) ?? []).length, (src.match(/<Link prefetch=\{false\} /g) ?? []).length, "every link of the index opts out of the automatic preload");
+  assert.doesNotMatch(src, /next\/link|<Link\b/);
+  assert.match(src, /<a href=\{`\/\$\{lang\}\/\$\{country\}\/blog\/\$\{encodeURIComponent\(p\.slug\)\}`\}>/);
+});
+
+test("blog addresses: letters, digits and hyphens only, so the address a browser sends is the one the file is served at", async () => {
+  const { blogLanguages, listPosts } = await import("../src/lib/blog");
+  for (const lang of blogLanguages()) for (const p of listPosts(lang)) {
+    assert.match(p.slug, /^[\p{L}\p{N}-]+$/u, `${lang}/${p.slug}`);
+    assert.equal(p.slug.normalize("NFC"), p.slug, `${lang}/${p.slug}: accents written in one form only`);
+  }
 });
 
 test("a price of 0 € or 1 € left in an agenda is a placeholder: it is never announced as a price", async () => {
@@ -184,4 +195,78 @@ test("the site answers on televet.co and www only: no workers.dev or preview add
   const j = JSON.parse(readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, "")) as { routes: { pattern: string; custom_domain: boolean }[]; workers_dev: boolean; preview_urls: boolean };
   assert.deepEqual(j.routes, [{ pattern: "televet.co", custom_domain: true }, { pattern: "www.televet.co", custom_domain: true }]);
   assert.equal(j.workers_dev, false); assert.equal(j.preview_urls, false);
+});
+
+// "Pagine pronte", stage 1 (27/12/2026): the pages built ahead can be served as plain files, without running the
+// site's code (scripts/static-pages.ts). Adriana: "una soluzione tipo Wix dove non pagavo per i robot".
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileFor, run } from "../scripts/static-pages";
+
+test("pages built ahead as files: only public reading pages; never an unlisted country, a 404 or a redirect", () => {
+  assert.equal(fileFor("fr/fr/pricing"), "fr/fr/pricing.html");
+  assert.equal(fileFor("es/pe/blog"), "es/pe/blog.html");
+  assert.equal(fileFor("es/pe/contact"), "es/pe/contact.html");
+  assert.equal(fileFor("fr/be/faq"), "fr/be/faq.html");
+  assert.equal(fileFor("pl/pl/blog/dlaczego-mój-pies-kaszle"), "pl/pl/blog/dlaczego-mój-pies-kaszle.html", "accented addresses keep their letters");
+  assert.equal(fileFor("it/it/legal/privacy"), "it/it/legal/privacy.html");
+  for (const stays of ["admin", "admin/crm", "enter", "auth/reset", "m/ocr", "_not-found", "fr/fr", "fr/fr/recherche", "fr/fr/veterinaire/x", "fr/fr/annuaire/paris", "fr/fr/blog/a/b", "fr/fr/legal", "FR/fr/pricing", "fra/fr/pricing"])
+    assert.equal(fileFor(stays), null, `${stays} stays with the site's code`);
+  assert.equal(fileFor("fr/mg/pricing"), null, "Madagascar is not put forward: its noindex header comes from the code");
+  assert.equal(fileFor("en/bm/blog/x"), null, "Bermuda neither");
+  assert.equal(fileFor("fr/fr/blog/x", 404), null, "a page built as not found would answer 200 as a file");
+  assert.equal(fileFor("fr/fr/blog/x", 308), null, "a redirect neither");
+});
+
+test("pages built ahead as files: copied when the switch is on, taken away when it is off, never over a file of the site", () => {
+  const here = process.cwd(), dir = mkdtempSync(join(tmpdir(), "televet-static-"));
+  const page = (route: string, status?: number) => {
+    mkdirSync(join(dir, ".next/server/app", route, ".."), { recursive: true });
+    writeFileSync(join(dir, ".next/server/app", `${route}.html`), `<!DOCTYPE html><html><body>${route}</body></html>`);
+    writeFileSync(join(dir, ".next/server/app", `${route}.meta`), JSON.stringify(status ? { status } : { headers: {} }));
+  };
+  try {
+    for (const r of ["fr/fr/pricing", "fr/fr/blog", "fr/fr/blog/un-article", "it/it/legal/privacy", "fr/mg/pricing", "admin"]) page(r);
+    page("fr/fr/blog/disparu", 404);
+    mkdirSync(join(dir, ".next/server/app/fr/fr/blog/coupé", ".."), { recursive: true });
+    writeFileSync(join(dir, ".next/server/app/fr/fr/blog/coupé.html"), "<!DOCTYPE html><html><body>half a pa"); // a page cut short is not copied
+    mkdirSync(join(dir, ".open-next/assets/it/it/legal"), { recursive: true });
+    writeFileSync(join(dir, ".open-next/assets/it/it/legal/privacy.html"), "a file of the site");
+    writeFileSync(join(dir, ".open-next/assets/logo.svg"), "<svg/>");
+    process.chdir(dir);
+    const quiet = console.log; console.log = () => {};
+    try {
+      assert.deepEqual(run({ STATIC_PAGES: "0" }), { copied: 0, kept: 0, removed: 0, on: false });
+      assert.equal(existsSync(".open-next/assets/fr"), false, "off: nothing is copied");
+      const r = run({ STATIC_PAGES: "1" });
+      assert.equal(r.copied, 3, "pricing, the blog list and the article");
+      assert.equal(r.kept, 5, "the unlisted country, admin, the 404, the page cut short and the address already taken");
+      for (const f of ["fr/fr/pricing.html", "fr/fr/blog.html", "fr/fr/blog/un-article.html"]) assert.equal(statSync(join(".open-next/assets", f)).size > 0, true, f);
+      for (const f of ["fr/mg/pricing.html", "admin.html", "fr/fr/blog/disparu.html", "fr/fr/blog/coupé.html"]) assert.equal(existsSync(join(".open-next/assets", f)), false, f);
+      assert.equal(readFileSync(".open-next/assets/it/it/legal/privacy.html", "utf8"), "a file of the site", "never written over");
+      assert.equal(run({ STATIC_PAGES: "1" }).copied, 3, "a second run gives the same result");
+      const off = run({ STATIC_PAGES: "0" });
+      assert.equal(off.removed, 3);
+      assert.equal(existsSync(".open-next/assets/fr/fr/pricing.html"), false, "off again: the copies are taken away");
+      assert.equal(readFileSync(".open-next/assets/it/it/legal/privacy.html", "utf8"), "a file of the site");
+      assert.equal(existsSync(".open-next/assets/logo.svg"), true, "nothing else is touched");
+    } finally { console.log = quiet; }
+  } finally { process.chdir(here); rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("pages built ahead as files: wrangler runs the script before each upload, and the rest of the setup allows it", () => {
+  const w = readFileSync("wrangler.jsonc", "utf8");
+  assert.match(w, /"build":\s*\{\s*"command":\s*"npx tsx scripts\/static-pages\.ts \|\| echo /, "and a script that cannot run never stops a publication");
+  assert.doesNotMatch(w.replace(/^\s*\/\/.*$/gm, ""), /run_worker_first|html_handling|not_found_handling/, "the default handling of files is the one OpenNext accepts and the one the script relies on");
+  // Their addresses must be free: nothing in public/ may be named like a language.
+  for (const name of readdirSync("public")) assert.doesNotMatch(name, /^[a-z]{2}$/, `public/${name} would sit where the pages of a language go`);
+  // A file cannot receive a form or read the request: none of these pages may post to its own address or depend on the visitor.
+  for (const kind of ["pricing", "contact", "faq", "blog", "legal"]) for (const f of readdirSync(`src/app/[lang]/[country]/${kind}`, { recursive: true }) as string[]) {
+    const path = join(`src/app/[lang]/[country]/${kind}`, f);
+    if (!/\.tsx?$/.test(path)) continue;
+    const src = readFileSync(path, "utf8");
+    assert.doesNotMatch(src, /["']use server["']/, `${path}: a server action posts to the page's own address`);
+    if (/page\.tsx$/.test(path)) assert.doesNotMatch(src, /\bsearchParams\b|\bcookies\(\)|\bheaders\(\)/, `${path}: built ahead means the same page for everyone`);
+  }
 });

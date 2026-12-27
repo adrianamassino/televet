@@ -6,7 +6,9 @@ import { forgetKept, kept } from "../src/lib/kept";
 import { readTimeoutFetch } from "../src/lib/supabase";
 import { middleware } from "../src/middleware";
 import { fromRows, listedTowns, toRows, withMainTowns } from "../src/lib/geo/place";
-import { build, shrunk, write } from "../scripts/build-country-towns";
+import { build, files, shrunk, write } from "../scripts/build-directory";
+import { builtCountries, builtDirectory, indexDirectory, pack, unpack, withClaims } from "../src/lib/directory-built";
+import { buildLlms } from "../src/lib/llms";
 import { CRAWL_MAX_PAGES, CRAWL_WINDOW_MS, crawlerName, forgetCrawlers, overCrawlBudget } from "../src/lib/crawl-budget";
 
 // 27/12/2026: a crawler asked for the search page 36,000 times in an hour. Each request read the database about
@@ -111,7 +113,7 @@ test("people, search engines, link previews and AI assistants are never slowed",
     "WhatsApp/2.23.20.0", "", null,
   ];
   for (const ua of free) { assert.equal(crawlerName(ua), null, String(ua)); for (let i = 0; i < 40; i++) assert.equal(overCrawlBudget(ua, 5000), false, String(ua)); }
-  for (const [ua, name] of [[SHAP, "shapbot"], ["Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "gptbot"], ["LinkupBot/1.0 (LinkupBot for web indexing; https://linkup.so/bot; bot@linkup.so)", "linkupbot"], ["Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com)", "bytespider"]] as const) assert.equal(crawlerName(ua), name);
+  for (const [ua, name] of [[SHAP, "shapbot"], ["meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)", "meta-externalagent"], ["Mozilla/5.0 (compatible; Epochal-Search/1.0)", "epochal-search"], ["Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "gptbot"], ["LinkupBot/1.0 (LinkupBot for web indexing; https://linkup.so/bot; bot@linkup.so)", "linkupbot"], ["Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com)", "bytespider"]] as const) assert.equal(crawlerName(ua), name);
 });
 
 test("the site answers a crawler over its budget with 429 and Retry-After, before any page is built", () => {
@@ -137,14 +139,14 @@ test("pages that crawlers walk by the thousand read the database through the tim
   assert.doesNotMatch(src("src/app/[lang]/[country]/[service]/page.tsx"), /directory_listings\(count\)/, "the service page no longer counts the clinics of every town on each request");
 });
 
-test("robots.txt: booking pages are closed, crawlers are asked for a pause, ShapBot for a longer one", async () => {
+test("robots.txt: booking pages are closed, crawlers are asked for a pause, and no AI crawler is shut out", async () => {
   const { robotsFor } = await import("../src/app/robots");
-  const rules = robotsFor("televet.co").rules as { userAgent: string; disallow: string[]; crawlDelay?: number }[];
-  const all = rules.find((r) => r.userAgent === "*")!, shap = rules.find((r) => r.userAgent === "ShapBot")!;
-  assert.ok(all.disallow.includes("/*/reserver/"));
+  const rules = robotsFor("televet.co").rules as { userAgent: string; allow?: string; disallow: string[]; crawlDelay?: number }[];
+  assert.equal(rules.length, 1, "one group for every crawler: none is singled out");
+  const all = rules[0];
+  assert.equal(all.userAgent, "*"); assert.equal(all.allow, "/");
+  assert.ok(all.disallow.includes("/*/reserver/")); assert.ok(all.disallow.includes("/dir-data/"));
   assert.equal(all.crawlDelay, 2);
-  assert.equal(shap.crawlDelay, 10);
-  assert.deepEqual(shap.disallow, all.disallow, "a group of its own replaces the general one: the closed paths are repeated");
 });
 
 test("a browser asking for /favicon.ico gets a file, not a page built by the server", () => {
@@ -171,10 +173,18 @@ test("lists of vets read a vet's agenda once, whatever the number of services", 
   for (const f of ["src/app/api/availability/route.ts", "src/app/api/bookings/route.ts"]) assert.doesNotMatch(src(f), /agenda-reads/, `${f}: booking reads the agenda afresh`);
 });
 
+/** A few clinics as the build reads them from the directory. */
+function SAMPLE() {
+  let n = 0;
+  const clinic = (country: string, city: string | null, lat: number | null, lng: number | null, name = `Clinique ${n + 1}`, status = "unclaimed") =>
+    ({ country, id: `id-${++n}`, name, address: "1 rue de la Paix", postal_code: country === "FR" ? "75002" : "20121", city, lat, lng, status, slug: `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${n}`, practice_id: null, source: "sirene", last_checked_at: "2026-12-01", updated_at: "2026-12-01T10:00:00Z" });
+  return [clinic("FR", "Paris", 48.8566, 2.3522, "Zoe Vet"), clinic("FR", "Paris", 48.8566, 2.3522, "Animalis"), clinic("FR", "Paris", null, null), clinic("FR", "Lyon", 45.764, 4.8357),
+    clinic("IT", "Milano", 45.4642, 9.19), clinic("FR", null, 1, 1)];
+}
+
 // The lists of towns of the directory used to be worked out from the whole directory by every new server instance.
 test("towns of the directory: written at build time with the code that places clinics, and never shrunk by a partial read", () => {
-  const paris = { country: "FR", city: "Paris", lat: 48.8566, lng: 2.3522 }, lyon = { country: "FR", city: "Lyon", lat: 45.764, lng: 4.8357 };
-  const rows = [paris, paris, { ...paris, lat: null, lng: null }, lyon, { country: "IT", city: "Milano", lat: 45.4642, lng: 9.19 }, { country: "FR", city: null, lat: 1, lng: 1 }];
+  const rows = SAMPLE();
   const built = build(rows);
   assert.deepEqual(Object.keys(built), ["FR", "IT"]);
   assert.deepEqual(built.FR.map((r) => [r[0], r[2]]), [["paris", 3], ["lyon", 1]], "biggest first, a clinic without coordinates still counts");
@@ -188,8 +198,83 @@ test("towns of the directory: written at build time with the code that places cl
   assert.deepEqual(toRows(live).length, 2, "only towns with clinics are written");
   assert.deepEqual(shrunk({ FR: built.FR, IT: built.IT }, { FR: built.FR.slice(0, 1), IT: built.IT }), ["FR"], "a read that lost half the towns of a country is refused");
   assert.deepEqual(shrunk({}, built), [], "a first list is accepted");
-  const script = readFileSync("scripts/build-country-towns.ts", "utf8");
+  const script = readFileSync("scripts/build-directory.ts", "utf8");
   assert.match(script, /NEXT_PUBLIC_SUPABASE_ANON_KEY/); assert.doesNotMatch(script, /SERVICE_ROLE/, "the build reads public data with the public key only");
-  assert.match(readFileSync("package.json", "utf8"), /build-country-towns\.ts \|\| echo/, "a failure of this step never stops the site from being built");
+  assert.match(readFileSync("package.json", "utf8"), /build-directory\.ts \|\| echo/, "a failure of this step never stops the site from being built");
   assert.match(readFileSync("src/lib/regions.ts", "utf8"), /if \(built\?\.length\)/, "the running site takes the built list first");
+});
+
+// 27/12/2026: the pages of the directory were 95% of the database traffic. They now answer from a file written at
+// build time, loaded once per server instance.
+test("the directory written at build time: one file per country, read back exactly, found by town and by address", () => {
+  const rows = SAMPLE(), by = files(rows);
+  assert.deepEqual(Object.keys(by).sort(), ["FR", "IT"]);
+  assert.deepEqual(by.FR.map((l) => l.name).slice(0, 2), ["Animalis", "Clinique 3"], "by name");
+  const file = pack(by.FR), back = unpack(JSON.parse(JSON.stringify(file)));
+  assert.deepEqual(back, by.FR.map(({ id, name, address, postal_code, city, lat, lng, status, slug, practice_id, source, last_checked_at, updated_at }) => ({ id, name, address, postal_code, city, lat, lng, status, slug, practice_id, source, last_checked_at, updated_at })), "what is read back is what was written, and nothing else (no country column per row)");
+  assert.ok(JSON.stringify(file).length < JSON.stringify(by.FR).length * 0.75, "the file names its columns once, not on every row");
+  const dir = indexDirectory(back);
+  assert.equal(dir.byTown.get("paris")?.length, 3);
+  assert.equal(dir.byTown.get("lyon")?.length, 1);
+  assert.equal(dir.bySlug.get(by.FR[0].slug)?.name, "Animalis");
+  assert.equal([...dir.byTown.keys()].includes(""), false, "a clinic without a town is on no town page");
+  // a clinic that joined Televet after the build is shown as such, and the built rows are left as they were
+  const joined = withClaims(dir.byTown.get("paris")!, new Map([[by.FR[0].slug, { practice_id: "p1", practice: { slug: "animalis", published: true } }]]));
+  assert.equal(joined[0].status, "claimed");
+  assert.equal(dir.byTown.get("paris")![0].status, "unclaimed");
+  assert.equal(joined[1], dir.byTown.get("paris")![1], "untouched rows are not copied");
+});
+
+test("the directory pages read the built files first and the database only when there are none", async () => {
+  assert.equal(await builtDirectory("FR"), null, "outside Cloudflare (tests, local development) nothing is built: the pages use the database");
+  assert.equal(await builtCountries(), null);
+  const src = (f: string) => readFileSync(f, "utf8");
+  for (const f of ["src/app/[lang]/[country]/annuaire/[city]/page.tsx", "src/app/[lang]/[country]/annuaire/[city]/[listing]/page.tsx", "src/app/[lang]/[country]/annuaire/page.tsx", "src/app/[lang]/[country]/annuaire/departement/[code]/page.tsx", "src/lib/sitemap-data.ts"])
+    assert.match(src(f), /await builtDirectory\(/, `${f} asks the built directory first`);
+  // the files sit in a folder named at random at every build, known to the site's code only
+  assert.match(src("scripts/build-directory.ts"), /const folder = randomBytes\(16\)\.toString\("hex"\);/);
+  assert.match(src("src/lib/directory-built.ts"), /dir-data\/\$\{KEY\}\/\$\{name\}/);
+  assert.deepEqual(JSON.parse(src("src/generated/dir-data.json")), { key: "" }, "the committed file names no folder: only a build does");
+  assert.match(src("public/_headers"), /\/dir-data\/\*\n  X-Robots-Tag: noindex, nofollow/);
+  assert.match(src(".gitignore"), /^public\/dir-data$/m, "written at build time, never committed");
+  assert.match(src("scripts/build-directory.ts"), /fs\.rmSync\(DATA, \{ recursive: true, force: true \}\);\n  fs\.writeFileSync\(KEYFILE, '\{ "key": "" \}\\n'\);\n  if \(!url/, "files and folder name of an earlier build are removed before anything else: stale data is never served as today's");
+});
+
+// "Being found by AI assistants matters a great deal" (Adriana, 27/12/2026): llms.txt says in one short file what
+// Televet is, where vets can be booked, what it costs and which page answers what.
+test("llms.txt: real countries, real prices, the vets that take bookings, and nothing a vet would not sign", () => {
+  const text = buildLlms({
+    countries: ["FR", "IT", "DE", "ES"], directory: ["FR", "ES"], faqLangs: ["fr", "en", "it"], posts: { fr: 67, en: 5 },
+    floors: { FR: { video: { cents: 2000, currency: "EUR" }, home: { cents: 8500, currency: "EUR" } }, IT: { video: { cents: 1500, currency: "EUR" } } },
+    practices: [
+      { name: "Dr Exemple", slug: "dr-exemple", country: "FR", city: "Paris", booking_enabled: true, services: [{ type: "video", active: true }, { type: "home", active: true }] },
+      { name: "Clinique fermée", slug: "fermee", country: "FR", city: "Lyon", booking_enabled: false, services: [{ type: "clinic", active: true }] },
+      { name: "Dott. Esempio", slug: "dott-esempio", country: "IT", city: "Milano", booking_enabled: null, services: [{ type: "video", active: true }] },
+      { name: "Sin servicios", slug: "sin", country: "ES", city: "Madrid", booking_enabled: true, services: [{ type: "video", active: false }] },
+    ],
+  });
+  assert.match(text, /^# Televet\n\n> Televet \(https:\/\/televet\.co\)/);
+  assert.match(text, /in an emergency[^\n]*go straight to the nearest emergency veterinary clinic/i, "the rule for emergencies is in the summary");
+  assert.match(text, /Vets can be booked today in: France \(1\), Italy \(1\)\./, "only practices that take bookings are counted");
+  assert.match(text, /France: video consultation from 20[\s\u00a0\u202f]€, home visit from 85[\s\u00a0\u202f]€; Italy: video consultation from 15[\s\u00a0\u202f]€/, "the prices are the real lowest ones, per country");
+  assert.match(text, /## France \(français\)\n\n- \[Televet France\]\(https:\/\/televet\.co\/fr\/fr\)/);
+  assert.match(text, /## France \(English\)/); assert.match(text, /## Italy \(italiano\)/);
+  assert.match(text, /\[Questions fréquentes\]\(https:\/\/televet\.co\/fr\/fr\/faq\)/);
+  assert.match(text, /\[Tous les articles\]\(https:\/\/televet\.co\/fr\/fr\/blog\): 67 pet health guides/);
+  assert.doesNotMatch(text, /it\/it\/blog/, "no link to a blog that has no article in that language");
+  assert.doesNotMatch(text, /fr\/fr\/clinique-veterinaire\)|it\/it\/veterinario-a-domicilio\)/, "a kind of appointment no vet of the country takes bookings for is not listed");
+  assert.match(text, /\[Veterinario online\]\(https:\/\/televet\.co\/it\/it\/veterinario-online\): video consultation with a vet, from 15/);
+  assert.doesNotMatch(text, /\/it\/it\/annuaire/, "no link to a directory that does not exist");
+  assert.match(text, /- \[Dr Exemple\]\(https:\/\/televet\.co\/fr\/fr\/veterinaire\/dr-exemple\): video consultation, home visit — Paris — France/);
+  assert.doesNotMatch(text, /Clinique fermée|Sin servicios/, "a practice that takes no booking is not listed");
+  assert.match(text, /## Other countries\n\nNo vet can be booked there yet\./);
+  assert.match(text, /- \[Televet Germany\]\(https:\/\/televet\.co\/de\/de\): Deutsch, English — \[Für Tierärzte\]/);
+  assert.match(text, /- \[Televet Spain\][^\n]*\[Directorio de clínicas\]\(https:\/\/televet\.co\/es\/es\/annuaire\)/);
+  assert.doesNotMatch(text, /\{\?|\{video\}|\{home\}|undefined|null|NaN/, "no placeholder and no missing value");
+  assert.doesNotMatch(text, /\bmg\b|\bdose|diagnos(e|is) online|prescri(be|ption)s? online/i, "no dose, and no promise of a diagnosis or a prescription online");
+  assert.match(text, /does not include a diagnosis or a prescription/);
+  // a country without prices says nothing about prices
+  const bare = buildLlms({ countries: ["PL"], directory: [], faqLangs: [], posts: {}, floors: {}, practices: [{ name: "Gabinet", slug: "gabinet", country: "PL", city: null, booking_enabled: true, services: [{ type: "video", active: true }] }] });
+  assert.doesNotMatch(bare, /Lowest prices|, from |consultation from |visit from /);
+  assert.match(bare, /- \[Gabinet\]\(https:\/\/televet\.co\/pl\/pl\/veterinaire\/gabinet\): video consultation — Poland/);
 });

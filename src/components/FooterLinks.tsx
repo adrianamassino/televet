@@ -5,7 +5,7 @@ import { linkCopy, serviceHref, speciesLinks, topCities } from "@/lib/site-links
 
 /** Link columns shown at the bottom of every page (services, animals, towns, guides, Televet). */
 export default async function FooterLinks({ lang, country }: { lang: string; country: string }) {
-  const t = linkCopy(lang), base = `/${lang}/${country}`, cc = country.toUpperCase();
+  const t = linkCopy(lang, country), base = `/${lang}/${country}`, cc = country.toUpperCase();
   const cities = await topCities(cc, 10);
   const posts = blogLanguages().includes(lang) ? listPosts(lang).slice(0, 6) : [];
   const col = (Icon: LucideIcon, title: string, links: { href: string; label: string; short?: string }[]) => links.length > 0 && (

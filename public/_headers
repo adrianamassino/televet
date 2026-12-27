@@ -15,6 +15,12 @@
 /photos/*
   Cache-Control: public, max-age=604800
 
+# Annuario scritto alla build: lo legge solo il codice del sito. Nessun link porta qui; se qualcuno indovinasse
+# l'indirizzo, i motori di ricerca non devono indicizzarlo e nessuno deve tenerne copia.
+/dir-data/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, no-store
+
 # Lettura del testo dalle foto (file grandi, copiati dalla libreria a ogni build)
 /ocr/*
   Cache-Control: public, max-age=2592000

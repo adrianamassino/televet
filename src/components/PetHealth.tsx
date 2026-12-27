@@ -3,6 +3,7 @@ import { PetPortrait } from "./AnimalPortrait";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabaseBrowser, errText } from "@/lib/auth-client";
 import { H } from "@/lib/pet-health-copy";
+import { more } from "@/lib/more-languages";
 import { ocrText, stopOcr } from "@/lib/pet-ocr";
 import { parseBookletText } from "@/lib/pet-ocr-parse";
 import { daysUntil, RECORD_KINDS, type Proposal, type RecordKind } from "@/lib/pet-health";
@@ -25,7 +26,7 @@ async function shrink(file: File): Promise<Blob> {
 
 export default function PetHealth({ lang, country, petId }: { lang: string; country: string; petId: string }) {
   const li = ["fr", "it", "en", "es"].indexOf(lang) < 0 ? 2 : ["fr", "it", "en", "es"].indexOf(lang);
-  const t = (k: string) => H[k]?.[li] ?? k;
+  const t = (k: string) => more("health", lang, k, country) ?? H[k]?.[li] ?? k;
   const sb = useMemo(() => supabaseBrowser(), []);
   const [uid, setUid] = useState<string | null | undefined>(undefined), [pet, setPet] = useState<{ name: string; species: string } | null>(null);
   const [recs, setRecs] = useState<Rec[]>([]), [docs, setDocs] = useState<Doc[]>([]), [rows, setRows] = useState<Row[]>([]);

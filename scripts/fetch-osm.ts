@@ -35,6 +35,8 @@ const km = (a: [number, number], b: [number, number]) => {
 /** Big countries are fetched region by region (ISO 3166-2 codes): one query for all of France times out. */
 const REGIONS: Record<string, string[]> = {
   FR: ["FR-ARA", "FR-BFC", "FR-BRE", "FR-CVL", "FR-20R", "FR-GES", "FR-HDF", "FR-IDF", "FR-NOR", "FR-NAQ", "FR-OCC", "FR-PDL", "FR-PAC", "FR-971", "FR-972", "FR-973", "FR-974", "FR-976"],
+  DE: ["BW", "BY", "BE", "BB", "HB", "HH", "HE", "MV", "NI", "NW", "RP", "SL", "SN", "ST", "SH", "TH"].map((x) => `DE-${x}`),
+  BR: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"].map((x) => `BR-${x}`),
 };
 async function byArea(cc: string, what: string): Promise<El[]> {
   const parts = REGIONS[cc]?.map((r) => `area["ISO3166-2"="${r}"]->.a;`) ?? [`area["ISO3166-1"="${cc}"][admin_level=2]->.a;`];
@@ -79,4 +81,13 @@ async function country(cc: string) {
   console.log(`${cc}: ${rows.length} clinics, ${rows.filter((r) => r.city).length} with a town, ${rows.filter((r) => r.address).length} with a street address`);
 }
 
-(async () => { for (const cc of process.argv.slice(2).map((x) => x.toUpperCase())) { await country(cc); await wait(5000); } })().catch((e) => { console.error(e); process.exit(1); });
+// One country that cannot be fetched (the public servers are busy) does not lose the others: each file is written as
+// soon as its country is done, and the run ends in error only after every country has been tried.
+(async () => {
+  const failed: string[] = [];
+  for (const cc of process.argv.slice(2).map((x) => x.toUpperCase())) {
+    try { await country(cc); } catch (e) { failed.push(cc); console.error(`${cc}: ${(e as Error).message}`); }
+    await wait(5000);
+  }
+  if (failed.length) { console.error(`not fetched: ${failed.join(" ")}`); process.exit(1); }
+})().catch((e) => { console.error(e); process.exit(1); });

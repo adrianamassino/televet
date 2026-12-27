@@ -57,7 +57,7 @@ export const welcome: Record<string, Welcome> = {
     animals: "Para que animais?", menu: ["Encontrar veterinário","Como funciona","Entrar","Registar"]
   },
   de: {
-    mobile: {"intro": "Tierärztliche Hilfe, wann und wo du sie brauchst.", "videoTitle": "Tierarzt per Video", "videoText": "Sprich online mit einem Tierarzt, wo du auch bist.", "videoAction": "Video buchen", "homeText": "Ein Tierarzt kommt entspannt zu dir nach Hause.", "homeAction": "Besuch anfragen", "clinic": "Oder Termin in der Praxis"},
+    mobile: {"intro": "Tierärztliche Hilfe, wann und wo Sie sie brauchen.", "videoTitle": "Tierarzt per Video", "videoText": "Sprechen Sie online mit einem Tierarzt, wo immer Sie sind.", "videoAction": "Video buchen", "homeText": "Ein Tierarzt kommt ganz entspannt zu Ihnen nach Hause.", "homeAction": "Besuch anfragen", "clinic": "Oder Termin in der Praxis"},
     title: ["Die Gesundheit Ihres Tiers,", "immer ganz nah."], intro: "Online-Beratung und Hausbesuche von qualifizierten Tierärzten, wann und wo Sie sie brauchen.",
     video: ["Videosprechstunde","Online mit einem Tierarzt sprechen"], home: ["Hausbesuch","Besuch zu Hause anfragen"],
     trust: ["Geprüfte Tierärzte","Einfach buchen","Sicher bezahlen"],
@@ -75,8 +75,8 @@ export const welcome: Record<string, Welcome> = {
     animals: "Dla jakich zwierząt?", menu: ["Znajdź weterynarza","Jak to działa","Zaloguj się","Zarejestruj się"]
   },
   nl: {
-    mobile: {"intro": "Snel en eenvoudig dierenartsadvies, waar en wanneer je het nodig hebt.", "videoTitle": "Online consult", "videoText": "Spreek online een dierenarts, waar je ook bent.", "videoAction": "Online consult", "homeText": "Een dierenarts komt bij je thuis, zonder stress.", "homeAction": "Bezoek aanvragen", "clinic": "Of een afspraak in de kliniek"},
-    title: ["Zorg voor je huisdier,", "altijd dichtbij."], intro: "Online advies en huisbezoeken van gekwalificeerde dierenartsen, waar en wanneer je ze nodig hebt.",
+    mobile: {"intro": "Snel en eenvoudig dierenartsadvies, waar en wanneer u het nodig hebt.", "videoTitle": "Online consult", "videoText": "Spreek online een dierenarts, waar u ook bent.", "videoAction": "Online consult", "homeText": "Een dierenarts komt bij u thuis, zonder stress.", "homeAction": "Bezoek aanvragen", "clinic": "Of een afspraak in de kliniek"},
+    title: ["Zorg voor uw huisdier,", "altijd dichtbij."], intro: "Online advies en huisbezoeken van gekwalificeerde dierenartsen, waar en wanneer u ze nodig hebt.",
     video: ["Videoconsult","Spreek online met een dierenarts"], home: ["Dierenarts aan huis","Vraag een huisbezoek aan"],
     trust: ["Erkende dierenartsen","Eenvoudig boeken","Veilig betalen"],
     clinic: "Of maak een afspraak in de praktijk", unknownArea: "Regio te bevestigen",

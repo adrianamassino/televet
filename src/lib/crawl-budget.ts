@@ -17,7 +17,8 @@ export const CRAWL_RETRY_AFTER_S = 60;
 
 const NEVER_SLOWED = /googlebot|google-inspectiontool|googleother|adsbot-google|mediapartners-google|google-site-verification|bingbot|bingpreview|applebot|duckduckbot|qwantbot|-user[\/;) ]|-user$|facebookexternalhit|whatsapp|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|pinterest|skypeuripreview/i;
 // a crawler writes its name with a version or a semicolon after it ("ShapBot/0.1.0", "PetalBot;"); a phone model such as "CUBOT KINGKONG" does not
-const NAME = /[a-z0-9_.-]*(?:bot|crawler|spider|scraper|slurp|fetcher|archiver|indexer)[a-z0-9_-]*(?=[\/;])/i;
+// …and a few crawlers are named without any of those words: they are listed as they were seen (27/12/2026)
+const NAME = /(?:meta-externalagent|epochal-search|[a-z0-9_.-]*(?:bot|crawler|spider|scraper|slurp|fetcher|archiver|indexer)[a-z0-9_-]*)(?=[\/;])/i;
 
 /** The crawler's own name ("shapbot", "amazonbot"…), or null for a browser, an app, a search engine or an assistant. */
 export function crawlerName(userAgent: string | null | undefined): string | null {

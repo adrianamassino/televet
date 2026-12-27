@@ -1,3 +1,5 @@
+import { brazilian } from "@/lib/brazilian";
+import { pick } from "@/lib/pick";
 import { practicesOffering, servesTown } from "@/lib/city-services";
 import { kept } from "@/lib/kept";
 import type { Metadata } from "next";
@@ -39,6 +41,8 @@ const META: Record<string, { title: string; desc: (n: number) => string }> = {
   nl: { title: "{h}: beschikbaarheid en online afspraak", desc: (n) => `{h}: ${n} dierenarts${n > 1 ? "en" : ""} op Televet. Prijzen, eerstvolgende vrije tijden en online boeken.` },
 };
 const base = (l: string) => l.split("-")[0];
+// Brazil reads the Portuguese texts in its own Portuguese (the texts built by a function too)
+H1["pt-BR"] = brazilian(H1.pt); META["pt-BR"] = { title: brazilian(META.pt.title), desc: (n) => brazilian(META.pt.desc(n)) };
 
 async function load(lang: string, country: string, service: string, city: string) {
   const cc = country.toUpperCase();
@@ -64,7 +68,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (area) return idfMetadata(area, (await idfVets(area)).length);
   const d = await load(lang, country, service, city);
   if (!d) return {};
-  const h1 = (H1[base(lang)] ?? H1.en)[d.svc].replace("{c}", d.cityName), m = META[base(lang)] ?? META.en;
+  const h1 = pick(H1, base(lang), country)[d.svc].replace("{c}", d.cityName), m = pick(META, base(lang), country);
   return pageMetadata({
     title: `${m.title.replace("{h}", h1)} | Televet`,
     description: m.desc(d.list.length).replace("{h}", h1),
@@ -84,6 +88,7 @@ const UI: Record<string, { from: string; next: string; book: string; profile: st
   pl: { from: "Od", next: "Najbliższy wolny termin", book: "Zarezerwuj", profile: "Zobacz profil", langs: "Języki", urgent: "Nagły przypadek (duszność, krwawienie, zatrucie, drgawki): jedź od razu do całodobowej kliniki weterynaryjnej. Rezerwacja online nie zastępuje pilnej pomocy.", count: (n) => `Weterynarze w Televet: ${n}.` },
   nl: { from: "Vanaf", next: "Eerstvolgende vrije tijd", book: "Boeken", profile: "Profiel bekijken", langs: "Talen", urgent: "Spoed (ademnood, bloeding, vergiftiging, stuipen): ga meteen naar een dierenkliniek met spoeddienst. Een online afspraak vervangt geen spoedzorg.", count: (n) => `${n} dierenarts${n > 1 ? "en" : ""} beschikbaar op Televet.` },
 };
+UI["pt-BR"] = { ...brazilian(UI.pt), count: (n) => brazilian(UI.pt.count(n)) };
 
 export default async function CityPage({ params }: P) {
   const { lang, country, service, city } = await params;
@@ -91,7 +96,7 @@ export default async function CityPage({ params }: P) {
   if (area) return <IdfPage area={area} />;
   const d = await load(lang, country, service, city);
   if (!d || !d.list.length) notFound();
-  const h1 = (H1[base(lang)] ?? H1.en)[d.svc].replace("{c}", d.cityName), u = UI[base(lang)] ?? UI.en;
+  const h1 = pick(H1, base(lang), country)[d.svc].replace("{c}", d.cityName), u = pick(UI, base(lang), country);
   const root = `${SITE}/${lang}/${country}`, rel = `/${lang}/${country}`;
   const db = adminClient(), loc = `${lang}-${d.cc}`;
   const money = (c: number, cur: string) => { try { return new Intl.NumberFormat(loc, { style: "currency", currency: cur }).format(ZERO_DECIMAL.has(cur) ? c : c / 100); } catch { return `${c} ${cur}`; } };
@@ -112,7 +117,7 @@ export default async function CityPage({ params }: P) {
     <main className="wrap narrow">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <PageHero photo={d.svc}>
-        <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${service}`}>{(H1[base(lang)] ?? H1.en)[d.svc].replace(/(?:\s+(?:à|a|in|en|em))?\s*:?\s*\{c\}$/, "")}</a> › {d.cityName}</nav>
+        <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${service}`}>{pick(H1, base(lang), country)[d.svc].replace(/(?:\s+(?:à|a|in|en|em))?\s*:?\s*\{c\}$/, "")}</a> › {d.cityName}</nav>
         <h1>{h1}</h1>
         <p className="lead-p">{u.count(d.list.length)}</p>
       </PageHero>

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { fetchAll } from "@/lib/fetch-all";
+import { builtDirectory, claimedNow, withClaims } from "@/lib/directory-built";
 import { kept } from "@/lib/kept";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SITE, slugify } from "@/lib/seo";
 import { DEP_CODES, FR_DEPARTMENTS, depSlug, frDepartment } from "@/lib/fr-departments";
@@ -22,6 +23,9 @@ async function load(code: string) {
   const prefix = code.startsWith("2A") || code.startsWith("2B") ? "20" : code;
   // read once every ten minutes per department, and the last known list if the database does not answer
   const data = await kept(`annuaire:dep:${code}`, 10 * 60_000, async () => {
+    // from the directory written at build time when it is there: no database read at all
+    const dir = await builtDirectory("FR");
+    if (dir) return withClaims(dir.all.filter((l) => (l.postal_code ?? "").startsWith(prefix)), await claimedNow("FR")).map(({ city, postal_code, status }) => ({ city, postal_code, status }));
     const r = await fetchAll<{ city: string | null; postal_code: string | null; status: string }>((f, t) =>
       adminClient().from("directory_listings").select("city, postal_code, status").eq("country", "FR").neq("status", "removed").like("postal_code", `${prefix}%`).order("id").range(f, t));
     if (r.error) throw new Error(r.error.message);
@@ -37,7 +41,7 @@ const T = (lang: string, name: string, code: string) => lang === "fr"
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country, code: slug } = await params; const code = codeOf(slug), cc = country.toUpperCase();
-  if (cc !== "FR") { const r = regionBySlug(cc, slug); if (!r || !COUNTRIES[cc]?.languages.includes(lang)) return {}; const A = areaCopy(lang), n = regionName(r, lang);
+  if (cc !== "FR") { const r = regionBySlug(cc, slug); if (!r || !COUNTRIES[cc]?.languages.includes(lang)) return {}; const A = areaCopy(lang, cc), n = regionName(r, lang);
     return pageMetadata({ title: `${linkCopy(lang).vetIn.replace("{c}", n)} | Televet`, description: A.lead(n), lang, country: cc, onlyCountry: cc, index: true, path: (l, c) => `/${l}/${c.toLowerCase()}/annuaire/departement/${slug}` }); }
   if (!code) return {};
   const t = T(lang, FR_DEPARTMENTS[code], code);
@@ -48,7 +52,7 @@ export default async function Department({ params }: P) {
   const { lang, country, code: slug } = await params; const code = codeOf(slug);
   if (country.toUpperCase() !== "FR") return <Area lang={lang} country={country} slug={slug} />;
   if (!code || !["fr", "en"].includes(lang)) notFound();
-  const name = FR_DEPARTMENTS[code], t = T(lang, name, code), L = linkCopy(lang), base = `/${lang}/${country}`;
+  const name = FR_DEPARTMENTS[code], t = T(lang, name, code), L = linkCopy(lang, country), base = `/${lang}/${country}`;
   const towns = await load(code).catch(() => []);
   const codes = DEP_CODES;
   return (
@@ -70,7 +74,7 @@ export default async function Department({ params }: P) {
 async function Area({ lang, country, slug }: { lang: string; country: string; slug: string }) {
   const cc = country.toUpperCase(), r = regionBySlug(cc, slug);
   if (!r || !COUNTRIES[cc]?.languages.includes(lang)) notFound();
-  const A = areaCopy(lang), L = linkCopy(lang), base = `/${lang}/${country}`, name = regionName(r, lang);
+  const A = areaCopy(lang, country), L = linkCopy(lang, country), base = `/${lang}/${country}`, name = regionName(r, lang);
   const towns = (await countryTowns(cc)).filter((t) => t.region === r.code).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, lang));
   return (
     <main className="wrap narrow">

@@ -5,7 +5,7 @@
 export interface ReportFields { reason: string; observations: string; advice: string; follow_up: string; warning_signs: string }
 export const EMPTY_REPORT: ReportFields = { reason: "", observations: "", advice: "", follow_up: "", warning_signs: "" };
 
-const LANG_NAME: Record<string, string> = { fr: "French", it: "Italian", en: "English", es: "Spanish", pt: "Portuguese", de: "German", pl: "Polish" };
+const LANG_NAME: Record<string, string> = { fr: "French", it: "Italian", en: "English", es: "Spanish", pt: "Portuguese", de: "German", pl: "Polish", nl: "Dutch" };
 
 export function buildPrompt(p: { transcript: string; lang: string; country: string; petName: string; species: string; reason: string; remoteRulesNote?: string }) {
   return `You draft a veterinary consultation report for a vet to review before it is sent to the pet owner.

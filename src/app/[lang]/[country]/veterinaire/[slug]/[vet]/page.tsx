@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country, slug, vet } = await params;
   const d = await load(lang, country, slug, vet);
   if (!d) return { robots: { index: false } };
-  const t = pc(lang), name = [d.v.title, d.v.display_name].filter(Boolean).join(" ");
+  const t = pc(lang, country), name = [d.v.title, d.v.display_name].filter(Boolean).join(" ");
   return pageMetadata({
     title: `${name} — ${t.kind.vet}${d.p.city ? ` · ${d.p.city}` : ""} | Televet`, description: d.v.specialties?.length ? `${name} · ${d.v.specialties.join(", ")} · ${d.p.name}` : `${name} · ${d.p.name}`,
     lang, country: d.cc, onlyCountry: d.cc, path: (l, c) => `/${l}/${c.toLowerCase()}/veterinaire/${slug}/${vet}`,
@@ -39,7 +39,7 @@ export default async function VetPage({ params, searchParams }: P) {
   const { lang, country, slug, vet } = await params;
   const d = await load(lang, country, slug, vet);
   if (!d) notFound();
-  const { p, v } = d, t = pc(lang), rel = `/${lang}/${country}`, base = `${SITE}${rel}`;
+  const { p, v } = d, t = pc(lang, country), rel = `/${lang}/${country}`, base = `${SITE}${rel}`;
   const name = [v.title, v.display_name].filter(Boolean).join(" ");
   const priceOf = await clientPricer(adminClient(), p);
   const services = (p.services ?? []).filter((s) => s.active && (!s.practitioner_id || s.practitioner_id === v.id));

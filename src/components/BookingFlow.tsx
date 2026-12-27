@@ -10,6 +10,7 @@ import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-
 import { errText, signInWithEmail, signInWithProvider, signUpWithEmail, supabaseBrowser } from "@/lib/auth-client";
 import { ZERO_DECIMAL } from "@/lib/countries";
 import { track } from "@/lib/track";
+import { brazilian } from "@/lib/brazilian";
 import { clearDraft, loadDraft, petChoice, saveDraft, tabStore } from "@/lib/booking-draft";
 
 /**
@@ -23,6 +24,7 @@ type Pet = { id: string; name: string; species: string };
 /** Everything a request needs, as filled in by the owner. */
 type Filled = { svc: SvcIn; slot: Slot; petId: string; petName: string; species: string; motive: string; address: string; access: string; consent: boolean };
 
+const T_BR = brazilian(T.pt), X_BR = brazilian(X.pt);
 function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void; onErr: (m: string) => void }) {
   const stripe = useStripe(), elements = useElements(); const [busy, setBusy] = useState(false);
   return <form onSubmit={async (e) => { e.preventDefault(); if (!stripe || !elements) return; setBusy(true);
@@ -35,8 +37,9 @@ function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void
 }
 
 export default function BookingFlow({ lang, country, slug, practiceName, practitionerId, timezone, services, mode, preselect, stripeKey, preslot, logo, place }: Props) {
-  const t = (T[lang as keyof typeof T] ?? T.en) as (typeof T)["en"];
-  const x = X[lang] ?? X.en;
+  const br = lang === "pt" && country.toUpperCase() === "BR";
+  const t = (br ? T_BR : T[lang as keyof typeof T] ?? T.en) as (typeof T)["en"];
+  const x = br ? X_BR : X[lang] ?? X.en;
   const [allModes, setAllModes] = useState(false);
   const matching = services.filter(s => s.type === mode);
   const choices = !allModes && matching.length ? matching : services;

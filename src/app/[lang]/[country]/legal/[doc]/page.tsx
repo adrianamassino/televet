@@ -20,7 +20,7 @@ export default async function LegalPage({ params }: P) {
   const { lang, country, doc } = await params;
   const cc = country.toUpperCase();
   if (!isDoc(doc) || !COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang)) notFound();
-  const L = LEGAL[lang] ?? LEGAL.en, labels = pick(LEGAL_LABEL, lang, country), base = `/${lang}/${country}`;
+  const L = pick(LEGAL, lang, country), labels = pick(LEGAL_LABEL, lang, country), base = `/${lang}/${country}`;
   return (
     <main className="tv tv-page">
       <div className="tv-page-hero"><div className="tv-wrap"><h1>{labels[doc]}</h1><p>{L.draft}</p></div></div>

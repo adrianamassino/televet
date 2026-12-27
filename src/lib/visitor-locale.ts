@@ -1,7 +1,7 @@
 import { COUNTRIES } from "./countries";
 
 /** Language -> default country when the visitor's country is not served. */
-const LANG_DEFAULT: Record<string, string> = { fr: "FR", it: "IT", es: "ES", pt: "PT", de: "DE", pl: "PL", en: "GB" };
+const LANG_DEFAULT: Record<string, string> = { fr: "FR", it: "IT", es: "ES", pt: "PT", de: "DE", pl: "PL", nl: "BE", en: "GB" };
 
 function geoCountry(h: Headers): string | null {
   try {

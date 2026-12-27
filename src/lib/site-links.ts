@@ -2,6 +2,7 @@ import TOWNS from "@/generated/top-towns.json";
 import { listPosts, type Post } from "./blog";
 import { SERVICE_SLUGS } from "./seo";
 import { speciesSlug, pageName } from "./species";
+import { brazilian } from "./brazilian";
 
 /**
  * Internal linking (SEO): the same blocks of links in the footer of every page, on the home and under the articles,
@@ -18,7 +19,8 @@ export const LINK_COPY: Record<string, LinkCopy> = {
   pl: { services: "Usługi", video: "Weterynarz online", home: "Weterynarz z dojazdem", clinic: "Przychodnia weterynaryjna", search: "Znajdź weterynarza", pricing: "Cennik", animals: "Według zwierzęcia", towns: "Miasta", vetIn: "Weterynarz {c}", guides: "Poradniki zdrowotne", allGuides: "Wszystkie artykuły", televet: "Televet", about: "O nas", faq: "Pytania i odpowiedzi", pro: "Strefa weterynarza", contact: "Kontakt", dir: "Katalog przychodni", byDep: "Weterynarze według regionu", allTowns: "Wszystkie miasta", seeAlso: "Przeczytaj także", latest: "Najnowsze porady weterynaryjne", account: "Moje konto" },
   nl: { services: "Diensten", video: "Online dierenarts", home: "Dierenarts aan huis", clinic: "Dierenartspraktijk", search: "Dierenarts zoeken", pricing: "Tarieven", animals: "Per diersoort", towns: "Steden", vetIn: "Dierenarts {c}", guides: "Gezondheidsgidsen", allGuides: "Alle artikelen", televet: "Televet", about: "Over ons", faq: "Veelgestelde vragen", pro: "Voor dierenartsen", contact: "Contact", dir: "Praktijkgids", byDep: "Dierenartsen per regio", allTowns: "Alle steden", seeAlso: "Lees ook", latest: "Nieuwste dierenartsadvies", account: "Mijn account" },
 };
-export const linkCopy = (lang: string) => LINK_COPY[lang.slice(0, 2)] ?? LINK_COPY.en;
+LINK_COPY["pt-BR"] = brazilian(LINK_COPY.pt); // Brazil reads the Portuguese texts in its own Portuguese
+export const linkCopy = (lang: string, country?: string) => (country ? LINK_COPY[`${lang.slice(0, 2)}-${country.toUpperCase()}`] : undefined) ?? LINK_COPY[lang.slice(0, 2)] ?? LINK_COPY.en;
 
 /**
  * Towns of a country that have clinics in the directory, biggest first (the 24 biggest).

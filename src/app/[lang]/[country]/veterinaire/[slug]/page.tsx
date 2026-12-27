@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country, slug } = await params;
   const d = await load(lang, country, slug);
   if (!d) return { robots: { index: false } };
-  const t = pc(lang);
+  const t = pc(lang, country);
   return pageMetadata({
     title: `${d.p.name} — ${t.kind[d.p.kind] ?? t.kind.vet}${d.p.city ? ` · ${d.p.city}` : ""} | Televet`, description: d.p.headline ?? `${d.p.name} · Televet`,
     lang, country: d.cc, onlyCountry: d.cc, path: (l, c) => `/${l}/${c.toLowerCase()}/veterinaire/${slug}`,
@@ -39,7 +39,7 @@ export default async function ClinicPage({ params, searchParams }: P) {
   const { lang, country, slug } = await params;
   const d = await load(lang, country, slug);
   if (!d) notFound();
-  const { p } = d, t = pc(lang);
+  const { p } = d, t = pc(lang, country);
   const priceOf = await clientPricer(adminClient(), p);
   const services = (p.services ?? []).filter((s) => s.active);
   const team = (p.practitioners ?? []).filter((v) => v.active && v.approved);

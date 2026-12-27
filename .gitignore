@@ -3,6 +3,7 @@ node_modules
 .env*.local
 *.tsbuildinfo
 public/ocr
+public/dir-data
 *.traineddata
 
 # Cloudflare (OpenNext)

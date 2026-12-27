@@ -10,6 +10,7 @@ import { VI } from "@/components/VI";
 import { pc } from "@/lib/profile-copy";
 import { zonedToUtc, addDays } from "@/lib/time";
 import { X } from "@/lib/vet-extra-copy";
+import { more } from "@/lib/more-languages";
 import AgendaWeek from "@/components/vet/AgendaWeek";
 import ConsultPicker from "@/components/vet/ConsultPicker";
 import SpeciesPicker from "@/components/SpeciesPicker";
@@ -87,9 +88,9 @@ const initials = (n: string) => n.replace(/^(dr|dott|dra)\.?\s+/i, "").split(/\s
 
 export default function VetDashboard({ lang, country, currency, languages, provider }: { lang: string; country: string; currency: string; languages: string[]; provider: "stripe" | "mercadopago" }) {
   const li = Math.max(0, (LANGS as readonly string[]).indexOf(lang)), en = LANGS.indexOf("en");
-  const t = (k: string) => ((S[k] ?? X[k])?.[(LANGS as readonly string[]).includes(lang) ? li : en]) ?? k;
+  const t = (k: string) => more("vet", lang, k, country) ?? ((S[k] ?? X[k])?.[(LANGS as readonly string[]).includes(lang) ? li : en]) ?? k;
   const sb = useMemo(() => supabaseBrowser(), []);
-  const PCt = pc(lang);
+  const PCt = pc(lang, country);
   const toggle = (arr: string[], k: string, on: boolean) => (on ? [...arr, k] : arr.filter((x) => x !== k));
   const Checks = ({ keys, labels, value, onChange }: { keys: string[]; labels: Record<string, string>; value: string[]; onChange: (v: string[]) => void }) => <div className="days">{keys.map((k) => <label key={k}><input type="checkbox" checked={value.includes(k)} onChange={(e) => onChange(toggle(value, k, e.target.checked))} />{labels[k] ?? k}</label>)}</div>;
   const slugOf = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -286,7 +287,7 @@ export default function VetDashboard({ lang, country, currency, languages, provi
               <button className="btn btn-quiet" onClick={async () => { await sb.from("blocks").delete().eq("id", b.id); setBlocks(blocks.filter((x) => x.id !== b.id)); }}>{t("del")}</button></div>)}</div>}
           {sub === "video" && <div><h2>{t("mVideo")}</h2><p>{t("videoHelp")}</p><input className="field" type="url" placeholder="https://" value={vet.video_link ?? ""} onChange={(e) => setVets(vets.map((v) => (v.id === vet.id ? { ...v, video_link: e.target.value } : v)))} />
             <p style={{ marginTop: 18 }}><button className="btn" onClick={() => saveVet({ video_link: vet.video_link?.trim() || null })}>{t("confirm")}</button></p></div>}
-          {sub === "home" && <HomeVisits lang={lang} vetId={vet.id} token={token} />}
+          {sub === "home" && <HomeVisits lang={lang} country={country} vetId={vet.id} token={token} />}
           {sub === "cal" && <div><h2>{t("mCal")}</h2><p>{t("calHelp")}</p>
             <div className="panel"><strong>Google Calendar</strong> <span className={`chip ${conns.some((c) => c.practitioner_id === vetId && c.provider === "google") ? "ok" : ""}`}>{conns.some((c) => c.practitioner_id === vetId && c.provider === "google") ? t("connected") : t("notConn")}</span>
               <p style={{ marginTop: 10 }}><button className="btn btn-ghost" onClick={() => connect("/api/calendar/google", { practitionerId: vetId })}>Google Calendar</button></p></div>

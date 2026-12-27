@@ -1,4 +1,5 @@
 import { voseo } from "@/lib/voseo";
+import { brazilian } from "@/lib/brazilian";
 /** Extra sections for the vet landing page, from televet.co/veterinaire. France-specific rules: vets must check the Ordre's current rules. */
 export interface ProExtra {
   moreBenefits: [string, string][];
@@ -83,5 +84,54 @@ export const PRO_X: Record<string, ProExtra> = {
     free: "Rejestracja jest bezpłatna i do niczego nie zobowiązuje.",
     moreFaq: [["Jaka jest różnica między teleporadą a telekonsultacją?", "Teleporada daje ogólne informacje, bez spersonalizowanej diagnozy ani recepty. Telekonsultacja to uregulowana zdalna czynność weterynaryjna, która może prowadzić do diagnozy i recepty."], ["Kto może przeprowadzić telekonsultację i jaką metodą płatności?", "We Francji tylko weterynarze wpisani do Izby. Dozwolone jest każde narzędzie płatności zabezpieczające dane klienta; w Televet opiekun może też zapłacić online przy rezerwacji."], ["Jak wydać receptę?", "W ciągu 10 dni: pocztą lub elektronicznie, odbiór w klinice albo lek w zaklejonej, nieprzezroczystej paczce."]],
   },
+  pt: {
+    moreBenefits: [["Inovador", "Use a Televet como ferramenta de marcação online ou associe-a à plataforma de marcações que já utiliza. Os clientes marcam quando lhes convém, de dia ou de noite."], ["Simples e prático", "Um software na nuvem, sincronizado com o seu software de gestão e com o Google Calendar. Nada para instalar: basta um computador ou um smartphone com internet."], ["Seguro", "Os dados dos clientes e dos pacientes estão protegidos. As consultas por vídeo são encriptadas e decorrem através de um link único, partilhado entre si e o dono. O pagamento é feito online no momento da marcação."], ["Acessível", "Mantenha o contacto com os clientes e os seus animais à distância, mesmo de férias ou em viagem, e melhore a sua visibilidade online."]],
+    diffH: "Teleaconselhamento ou teleconsulta: qual é a diferença?",
+    diffTa: ["Teleaconselhamento veterinário", "Informação geral, não personalizada, sobre a saúde animal. Não dá origem a um diagnóstico nem a uma receita personalizados."],
+    diffTc: ["Teleconsulta veterinária", "Um ato veterinário à distância que pode dar origem a um diagnóstico e a uma receita. Em França, é regulado pela Ordem dos Veterinários e pelo Ministério da Agricultura e está em fase experimental desde maio de 2020."],
+    regH: "Teleconsulta em França: o que deve saber",
+    regIntro: "A teleconsulta veterinária é rigorosamente regulada. Eis o que verificar antes de a propor; consulte sempre o site da Ordem para conhecer as regras em vigor.",
+    regPts: ["Indicar à Ordem um veterinário de referência para a experimentação", "Declarar o seu local de exercício (DPE) através do formulário da Ordem", "Informar a sua seguradora de responsabilidade civil profissional (RCP)", "Verificar as condições gerais de funcionamento dos estabelecimentos veterinários (CGFESV)"],
+    regCond: ["Só os veterinários inscritos na Ordem em França a podem praticar em território francês", "Abrange os seus próprios pacientes: animais que examinou no seu consultório nos últimos 12 meses", "Não é permitida quando o prognóstico vital está em risco", "É permitido qualquer meio de pagamento, desde que os dados pessoais e bancários do cliente estejam seguros"],
+    regNote: "Estas regras aplicam-se a França. Os outros países têm regulamentações diferentes.",
+    rxH: "Emitir uma receita depois de uma teleconsulta",
+    rxP: "Quando é emitida uma receita, tem de chegar ao cliente no prazo de 10 dias:",
+    rxPts: ["enviada por correio ou por via eletrónica", "levantada pelo cliente na clínica", "medicamentos enviados numa embalagem fechada e opaca"],
+    free: "A inscrição é gratuita e sem compromisso.",
+    moreFaq: [["Qual é a diferença entre teleaconselhamento e teleconsulta?", "O teleaconselhamento dá informações gerais, sem diagnóstico nem receita personalizados. A teleconsulta é um ato veterinário à distância, regulado, que pode dar origem a um diagnóstico e a uma receita."], ["Quem pode fazer uma teleconsulta e com que meio de pagamento?", "Em França, apenas os veterinários inscritos na Ordem. É permitido qualquer meio de pagamento que mantenha seguros os dados do cliente; na Televet, o dono também pode pagar online no momento da marcação."], ["Como é entregue uma receita?", "No prazo de 10 dias: por correio ou por via eletrónica, levantada na clínica, ou medicamentos enviados numa embalagem fechada e opaca."]],
+  },
+  de: {
+    moreBenefits: [["Innovativ", "Nutzen Sie Televet als Online-Buchungstool oder verbinden Sie es mit der Buchungsplattform, die Sie bereits verwenden. Ihre Kunden buchen, wann es ihnen passt – Tag und Nacht."], ["Einfach und praktisch", "Eine Cloud-Software, die sich mit Ihrer Praxissoftware und Google Kalender synchronisiert. Nichts zu installieren: Ein Computer oder Smartphone mit Internetzugang genügt."], ["Sicher", "Die Daten von Kunden und Patienten sind geschützt. Videosprechstunden sind verschlüsselt und laufen über einen einmaligen Link, den nur Sie und der Tierhalter kennen. Bezahlt wird online bei der Buchung."], ["Erreichbar", "Bleiben Sie mit Ihren Kunden und deren Tieren auch aus der Ferne in Kontakt, selbst im Urlaub oder unterwegs, und verbessern Sie Ihre Sichtbarkeit im Internet."]],
+    diffH: "Videoberatung oder Videosprechstunde: Was ist der Unterschied?",
+    diffTa: ["Tierärztliche Videoberatung", "Allgemeine, nicht personalisierte Informationen zur Tiergesundheit. Sie führt weder zu einer persönlichen Diagnose noch zu einer Verschreibung."],
+    diffTc: ["Tierärztliche Videosprechstunde", "Eine tierärztliche Leistung aus der Ferne, die zu einer Diagnose und einer Verschreibung führen kann. In Frankreich wird sie von der Tierärztekammer und dem Landwirtschaftsministerium geregelt und befindet sich seit Mai 2020 in einer Erprobungsphase."],
+    regH: "Videosprechstunde in Frankreich: Was Sie wissen sollten",
+    regIntro: "Die tierärztliche Videosprechstunde ist streng geregelt. Das sollten Sie prüfen, bevor Sie sie anbieten; informieren Sie sich immer auf der Website der Kammer über die aktuell geltenden Regeln.",
+    regPts: ["Der Kammer einen verantwortlichen Tierarzt für die Erprobung benennen", "Den Ort der Berufsausübung (DPE) über das Formular der Kammer melden", "Die eigene Berufshaftpflichtversicherung (RCP) informieren", "Die allgemeinen Betriebsbedingungen für tierärztliche Einrichtungen (CGFESV) prüfen"],
+    regCond: ["Auf französischem Staatsgebiet dürfen sie nur Tierärzte anbieten, die in Frankreich bei der Kammer eingetragen sind", "Sie gilt für Ihre eigenen Patienten: Tiere, die Sie in den letzten 12 Monaten in Ihrer Praxis untersucht haben", "Sie ist nicht zulässig, wenn Lebensgefahr besteht", "Jedes Zahlungsmittel ist zulässig, sofern die persönlichen Daten und Bankdaten des Kunden geschützt sind"],
+    regNote: "Diese Regeln gelten für Frankreich. In anderen Ländern gelten andere Vorschriften.",
+    rxH: "Ein Rezept nach einer Videosprechstunde ausstellen",
+    rxP: "Wird ein Rezept ausgestellt, muss es den Kunden innerhalb von 10 Tagen erreichen:",
+    rxPts: ["per Post oder elektronisch versandt", "vom Kunden in der Praxis abgeholt", "Medikamente in einem verschlossenen, blickdichten Paket versandt"],
+    free: "Die Anmeldung ist kostenlos und unverbindlich.",
+    moreFaq: [["Was ist der Unterschied zwischen Videoberatung und Videosprechstunde?", "Die Videoberatung gibt allgemeine Informationen, ohne persönliche Diagnose und ohne Verschreibung. Die Videosprechstunde ist eine geregelte tierärztliche Leistung aus der Ferne, die zu einer Diagnose und einer Verschreibung führen kann."], ["Wer darf eine Videosprechstunde durchführen, und mit welchem Zahlungsmittel?", "In Frankreich nur Tierärzte, die bei der Kammer eingetragen sind. Jedes Zahlungsmittel ist zulässig, wenn es die Daten des Kunden schützt; bei Televet kann der Tierhalter auch online bei der Buchung bezahlen."], ["Wie wird ein Rezept übermittelt?", "Innerhalb von 10 Tagen: per Post oder elektronisch, Abholung in der Praxis oder Versand der Medikamente in einem verschlossenen, blickdichten Paket."]],
+  },
+  nl: {
+    moreBenefits: [["Vernieuwend", "Gebruik Televet als uw online boekingstool of koppel het aan het boekingsplatform dat u al gebruikt. Klanten boeken wanneer het hun uitkomt, dag en nacht."], ["Eenvoudig en praktisch", "Software in de cloud die synchroniseert met uw praktijksoftware en Google Agenda. Niets te installeren: een computer of smartphone met internet volstaat."], ["Veilig", "De gegevens van klanten en patiënten zijn beschermd. Videoconsulten zijn versleuteld en verlopen via een unieke link die alleen u en de eigenaar delen. Betalen gebeurt online bij het boeken."], ["Bereikbaar", "Blijf op afstand in contact met klanten en hun dieren, ook op vakantie of onderweg, en vergroot uw zichtbaarheid online."]],
+    diffH: "Videoadvies of videoconsult: wat is het verschil?",
+    diffTa: ["Videoadvies van een dierenarts", "Algemene, niet-gepersonaliseerde informatie over diergezondheid. Het leidt niet tot een persoonlijke diagnose of een voorschrift."],
+    diffTc: ["Videoconsult bij de dierenarts", "Een diergeneeskundige handeling op afstand die tot een diagnose en een voorschrift kan leiden. In Frankrijk wordt ze geregeld door de Orde van dierenartsen en het ministerie van Landbouw; sinds mei 2020 loopt er een proeffase."],
+    regH: "Videoconsult in Frankrijk: wat u moet weten",
+    regIntro: "Het videoconsult bij de dierenarts is strikt gereguleerd. Dit controleert u voordat u het aanbiedt; raadpleeg altijd de website van de Orde voor de regels die nu gelden.",
+    regPts: ["Een referentiedierenarts voor de proef aanmelden bij de Orde", "Uw praktijkadres (DPE) registreren via het formulier van de Orde", "Uw verzekeraar voor beroepsaansprakelijkheid (RCP) informeren", "De algemene werkingsvoorwaarden voor diergeneeskundige instellingen (CGFESV) nagaan"],
+    regCond: ["Alleen dierenartsen die in Frankrijk bij de Orde zijn ingeschreven, mogen het op Frans grondgebied aanbieden", "Het geldt voor uw eigen patiënten: dieren die u in de afgelopen 12 maanden in uw praktijk hebt onderzocht", "Het is niet toegestaan wanneer het leven van het dier in gevaar is", "Elk betaalmiddel is toegestaan, zolang de persoons- en bankgegevens van de klant veilig zijn"],
+    regNote: "Deze regels gelden voor Frankrijk. In andere landen gelden andere voorschriften.",
+    rxH: "Een recept uitschrijven na een videoconsult",
+    rxP: "Als er een recept wordt uitgeschreven, moet het binnen 10 dagen bij de klant zijn:",
+    rxPts: ["per post of elektronisch verzonden", "door de klant opgehaald in de praktijk", "medicijnen verzonden in een gesloten, ondoorzichtig pakket"],
+    free: "Aanmelden is gratis en vrijblijvend.",
+    moreFaq: [["Wat is het verschil tussen videoadvies en een videoconsult?", "Videoadvies geeft algemene informatie, zonder persoonlijke diagnose of voorschrift. Een videoconsult is een gereguleerde diergeneeskundige handeling op afstand die tot een diagnose en een voorschrift kan leiden."], ["Wie mag een videoconsult doen, en met welk betaalmiddel?", "In Frankrijk alleen dierenartsen die bij de Orde zijn ingeschreven. Elk betaalmiddel is toegestaan als het de gegevens van de klant beveiligt; op Televet kan de eigenaar ook online betalen bij het boeken."], ["Hoe wordt een recept bezorgd?", "Binnen 10 dagen: per post of elektronisch, opgehaald in de praktijk, of medicijnen verzonden in een gesloten, ondoorzichtig pakket."]],
+  },
 };
 PRO_X["es-AR"] = voseo(PRO_X.es);
+PRO_X["pt-BR"] = brazilian(PRO_X.pt); // Brazil reads the Portuguese texts in its own Portuguese

@@ -4,7 +4,7 @@
  * the date its content last changed. A new clinic, vet or city appears in the right file on the next request.
  */
 import REGIONS from "./geo/regions.json";
-import { COUNTRIES } from "./countries";
+import { COUNTRIES, UNLISTED } from "./countries";
 import { SERVICE_SLUGS, SITE, blogCanonicalCountry, slugify } from "./seo";
 import { SPECIES_LANGS, SPECIES_PAGES, speciesSlug } from "./species";
 import { FR_DEPARTMENTS, depSlug } from "./fr-departments";
@@ -54,8 +54,9 @@ export interface SitemapData {
 /** Every indexable URL of the site, grouped as translations of the same page. Pure: the caller loads the data. */
 export function buildEntries(d: SitemapData): Entry[] {
   const out: Entry[] = [];
-  const live = d.countries.filter((c) => COUNTRIES[c]);
-  out.push(...group("pages", versionsOf(live, (l, c) => `/${l}/${c}/`)));
+  const live = d.countries.filter((c) => COUNTRIES[c] && !UNLISTED.has(c));
+  // The home is listed as the page names itself (canonical /fr/fr): with a final slash it is a redirect, and a sitemap lists pages, not redirects.
+  out.push(...group("pages", versionsOf(live, (l, c) => `/${l}/${c}`)));
   for (const pg of ["pro", "pricing", "contact"]) out.push(...group("pages", versionsOf(live, (l, c) => `/${l}/${c}/${pg}`)));
   out.push(...group("pages", versionsOf(live, (l, c) => `/${l}/${c}/faq`, (l) => d.faqLangs.includes(l))));
 
