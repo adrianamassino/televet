@@ -38,4 +38,6 @@ jobs:
           mkdir -p data && cp /tmp/out/*.json data/
           git add data && git commit -m "Directory data $(date -u +%F)" && git push origin directory-data
       - if: steps.osm.outcome == 'failure'
-        run: echo "some countries could not be fetched (see the fetch step): run again for those" && exit 1
+        run: |
+          echo "Some countries could not be fetched, see the fetch step. Run again for those."
+          exit 1
