@@ -27,6 +27,8 @@ jobs:
       - if: github.event.inputs.countries == ''
         run: npx tsx scripts/fetch-directory.ts ${{ github.event.inputs.departments }}
       - if: github.event.inputs.countries != ''
+        id: osm
+        continue-on-error: true   # a country that could not be fetched does not lose the ones that were
         run: npx tsx scripts/fetch-osm.ts ${{ github.event.inputs.countries }}
       - name: Save on the directory-data branch (other files are kept)
         run: |
@@ -35,3 +37,5 @@ jobs:
           git fetch origin directory-data && git checkout -f directory-data
           mkdir -p data && cp /tmp/out/*.json data/
           git add data && git commit -m "Directory data $(date -u +%F)" && git push origin directory-data
+      - if: steps.osm.outcome == 'failure'
+        run: echo "some countries could not be fetched (see the fetch step): run again for those" && exit 1
