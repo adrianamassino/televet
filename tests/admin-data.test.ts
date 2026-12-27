@@ -39,9 +39,9 @@ test("Brazilian Portuguese derivation", () => {
   // 27/12/2026: the Brazilian pages said "vai sua casa", "a agendamento", "indica a endereço", "entre em contato o veterinário".
   for (const [pt, br] of [
     ["O veterinário vai a sua casa e o seu animal fica tranquilo.", "O veterinário vai até sua casa e seu animal fica tranquilo."],
-    ["A marcação faz-se online em poucos cliques.", "O agendamento faz-se online em poucos cliques."],
+    ["A marcação faz-se online em poucos cliques.", "O agendamento é feito online em poucos cliques."],
     ["faça a sua marcação", "faça seu agendamento"], ["uma nova marcação", "um novo agendamento"], ["todas as suas marcações", "todos seus agendamentos"],
-    ["Marca um horário online, indica a morada e o motivo da consulta.", "Marca um horário online, indica o endereço e o motivo da consulta."],
+    ["Marca um horário online, indica a morada e o motivo da consulta.", "Você agenda um horário online, indica o endereço e o motivo da consulta."],
     ["a morada da clínica e a marcação", "o endereço da clínica e o agendamento"], ["no ecrã de início de sessão", "na tela de login"],
     ["Para uma consulta já confirmada, contacte o veterinário.", "Para uma consulta já confirmada, entre em contato com o veterinário."],
     ["contacte de imediato uma clínica de urgência", "entre em contato de imediato com uma clínica de urgência"], ["Contacte-nos", "Fale com a gente"],
@@ -71,4 +71,20 @@ test("legacy practice import validation", () => {
   assert.ok(validate({ ...ok, country: "ZZ" }).length);
   assert.ok(validate({ ...ok, stripe_account_id: "sk_live_x" }).length); // never accept a secret key by mistake
   assert.ok(validate({ ...ok, services: [{ type: "home", duration_min: 1, price_cents: 100 }] }).length);
+});
+
+test("Brazil: the Portugal forms seen on the Brazilian home once it was online (27/12)", () => {
+  const br = (x: string) => brazilian(x);
+  assert.equal(br("Porquê escolher a Televet"), "Por que escolher a Televet");
+  assert.equal(br("Explicamos o porquê."), "Explicamos o porquê.", "the noun stays");
+  assert.equal(br("um serviço fiável, fácil de usar"), "um serviço confiável, fácil de usar");
+  assert.equal(br("respondem por vídeo e dizem-lhe se precisa de atendimento urgente"), "respondem por vídeo e dizem se precisa de atendimento urgente");
+  assert.equal(br("examina o animal em sua casa e entrega-lhe um relatório escrito."), "examina o animal em sua casa e entrega a você um relatório escrito.");
+  assert.equal(br("A inscrição faz-se em poucos passos"), "A inscrição é feita em poucos passos");
+  assert.equal(br("O pagamento faz-se online por cartão"), "O pagamento é feito online por cartão");
+  assert.equal(br("A marcação faz-se online."), "O agendamento é feito online.", "the participle follows the Brazilian word's gender");
+  assert.equal(br("Escolhe o formato que melhor se adapta ao seu animal, marca online em poucos cliques e recebe um relatório escrito após a consulta."),
+    "Você escolhe o formato que melhor se adapta ao seu animal, agenda online em poucos cliques e recebe um relatório escrito após a consulta.");
+  assert.equal(br("Marca um horário online, indica a morada e o motivo da consulta."), "Você agenda um horário online, indica o endereço e o motivo da consulta.");
+  assert.equal(br("a marca do alimento"), "a marca do alimento", "a brand is still a brand");
 });
