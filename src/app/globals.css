@@ -2037,3 +2037,12 @@ body:has(#claim-profile) #chat-entry .tvc-fab span{display:none}
  .reservation .bk-sum dl dd{margin:0;font-size:14px}
  .reservation .bk-sum{position:static}
 }
+
+/* v89 — Keep profile destinations clear of the header and section links */
+main.wrap.profile > .anchor-nav{flex-wrap:nowrap;background:white}
+main.wrap.profile .profile-section{scroll-margin-top:144px}
+main.wrap.profile .anchor-nav a{min-height:44px}
+@media(max-width:860px){
+  main.wrap.profile > .anchor-nav{position:static;flex-wrap:wrap}
+  main.wrap.profile .profile-section{scroll-margin-top:84px}
+}
