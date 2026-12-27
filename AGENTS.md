@@ -59,6 +59,17 @@ Regole per ogni pagina che si apre senza login:
 - **Ogni push su `main` è una build che legge il database** (script di prebuild e pagine statiche): un solo push per
   blocco di lavoro, non uno per correzione.
 
+## Pagine pronte: le pagine costruite in anticipo servite come file (preparato il 27 dicembre 2026, spento)
+Obiettivo di Adriana: «tipo Wix», pagine pubbliche che non costano e non rallentano quando i robot le caricano. `scripts/static-pages.ts`, che wrangler lancia prima di ogni pubblicazione (`wrangler.jsonc` → `build.command`), copia tra i file statici le pagine che Next costruisce in anticipo (articoli, indice del blog, FAQ, prezzi, pagine legali, contatti: 743 oggi) e Cloudflare le serve senza far girare il codice del sito: stessa pagina, byte per byte. **È spento (`PUBLISH = false` nello script) finché Adriana non dice sì.** Prova in locale: `STATIC_PAGES=1 npm run cf:preview`, poi `python3 scripts/design-preview/qa-static-pages.py`.
+Cosa vale per quelle pagine (i test in `tests/cloudflare.test.ts` lo controllano):
+- stessa pagina per tutti: niente `searchParams`, `cookies()`, `headers()`, niente server action (un file non riceve un POST: risponde 405). I moduli chiamano `/api/…`.
+- `middleware` e `next.config` non girano su di loro: nessun header da lì. Le pagine dei paesi non proposti (`UNLISTED`) non vengono copiate, così il loro `noindex` resta al codice. Con l'interruttore acceso `www.televet.co` non reindirizza più quelle pagine: serve una regola di reindirizzamento su Cloudflare (impostazione della zona, la decide Adriana); nel frattempo il `canonical` punta a `televet.co`.
+- link interni semplici (`<a href>`), come in tutto il sito: un `<Link>` di Next verso una pagina-file la scarica due volte.
+- indirizzi degli articoli: solo lettere, cifre e trattini (l'indirizzo che manda il browser è quello a cui il file è servito).
+- OpenNext rifiuta `run_worker_first` senza `html_handling: "none"`: non usarli.
+
+**La home si scrive senza barra finale** (`/fr/fr`, non `/fr/fr/`): con la barra Next risponde con un reindirizzamento in più. Vale per sitemap, `llms.txt`, reindirizzamenti dei vecchi indirizzi e link interni.
+
 ## Paesi: una versione del sito per paese (dal 27 dicembre 2026)
 Adriana vuole che ogni paese abbia la sua versione (`/es/pe/`, `/en/au/`, `/pt/br/`…) e che compaia nelle ricerche del posto. Oggi i paesi sono 36: tutti quelli di lingua spagnola hanno la loro (Cuba no: i pagamenti non sono possibili).
 - **Aprire un paese**: una riga in `COUNTRIES` (`src/lib/countries.ts`: valuta, lingue, fuso, fornitore di pagamento, codice postale), la stessa riga nella tabella `countries` con una migrazione (le chiavi esterne di `practices`, `owners`, `cities`, `directory_listings` la richiedono) e nella tabella dell'app (`mobile/src/copy/index.ts`: un test tiene uguali app e sito). L'hreflang, il reindirizzamento della home secondo il paese del visitatore e le sitemap seguono da soli.
