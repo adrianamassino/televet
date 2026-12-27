@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/copy-ocr.mjs && node scripts/build-blog-index.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-ocr.mjs && node scripts/build-blog-index.mjs && node scripts/build-top-towns.mjs",
+    "prebuild": "node scripts/copy-ocr.mjs && node scripts/build-blog-index.mjs && node scripts/build-top-towns.mjs && (tsx scripts/build-country-towns.ts || echo \"country towns: the script failed; the list already there is kept\")",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",

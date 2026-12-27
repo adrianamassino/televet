@@ -1,55 +1,44 @@
 import "server-only";
-import REGIONS from "./geo/regions.json";
-import SHAPES from "./geo/shapes.json";
+import GENERATED from "../generated/country-towns.json";
 import { adminClient } from "./supabase";
 import { fetchAll } from "./fetch-all";
 import { kept } from "./kept";
-import { slugify } from "./seo";
+import { fromRows, listedTowns, regionsOf, withMainTowns, type Placed, type Region, type Town, type TownRow } from "./geo/place";
 
-/** First-level areas of every country (provinces, states, cantons, departments…) and their towns.
- *  Source: Natural Earth (public domain). A clinic is placed in an area from its coordinates. */
-export type Region = { code: string; slug: string; name: string; names?: Record<string, string>; cities: string[] };
-const R = REGIONS as unknown as Record<string, Region[]>;
-const S = SHAPES as unknown as Record<string, Record<string, number[][][]>>;
-
-export const regionsOf = (cc: string): Region[] => R[cc.toUpperCase()] ?? [];
+export { regionOfPoint, regionsOf } from "./geo/place";
+export type { Region, Town } from "./geo/place";
 export const regionBySlug = (cc: string, slug: string) => regionsOf(cc).find((r) => r.slug === slug);
 export const regionName = (r: Region, lang: string) => r.names?.[lang] ?? r.name;
 
-const inRing = (x: number, y: number, r: number[][]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
-const BOX = new Map<string, [number, number, number, number]>();
-const box = (k: string, rings: number[][][]) => { let b = BOX.get(k); if (!b) { b = [Infinity, Infinity, -Infinity, -Infinity]; for (const r of rings) for (const [x, y] of r) { if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; } BOX.set(k, b); } return b; };
-/** Area code of a point, or the nearest area when the point falls just outside the simplified outline (coast, border). */
-export function regionOfPoint(cc: string, lat: number, lng: number): string | null {
-  const shapes = S[cc]; if (!shapes) return null;
-  let best: string | null = null, bd = 0.15 ** 2; // tolerance ≈ 15 km
-  for (const code of Object.keys(shapes)) { const b = box(`${cc}|${code}`, shapes[code]);
-    if (lng < b[0] - 0.15 || lng > b[2] + 0.15 || lat < b[1] - 0.15 || lat > b[3] + 0.15) continue;
-    for (const r of shapes[code]) { if (inRing(lng, lat, r)) return code; for (const [x, y] of r) { const d = (x - lng) ** 2 + (y - lat) ** 2; if (d < bd) { bd = d; best = code; } } } }
-  return best;
-}
+/** The towns of the directory, written when the site is built (scripts/build-country-towns.ts). */
+const BUILT = GENERATED as unknown as Record<string, TownRow[]>;
+const FROM_BUILD = new Map<string, Town[]>();
 
-export type Town = { slug: string; name: string; n: number; region: string | null };
-/** Every town of a country: those with listed clinics (placed by coordinates) plus the main towns of each area.
- *  Thousands of rows and a point-in-area test for each: worked out at most twice a day per server instance. */
-async function towns(cc: string, withDirectory: boolean): Promise<Town[]> {
-  const m = new Map<string, Town & { votes: Record<string, number> }>();
-  if (withDirectory) {
-    const { data, error } = await fetchAll<{ city: string | null; lat: number | null; lng: number | null }>((f, t) =>
-      adminClient().from("directory_listings").select("city, lat, lng").eq("country", cc).neq("status", "removed").order("id").range(f, t));
-    if (error) throw error;
-    for (const r of data) { if (!r.city) continue; const k = slugify(r.city); if (!k) continue; const t = m.get(k) ?? { slug: k, name: r.city, n: 0, region: null, votes: {} }; t.n++;
-      const code = r.lat != null && r.lng != null ? regionOfPoint(cc, r.lat, r.lng) : null; if (code) t.votes[code] = (t.votes[code] ?? 0) + 1; m.set(k, t); }
-  }
-  const out: Town[] = [...m.values()].map(({ votes, ...t }) => ({ ...t, region: Object.entries(votes).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null }));
-  const seen = new Set(out.map((t) => t.slug));
-  for (const r of regionsOf(cc)) for (const name of r.cities) { const k = slugify(name); if (k && !seen.has(k)) { seen.add(k); out.push({ slug: k, name, n: 0, region: r.code }); } }
-  return out;
-}
+/**
+ * Every town of a country: those with listed clinics plus the main towns of each area.
+ *
+ * Taken from the list written at build time, with no database read. Reading the directory while the site ran meant
+ * 7,000 rows and a point-in-area test for each, done again by every new server instance: on 27/12/2026 that was 200
+ * reads of 1,000 rows in five minutes, on a database already slowed by crawlers. Only when the built list has nothing
+ * for the country (first build, database unreachable at build time) is the directory read here, at most twice a day
+ * per server instance.
+ */
 export async function countryTowns(country: string): Promise<Town[]> {
   const cc = country.toUpperCase();
-  try { return await kept(`country-towns:${cc}`, 12 * 3600 * 1000, () => towns(cc, true)); }
-  catch { return towns(cc, false); } // directory unavailable: main towns only, and nothing is kept
+  const built = BUILT[cc];
+  if (built?.length) {
+    let t = FROM_BUILD.get(cc);
+    if (!t) { t = withMainTowns(cc, fromRows(built)); FROM_BUILD.set(cc, t); }
+    return t;
+  }
+  try {
+    return await kept(`country-towns:${cc}`, 12 * 3600 * 1000, async () => {
+      const { data, error } = await fetchAll<Placed>((f, t) =>
+        adminClient().from("directory_listings").select("city, lat, lng").eq("country", cc).neq("status", "removed").order("id").range(f, t));
+      if (error) throw error;
+      return withMainTowns(cc, listedTowns(cc, data));
+    });
+  } catch { return withMainTowns(cc, []); } // directory unavailable: main towns only, and nothing is kept
 }
 
 export const AREA_COPY: Record<string, { byArea: string; towns: string; other: string; none: string; soon: (c: string) => string; clinics: (n: number) => string; lead: (a: string) => string }> = {

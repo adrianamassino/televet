@@ -5,6 +5,8 @@ import { NextRequest } from "next/server";
 import { forgetKept, kept } from "../src/lib/kept";
 import { readTimeoutFetch } from "../src/lib/supabase";
 import { middleware } from "../src/middleware";
+import { fromRows, listedTowns, toRows, withMainTowns } from "../src/lib/geo/place";
+import { build, shrunk, write } from "../scripts/build-country-towns";
 import { CRAWL_MAX_PAGES, CRAWL_WINDOW_MS, crawlerName, forgetCrawlers, overCrawlBudget } from "../src/lib/crawl-budget";
 
 // 27/12/2026: a crawler asked for the search page 36,000 times in an hour. Each request read the database about
@@ -164,4 +166,27 @@ test("lists of vets read a vet's agenda once, whatever the number of services", 
   assert.match(agenda, /READING\.get\(practitionerId\)/, "requests arriving together share one read");
   assert.match(agenda, /if \(rules\.error\) throw/, "a database that does not answer is not taken for a vet without opening hours");
   for (const f of ["src/app/api/availability/route.ts", "src/app/api/bookings/route.ts"]) assert.doesNotMatch(src(f), /agenda-reads/, `${f}: booking reads the agenda afresh`);
+});
+
+// The lists of towns of the directory used to be worked out from the whole directory by every new server instance.
+test("towns of the directory: written at build time with the code that places clinics, and never shrunk by a partial read", () => {
+  const paris = { country: "FR", city: "Paris", lat: 48.8566, lng: 2.3522 }, lyon = { country: "FR", city: "Lyon", lat: 45.764, lng: 4.8357 };
+  const rows = [paris, paris, { ...paris, lat: null, lng: null }, lyon, { country: "IT", city: "Milano", lat: 45.4642, lng: 9.19 }, { country: "FR", city: null, lat: 1, lng: 1 }];
+  const built = build(rows);
+  assert.deepEqual(Object.keys(built), ["FR", "IT"]);
+  assert.deepEqual(built.FR.map((r) => [r[0], r[2]]), [["paris", 3], ["lyon", 1]], "biggest first, a clinic without coordinates still counts");
+  assert.ok(built.FR[0][3] && built.FR[1][3] && built.FR[0][3] !== built.FR[1][3], "each town gets its own area from the coordinates");
+  // what the running site shows from the file is what it would have worked out from the directory itself
+  const live = withMainTowns("FR", listedTowns("FR", rows.filter((r) => r.country === "FR")));
+  const fromFile = withMainTowns("FR", fromRows(JSON.parse(write(built)).FR));
+  const key = (t: { slug: string; n: number; region: string | null }) => `${t.slug}|${t.n}|${t.region}`;
+  assert.deepEqual(fromFile.map(key).sort(), live.map(key).sort());
+  assert.ok(live.some((t) => t.n === 0), "the main towns of areas without a clinic are added");
+  assert.deepEqual(toRows(live).length, 2, "only towns with clinics are written");
+  assert.deepEqual(shrunk({ FR: built.FR, IT: built.IT }, { FR: built.FR.slice(0, 1), IT: built.IT }), ["FR"], "a read that lost half the towns of a country is refused");
+  assert.deepEqual(shrunk({}, built), [], "a first list is accepted");
+  const script = readFileSync("scripts/build-country-towns.ts", "utf8");
+  assert.match(script, /NEXT_PUBLIC_SUPABASE_ANON_KEY/); assert.doesNotMatch(script, /SERVICE_ROLE/, "the build reads public data with the public key only");
+  assert.match(readFileSync("package.json", "utf8"), /build-country-towns\.ts \|\| echo/, "a failure of this step never stops the site from being built");
+  assert.match(readFileSync("src/lib/regions.ts", "utf8"), /if \(built\?\.length\)/, "the running site takes the built list first");
 });
