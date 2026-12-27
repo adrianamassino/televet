@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { fetchAll } from "@/lib/fetch-all";
+import { builtDirectory, claimedNow, withClaims } from "@/lib/directory-built";
 import { kept } from "@/lib/kept";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SITE, slugify } from "@/lib/seo";
 import { DEP_CODES, FR_DEPARTMENTS, depSlug, frDepartment } from "@/lib/fr-departments";
@@ -22,6 +23,9 @@ async function load(code: string) {
   const prefix = code.startsWith("2A") || code.startsWith("2B") ? "20" : code;
   // read once every ten minutes per department, and the last known list if the database does not answer
   const data = await kept(`annuaire:dep:${code}`, 10 * 60_000, async () => {
+    // from the directory written at build time when it is there: no database read at all
+    const dir = await builtDirectory("FR");
+    if (dir) return withClaims(dir.all.filter((l) => (l.postal_code ?? "").startsWith(prefix)), await claimedNow("FR")).map(({ city, postal_code, status }) => ({ city, postal_code, status }));
     const r = await fetchAll<{ city: string | null; postal_code: string | null; status: string }>((f, t) =>
       adminClient().from("directory_listings").select("city, postal_code, status").eq("country", "FR").neq("status", "removed").like("postal_code", `${prefix}%`).order("id").range(f, t));
     if (r.error) throw new Error(r.error.message);

@@ -12,7 +12,7 @@ import { CANONICAL_HOST, INDEXABLE, SITE } from "@/lib/seo";
  * ShapBot (Parallel's index for AI search) loaded 300 to 450 pages a minute on 27/12/2026: it gets its own, longer delay,
  * which its documentation says it follows. A group of its own replaces "*" for that crawler, so the paths are repeated.
  */
-const CLOSED = ["/api/", "/admin", "/visio/", "/auth/", "/m/", "/booking/", "/*/reserver/", "/*?*sort=", "/*/recherche?"];
+const CLOSED = ["/api/", "/admin", "/visio/", "/auth/", "/m/", "/booking/", "/dir-data/", "/*/reserver/", "/*?*sort=", "/*/recherche?"];
 /** robots.txt for the address the visitor used. Only https://televet.co opens the site to crawlers: a test address
  *  (workers.dev, a preview, localhost, www before its redirect) answers "Disallow: /", even with the production build. */
 export function robotsFor(host: string): MetadataRoute.Robots {

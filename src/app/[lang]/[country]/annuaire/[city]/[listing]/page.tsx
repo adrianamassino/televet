@@ -4,6 +4,7 @@ import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import { kept } from "@/lib/kept";
 import { townHasService } from "@/lib/city-services";
+import { builtDirectory, claimedNow, publishedPractices } from "@/lib/directory-built";
 import { ClaimListing } from "@/components/ClaimListing";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUGS, SITE, slugify } from "@/lib/seo";
 import { DIR } from "../../copy";
@@ -22,11 +23,26 @@ const L: Record<string, Record<string, string>> = {
 
 /** The page is asked twice per visit (title, then content) and many times by crawlers: its three reads are kept ten
  *  minutes per server instance, and the last known result is shown for six hours if the database does not answer. */
-const load = (country: string, _city: string, listing: string) => {
+const load = async (country: string, _city: string, listing: string) => {
   const cc = country.toUpperCase();
-  if (!COUNTRIES[cc]) return Promise.resolve(null);
+  if (!COUNTRIES[cc]) return null;
+  // the directory written at build time answers from memory, without the database (directory-built.ts)
+  const dir = await builtDirectory(cc);
+  if (dir) {
+    const found = dir.bySlug.get(listing);
+    if (!found) return null;
+    const claim = (await claimedNow(cc)).get(listing), town = slugify(found.city ?? "");
+    const x = { ...found, status: claim ? "claimed" : found.status, practices: claim?.practice ?? null };
+    const [practices, homeHere, clinicHere] = await Promise.all([publishedPractices(cc), town ? townHasService(cc, "home", town) : false, town ? townHasService(cc, "clinic", town) : false]);
+    return {
+      cc, x, townPages: { home: homeHere, clinic: clinicHere },
+      others: (dir.byTown.get(town) ?? []).filter((o) => o.id !== found.id).slice(0, 12).map(({ name, slug, city }) => ({ name, slug, city })),
+      bookable: practices.filter((p) => town && slugify(p.city ?? "") === town).slice(0, 6).map(({ name, slug }) => ({ name, slug })),
+    };
+  }
   return kept(`dir:listing:${cc}:${listing}`, 10 * 60_000, () => read(cc, listing), { staleMs: 6 * 3600_000 }).catch(() => null);
 };
+/** Without the built directory (local development, a build that could not read the database): from the database. */
 async function read(cc: string, listing: string) {
   const db = adminClient();
   const { data: x } = await db.from("directory_listings").select("id, name, address, postal_code, city, lat, lng, status, slug, practice_id, source, last_checked_at, updated_at, practices!directory_listings_practice_id_fkey(slug, published)").eq("country", cc).eq("slug", listing).neq("status", "removed").maybeSingle();

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { fetchAll } from "@/lib/fetch-all";
+import { builtDirectory, claimedNow, withClaims } from "@/lib/directory-built";
 import { kept } from "@/lib/kept";
 import { COUNTRIES } from "@/lib/countries";
 import { VI } from "@/components/VI";
@@ -31,6 +32,9 @@ export default async function DirectoryIndex({ params }: P) {
   // thousands of rows read in pages: once every ten minutes per country, and the last known list if the database does not answer
   try {
     rows = await kept(`annuaire:towns:${cc}`, 10 * 60_000, async () => {
+      // from the directory written at build time when it is there: no database read at all
+      const dir = await builtDirectory(cc);
+      if (dir) return withClaims(dir.all, await claimedNow(cc)).map(({ city, status, postal_code }) => ({ city, status, postal_code }));
       const r = await fetchAll<{ city: string | null; status: string; postal_code: string | null }>((f, t) => adminClient().from("directory_listings").select("city, status, postal_code").eq("country", cc).neq("status", "removed").order("id").range(f, t));
       if (r.error) throw new Error(r.error.message);
       return r.data;

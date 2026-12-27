@@ -6,7 +6,8 @@ import { forgetKept, kept } from "../src/lib/kept";
 import { readTimeoutFetch } from "../src/lib/supabase";
 import { middleware } from "../src/middleware";
 import { fromRows, listedTowns, toRows, withMainTowns } from "../src/lib/geo/place";
-import { build, shrunk, write } from "../scripts/build-country-towns";
+import { build, files, shrunk, write } from "../scripts/build-directory";
+import { builtCountries, builtDirectory, indexDirectory, pack, unpack, withClaims } from "../src/lib/directory-built";
 import { CRAWL_MAX_PAGES, CRAWL_WINDOW_MS, crawlerName, forgetCrawlers, overCrawlBudget } from "../src/lib/crawl-budget";
 
 // 27/12/2026: a crawler asked for the search page 36,000 times in an hour. Each request read the database about
@@ -171,10 +172,18 @@ test("lists of vets read a vet's agenda once, whatever the number of services", 
   for (const f of ["src/app/api/availability/route.ts", "src/app/api/bookings/route.ts"]) assert.doesNotMatch(src(f), /agenda-reads/, `${f}: booking reads the agenda afresh`);
 });
 
+/** A few clinics as the build reads them from the directory. */
+function SAMPLE() {
+  let n = 0;
+  const clinic = (country: string, city: string | null, lat: number | null, lng: number | null, name = `Clinique ${n + 1}`, status = "unclaimed") =>
+    ({ country, id: `id-${++n}`, name, address: "1 rue de la Paix", postal_code: country === "FR" ? "75002" : "20121", city, lat, lng, status, slug: `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${n}`, practice_id: null, source: "sirene", last_checked_at: "2026-12-01", updated_at: "2026-12-01T10:00:00Z" });
+  return [clinic("FR", "Paris", 48.8566, 2.3522, "Zoe Vet"), clinic("FR", "Paris", 48.8566, 2.3522, "Animalis"), clinic("FR", "Paris", null, null), clinic("FR", "Lyon", 45.764, 4.8357),
+    clinic("IT", "Milano", 45.4642, 9.19), clinic("FR", null, 1, 1)];
+}
+
 // The lists of towns of the directory used to be worked out from the whole directory by every new server instance.
 test("towns of the directory: written at build time with the code that places clinics, and never shrunk by a partial read", () => {
-  const paris = { country: "FR", city: "Paris", lat: 48.8566, lng: 2.3522 }, lyon = { country: "FR", city: "Lyon", lat: 45.764, lng: 4.8357 };
-  const rows = [paris, paris, { ...paris, lat: null, lng: null }, lyon, { country: "IT", city: "Milano", lat: 45.4642, lng: 9.19 }, { country: "FR", city: null, lat: 1, lng: 1 }];
+  const rows = SAMPLE();
   const built = build(rows);
   assert.deepEqual(Object.keys(built), ["FR", "IT"]);
   assert.deepEqual(built.FR.map((r) => [r[0], r[2]]), [["paris", 3], ["lyon", 1]], "biggest first, a clinic without coordinates still counts");
@@ -188,8 +197,44 @@ test("towns of the directory: written at build time with the code that places cl
   assert.deepEqual(toRows(live).length, 2, "only towns with clinics are written");
   assert.deepEqual(shrunk({ FR: built.FR, IT: built.IT }, { FR: built.FR.slice(0, 1), IT: built.IT }), ["FR"], "a read that lost half the towns of a country is refused");
   assert.deepEqual(shrunk({}, built), [], "a first list is accepted");
-  const script = readFileSync("scripts/build-country-towns.ts", "utf8");
+  const script = readFileSync("scripts/build-directory.ts", "utf8");
   assert.match(script, /NEXT_PUBLIC_SUPABASE_ANON_KEY/); assert.doesNotMatch(script, /SERVICE_ROLE/, "the build reads public data with the public key only");
-  assert.match(readFileSync("package.json", "utf8"), /build-country-towns\.ts \|\| echo/, "a failure of this step never stops the site from being built");
+  assert.match(readFileSync("package.json", "utf8"), /build-directory\.ts \|\| echo/, "a failure of this step never stops the site from being built");
   assert.match(readFileSync("src/lib/regions.ts", "utf8"), /if \(built\?\.length\)/, "the running site takes the built list first");
+});
+
+// 27/12/2026: the pages of the directory were 95% of the database traffic. They now answer from a file written at
+// build time, loaded once per server instance.
+test("the directory written at build time: one file per country, read back exactly, found by town and by address", () => {
+  const rows = SAMPLE(), by = files(rows);
+  assert.deepEqual(Object.keys(by).sort(), ["FR", "IT"]);
+  assert.deepEqual(by.FR.map((l) => l.name).slice(0, 2), ["Animalis", "Clinique 3"], "by name");
+  const file = pack(by.FR), back = unpack(JSON.parse(JSON.stringify(file)));
+  assert.deepEqual(back, by.FR.map(({ id, name, address, postal_code, city, lat, lng, status, slug, practice_id, source, last_checked_at, updated_at }) => ({ id, name, address, postal_code, city, lat, lng, status, slug, practice_id, source, last_checked_at, updated_at })), "what is read back is what was written, and nothing else (no country column per row)");
+  assert.ok(JSON.stringify(file).length < JSON.stringify(by.FR).length * 0.75, "the file names its columns once, not on every row");
+  const dir = indexDirectory(back);
+  assert.equal(dir.byTown.get("paris")?.length, 3);
+  assert.equal(dir.byTown.get("lyon")?.length, 1);
+  assert.equal(dir.bySlug.get(by.FR[0].slug)?.name, "Animalis");
+  assert.equal([...dir.byTown.keys()].includes(""), false, "a clinic without a town is on no town page");
+  // a clinic that joined Televet after the build is shown as such, and the built rows are left as they were
+  const joined = withClaims(dir.byTown.get("paris")!, new Map([[by.FR[0].slug, { practice_id: "p1", practice: { slug: "animalis", published: true } }]]));
+  assert.equal(joined[0].status, "claimed");
+  assert.equal(dir.byTown.get("paris")![0].status, "unclaimed");
+  assert.equal(joined[1], dir.byTown.get("paris")![1], "untouched rows are not copied");
+});
+
+test("the directory pages read the built files first and the database only when there are none", async () => {
+  assert.equal(await builtDirectory("FR"), null, "outside Cloudflare (tests, local development) nothing is built: the pages use the database");
+  assert.equal(await builtCountries(), null);
+  const src = (f: string) => readFileSync(f, "utf8");
+  for (const f of ["src/app/[lang]/[country]/annuaire/[city]/page.tsx", "src/app/[lang]/[country]/annuaire/[city]/[listing]/page.tsx", "src/app/[lang]/[country]/annuaire/page.tsx", "src/app/[lang]/[country]/annuaire/departement/[code]/page.tsx", "src/lib/sitemap-data.ts"])
+    assert.match(src(f), /await builtDirectory\(/, `${f} asks the built directory first`);
+  // the files sit in a folder named at random at every build, known to the site's code only
+  assert.match(src("scripts/build-directory.ts"), /const folder = randomBytes\(16\)\.toString\("hex"\);/);
+  assert.match(src("src/lib/directory-built.ts"), /dir-data\/\$\{KEY\}\/\$\{name\}/);
+  assert.deepEqual(JSON.parse(src("src/generated/dir-data.json")), { key: "" }, "the committed file names no folder: only a build does");
+  assert.match(src("public/_headers"), /\/dir-data\/\*\n  X-Robots-Tag: noindex, nofollow/);
+  assert.match(src(".gitignore"), /^public\/dir-data$/m, "written at build time, never committed");
+  assert.match(src("scripts/build-directory.ts"), /fs\.rmSync\(DATA, \{ recursive: true, force: true \}\);\n  fs\.writeFileSync\(KEYFILE, '\{ "key": "" \}\\n'\);\n  if \(!url/, "files and folder name of an earlier build are removed before anything else: stale data is never served as today's");
 });
