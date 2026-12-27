@@ -1,4 +1,5 @@
 import { createHash, randomInt } from "crypto";
+import { slugify } from "./seo";
 
 export const hashCode = (code: string, claimId: string) => createHash("sha256").update(`${claimId}:${code}`).digest("hex");
 export const newCode = () => String(randomInt(0, 1_000_000)).padStart(6, "0");
@@ -14,8 +15,8 @@ export function emailMatchesWebsite(email: string, website: string | null) {
   return domain === host || domain.endsWith(`.${host}`);
 }
 
-export const slugForListing = (name: string, city: string | null, ref: string) =>
-  `${name} ${city ?? ""}`.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70) + "-" + ref.slice(-5).toLowerCase();
+/** A clinic's address in the directory: its name and town as slugify() writes them (ł → l, ß → ss), then the end of its reference. */
+export const slugForListing = (name: string, city: string | null, ref: string) => slugify(`${name} ${city ?? ""}`).slice(0, 70) + "-" + ref.slice(-5).toLowerCase();
 
 /** Minimal CSV line parser (quoted fields, commas) used by the import scripts. */
 export function parseCsvLine(line: string, sep = ","): string[] {

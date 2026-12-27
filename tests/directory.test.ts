@@ -28,3 +28,25 @@ test("Google Places (New) response is mapped", () => {
   assert.equal(p.isVet, true);
   assert.equal(p.website, "https://www.cliniqueduparc.fr/");
 });
+
+import { slugify } from "../src/lib/seo";
+test("addresses: ł and ß are written l and ss, not turned into a dash", () => {
+  assert.equal(slugify("Wrocław"), "wroclaw"); assert.equal(slugify("Łódź"), "lodz"); assert.equal(slugify("Białystok"), "bialystok");
+  assert.equal(slugify("Gießen"), "giessen"); assert.equal(slugify("Groß-Enzersdorf"), "gross-enzersdorf"); assert.equal(slugify("WEIẞENBURG"), "weissenburg");
+  assert.equal(slugify("Tromsø"), "tromso"); assert.equal(slugify("Đakovo"), "dakovo"); assert.equal(slugify("Diyarbakır"), "diyarbakir");
+  assert.equal(slugForListing("Przychodnia Weterynaryjna Łapa", "Wrocław", "node/123456789"), "przychodnia-weterynaryjna-lapa-wroclaw-56789");
+  assert.equal(slugForListing("Tierarztpraxis Dr. Groß", "Gießen", "4711"), "tierarztpraxis-dr-gross-giessen-4711");
+});
+test("addresses: the ones already on the site do not move", () => {
+  // towns of the countries published before 27/12 (France, Italy, Spain, Argentina): same address as before the ł/ß rule
+  for (const [name, slug] of [["Vandœuvre-lès-Nancy", "vand-uvre-les-nancy"], ["Schœlcher", "sch-lcher"], ["Marcq-en-Barœul", "marcq-en-bar-ul"], ["Saint-Étienne", "saint-etienne"], ["L'Haÿ-les-Roses", "l-hay-les-roses"],
+    ["Reggio nell'Emilia", "reggio-nell-emilia"], ["Forlì", "forli"], ["A Coruña", "a-coruna"], ["Logroño", "logrono"], ["San Miguel de Tucumán", "san-miguel-de-tucuman"], ["München", "munchen"], ["São Paulo", "sao-paulo"], ["Paris 4e", "paris-4e"]])
+    assert.equal(slugify(name), slug, name);
+});
+
+import regions from "../src/lib/geo/regions.json";
+test("addresses: a region is never named by a word that lost its first letter", () => {
+  const all = Object.values(regions as Record<string, { code: string; slug: string; name: string }[]>).flat();
+  assert.equal(all.find((r) => r.code === "PL-LD")?.slug, "lodz", "Łódź");
+  for (const r of all) if (/[łß]/i.test(r.name)) assert.equal(r.slug, slugify(r.name), `${r.code} ${r.name}`);
+});

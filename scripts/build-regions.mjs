@@ -4,7 +4,8 @@ import fs from "node:fs";
 const [, , A, P] = process.argv;
 const CC = "FR BE CH IT ES PT DE AT PL GB US AU MX AR UY CL BR".split(" ");
 const LANGS = ["fr", "en", "it", "es", "pt", "de", "pl", "nl"];
-const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// ł and ß are written l and ss, as slugify() does in the site (src/lib/seo.ts): «Łódź» is «lodz», not «odz»
+const slug = (s) => s.toLowerCase().replace(/ł/g, "l").replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const AU_OK = new Set(["AU-NSW", "AU-VIC", "AU-QLD", "AU-WA", "AU-SA", "AU-TAS", "AU-ACT", "AU-NT"]);
 const LOCAL = { FR: "FR", BE: "FR", CH: "FR", IT: "IT", ES: "ES", MX: "ES", AR: "ES", UY: "ES", CL: "ES", PT: "PT", BR: "PT", DE: "DE", AT: "DE", PL: "PL", GB: "EN", US: "EN", AU: "EN" };
 const GB = { East: "East of England", Eastern: "Scotland", "North Eastern": "Scotland", "South Western": "Scotland", "Highlands and Islands": "Scotland", "East Wales": "Wales", "West Wales and the Valleys": "Wales" };

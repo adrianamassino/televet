@@ -30,7 +30,13 @@ export function serviceFromSlug(lang: string, slug: string) {
   return (Object.keys(SERVICE_SLUGS) as ("home" | "video" | "clinic")[]).find((k) => SERVICE_SLUGS[k][lang] === slug);
 }
 
-export const slugify = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/**
+ * Letters that have no accent to drop: without this «Wrocław» became «wroc-aw» and «Gießen» «gie-en» (found on 27/12,
+ * before Poland, Germany and Austria entered the directory). œ and æ are left as they were on purpose: a dozen French
+ * towns already have their address on the site with them («vand-uvre-les-nancy»), and an address is never changed.
+ */
+const PLAIN: Record<string, string> = { "ł": "l", "ß": "ss", "ø": "o", "đ": "d", "ı": "i" };
+export const slugify = (x: string) => x.toLowerCase().replace(/[łßøđı]/g, (c) => PLAIN[c]).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** All locale combinations put forward, as hreflang codes (e.g. "fr-FR", "es-AR"): every country but the unlisted ones. */
 export function localeCombos(onlyCountry?: string) {
