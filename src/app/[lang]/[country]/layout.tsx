@@ -63,7 +63,7 @@ export default async function Layout({ children, params }: { children: ReactNode
       {children}
       <StickyCta lang={lang} country={country} />
       <footer className="site-footer"><FooterLinks lang={lang} country={country} /><div className="in"><span><img src="/logo-white.svg" alt="" height={26} style={{ height: 26, width: "auto", display: "block", marginBottom: 6 }} />{t.rights}</span>
-        <nav className="foot-links" aria-label="Footer"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/faq`}>{t.faq}</a><a href={`${base}/compte`}>{({ fr: "Mon compte", it: "Account", es: "Mi cuenta" } as Record<string, string>)[lang] ?? "Account"}</a><a href={`${base}/legal/privacy`}>{lg.privacy}</a><a href={`${base}/legal/terms`}>{lg.terms}</a><a href={`${base}/legal/medical`}>{lg.medical}</a></nav>
+        <nav className="foot-links" aria-label="Footer"><a href={`${base}/annuaire`}>{t.dir}</a><a href={`${base}/blog`}>{t.blog}</a><a href={`${base}/faq`}>{t.faq}</a><a href={`${base}/compte`}>{({ fr: "Mon compte", it: "Account", es: "Mi cuenta", pl: "Moje konto", pt: "A minha conta", de: "Mein Konto", nl: "Mijn account" } as Record<string, string>)[lang] ?? "Account"}</a><a href={`${base}/legal/privacy`}>{lg.privacy}</a><a href={`${base}/legal/terms`}>{lg.terms}</a><a href={`${base}/legal/medical`}>{lg.medical}</a></nav>
         <span><a href="mailto:contact@televet.co">{t.contact}</a> · televet.co</span></div></footer>
     </>
   );
