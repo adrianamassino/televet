@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { TRAVEL_CHOICES } from "@/lib/travel";
 import type { ZoneForm } from "@/lib/zones";
+import { more } from "@/lib/more-languages";
 
 /** Home-visit settings of one vet: area covered (radius around an address, or list of postal codes), optional wider area with a surcharge, travel time. */
 type VetHV = { id: string; name: string; travelMin: number; hasHomeService: boolean; calendarConnected: boolean; zone: ZoneForm | null };
@@ -35,9 +36,9 @@ const S: Record<string, [string, string, string, string, string]> = {
   min: ["min", "min", "min", "min", "min"], none: ["aucun", "nessuno", "none", "ninguno", "brak"],
 };
 
-export default function HomeVisits({ lang, vetId, token }: { lang: string; vetId?: string; token: () => Promise<string> }) {
+export default function HomeVisits({ lang, country, vetId, token }: { lang: string; country?: string; vetId?: string; token: () => Promise<string> }) {
   const i = Math.max(0, (L as readonly string[]).indexOf(lang)), en = 2;
-  const t = (k: string) => S[k]?.[(L as readonly string[]).includes(lang) ? i : en] ?? k;
+  const t = (k: string) => more("homeVisits", lang, k, country) ?? S[k]?.[(L as readonly string[]).includes(lang) ? i : en] ?? k;
   const [data, setData] = useState<Data | null>(null), [msg, setMsg] = useState<{ m: string; bad?: boolean } | null>(null), [busy, setBusy] = useState(false);
   const [mode, setMode] = useState<"radius" | "postal">("radius"), [q, setQ] = useState(""), [place, setPlace] = useState<Place | null>(null), [opts, setOpts] = useState<Place[]>([]);
   const [km, setKm] = useState("10"), [codes, setCodes] = useState(""), [wide, setWide] = useState(false), [wKm, setWKm] = useState("20"), [wCodes, setWCodes] = useState(""), [fee, setFee] = useState(""), [travel, setTravel] = useState(30);

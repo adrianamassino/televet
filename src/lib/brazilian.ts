@@ -49,7 +49,8 @@ const R: Rule[] = [
   // "aceder a" takes no preposition in Brazil: "Aceda à área" → "Acesse a área"
   [/Aceda à(?![\p{L}])/gu, "Acesse a"], [/aceda à(?![\p{L}])/gu, "acesse a"], [/Aceda ao(?![\p{L}])/gu, "Acesse o"], [/aceda ao(?![\p{L}])/gu, "acesse o"], [/aceder à(?![\p{L}])/gu, "acessar a"], [/aceder ao(?![\p{L}])/gu, "acessar o"],
   [/ligação à internet/g, "conexão com a internet"], [/encaminhá-lo(?![\p{L}])/gu, "encaminhar você"], [/de momento(?![\p{L}])/gu, "no momento"], [/De momento(?![\p{L}])/gu, "No momento"],
-  [/Inicie sessão/g, "Entre"], [/inicie sessão/g, "entre"],
+  [/Inicie sessão/g, "Entre"], [/inicie sessão/g, "entre"], [/está a ser(?![\p{L}])/gu, "está sendo"], [/estão a ser(?![\p{L}])/gu, "estão sendo"],
+  [/metro, autocarro/g, "metrô, ônibus"], [/entre si e(?![\p{L}])/gu, "entre você e"], [/Em França/g, "Na França"], [/em França/g, "na França"], [/aplicam-se a França/g, "aplicam-se à França"], [/Sobre si(?![\p{L}])/gu, "Sobre você"], [/sobre si(?![\p{L}])/gu, "sobre você"], [/[Cc]ódigos postais/g, "CEPs"],
   [/Número de cédula profissional/g, "Número do CRMV"],
   [/Esqueceu-se da palavra-passe\?/g, "Esqueceu a senha?"], [/início de sessão/g, "login"], [/Início de sessão/g, "Login"],
   [/Sem contacto/g, "Por aproximação"], [/Tem a certeza/g, "Tem certeza"], [/tem a certeza/g, "tem certeza"],
@@ -66,7 +67,7 @@ const R: Rule[] = [
   [new RegExp(`${B}([Cc])ontacte (?=[\\p{L}])`, "gu"), (_m: string, c: string) => (c === "C" ? "Entre" : "entre") + " em contato com "],
   [new RegExp(`${B}([Cc])ontactar (?=[\\p{L}])`, "gu"), (_m: string, c: string) => (c === "C" ? "Entrar" : "entrar") + " em contato com "],
   // progressive: "A enviar…" → "Enviando…"
-  ...(Object.entries({ enviar: "enviando", carregar: "carregando", procurar: "procurando", guardar: "salvando", processar: "processando", verificar: "verificando", pesquisar: "pesquisando", aguardar: "aguardando" })
+  ...(Object.entries({ enviar: "enviando", carregar: "carregando", procurar: "procurando", guardar: "salvando", processar: "processando", verificar: "verificando", pesquisar: "pesquisando", aguardar: "aguardando", ler: "lendo" })
     .flatMap(([v, g]) => [word(`A ${v}`, up(g)), word(`a ${v}`, g)])),
 
   // ── nouns whose gender changes: the words before them follow ─────────────────────────────────────────────────────
@@ -89,7 +90,8 @@ const R: Rule[] = [
   ...cap("stress", "estresse"), ...cap("stressante", "estressante"), ...cap("stressantes", "estressantes"), ...cap("stressado", "estressado"),
   ...cap("imagiologia", "diagnóstico por imagem"), ...cap("câmara", "câmera"), ...cap("connosco", "conosco"), ...cap("guardar", "salvar"), ...cap("planear", "planejar"), ...cap("controlo", "controle"),
   ...cap("consoante", "conforme"), ...cap("libertado", "liberado"), ...cap("libertada", "liberada"), ...cap("aceites", "aceitos"), ...cap("enviámos", "enviamos"),
-  ...cap("guardado", "salvo"), ...cap("guardada", "salva"), ...cap("guardados", "salvos"), ...cap("guardadas", "salvas"), ...cap("registados", "registrados"), ...cap("registadas", "registradas"), ...cap("palavras-passe", "senhas"), ...cap("registado", "registrado"), ...cap("registada", "registrada"),
+  ...cap("guarde", "salve"), ...cap("marcam", "agendam"), ...cap("encriptada", "criptografada"), ...cap("encriptadas", "criptografadas"), ...cap("encriptado", "criptografado"), ...cap("encriptados", "criptografados"),
+  ...cap("partilhado", "compartilhado"), ...cap("partilhada", "compartilhada"), ...cap("levantada", "retirada"), ...cap("levantado", "retirado"), ...cap("definições", "configurações"), ...cap("autocarro", "ônibus"), ...cap("sénior", "sênior"), ...cap("guardado", "salvo"), ...cap("guardada", "salva"), ...cap("guardados", "salvos"), ...cap("guardadas", "salvas"), ...cap("registados", "registrados"), ...cap("registadas", "registradas"), ...cap("palavras-passe", "senhas"), ...cap("registado", "registrado"), ...cap("registada", "registrada"),
   ...cap("eletrónico", "eletrônico"), ...cap("eletrónica", "eletrônica"), ...cap("eletrónicos", "eletrônicos"), ...cap("cómodo", "cômodo"), ...cap("vómitos", "vômitos"),
 
   // ── possessives without article ("o seu animal" → "seu animal") ──────────────────────────────────────────────────

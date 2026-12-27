@@ -115,6 +115,34 @@ test("Brazil reads the Portuguese pages in its own Portuguese; Portugal keeps it
   assert.doesNotMatch(page("src/app/[lang]/[country]/[service]/[city]/page.tsx"), /\[base\(lang\)\] \?\? (H1|META|UI)\.en/);
 });
 
+// The vet space and the pet health record keep their texts as arrays in a fixed order of languages (fr, it, en, es and
+// sometimes pl): Portuguese, German and Dutch are written in src/lib/more-languages.ts, key for key.
+test("vet space, home visits and health record: every text exists in Portuguese, German and Dutch (health record: Polish too)", async () => {
+  const { more, moreKeys, moreLanguages } = await import("../src/lib/more-languages");
+  const { X } = await import("../src/lib/vet-extra-copy");
+  const { H } = await import("../src/lib/pet-health-copy");
+  const keysOf = (file: string, n: number) => [...readFileSync(file, "utf8").matchAll(new RegExp(`(?:^|[\\s{,])(\\w+): \\[\\s*(?:"(?:[^"\\\\]|\\\\.)*"\\s*,\\s*){${n - 1}}"(?:[^"\\\\]|\\\\.)*"\\s*\\]`, "gm"))].map((m) => m[1]);
+  const dash = keysOf("src/components/VetDashboard.tsx", 5), home = keysOf("src/components/vet/HomeVisits.tsx", 5);
+  assert.ok(dash.length > 100 && home.length > 20, "the arrays of the components are found");
+  for (const lang of ["pt", "de", "nl"]) {
+    for (const k of [...dash, ...Object.keys(X)]) assert.ok(more("vet", lang, k), `vet space: "${k}" in ${lang}`);
+    for (const k of home) assert.ok(more("homeVisits", lang, k), `home visits: "${k}" in ${lang}`);
+  }
+  assert.deepEqual(moreLanguages("health").sort(), ["de", "nl", "pl", "pt"]);
+  for (const lang of ["pl", "pt", "de", "nl"]) for (const [k, v] of Object.entries(H)) {
+    const own = more("health", lang, k); assert.ok(own, `health record: "${k}" in ${lang}`);
+    assert.equal(own!.includes("{n}"), v[2].includes("{n}"), `health record: "${k}" keeps its number in ${lang}`);
+  }
+  assert.equal(moreKeys("vet", "de").length, moreKeys("vet", "pt").length);
+  assert.equal(more("vet", "de", "days")!.split(",").length, 7);
+  // Brazil reads them in its own Portuguese; a language written in the arrays themselves is left to them
+  assert.equal(more("vet", "pt", "setBooking"), "Marcação online"); assert.equal(more("vet", "pt", "setBooking", "br"), "Agendamento online");
+  assert.equal(more("health", "pt", "reading", "BR"), "Lendo…"); assert.equal(more("vet", "fr", "title"), undefined);
+  for (const [f, set] of [["src/components/VetDashboard.tsx", "vet"], ["src/components/ProSignup.tsx", "vet"], ["src/components/vet/HomeVisits.tsx", "homeVisits"], ["src/components/PetHealth.tsx", "health"]])
+    assert.match(readFileSync(f, "utf8"), new RegExp(`more\\("${set}", lang, k, country\\) \\?\\? `), f);
+  for (const f of ["src/components/ProSignup.tsx", "src/components/vet/ConsultPicker.tsx"]) for (const lang of ["pt", "de", "nl"]) assert.match(readFileSync(f, "utf8"), new RegExp(`\\n  ${lang}: \\{ `), `${f}: ${lang}`);
+});
+
 test("the names of the services are the same on every page of a language", () => {
   // tele-advice and video consultation each have one name per language: a second name reads as a second service
   const about = readFileSync("src/app/[lang]/[country]/about-copy.ts", "utf8");

@@ -57,8 +57,13 @@ const FOOT: Record<string, [string, string]> = {
   it: ["Ricevi questo messaggio perché il tuo indirizzo professionale è pubblico. Per non ricevere più nulla:", "annulla l'iscrizione"],
   es: ["Recibes este mensaje porque tu dirección profesional es pública. Para no recibir nada más:", "darse de baja"],
   en: ["You receive this message because your professional address is public. To stop receiving these e-mails:", "unsubscribe"],
+  pt: ["Recebe esta mensagem porque o seu e-mail profissional é público. Para deixar de receber:", "cancelar a subscrição"],
+  "pt-BR": ["Você recebe esta mensagem porque seu e-mail profissional é público. Para não receber mais:", "cancelar a inscrição"],
+  de: ["Sie erhalten diese Nachricht, weil Ihre berufliche E-Mail-Adresse öffentlich ist. Wenn Sie keine weiteren Nachrichten wünschen:", "abmelden"],
+  pl: ["Otrzymujesz tę wiadomość, ponieważ Twój służbowy adres e-mail jest publiczny. Aby nie otrzymywać kolejnych:", "wypisz się"],
+  nl: ["U ontvangt dit bericht omdat uw zakelijke e-mailadres openbaar is. Geen berichten meer ontvangen:", "uitschrijven"],
 };
-const footLang = (c: string | null) => (["FR", "BE", "CH", "MG"].includes(c ?? "") ? "fr" : c === "IT" ? "it" : ["ES", "MX", "AR", "UY", "CL", "CO", "PE", "EC", "BO", "VE", "PY", "CR", "PA", "DO", "GT", "HN", "SV", "NI", "PR"].includes(c ?? "") ? "es" : c ? "en" : "fr");
+const footLang = (c: string | null) => (["FR", "BE", "CH", "MG"].includes(c ?? "") ? "fr" : c === "IT" ? "it" : ["ES", "MX", "AR", "UY", "CL", "CO", "PE", "EC", "BO", "VE", "PY", "CR", "PA", "DO", "GT", "HN", "SV", "NI", "PR"].includes(c ?? "") ? "es" : ["DE", "AT"].includes(c ?? "") ? "de" : c === "PT" ? "pt" : c === "BR" ? "pt-BR" : c === "PL" ? "pl" : c ? "en" : "fr");
 export const appUrl = () => (process.env.APP_URL || "https://televet.co").replace(/\/$/, "");
 export const unsubUrl = (token: string) => `${appUrl()}/api/crm/unsubscribe?t=${token}`;
 
