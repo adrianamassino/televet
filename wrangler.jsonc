@@ -13,6 +13,14 @@
 		"binding": "ASSETS"
 	},
 	// Il codice gira vicino al database (Supabase, Irlanda) invece che vicino al visitatore: meno attesa per pagina.
+	// The site answers on these two addresses only (www redirects to televet.co in next.config.mjs). The workers.dev
+	// test address and the per-version preview addresses are closed: they sit outside the protections of televet.co.
+	"routes": [
+		{ "pattern": "televet.co", "custom_domain": true },
+		{ "pattern": "www.televet.co", "custom_domain": true }
+	],
+	"workers_dev": false,
+	"preview_urls": false,
 	"placement": { "mode": "smart" },
 	// Keys and settings are entered once in the Cloudflare dashboard (Worker > Settings > Variables and Secrets) and
 	// are never written in this public repository: a publication must leave them as they are.

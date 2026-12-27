@@ -38,9 +38,15 @@ test("kept: one read per period, a fresh one afterwards, and a failure is never 
   assert.equal(await kept("other", 1000, read, () => clock), 3, "another key has its own result");
   let fail = true;
   const flaky = async () => { if (fail) throw new Error("database down"); return "ok"; };
-  await assert.rejects(kept("flaky", 1000, flaky, () => clock));
+  let tries = 0;
+  const flakyCounted = async () => { tries++; return flaky(); };
+  await assert.rejects(kept("flaky", 1000, flakyCounted, () => clock));
+  await assert.rejects(kept("flaky", 1000, flakyCounted, () => clock), /database down/, "same error at once while the failure is fresh");
+  assert.equal(tries, 1, "a database that does not answer is not asked again by every page");
   fail = false;
-  assert.equal(await kept("flaky", 1000, flaky, () => clock), "ok", "the failure was not kept");
+  clock += 30_001;
+  assert.equal(await kept("flaky", 1000, flakyCounted, () => clock), "ok", "half a minute later it is tried again, and the failure was never kept as a result");
+  assert.equal(tries, 2);
 });
 
 test("visitor country: Cloudflare's header sends each visitor to their own country", () => {
@@ -76,7 +82,7 @@ test("only https://televet.co is indexable: every other address carries noindex,
 
 test("building the site needs no secret key: public lists are read with the public key, the Stripe key at run time", () => {
   const links = readFileSync("src/lib/site-links.ts", "utf8");
-  assert.match(links, /publicClient\(\)\.from\("cities"\)/);
+  assert.match(links, /publicClient\(\)\.from\("cities"\)/, "towns are public data: read with the public key");
   assert.doesNotMatch(links, /adminClient/);
   assert.match(readFileSync("src/app/m/pay/page.tsx", "utf8"), /export const dynamic = "force-dynamic";/);
 });
@@ -144,4 +150,24 @@ test("pictures kept with the site get a full address for the apps and for struct
 test("blog index: articles are not preloaded as they scroll into view (dozens of requests per visit otherwise)", () => {
   const src = readFileSync("src/app/[lang]/[country]/blog/page.tsx", "utf8");
   assert.equal((src.match(/<Link /g) ?? []).length, (src.match(/<Link prefetch=\{false\} /g) ?? []).length, "every link of the index opts out of the automatic preload");
+});
+
+test("a price of 0 € or 1 € left in an agenda is a placeholder: it is never announced as a price", async () => {
+  const { isRealPrice, PRICE_FLOOR_CENTS } = await import("../src/lib/real-prices");
+  assert.equal(PRICE_FLOOR_CENTS, 500);
+  for (const c of [0, 100, 499, null, undefined]) assert.equal(isRealPrice(c as number), false, String(c));
+  for (const c of [500, 1000, 8500]) assert.equal(isRealPrice(c), true, String(c));
+  assert.match(readFileSync("src/app/[lang]/[country]/recherche/page.tsx", "utf8"), /svcs\.filter\(\(x\) => isRealPrice\(x\.price_cents\)\)/);
+});
+
+test("towns of a country are read page by page (the API stops at 1,000 rows per request)", () => {
+  const src = readFileSync("src/lib/site-links.ts", "utf8");
+  assert.match(src, /fetchAll<[^>]+>\(\(f, t\) =>\s*publicClient\(\)\.from\("cities"\)/);
+  assert.doesNotMatch(src, /\.limit\(5000\)/);
+});
+
+test("the site answers on televet.co and www only: no workers.dev or preview address", () => {
+  const j = JSON.parse(readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, "")) as { routes: { pattern: string; custom_domain: boolean }[]; workers_dev: boolean; preview_urls: boolean };
+  assert.deepEqual(j.routes, [{ pattern: "televet.co", custom_domain: true }, { pattern: "www.televet.co", custom_domain: true }]);
+  assert.equal(j.workers_dev, false); assert.equal(j.preview_urls, false);
 });
