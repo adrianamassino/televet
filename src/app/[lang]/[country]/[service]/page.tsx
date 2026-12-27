@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUGS, serviceFromSlug, SITE, slugify, veterinaryCareLd } from "@/lib/seo";
+import { fillDeep, priceFloors } from "@/lib/real-prices";
 import { GUIDE_FR } from "./guide-fr";
 import { AREAS } from "@/lib/idf";
 import SpeciesPage, { speciesMetadata, speciesPageFor } from "./species-page";
@@ -36,7 +37,11 @@ TXT["pt-BR"] = brazilian(TXT.pt);
 
 
 /** Guide content exists for French pages in France (video and home visits first). */
-const guideFor = (lang: string, cc: string, svc: Svc) => (lang === "fr" && cc === "FR" && (svc === "video" || svc === "home") ? GUIDE_FR[svc] : undefined);
+/** The French guide of a service, with the real lowest prices of the country in its title and answers. */
+async function guideFor(lang: string, cc: string, svc: Svc) {
+  const g = lang === "fr" && cc === "FR" && (svc === "video" || svc === "home") ? GUIDE_FR[svc] : undefined;
+  return g ? fillDeep(g, await priceFloors(cc), `${lang}-${cc}`) : undefined;
+}
 
 async function load(lang: string, country: string, service: string) {
   const cc = country.toUpperCase(), svc = serviceFromSlug(lang, service);
@@ -53,7 +58,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (sp) return speciesMetadata(lang, sp.cc, sp.code);
   const d = await load(lang, country, service);
   if (!d) return {};
-  const t = pick(TXT, lang, country), g = guideFor(lang, d.cc, d.svc);
+  const t = pick(TXT, lang, country), g = await guideFor(lang, d.cc, d.svc);
   return pageMetadata({
     title: g ? `${g.title} | Televet` : `${t.h1[d.svc]} — ${d.countryName} | Televet`, description: g ? g.lead.slice(0, 158) : t.intro[d.svc].replace("{c}", d.countryName),
     lang, country: d.cc, onlyCountry: d.cc, index: d.list.length > 0 || !!g, // the guide makes the page useful even before the first vet
@@ -68,7 +73,7 @@ export default async function ServicePage({ params }: P) {
   if (sp) return <SpeciesPage lang={lang} cc={sp.cc} code={sp.code} />;
   const d = await load(lang, country, service);
   if (!d) notFound();
-  const t = pick(TXT, lang, country), g = guideFor(lang, d.cc, d.svc);
+  const t = pick(TXT, lang, country), g = await guideFor(lang, d.cc, d.svc);
   const base = `${SITE}/${lang}/${country}`, rel = `/${lang}/${country}`;
   // biggest towns of the directory, for the home-visit guide (internal links to the city pages)
   let towns: { name: string; slug: string }[] = [];

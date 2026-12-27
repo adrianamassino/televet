@@ -3,6 +3,8 @@ import { AnimalPortrait, PORTRAITS } from "@/components/AnimalPortrait";
 import { pick } from "@/lib/pick";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { byFeaturedThenSoonest } from "@/lib/featured";
+import { isOffered } from "@/lib/real-prices";
 import { VI } from "@/components/VI";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
@@ -19,7 +21,7 @@ export const dynamic = "force-dynamic";
 type P = { params: Promise<{ lang: string; country: string }>; searchParams: Promise<{ q?: string; type?: string; when?: string; lang?: string; sp?: string }> };
 type Svc = { type: string; active: boolean; price_cents: number; currency: string; online_payment: boolean };
 type Row = { id: string; name: string; slug: string; kind: string; headline: string | null; address: string | null; postal_code: string | null; city: string | null; timezone: string; country: string;
-  logo_url: string | null; cover_url: string | null; languages: string[] | null; species: string[] | null; lat: number | null; lng: number | null; booking_enabled: boolean | null; commission_pct: number | null; commission_fixed_cents: number | null; services: Svc[]; service_zones: ServiceZone[] };
+  logo_url: string | null; cover_url: string | null; languages: string[] | null; species: string[] | null; lat: number | null; lng: number | null; booking_enabled: boolean | null; commission_pct: number | null; commission_fixed_cents: number | null; featured_rank: number | null; services: Svc[]; service_zones: ServiceZone[] };
 const TYPES = ["home", "video", "clinic"] as const;
 const ICON: Record<string, string> = { home: "housePaw", video: "monitor", clinic: "clinic" };
 
@@ -36,7 +38,7 @@ export default async function Results({ params, searchParams }: P) {
   const db = adminClient();
   let list: Row[] = [];
   try {
-    const { data } = await db.from("practices").select("id, name, slug, kind, headline, address, postal_code, city, timezone, country, logo_url, cover_url, languages, species, lat, lng, booking_enabled, commission_pct, commission_fixed_cents, services(type, active, price_cents, currency, online_payment), service_zones(*)").eq("country", cc).eq("published", true).limit(500);
+    const { data } = await db.from("practices").select("id, name, slug, kind, headline, address, postal_code, city, timezone, country, logo_url, cover_url, languages, species, lat, lng, booking_enabled, commission_pct, commission_fixed_cents, featured_rank, services(type, active, price_cents, currency, online_payment), service_zones(*)").eq("country", cc).eq("published", true).limit(500);
     list = (data ?? []) as unknown as Row[];
   } catch { /* none */ }
   // filters: language spoken and animal treated narrow the list; "available today / within 3 days" is applied once the free times are known
@@ -69,13 +71,14 @@ export default async function Results({ params, searchParams }: P) {
     const out = await Promise.all(ps.map(async (p) => {
       const prc = await clientPricer(db, p).catch(() => pricer);
       const svcs = (p.services ?? []).filter((x) => x.active && (!k || x.type === k));
-      const prices = svcs.map((x) => ({ c: x.online_payment ? prc(x.price_cents) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
+      const prices = svcs.filter(isOffered).map((x) => ({ c: x.online_payment ? prc(x.price_cents) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
       const next = p.booking_enabled !== false ? await slotPreview(p.id, p.timezone, k || undefined).catch(() => null) : null;
       return { p, from: prices[0], next, kinds: TYPES.filter((t2) => offers(p, t2)), goesHome: !!q && offers(p, "home") && covers(p),
         km: point && p.lat != null && p.lng != null ? haversineKm(point.lat, point.lng, p.lat, p.lng) : undefined };
     }));
     const lastDay = fWhen ? ymdTz(new Date(Date.now() + (fWhen === "today" ? 0 : 2) * 86400000)) : "";
-    return out.filter((c) => !fWhen || (c.next && ymdTz(new Date(c.next.first), c.p.timezone) <= lastDay)).sort((a, b) => (a.next ? Date.parse(a.next.first) : Infinity) - (b.next ? Date.parse(b.next.first) : Infinity)).slice(0, max);
+    return out.filter((c) => !fWhen || (c.next && ymdTz(new Date(c.next.first), c.p.timezone) <= lastDay))
+      .sort((a, b) => byFeaturedThenSoonest({ featured: a.p.featured_rank, first: a.next ? Date.parse(a.next.first) : null }, { featured: b.p.featured_rank, first: b.next ? Date.parse(b.next.first) : null })).slice(0, max);
   };
   // no service chosen: telemedicine first, then home visits near the place, then clinics (only for a place)
   const inPlace = (p: Row) => !q || textHit(p);
@@ -156,6 +159,7 @@ export default async function Results({ params, searchParams }: P) {
               {areas.length > 3 && <details><summary>+{areas.length - 3}</summary>{areas.slice(3).join(", ")}</details>}
             </div>}
             <p className="rs-kind">{t.kind[p.kind] ?? t.kind.vet}{p.languages?.length ? <span className="rs-langs">{s.langs} {langNames(p.languages)}</span> : null}</p>
+            {p.featured_rank != null && <p className="rs-feat">{s.featured}</p>}
             {today && <p className="rs-today"><i className="rs-live" aria-hidden />{s.fToday}</p>}
           </div>
         </div>

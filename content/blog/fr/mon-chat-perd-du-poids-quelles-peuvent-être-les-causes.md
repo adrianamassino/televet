@@ -13,9 +13,9 @@ La perte de poids chez le chat est un motif de préoccupation fréquent pour les
 
 _🐱 Votre chat perd du poids et vous ne savez pas pourquoi ?Nos vétérinaires disponibles maintenant analysent les symptomes de votre chat et vous guident immediatement — sans deplacement, sans stress._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [_Téléconseil vétérinaire{? — dès {video}?}_](/fr/fr/teleconsultation-veterinaire)
 
-_🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [_Vétérinaire à domicile{? — dès {home}?}_](/fr/fr/veterinaire-a-domicile)
 
 Cet article s’adresse à tous les propriétaires soucieux de comprendre les mécanismes possibles derrière la perte de poids féline et de savoir comment réagir efficacement. Il a également pour objectif d’encourager l’usage des nouveaux outils de suivi comme la **téléconsultation vétérinaire**, le **téléconseil vétérinaire** et la **télémédecine vétérinaire**, proposés par des plateformes spécialisées telles que [**Televet.co**](http://Televet.co), permettant d’obtenir rapidement l’avis d’un professionnel sans stress pour le chat. À travers des explications détaillées, illustrées, discursives et argumentées, vous découvrirez pourquoi un chat peut perdre du poids, comment reconnaître les signes associés, et quelles démarches entreprendre pour préserver sa santé.
 
@@ -100,9 +100,9 @@ _🦷_ **_Votre chat refuse de manger ou s'approche de la gamelle puis repart ?_
 
 _Douleur dentaire, stomatite, gingivite : nos vétérinaires identifient ces situations en quelques minutes par téléconseil._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -191,9 +191,9 @@ _⚡_ **_Chat âgé qui mange mais maigrit ? C'est souvent l'hyperthyroidie._**
 
 _Nos vétérinaires reconnaissent rapidement ce tableau clinique et vous disent exactement quoi faire._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -230,9 +230,9 @@ _🚨_ **_Votre chat boit beaucoup, maigrit, vomit parfois ?_**
 
 _Insuffisance renale, diabete, hyperthyroidie : chaque heure compte pour le diagnostic. Ne tardez pas._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -351,9 +351,9 @@ C’est particulièrement utile pour :
     
     _Téléconseil en quelques minutes, ou vétérinaire qui se deplace chez vous : vous choisissez la solution la plus adaptée a votre chat._
     
-    _💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+    _💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
     
-    _🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+    _🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
     
     _Disponible soir et week-end. Sans deplacement, sans stress pour votre chat._
     
@@ -540,9 +540,9 @@ _💬_ **_Vomissements + perte de poids : ne laissez pas passer._**
 
 _Nos vétérinaires vous aident a distinguer l'urgence du suivi simple — en quelques minutes par téléconseil._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -556,9 +556,9 @@ _⏱️_ **_Perte de poids rapide = agir vite._**
 
 _Interrogez nos vétérinaires maintenant : premier avis en quelques minutes, orientation precise, prise en charge adaptee._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire a domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire a domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
 ### Causes possibles
 
@@ -629,9 +629,9 @@ _💧_ **_Chat qui boit beaucoup et maigrit : bilan vétérinaire indispensable.
 
 _Nos vétérinaires vous guident sur les examens a faire et peuvent coordonner une visite a domicile si necessaire._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -691,9 +691,9 @@ _🍽️_ **_Chat qui mange mais continue a maigrir : ne changez pas ses croquet
 
 _Nos vétérinaires identifient si c'est metabolique, parasitaire ou autre — et vous disent exactement quoi faire._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -748,9 +748,9 @@ Un **vétérinaire à domicile** peut également être une excellente option pou
 
 _🐾 Chat senior qui maigrit : suivi régulier, sans stress de déplacement. La télémedecine veterinaire est ideale pour les chats âges anxieux. Nos veterinaires assurent un suivi personnalise a distance._
 
-_💬_ [_Téléconseil vétérinaire — dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [_Téléconseil vétérinaire{? — dès {video}?}_](/fr/fr/teleconsultation-veterinaire)
 
-_🏠_ [_Vétérinaire à domicile — dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [_Vétérinaire à domicile{? — dès {home}?}_](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -799,9 +799,9 @@ _☀️_ **_Perte de poids en été : chaleur ou maladie cachée ?_**
 
 _Nos vétérinaires font le tri en quelques minutes — même si vous êtes en vacances, meme le week-end._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -860,9 +860,9 @@ _🐱_ **_Perte de poils + perte de poids : deux signaux qui ne trompent pas._**
 
 _Envoyez une description ou des photos a nos veterinaires pour un premier avis rapide et precis._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 

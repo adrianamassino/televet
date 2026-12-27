@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import INDEX from "@/generated/blog-index.json";
+import { fillPrices, type Floors } from "@/lib/real-prices";
 
 const ROOT = path.join(process.cwd(), "content", "blog");
 
@@ -71,17 +73,26 @@ export function postImages(content: string, cover: string): PostImage[] {
   if (cover && !seen.has(cover)) out.unshift({ url: isUnsplash(cover) ? unsplashAt(cover, 1200) : cover, alt: "" });
   return out;
 }
-/** Markdown → HTML with the image markup above (a picture alone on its line becomes a <figure>). */
-export function renderPost(content: string, lang: string): string {
+/** Real prices of the country the article is shown in (see src/lib/real-prices.ts). Without them every price part is dropped. */
+export type PostPrices = { floors: Floors | null; locale: string };
+/** Markdown → HTML with the image markup above (a picture alone on its line becomes a <figure>).
+ *  Prices are put in first: an article never carries an amount typed by hand, only {video} / {home}. */
+export function renderPost(content: string, lang: string, prices?: PostPrices): string {
   let n = 0;
-  const md = content.replace(/^[ \t]*!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)[ \t]*$/gm, (_m, alt: string, src: string, cap?: string) => `\n${figure(src, alt, cap ?? null, n++, lang)}\n`);
+  const md = fillPrices(content, prices?.floors, prices?.locale ?? lang).replace(/^[ \t]*!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)[ \t]*$/gm, (_m, alt: string, src: string, cap?: string) => `\n${figure(src, alt, cap ?? null, n++, lang)}\n`);
   return marked.parse(md, { async: false }) as string;
 }
 
 const asDate = (v: unknown) => (v instanceof Date ? v.toISOString() : String(v ?? ""));
 
+/** The running site has no content/ folder to read (Cloudflare Workers): lists come from the index written at build
+ *  time by scripts/build-blog-index.mjs. Outside production the folder is read directly, so edits show at once. */
+const BUILT = process.env.NODE_ENV === "production";
+const byDateThenSlug = (a: Post, b: Post) => b.published.localeCompare(a.published) || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0);
+
 export function blogLanguages(): string[] {
-  return fs.existsSync(ROOT) ? fs.readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [];
+  if (BUILT) return INDEX.langs.slice();
+  return fs.existsSync(ROOT) ? fs.readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort() : [];
 }
 
 /** Title, dates and cover of an article, from its front matter only (the text is not converted to HTML). */
@@ -92,25 +103,26 @@ function postMeta(lang: string, slug: string, data: Record<string, unknown>): Po
   };
 }
 
-/** Lists are asked on every page (footer links, home, related articles) and articles only change with a deploy:
- *  the list of a language is read once per server instance. Outside production nothing is kept, so edits show at once. */
-const LISTS = new Map<string, Post[]>();
+/** Lists are asked on every page (footer links, home, related articles) and articles only change with a deploy. */
 export function listPosts(lang: string): Post[] {
-  const kept = LISTS.get(lang);
-  if (kept) return kept.slice();
+  if (BUILT) return ((INDEX.posts as Record<string, Post[]>)[lang] ?? []).slice();
   const dir = path.join(ROOT, lang);
   if (!fs.existsSync(dir)) return [];
-  const list = fs.readdirSync(dir).filter((f) => f.endsWith(".md"))
+  return fs.readdirSync(dir).filter((f) => f.endsWith(".md"))
     .map((f) => postMeta(lang, f.slice(0, -3), matter(fs.readFileSync(path.join(dir, f), "utf8")).data))
-    .sort((a, b) => b.published.localeCompare(a.published));
-  if (process.env.NODE_ENV === "production") LISTS.set(lang, list);
-  return list.slice();
+    .sort(byDateThenSlug);
 }
 
-export function readPost(lang: string, slug: string): (Post & { html: string; images: PostImage[] }) | null {
+/** Addresses of an article's pictures (cover first), for the image sitemap. */
+export function postImageUrls(lang: string, slug: string): string[] | undefined {
+  if (BUILT) return ((INDEX.images as Record<string, Record<string, string[]>>)[lang] ?? {})[slug];
+  return readPost(lang, slug)?.images.map((i) => i.url);
+}
+
+export function readPost(lang: string, slug: string, prices?: PostPrices): (Post & { html: string; images: PostImage[] }) | null {
   const file = path.join(ROOT, lang, `${slug}.md`);
   if (!path.resolve(file).startsWith(ROOT) || !fs.existsSync(file)) return null;
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
-  return { ...postMeta(lang, slug, data), html: renderPost(content, lang), images: postImages(content, String(data.cover ?? "")) };
+  return { ...postMeta(lang, slug, data), html: renderPost(content, lang, prices), images: postImages(content, String(data.cover ?? "")) };
 }
 

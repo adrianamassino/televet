@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { adminClient } from "@/lib/supabase";
 import { ZERO_DECIMAL } from "@/lib/countries";
 import { clientPricer } from "@/lib/client-price";
+import { isOffered, priceFloors, priceText } from "@/lib/real-prices";
 import { nextSlot } from "@/lib/next-slot";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE, veterinaryCareLd } from "@/lib/seo";
 import { AREAS, childrenOf, coversArea, idfArea, mainCode, type Area } from "@/lib/idf";
@@ -41,11 +42,13 @@ export default async function IdfPage({ area: a }: { area: Area }) {
   const money = (c: number, cur: string) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(ZERO_DECIMAL.has(cur) ? c : c / 100);
   const rows = await Promise.all(vets.slice(0, 30).map(async (p) => {
     const pricer = await clientPricer(db, p as never);
-    const prices = p.services.filter((s) => s.active && s.type === "home").map((s) => ({ c: s.online_payment ? pricer(s.price_cents) : s.price_cents, cur: s.currency })).sort((x, y) => x.c - y.c);
+    const prices = p.services.filter((s) => s.type === "home" && isOffered(s)).map((s) => ({ c: s.online_payment ? pricer(s.price_cents) : s.price_cents, cur: s.currency })).sort((x, y) => x.c - y.c);
     const next = p.booking_enabled !== false ? await nextSlot(p.id, p.timezone, "home").catch(() => null) : null;
     return { p, from: prices[0], next };
   }));
   const low = rows.map((r) => r.from).filter(Boolean).sort((x, y) => x!.c - y!.c)[0];
+  // the price of an opinion by video is the lowest one vets really offer in France; nothing is said when there is none
+  const fl = await priceFloors("FR"), visio = fl.video ? priceText(fl.video, "fr-FR") : null;
   const when = (iso: string, tz: string) => new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: tz }).format(new Date(iso));
   const search = `${rel}/recherche?type=home&q=${encodeURIComponent(mainCode(a))}`;
   const kids = childrenOf(a.slug), near = (a.near ?? []).map(idfArea).filter(Boolean) as Area[];
@@ -56,7 +59,7 @@ export default async function IdfPage({ area: a }: { area: Area }) {
     { q: `Un vétérinaire peut-il venir aujourd'hui ${here} ?`, a: `Les créneaux libres sont affichés en temps réel. Lancez une recherche avec votre code postal${a.kind === "arr" || a.kind === "town" ? ` (${a.codes[0]})` : ""} : vous voyez tout de suite le prochain horaire disponible et pouvez réserver en ligne.` },
     { q: "Quels animaux le vétérinaire à domicile peut-il soigner ?", a: "Surtout les chiens et les chats ; certains vétérinaires voient aussi les lapins et autres NAC. Les espèces soignées sont indiquées sur le profil de chaque vétérinaire." },
     { q: "Que peut faire le vétérinaire chez moi ?", a: "Consultation et examen clinique, vaccins et rappels selon son matériel, suivi d'un animal âgé ou malade, conseils de prévention, et accompagnement de fin de vie dans le calme de la maison. Les examens qui demandent un plateau technique (radiographie, chirurgie) se font en clinique." },
-    { q: "Et en cas d'urgence la nuit ou le week-end ?", a: `Difficulté à respirer, saignement important, intoxication, convulsions : allez immédiatement dans une clinique vétérinaire d'urgence. Pour un premier avis en quelques minutes, un téléconseil vétérinaire en visio est possible à partir de 20 € ; il ne remplace pas un examen et ne donne pas d'ordonnance.` },
+    { q: "Et en cas d'urgence la nuit ou le week-end ?", a: `Difficulté à respirer, saignement important, intoxication, convulsions : allez immédiatement dans une clinique vétérinaire d'urgence. Pour un premier avis en quelques minutes, un téléconseil vétérinaire en visio est possible${visio ? ` à partir de ${visio}` : ""} ; il ne remplace pas un examen et ne donne pas d'ordonnance.` },
   ];
   const ld = [organizationLd(), breadcrumbLd([{ name: "Televet", url: `${root}/` }, { name: "Vétérinaire à domicile", url: `${root}/${SVC}` }, ...crumbs.map((c) => ({ name: c.name, url: `${root}/${SVC}/${c.slug}` }))]),
     faqLd(faq),
@@ -72,7 +75,7 @@ export default async function IdfPage({ area: a }: { area: Area }) {
         <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${SVC}`}>Vétérinaire à domicile</a>{crumbs.map((c, i) => <span key={c.slug}> › {i < crumbs.length - 1 ? <a href={`${rel}/${SVC}/${c.slug}`}>{c.name}</a> : c.name}</span>)}</nav>
         <h1>Vétérinaire à domicile {here}</h1>
         <p className="lead-p">Un vétérinaire se déplace chez vous {here}{zip(a)}{a.quartiers ? `, quartiers ${a.quartiers.join(", ")}` : ""} : votre animal reste au calme, sans transport ni salle d&apos;attente. Vous choisissez l&apos;horaire en ligne et le prix est affiché avant de réserver.</p>
-        <p className="link-row"><a className="btn" href={search}>Voir les vétérinaires disponibles {here}</a> <a className="btn btn-quiet" href={`${rel}/teleconsultation-veterinaire`}>Avis en visio dès 20 €</a></p>
+        <p className="link-row"><a className="btn" href={search}>Voir les vétérinaires disponibles {here}</a> <a className="btn btn-quiet" href={`${rel}/teleconsultation-veterinaire`}>Avis en visio{visio ? ` dès ${visio}` : ""}</a></p>
       </PageHero>
 
       {rows.length > 0 ? <>
@@ -85,7 +88,7 @@ export default async function IdfPage({ area: a }: { area: Area }) {
             {p.booking_enabled !== false ? <a className="btn" href={`${rel}/reserver/${p.slug}`}>Réserver</a> : <a className="btn btn-ghost" href={`${rel}/veterinaire/${p.slug}`}>Voir le profil</a>}
           </li>))}</ul>
       </> : <section className="idf-empty"><h2>Disponibilités {here}</h2>
-        <p>Indiquez votre adresse dans la recherche : les vétérinaires qui couvrent votre rue apparaissent avec leurs prochains créneaux. Si aucun n&apos;est disponible au moment voulu, un vétérinaire peut vous conseiller en visio dans les minutes qui suivent, à partir de 20 €.</p>
+        <p>Indiquez votre adresse dans la recherche : les vétérinaires qui couvrent votre rue apparaissent avec leurs prochains créneaux. Si aucun n&apos;est disponible au moment voulu, un vétérinaire peut vous conseiller en visio dans les minutes qui suivent{visio ? `, à partir de ${visio}` : ""}.</p>
         <p><a className="btn" href={search}>Lancer la recherche</a></p></section>}
 
       <h2>Comment ça marche</h2>

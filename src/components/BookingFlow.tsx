@@ -8,12 +8,19 @@ import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-
 import { errText, signInWithEmail, signInWithProvider, signUpWithEmail, supabaseBrowser } from "@/lib/auth-client";
 import { ZERO_DECIMAL } from "@/lib/countries";
 import { track } from "@/lib/track";
+import { clearDraft, loadDraft, petChoice, saveDraft, tabStore } from "@/lib/booking-draft";
 
-/** Owner booking: service → time → account → pet & reason → payment. Server re-checks availability, zone and payment (/api/bookings). */
+/**
+ * Owner booking: service → time → pet & reason → account → payment. Signing in comes last: someone who is not
+ * signed in fills everything first, and the request is sent as soon as they sign in (the form survives the trip to
+ * Google or Apple, see booking-draft.ts). Server re-checks availability, zone and payment (/api/bookings).
+ */
 export interface SvcIn { id: string; type: "video" | "home" | "clinic" | "expertise"; name: string | null; duration: number; price: number; currency: string; onlinePayment: boolean }
 interface Props { lang: string; country: string; slug: string; practiceName: string; practitionerId: string; timezone: string; services: SvcIn[]; preselect?: string; stripeKey?: string; preslot?: string; logo?: string | null; place?: string | null }
 type Slot = { start: string; end: string; day: string };
 type Pet = { id: string; name: string; species: string };
+/** Everything a request needs, as filled in by the owner. */
+type Filled = { svc: SvcIn; slot: Slot; petId: string; petName: string; species: string; motive: string; address: string; access: string; consent: boolean };
 
 const T = {
   fr: { svc: "Choisissez la consultation", slot: "Choisissez un horaire", none: "Aucun créneau disponible pour le moment.", more: "Jours suivants", account: "Connectez-vous pour réserver", name: "Votre nom", email: "E-mail", pass: "Mot de passe (8 caractères minimum)", create: "Créer mon compte", login: "Me connecter", have: "J'ai déjà un compte", google: "Continuer avec Google", apple: "Continuer avec Apple", or: "ou avec votre e-mail", checkMail: "E-mail de confirmation envoyé : cliquez sur le lien puis revenez ici.",
@@ -41,11 +48,11 @@ const T = {
 
 /** Texts of the page frame (steps and summary); the form texts are in T. */
 const X: Record<string, { steps: [string, string, string, string]; sum: string; change: string; pick: string; week: string; all: string }> = {
-  fr: { steps: ["Horaire", "Compte", "Votre animal", "Confirmation"], sum: "Votre rendez-vous", change: "Changer d'horaire", pick: "Choisissez un horaire pour continuer", week: "Semaine précédente", all: "Voir plus d'horaires" },
-  it: { steps: ["Orario", "Account", "Il tuo animale", "Conferma"], sum: "Il tuo appuntamento", change: "Cambia orario", pick: "Scegli un orario per continuare", week: "Settimana precedente", all: "Vedi altri orari" },
-  en: { steps: ["Time", "Account", "Your pet", "Confirmation"], sum: "Your appointment", change: "Change time", pick: "Pick a time to continue", week: "Previous week", all: "See more times" },
-  es: { steps: ["Horario", "Cuenta", "Tu mascota", "Confirmación"], sum: "Tu cita", change: "Cambiar horario", pick: "Elige un horario para continuar", week: "Semana anterior", all: "Ver más horarios" },
-  pl: { steps: ["Termin", "Konto", "Twoje zwierzę", "Potwierdzenie"], sum: "Twoja wizyta", change: "Zmień termin", pick: "Wybierz termin, aby kontynuować", week: "Poprzedni tydzień", all: "Pokaż więcej godzin" },
+  fr: { steps: ["Horaire", "Votre animal", "Compte", "Confirmation"], sum: "Votre rendez-vous", change: "Changer d'horaire", pick: "Choisissez un horaire pour continuer", week: "Semaine précédente", all: "Voir plus d'horaires" },
+  it: { steps: ["Orario", "Il tuo animale", "Account", "Conferma"], sum: "Il tuo appuntamento", change: "Cambia orario", pick: "Scegli un orario per continuare", week: "Settimana precedente", all: "Vedi altri orari" },
+  en: { steps: ["Time", "Your pet", "Account", "Confirmation"], sum: "Your appointment", change: "Change time", pick: "Pick a time to continue", week: "Previous week", all: "See more times" },
+  es: { steps: ["Horario", "Tu mascota", "Cuenta", "Confirmación"], sum: "Tu cita", change: "Cambiar horario", pick: "Elige un horario para continuar", week: "Semana anterior", all: "Ver más horarios" },
+  pl: { steps: ["Termin", "Twoje zwierzę", "Konto", "Potwierdzenie"], sum: "Twoja wizyta", change: "Zmień termin", pick: "Wybierz termin, aby kontynuować", week: "Poprzedni tydzień", all: "Pokaż więcej godzin" },
 };
 
 function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void; onErr: (m: string) => void }) {
@@ -65,7 +72,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   const slot0: Slot | null = svc0 && preslot && !Number.isNaN(Date.parse(preslot)) && Date.parse(preslot) > Date.now()
     ? { start: new Date(preslot).toISOString(), end: new Date(Date.parse(preslot) + svc0.duration * 60000).toISOString(), day: new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(preslot)) } : null;
   useEffect(() => { track("booking_start", { service: svc0?.type }); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once per booking page
-  const [step, setStep] = useState<"svc" | "slot" | "auth" | "details" | "pay" | "done">(slot0 ? "auth" : svc0 ? "slot" : "svc");
+  const [step, setStep] = useState<"svc" | "slot" | "details" | "auth" | "pay" | "done">(slot0 ? "details" : svc0 ? "slot" : "svc");
   const [svc, setSvc] = useState<SvcIn | undefined>(svc0);
   const [slots, setSlots] = useState<Slot[] | null>(null), [slot, setSlot] = useState<Slot | null>(slot0), [offset, setOffset] = useState(0), [allTimes, setAllTimes] = useState(false);
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [signedIn, setSignedIn] = useState(false);
@@ -77,7 +84,20 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   const err = (m: string) => setMsg(t.err + m);
   const here = typeof window === "undefined" ? "" : window.location.pathname + window.location.search;
 
-  useEffect(() => { supabaseBrowser().auth.getSession().then(async ({ data }) => { setSignedIn(!!data.session); if (data.session && slot0) { await ensureOwnerAndPets(data.session.user.id); setStep("details"); } }); /* once */ // eslint-disable-next-line react-hooks/exhaustive-deps
+  // once, on arrival: who is signed in, and the form parked before a trip to Google or Apple (sent at once when it was complete)
+  useEffect(() => { (async () => {
+    const { data } = await supabaseBrowser().auth.getSession();
+    const user = data.session?.user;
+    setSignedIn(!!user);
+    const d = loadDraft(tabStore(), practitionerId), s = d ? services.find((v) => v.id === d.serviceId) : undefined;
+    clearDraft(tabStore());
+    const known = user ? await ensureOwnerAndPets(user.id, undefined, d?.petName) : [];
+    if (!d || !s) return;
+    setSvc(s); setSlot(d.slot); setPetName(d.petName); setSpecies(d.species); setMotive(d.motive); setAddress(d.address); setAccess(d.access); setConsent(d.consent);
+    if (known.some((p) => p.id === d.petId)) setPetId(d.petId);
+    setStep("details");
+    if (user && d.send) await send({ svc: s, slot: d.slot, petId: d.petId, petName: d.petName, species: d.species, motive: d.motive, address: d.address, access: d.access, consent: d.consent }, known);
+  })(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (step !== "slot" || !svc) return;
@@ -92,47 +112,67 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   const hour = (iso: string) => new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit", timeZone: timezone }).format(new Date(iso));
   const grouped = useMemo(() => { const m = new Map<string, Slot[]>(); (slots ?? []).forEach((s) => m.set(s.day, [...(m.get(s.day) ?? []), s])); return [...m.entries()]; }, [slots]);
 
-  async function ensureOwnerAndPets(userId: string, fullName?: string) {
+  /** The owner's row and animals. `typed`: the name written before signing in, kept selected instead of the first animal of the list. */
+  async function ensureOwnerAndPets(userId: string, fullName?: string, typed?: string): Promise<Pet[]> {
     const sb = supabaseBrowser();
     await sb.from("owners").upsert({ id: userId, full_name: fullName ?? "", country, language: lang }, { onConflict: "id", ignoreDuplicates: true });
     const { data } = await sb.from("pets").select("id, name, species").order("created_at");
-    setPets(data ?? []); setPetId(data?.[0]?.id ?? "");
+    const list: Pet[] = data ?? [], choice = typed ? petChoice(list, "", typed) : null;
+    setPets(list); setPetId(choice ? ("id" in choice ? choice.id : "new") : list[0]?.id ?? "");
+    return list;
   }
-  async function toDetails() {
-    const { data } = await supabaseBrowser().auth.getUser(); if (data.user) { await ensureOwnerAndPets(data.user.id); setSignedIn(true); setStep("details"); }
+  const filled = (): Filled | null => (svc && slot ? { svc, slot, petId, petName, species, motive, address, access, consent } : null);
+  /** Leaving for Google or Apple: the form waits in this tab and the request is sent on return. */
+  function park() {
+    const v = filled(); if (!v) return;
+    saveDraft(tabStore(), { key: practitionerId, send: true, serviceId: v.svc.id, slot: v.slot, petId: v.petId, petName: v.petName, species: v.species, motive: v.motive, address: v.address, access: v.access, consent: v.consent });
   }
   async function auth() {
+    const v = filled(); if (!v) return;
     setBusy(true); setMsg("");
     try {
-      if (login) { const { error } = await signInWithEmail(email, pass); if (error) throw error; await toDetails(); }
+      let userId: string | undefined, fullName: string | undefined;
+      if (login) { const { data, error } = await signInWithEmail(email, pass); if (error) throw error; userId = data.user?.id; }
       else {
         if (pass.length < 8) throw new Error(t.pass);
         const { data, error } = await signUpWithEmail(email, pass, name); if (error) throw error;
-        if (data.session) { await ensureOwnerAndPets(data.user!.id, name); setSignedIn(true); setStep("details"); } else setMsg(t.checkMail);
+        if (!data.session) { setMsg(t.checkMail); setLogin(true); setBusy(false); return; } // the link is confirmed elsewhere: back here, they sign in
+        userId = data.user?.id; fullName = name;
       }
+      if (userId) { const known = await ensureOwnerAndPets(userId, fullName, v.petName); setSignedIn(true); await send(v, known); return; }
     } catch (e) { err(errText(e)); }
     setBusy(false);
   }
-  async function submit() {
-    if (!svc || !slot) return;
+  /** Sends the request for a signed-in owner (creating the animal if it is new), then payment or the final screen. */
+  async function send(v: Filled, known: Pet[] = pets) {
     setBusy(true); setMsg("");
     try {
-      const sb = supabaseBrowser(); let pid = petId;
-      if (!pid || pid === "new") {
-        const { data: u } = await sb.auth.getUser();
-        const { data: p, error } = await sb.from("pets").insert({ owner_id: u.user!.id, name: petName, species }).select("id").single(); if (error) throw error; pid = p.id;
-      }
+      const sb = supabaseBrowser();
       const { data: s } = await sb.auth.getSession();
-      const r = await fetch("/api/bookings", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${s.session?.access_token}` },
-        body: JSON.stringify({ serviceId: svc.id, practitionerId, start: slot.start, petId: pid, motive: motive || undefined, address: svc.type === "home" ? address : undefined, accessNotes: access || undefined, transcriptConsent: svc.type === "video" ? consent : undefined }) });
+      if (!s.session) { setBusy(false); setStep("auth"); return; }
+      const pet = petChoice(known, v.petId, v.petName);
+      if (!pet) { setBusy(false); setStep("details"); return; }
+      let pid: string;
+      if ("id" in pet) pid = pet.id;
+      else {
+        const { data: p, error } = await sb.from("pets").insert({ owner_id: s.session.user.id, name: pet.create, species: v.species }).select("id").single(); if (error) throw error;
+        pid = p.id; setPets([...known, { id: pid, name: pet.create, species: v.species }]); setPetId(pid); // a second try reuses it
+      }
+      const r = await fetch("/api/bookings", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${s.session.access_token}` },
+        body: JSON.stringify({ serviceId: v.svc.id, practitionerId, start: v.slot.start, petId: pid, motive: v.motive || undefined, address: v.svc.type === "home" ? v.address : undefined, accessNotes: v.access || undefined, transcriptConsent: v.svc.type === "video" ? v.consent : undefined }) });
       const j = await r.json();
-      if (!r.ok) { setBusy(false); return setMsg(j.error === "slot_unavailable" ? t.taken : j.error === "out_of_zone" ? t.zone : j.error === "payments_not_enabled" ? t.nopay : t.err + (j.error ?? r.status)); }
-      track("booking_sent", { service: svc.type }); // request created (the payment, if any, comes next)
+      if (!r.ok) { setBusy(false); setStep("details"); return setMsg(j.error === "slot_unavailable" ? t.taken : j.error === "out_of_zone" ? t.zone : j.error === "payments_not_enabled" ? t.nopay : t.err + (j.error ?? r.status)); }
+      track("booking_sent", { service: v.svc.type }); // request created (the payment, if any, comes next)
       if (!j.payment) setStep("done");
-      else if (j.payment.provider === "stripe") { setSecret(j.payment.clientSecret); setPrice(typeof j.total === "number" ? j.total : svc.price); setStep("pay"); }
+      else if (j.payment.provider === "stripe") { setSecret(j.payment.clientSecret); setPrice(typeof j.total === "number" ? j.total : v.svc.price); setStep("pay"); }
       else window.location.href = j.payment.redirectUrl;
-    } catch (e) { err(errText(e)); }
+    } catch (e) { err(errText(e)); setStep("details"); }
     setBusy(false);
+  }
+  /** "Continue" under the animal form: straight to the request when signed in, else to the sign-in step. */
+  function next() {
+    const v = filled(); if (!v) return;
+    if (signedIn) send(v); else { setMsg(""); setStep("auth"); }
   }
 
   const needsPay = !!svc?.onlinePayment;
@@ -141,7 +181,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   return (
     <div className="bk">
       <div className="bk-main">
-      {step !== "done" && <ol className="bk-steps" aria-label={x.sum}>{x.steps.map((label, i) => { const at = ({ svc: 0, slot: 0, auth: 1, details: 2, pay: 3, done: 4 } as const)[step]; return <li key={label} className={i < at ? "done" : i === at ? "on" : ""} aria-current={i === at ? "step" : undefined}><i aria-hidden>{i < at ? "✓" : i + 1}</i><span>{label}</span></li>; })}</ol>}
+      {step !== "done" && <ol className="bk-steps" aria-label={x.sum}>{x.steps.map((label, i) => { const at = ({ svc: 0, slot: 0, details: 1, auth: 2, pay: 3, done: 4 } as const)[step]; return <li key={label} className={i < at ? "done" : i === at ? "on" : ""} aria-current={i === at ? "step" : undefined}><i aria-hidden>{i < at ? "✓" : i + 1}</i><span>{label}</span></li>; })}</ol>}
       {step === "svc" && <section>
         <h2>{t.svc}</h2>
         <div className="bk-options">
@@ -163,33 +203,33 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
           : grouped.length === 0 ? <p className="bk-none">{t.none}</p>
           : <div className="bk-week">{grouped.map(([day, list]) => { const [wd, dm] = dayShort(list[0].start); return <div key={day} className="bk-col">
             <span className="bk-dayh"><b>{wd}</b><small>{dm}</small></span>
-            {(allTimes ? list : list.slice(0, 5)).map((s) => <button key={s.start} className="bk-t" aria-label={`${dayLabel(s.start)} ${hour(s.start)}`} onClick={async () => { setSlot(s); const { data } = await supabaseBrowser().auth.getUser(); if (data.user) { await ensureOwnerAndPets(data.user.id); setStep("details"); } else setStep("auth"); }}>{hour(s.start)}</button>)}</div>; })}</div>}
+            {(allTimes ? list : list.slice(0, 5)).map((s) => <button key={s.start} className="bk-t" aria-label={`${dayLabel(s.start)} ${hour(s.start)}`} onClick={() => { setSlot(s); setStep("details"); }}>{hour(s.start)}</button>)}</div>; })}</div>}
         {!allTimes && grouped.some(([, l]) => l.length > 5) && <button className="bk-all" onClick={() => setAllTimes(true)}>{x.all} ↓</button>}
         <p className="bk-nav">{offset > 0 && <button className="btn btn-ghost" onClick={() => setOffset(offset - 1)}>← {x.week}</button>} <button className="btn btn-ghost" onClick={() => setOffset(offset + 1)}>{t.more} →</button>
           {services.length > 1 && <> <button className="btn btn-quiet" onClick={() => { setSvc(undefined); setStep("svc"); }}>{t.svc}</button></>}</p></section>}
       {step === "auth" && <section><h2>{t.account}</h2>
-        <div className="oauth"><button className="btn btn-ghost oauth-btn" onClick={() => signInWithProvider("google", here)}><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>{t.google}</button>
-          <button className="btn btn-ghost oauth-btn" onClick={() => signInWithProvider("apple", here)}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8c-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.200.8 2.100-1.200 2.900-2.400c.9-1.300 1.300-2.700 1.300-2.700s-2.500-1-2.400-3.700zM14 5.500c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.200 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg>{t.apple}</button></div>
+        <div className="oauth"><button className="btn btn-ghost oauth-btn" onClick={() => { park(); signInWithProvider("google", here); }}><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>{t.google}</button>
+          <button className="btn btn-ghost oauth-btn" onClick={() => { park(); signInWithProvider("apple", here); }}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8c-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.200.8 2.100-1.200 2.900-2.400c.9-1.300 1.300-2.700 1.300-2.700s-2.500-1-2.400-3.700zM14 5.500c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.200 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg>{t.apple}</button></div>
         <p className="oauth-or"><span>{t.or}</span></p>
         {!login && <><label className="label">{t.name}</label><input className="field" value={name} onChange={(e) => setName(e.target.value)} /></>}
         <label className="label">{t.email}</label><input className="field" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <label className="label">{t.pass}</label><input className="field" type="password" value={pass} onChange={(e) => setPass(e.target.value)} />
-        <p><button className="btn" disabled={busy || !email || !pass || (!login && !name)} onClick={auth}>{login ? t.login : t.create}</button> <button className="btn btn-quiet" onClick={() => setLogin(!login)}>{login ? t.create : t.have}</button></p></section>}
+        <p><button className="btn" disabled={busy || !email || !pass || (!login && !name)} onClick={auth}>{busy ? t.paying : login ? t.login : t.create}</button> <button className="btn btn-quiet" onClick={() => setLogin(!login)}>{login ? t.create : t.have}</button></p>
+        <p><button className="btn btn-ghost" onClick={() => { setMsg(""); setStep("details"); }}>{t.back}</button></p></section>}
       {step === "details" && svc && <section><h2>{t.pet}</h2>
-        <select className="field" value={petId || "new"} onChange={(e) => setPetId(e.target.value)}>{pets.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}<option value="new">{t.newPet}</option></select>
+        {pets.length > 0 && <select className="field" value={petId || "new"} onChange={(e) => setPetId(e.target.value)}>{pets.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}<option value="new">{t.newPet}</option></select>}
         {(petId === "new" || pets.length === 0) && <div className="row" style={{ marginTop: 8 }}><input className="field" placeholder={t.petName} value={petName} onChange={(e) => setPetName(e.target.value)} />
           <SpeciesSelect lang={lang} value={species} onChange={setSpecies} /></div>}
         <label className="label">{t.motive}</label><textarea className="field" style={{ minHeight: 80 }} maxLength={1000} value={motive} onChange={(e) => setMotive(e.target.value)} />
         {svc.type === "home" && <><label className="label">{t.address}</label><input className="field" value={address} onChange={(e) => setAddress(e.target.value)} /><label className="label">{t.access}</label><input className="field" maxLength={300} value={access} onChange={(e) => setAccess(e.target.value)} /></>}
         {svc.type === "video" && <label style={{ display: "block", margin: "14px 0" }}><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> {t.consent}</label>}
         {needsPay && <p style={{ fontSize: 14 }}>{t.notCharged}</p>}
-        <p><button className="btn btn-ghost" onClick={() => setStep("slot")}>{t.back}</button> <button className="btn" disabled={busy || !detailsOk} onClick={submit}>{busy ? t.paying : needsPay ? t.go : t.send}</button></p></section>}
+        <p><button className="btn btn-ghost" onClick={() => setStep("slot")}>{t.back}</button> <button className="btn" disabled={busy || !detailsOk} onClick={next}>{busy ? t.paying : needsPay || !signedIn ? t.go : t.send}</button></p></section>}
       {step === "pay" && stripePromise && secret && <section><h2>{t.total}: {money(price, svc!.currency)}</h2>
         <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={() => { track("booking_paid", { service: svc?.type }); setStep("done"); }} onErr={err} /></Elements></section>}
       {step === "pay" && !stripePromise && <p role="alert">{t.err}NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</p>}
       {step === "done" && <section><h2>{t.doneT}</h2><p>{t.done}</p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
       {msg && <p role="alert" className="alert">{msg}</p>}
-      {signedIn && step === "svc" && null}
       </div>
       {step !== "done" && <aside className="bk-sum" aria-label={x.sum}>
         <div className="bk-who">{logo ? <img src={logo} alt="" /> : <span className="bk-mono" aria-hidden>{practiceName.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>}<div><b>{practiceName}</b>{place && <small>{place}</small>}</div></div>

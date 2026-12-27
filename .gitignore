@@ -4,3 +4,8 @@ node_modules
 *.tsbuildinfo
 public/ocr
 *.traineddata
+
+# Cloudflare (OpenNext)
+.open-next
+.wrangler
+.dev.vars

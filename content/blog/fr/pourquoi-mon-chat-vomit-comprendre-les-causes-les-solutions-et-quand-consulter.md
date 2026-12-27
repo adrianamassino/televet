@@ -21,9 +21,9 @@ _🐱_ **_Votre chat vomit et vous ne savez pas quoi faire ?_**
 
 _Nos vétérinaires répondent en quelques minutes par téléconseil — sans déplacement, sans stress pour votre animal._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -99,9 +99,9 @@ _🐾_ **_Boule de poils, régurgitation ou vrai vomissement ? Pas toujours faci
 
 _Nos vétérinaires analysent la situation en quelques minutes — même sur la base d'une description ou d'une vidéo._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -142,9 +142,9 @@ _🧶_ **_Votre chat vomit des boules de poils trop souvent ?_**
 
 _Un vétérinaire Televet vous aide à identifier si c'est un problème de brossage, de transit ou de motilité digestive._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -162,9 +162,9 @@ _😰_ **_Votre chat vomit depuis un déménagement, un nouvel animal ou un chan
 
 _Le stress digestif se traite. Nos vétérinaires vous guident vers les bonnes solutions rapidement._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -215,9 +215,9 @@ _⚠️_ **_Votre chat a mangé quelque chose d'inhabituel ou de potentiellement
 
 _Ne tardez pas. Nos vétérinaires évaluent le risque en quelques minutes et vous disent quoi faire immédiatement._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -300,9 +300,9 @@ _🚨_ **_Votre chat vomit en continu et ne fait plus de selles ? Urgence absolu
 
 _Corps étranger possible : chaque heure compte. Contactez nos vétérinaires maintenant._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -400,9 +400,9 @@ _☠️_ **_Plante, médicament, produit ménager ingéré ? N'attendez pas les 
 
 _Nos vétérinaires évaluent le risque en urgence et vous disent quoi faire maintenant._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -450,9 +450,9 @@ _🔴_ **_Sang dans le vomi, ventre douloureux, léthargie, refus de manger ? Ag
 
 _Nos vétérinaires évaluent la gravité en temps réel — disponibles soir et week-end._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -657,9 +657,9 @@ _🩸_ **_Du sang dans le vomi : urgence absolue. Ne perdez pas une minute._**
 
 _Nos vétérinaires sont disponibles maintenant pour vous guider vers la bonne prise en charge immédiate._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -730,9 +730,9 @@ _🚿_ **_Vomissements + diarrhée = risque de déshydratation rapide, surtout c
 
 _Agissez vite. Nos vétérinaires évaluent la gravité et vous guident sur les gestes à faire maintenant._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -759,9 +759,9 @@ _🍖_ **_Votre chat vomit et ne mange plus depuis plus de 12h ? C'est une urgen
 
 _L'anorexie prolongée chez le chat peut entraîner une lipidose hépatique grave. Consultez maintenant._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -786,9 +786,9 @@ C’est un symptôme à ne pas prendre à la légère. Une téléconsultation im
 
 _🤤_ **_Vomissements + hypersalivation : intoxication possible. N'attendez pas._**
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}
 
   
 
@@ -883,6 +883,6 @@ _💚_ **_Votre chat mérite une réponse vétérinaire rapide, fiable et sans s
 
 _Disponibles soir, week-end et jours fériés. Sans déplacement. Sans attente._
 
-_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire) [_— dès 20€_](/fr/fr/teleconsultation-veterinaire)
+_💬_ [**_Téléconseil vétérinaire_**](/fr/fr/teleconsultation-veterinaire){? [_— dès {video}_](/fr/fr/teleconsultation-veterinaire)?}
 
-_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile) [_— dès 80€_](/fr/fr/veterinaire-a-domicile)
+_🏠_ [**_Vétérinaire à domicile_**](/fr/fr/veterinaire-a-domicile){? [_— dès {home}_](/fr/fr/veterinaire-a-domicile)?}

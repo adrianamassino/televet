@@ -31,11 +31,11 @@ Alors, faut-il s’alarmer immédiatement ? Est-ce une simple passade ou le sign
 
 _Un refus alimentaire qui dure, accompagné d'autres symptômes, peut cacher un problème sérieux. Ne laissez pas passer 48h sans avis vétérinaire._
 
-[**_📱 Téléconseil vétérinaire — dès 20 €_**](/fr/fr/teleconsultation-veterinaire)
+[**_📱 Téléconseil vétérinaire{? — dès {video}?}_**](/fr/fr/teleconsultation-veterinaire)
 
 _Un vétérinaire évalue la situation rapidement — sans attente, sans déplacement._
 
-[**_🏠 Vétérinaire à domicile — dès 80 €_**](/fr/fr/veterinaire-a-domicile)
+[**_🏠 Vétérinaire à domicile{? — dès {home}?}_**](/fr/fr/veterinaire-a-domicile)
 
 _Pour les chiens stressés par la clinique ou trop faibles pour se déplacer._
 
@@ -284,9 +284,9 @@ L’activité physique améliore non seulement la santé globale, mais aussi l�
 
 _Réchauffer la gamelle, changer de texture, adapter les horaires... Si rien ne fonctionne après 24 à 48h, c'est le moment de consulter._
 
-_→_ [**_Téléconseil vétérinaire dès 20 €_**](/fr/fr/teleconsultation-veterinaire) _— pour un premier avis immédiat_
+_→_ [**_Téléconseil vétérinaire{? dès {video}?}_**](/fr/fr/teleconsultation-veterinaire) _— pour un premier avis immédiat_
 
-_→_ [**_Vétérinaire à domicile dès 80 €_**](/fr/fr/veterinaire-a-domicile) _— pour un examen sans stress_
+_→_ [**_Vétérinaire à domicile{? dès {home}?}_**](/fr/fr/veterinaire-a-domicile) _— pour un examen sans stress_
 
   
 
@@ -304,9 +304,9 @@ Heureusement, les nouvelles pratiques comme la **téléconsultation vétérinair
 
 _Entre cause bénigne et maladie sérieuse, il est difficile de trancher seul. Nos vétérinaires sont disponibles rapidement pour évaluer votre chien :_
 
-[**_📱 Téléconseil vétérinaire — à partir de 20 €_**](/fr/fr/teleconsultation-veterinaire)
+[**_📱 Téléconseil vétérinaire{? — à partir de {video}?}_**](/fr/fr/teleconsultation-veterinaire)
 
-[**_🏠 Vétérinaire à domicile — à partir de 80 €_**](/fr/fr/veterinaire-a-domicile)
+[**_🏠 Vétérinaire à domicile{? — à partir de {home}?}_**](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -469,4 +469,4 @@ Consultez sans attendre si votre chien présente l'un de ces signes en plus du r
 
 U_n téléconseil vétérinaire permet souvent de trier rapidement : urgence immédiate ou surveillance possible ? Un vétérinaire peut évaluer la situation à distance sur la base des symptômes décrits et orienter vers la meilleure prise en charge._
 
-_→_ [**_Téléconseil vétérinaire dès 20 €_**](/fr/fr/teleconsultation-veterinaire)_→_ [**_Vétérinaire à domicile dès 80 €_**](/fr/fr/veterinaire-a-domicile)
+_→_ [**_Téléconseil vétérinaire{? dès {video}?}_**](/fr/fr/teleconsultation-veterinaire)_→_ [**_Vétérinaire à domicile{? dès {home}?}_**](/fr/fr/veterinaire-a-domicile)

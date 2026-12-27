@@ -11,7 +11,7 @@ cover: "/blog/consultation-v%C3%A9t%C3%A9rinaires-%C3%A0-domicile-urgences-tout-
 ---
 _🔴_ **_VOTRE ANIMAL A BESOIN D'UN VÉTÉRINAIRE MAINTENANT ?_**
 
-_Un vétérinaire diplômé Televet se déplace chez vous en moins de 2h — 7j/7, jours fériés inclus._ **_→_** [**_Réserver une visite à domicile — à partir de 80€_**](/fr/fr/veterinaire-a-domicile)
+_Un vétérinaire diplômé Televet se déplace chez vous en moins de 2h — 7j/7, jours fériés inclus._ **_→_** [**_Réserver une visite à domicile{? — à partir de {home}?}_**](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -210,7 +210,7 @@ Le vétérinaire à domicile est une première ligne de soins pour l'immense maj
 
 _🏠_ **_Votre animal a besoin d'être examiné aujourd'hui ?_**
 
-_→_ [**_Un vétérinaire Televet chez vous en moins de 2h — à partir de 80€_**](/fr/fr/veterinaire-a-domicile)
+_→_ [**_Un vétérinaire Televet chez vous en moins de 2h{? — à partir de {home}?}_**](/fr/fr/veterinaire-a-domicile)
 
 _24h/24 · 7j/7 · Jours fériés inclus · Vous choisissez votre vétérinaire_
 
@@ -328,7 +328,7 @@ Televet est aujourd'hui le seul service de vétérinaire à domicile en France q
 
 L'idée que le vétérinaire à domicile est un "service premium inaccessible" mérite d'être défaite avec des chiffres réels. Une consultation en cabinet en semaine : entre 40 et 80€. La même consultation un dimanche soir en clinique de garde : entre 80 et 180€ avec les suppléments d'urgence. Ajoutez 15 à 30€ de frais de transport (carburant, taxi), 30 à 90 minutes de temps mobilisé.
 
-Une visite Televet à domicile : à partir de 70€ pour un chien, 80€ pour un chat. Disponible à la même heure un dimanche soir. Sans supplément. Sans transport. Avec un vétérinaire que vous avez choisi.
+Une visite Televet à domicile{? : à partir de {home}?}. Disponible à la même heure un dimanche soir. Sans supplément. Sans transport. Avec un vétérinaire que vous avez choisi.
 
   
 
@@ -378,7 +378,7 @@ Quand la clinique vétérinaire la plus proche est à 40 kilomètres, chaque vis
 
 Par facilité, par habitude, parce que "il semble bien aller", de nombreux animaux n'ont pas vu de vétérinaire depuis des années. La levée des barrières logistiques que représente le vétérinaire à domicile est souvent ce qui permet de réinitier un suivi régulier pour ces animaux.
 
-💬 **Pas sûr que le vétérinaire à domicile soit adapté à votre situation ?** → [**Commencez par un téléconseil à 20€**](/fr/fr/) Un vétérinaire vous évalue la situation en vidéo en moins de 5 minutes · 24h/24 · 7j/7
+💬 **Pas sûr que le vétérinaire à domicile soit adapté à votre situation ?** → [**Commencez par un téléconseil{? (dès {video})?}**](/fr/fr/) Un vétérinaire vous évalue la situation en vidéo en moins de 5 minutes · 24h/24 · 7j/7
 
   
 
@@ -485,7 +485,7 @@ _Le coup de chaleur chez le chat_ : respiration buccale, prostration, salivation
 
 **Pour une suspicion de fracture :** Limitez les mouvements de l'animal au maximum. Ne tentez pas d'immobiliser vous-même une fracture si vous n'y êtes pas formé — vous risquez d'aggraver. Installez l'animal sur une surface rigide (planche, porte-document) pour le transport si nécessaire.
 
-_🔴_ **_Une urgence maintenant ? N'attendez pas._** _→_ [**_Prendre rendez-vous avec un vétérinaire à domicile — vétérinaire en moins de 2h_**](/fr/fr/veterinaire-a-domicile) _ou →_ [**_Téléconseil immédiat à 20€ — réponse en moins de 5 minutes_**](/fr/fr/)
+_🔴_ **_Une urgence maintenant ? N'attendez pas._** _→_ [**_Prendre rendez-vous avec un vétérinaire à domicile — vétérinaire en moins de 2h_**](/fr/fr/veterinaire-a-domicile) _ou →_ [**_Téléconseil immédiat{? (dès {video})?} — réponse en moins de 5 minutes_**](/fr/fr/)
 
   
 
@@ -503,11 +503,11 @@ Le tarif d'une visite vétérinaire à domicile est la somme de plusieurs compos
 
 Chez Televet, la tarification est transparente et sans surprise :
 
--   **Visite à domicile chien : à partir de 80€** — consultation complète, déplacement inclus, ordonnance électronique incluse
+-   **Visite à domicile chien{? : à partir de {home}?}** — consultation complète, déplacement inclus, ordonnance électronique incluse
     
--   **Visite à domicile chat : à partir de 80€** — mêmes prestations
+-   **Visite à domicile chat{? : à partir de {home}?}** — mêmes prestations
     
--   **Téléconseil vidéo : 20€** — consultation vidéo avec un vétérinaire en moins de 5 minutes
+-   **Téléconseil vidéo{? : dès {video}?}** — consultation vidéo avec un vétérinaire en moins de 5 minutes
     
 
 ### 5.2 La comparaison honnête avec le cabinet
@@ -518,14 +518,14 @@ Trop souvent, la comparaison entre domicile et cabinet se fait uniquement sur le
 
 -   Cabinet : 50-70€ + 10-20€ de frais de transport + 30-60 min de trajet et d'attente
     
--   Domicile Televet : 70€, zéro déplacement, 30-40 min au total
+-   Domicile Televet{? : dès {home}?}, zéro déplacement, 30-40 min au total
     
 
 **Cas 2 : Urgence un dimanche soir**
 
 -   Clinique de garde : 80-180€ (consultation standard + supplément nuit/dimanche/urgence) + frais de transport + attente potentielle
     
--   Domicile Televet : à partir de 70€, sans supplément, 7j/7, intervention en moins de 2h
+-   Domicile Televet{? : à partir de {home}?}, sans supplément, 7j/7, intervention en moins de 2h
     
 
 **Cas 3 : Rappel vaccinal annuel de 3 chats**
@@ -539,7 +539,7 @@ Trop souvent, la comparaison entre domicile et cabinet se fait uniquement sur le
 
 -   Cabinet : 4 × (50-80€ + transport + stress pour le chat) = 200-320€/an + conséquences comportementales du stress répété
     
--   Domicile Televet : 4 × 80€ = 320€/an, sans transport, sans stress, avec un chat qui peut vraiment être examiné dans son état basal
+-   Domicile Televet : 4 visites{? à partir de {home} chacune?}, sans transport, sans stress, avec un chat qui peut vraiment être examiné dans son état basal
     
 
 Le calcul réel n'est pas défavorable au domicile.
@@ -573,7 +573,7 @@ Televet travaille avec plusieurs assureurs partenaires qui prennent en charge le
 
 **Optez pour la continuité avec le même vétérinaire :** un praticien qui connaît déjà votre animal passe moins de temps sur l'anamnèse et peut se concentrer sur les aspects qui ont évolué depuis la dernière consultation.
 
-**Utilisez le téléconseil pour les questions intermédiaires :** entre deux visites à domicile, un téléconseil à 20€ permet de poser une question d'évaluation ("est-ce que ce symptôme nécessite une visite ?"), de faire un point sur l'évolution d'un traitement, ou d'obtenir un renouvellement d'ordonnance pour un traitement chronique bien documenté.
+**Utilisez le téléconseil pour les questions intermédiaires :** entre deux visites à domicile, un téléconseil{? (dès {video})?} permet de poser une question d'évaluation ("est-ce que ce symptôme nécessite une visite ?"), de faire un point sur l'évolution d'un traitement, ou d'obtenir un renouvellement d'ordonnance pour un traitement chronique bien documenté.
 
   
 
@@ -1029,7 +1029,7 @@ Leur profil est visible sur la plateforme : vous n'invitez pas un inconnu chez v
     
 -   Ordonnance électronique incluse
     
--   À partir de 80€ pour les chiens, à partir de 80€ pour les chats
+-   Tarif affiché avant la réservation{?, à partir de {home}?}
     
 -   Intervention en moins de 2h, 24h/24, 7j/7
     
@@ -1040,7 +1040,7 @@ Leur profil est visible sur la plateforme : vous n'invitez pas un inconnu chez v
     
 -   Réponse en moins de 5 minutes
     
--   20€ par consultation
+-   Prix affiché avant la réservation{?, à partir de {video}?}
     
 -   Idéal pour : évaluation rapide d'un symptôme, orientation vers la bonne prise en charge, guidance en temps réel pendant des gestes d'urgence, renouvellement d'ordonnance pour un traitement chronique documenté
     
@@ -1066,7 +1066,7 @@ Televet a développé des partenariats avec plusieurs compagnies d'assurance san
 
 Si vous avez une assurance animale, vérifiez avant votre rendez-vous que votre contrat couvre les visites à domicile — votre assureur peut confirmer la prise en charge et, dans certains cas, organiser un tiers payant direct.
 
-🏠 **Prêt.e à découvrir une nouvelle façon de soigner votre animal ?** → [**Choisissez votre vétérinaire et réservez votre visite — à partir de 80€**](/fr/fr/veterinaire-a-domicile) Le seul service en France à vous laisser choisir · 24h/24 · 7j/7 · En moins de 2h
+🏠 **Prêt.e à découvrir une nouvelle façon de soigner votre animal ?** → [**Choisissez votre vétérinaire et réservez votre visite{? — à partir de {home}?}**](/fr/fr/veterinaire-a-domicile) Le seul service en France à vous laisser choisir · 24h/24 · 7j/7 · En moins de 2h
 
   
 
@@ -1150,7 +1150,7 @@ Le vétérinaire Televet vient un mardi matin. Marco est examiné allongé dans 
 
 **Q13. L'euthanasie à domicile coûte-t-elle plus cher qu'en cabinet ?** Elle intègre les frais de déplacement, ce qui la rend légèrement plus chère qu'une euthanasie en cabinet standard. Mais quand on considère ce que ce service représente — le dernier moment de votre animal, dans sa dignité, chez lui — la majorité des propriétaires considèrent que cette différence est non seulement justifiée, mais qu'ils ne reviendraient pas en arrière.
 
-**Q14. Téléconseil ou visite à domicile : comment choisir ?** Le téléconseil à 20€ est adapté pour : évaluer rapidement si un symptôme justifie une visite physique, être guidé en temps réel pendant des gestes de premiers secours, poser une question de suivi entre deux visites, obtenir un renouvellement d'ordonnance pour un traitement chronique. La visite à domicile est nécessaire dès qu'un examen physique est indispensable — urgence, vaccination, prise de sang, plaie, suivi chronique.
+**Q14. Téléconseil ou visite à domicile : comment choisir ?** Le téléconseil{? (dès {video})?} est adapté pour : évaluer rapidement si un symptôme justifie une visite physique, être guidé en temps réel pendant des gestes de premiers secours, poser une question de suivi entre deux visites, obtenir un renouvellement d'ordonnance pour un traitement chronique. La visite à domicile est nécessaire dès qu'un examen physique est indispensable — urgence, vaccination, prise de sang, plaie, suivi chronique.
 
 **Q15. Combien de temps dure une consultation à domicile ?** Entre 30 et 45 minutes pour une consultation de routine. Entre 45 minutes et 1h30 pour une consultation d'urgence ou impliquant plusieurs actes. À comparer avec le temps total d'une visite en cabinet (transport + attente + consultation + retour) : 1h30 à 3h.
 
@@ -1230,11 +1230,11 @@ Televet a construit son service autour de cette conviction. Et a ajouté ce qui 
 
   
 
-**🏠 Vétérinaire à domicile — à partir de 70€** Un vétérinaire diplômé Televet se déplace chez vous en moins de 2 heures. Consultation complète, actes diagnostiques et thérapeutiques, ordonnance électronique incluse. Vous avez choisi votre vétérinaire. → [**Réserver une visite à domicile maintenant**](/fr/fr/veterinaire-a-domicile)
+**🏠 Vétérinaire à domicile{? — à partir de {home}?}** Un vétérinaire diplômé Televet se déplace chez vous en moins de 2 heures. Consultation complète, actes diagnostiques et thérapeutiques, ordonnance électronique incluse. Vous avez choisi votre vétérinaire. → [**Réserver une visite à domicile maintenant**](/fr/fr/veterinaire-a-domicile)
 
   
 
-**📱 Téléconseil vétérinaire — 20€** Vous avez un doute sur un symptôme, vous voulez un avis avant de décider si une visite physique est nécessaire, ou vous voulez être guidé en temps réel dans une situation d'urgence. Un vétérinaire Televet vous répond en vidéo en moins de 5 minutes — 24h/24, 7j/7. → [**Démarrer un téléconseil maintenant**](/fr/fr/)
+**📱 Téléconseil vétérinaire{? — dès {video}?}** Vous avez un doute sur un symptôme, vous voulez un avis avant de décider si une visite physique est nécessaire, ou vous voulez être guidé en temps réel dans une situation d'urgence. Un vétérinaire Televet vous répond en vidéo en moins de 5 minutes — 24h/24, 7j/7. → [**Démarrer un téléconseil maintenant**](/fr/fr/)
 
 ✅ **Vous choisissez votre vétérinaire** — le seul service en France à vous offrir ce choix ✅ **Vétérinaires inscrits à l'Ordre national des vétérinaires** — qualification garantie
 
@@ -1256,7 +1256,7 @@ La téléconsultation vétérinaire et la visite à domicile ne sont pas en conc
 
 **Quand le téléconseil est suffisant :**
 
-Il y a des situations dans lesquelles un avis vétérinaire expert peut être donné à distance, sans nécessiter d'examen physique. Le téléconseil à 20€ est pertinent pour :
+Il y a des situations dans lesquelles un avis vétérinaire expert peut être donné à distance, sans nécessiter d'examen physique. Le téléconseil{? (dès {video})?} est pertinent pour :
 
 -   **L'évaluation de l'urgence** : votre animal présente un symptôme et vous voulez savoir si c'est urgent ou si vous pouvez attendre le lendemain. Un vétérinaire en vidéo peut souvent orienter cette décision sans qu'un déplacement soit nécessaire.
     
@@ -1305,7 +1305,7 @@ Cette approche combinée vous garantit un avis expert immédiat (en moins de 5 m
 
 Il y a une valeur souvent sous-estimée du téléconseil : éviter les nuits d'angoisse inutiles. Un symptôme détecté le soir qui ne justifie pas une urgence mais qui inquiète — une petite boiterie, un vomissement isolé, un comportement légèrement différent — peut être évalué en 10 minutes par vidéo. "Surveillez, donnez à manger moins ce soir, appelez si ça s'aggrave" ou "Non, là c'est urgent, voilà pourquoi" : deux phrases qui peuvent radicalement changer votre nuit.
 
-La paix d'esprit que procure un avis professionnel immédiat n'a pas de prix. À 20€, le téléconseil Televet est l'un des meilleurs investissements préventifs qu'un propriétaire d'animal puisse faire.
+La paix d'esprit que procure un avis professionnel immédiat n'a pas de prix. Le téléconseil Televet{? (dès {video})?} est l'un des meilleurs investissements préventifs qu'un propriétaire d'animal puisse faire.
 
   
 
@@ -1400,7 +1400,7 @@ Il vous l'explique directement, clairement, et vous propose les prochaines étap
 
   
 
-_🐾_ **_Votre animal, votre vétérinaire, chez vous._** _→_ [**_Réserver ma visite à domicile Televet — à partir de 80€_**](/fr/fr/)
+_🐾_ **_Votre animal, votre vétérinaire, chez vous._** _→_ [**_Réserver ma visite à domicile Televet{? — à partir de {home}?}_**](/fr/fr/)
 
   
 
@@ -1416,4 +1416,4 @@ _🐾_ **_Votre animal, votre vétérinaire, chez vous._** _→_ [**_Réserver m
 
   
 
-Ce guide a été conçu pour vous donner toutes les informations nécessaires pour prendre la meilleure décision de soin pour votre animal. Il ne remplace pas un avis vétérinaire individualisé. Si vous avez un doute sur l'état de votre animal, la bonne décision est toujours de consulter — un téléconseil à 20€ peut résoudre ce doute en moins de 5 minutes. [**→ Consulter un vétérinaire Televet maintenant**](/fr/fr/)
+Ce guide a été conçu pour vous donner toutes les informations nécessaires pour prendre la meilleure décision de soin pour votre animal. Il ne remplace pas un avis vétérinaire individualisé. Si vous avez un doute sur l'état de votre animal, la bonne décision est toujours de consulter — un téléconseil{? (dès {video})?} peut résoudre ce doute en moins de 5 minutes. [**→ Consulter un vétérinaire Televet maintenant**](/fr/fr/)

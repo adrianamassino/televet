@@ -1,0 +1,35 @@
+// Televet su Cloudflare Workers (adattatore OpenNext).
+// Costo: piano Workers a pagamento, 5 $ al mese fissi. I file statici (JS, CSS, immagini, font) sono serviti senza
+// limiti e senza costo; il codice gira solo per le pagine e le API. Nessun servizio a consumo in più: niente R2,
+// niente KV, niente Cloudflare Images. Aggiungerne uno cambia il conto: va deciso con Adriana.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "televet",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	// Il codice gira vicino al database (Supabase, Irlanda) invece che vicino al visitatore: meno attesa per pagina.
+	// The site answers on these two addresses only (www redirects to televet.co in next.config.mjs). The workers.dev
+	// test address and the per-version preview addresses are closed: they sit outside the protections of televet.co.
+	"routes": [
+		{ "pattern": "televet.co", "custom_domain": true },
+		{ "pattern": "www.televet.co", "custom_domain": true }
+	],
+	"workers_dev": false,
+	"preview_urls": false,
+	"placement": { "mode": "smart" },
+	// Keys and settings are entered once in the Cloudflare dashboard (Worker > Settings > Variables and Secrets) and
+	// are never written in this public repository: a publication must leave them as they are.
+	"keep_vars": true,
+	// Logs: only what the site itself writes (errors), not one line per request. The volume stays tiny whatever
+	// the traffic, far inside what the plan includes (logs are billed by size beyond 50 GB a month).
+	"observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 } },
+	// Ceiling of computing time for one request (the plan allows 30 s by default): no page comes near it, and a
+	// request that would loop cannot burn more than this.
+	"limits": { "cpu_ms": 10000 },
+	"upload_source_maps": true
+}

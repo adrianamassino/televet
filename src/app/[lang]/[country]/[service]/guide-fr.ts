@@ -1,12 +1,13 @@
 /**
  * French guide content for the two services Televet puts first (video and home visits).
  * Written as plain facts about how the service works on Televet; no medical claims, no invented prices or vets.
+ * No amount is typed here: prices are placeholders filled with the real lowest prices of the country (src/lib/real-prices.ts).
  * Shown on /fr/fr/{service} under the list of vets, and enough on its own for the page to be useful.
  */
 type Guide = { lead: string; title: string; sections: { h: string; p?: string; li?: string[] }[]; steps: string[]; faq: { q: string; a: string }[]; cities?: boolean };
 export const GUIDE_FR: Partial<Record<"video" | "home", Guide>> = {
   video: {
-    title: "Téléconsultation et téléconseil vétérinaire en visio, à partir de 20 €",
+    title: "Téléconsultation et téléconseil vétérinaire en visio{?, à partir de {video}?}",
     lead: "Un vétérinaire en quelques minutes, sans déplacement ni application à télécharger. Le téléconseil vous donne des informations générales sur la santé de votre animal avec un vétérinaire partenaire ; la téléconsultation permet de faire consulter votre animal à distance par votre vétérinaire traitant, pour un suivi personnalisé.",
     sections: [
       { h: "Téléconseil vétérinaire", p: "Avec un vétérinaire partenaire de Televet, en visio : informations générales sur la santé animale, orientation (faut-il consulter rapidement ?), alimentation, comportement, prévention. En France, le téléconseil ne donne lieu à aucun diagnostic ni à aucune ordonnance." },
@@ -17,7 +18,7 @@ export const GUIDE_FR: Partial<Record<"video" | "home", Guide>> = {
     ],
     steps: ["Choisissez téléconseil ou téléconsultation, puis un vétérinaire et un horaire", "Décrivez la situation et ajoutez des photos si besoin", "Payez en ligne : le montant est seulement réservé tant que le vétérinaire n'a pas confirmé", "À l'heure prévue, ouvrez le lien de la visio depuis votre téléphone ou ordinateur"],
     faq: [
-      { q: "Combien coûte un téléconseil vétérinaire ?", a: "À partir de 20 €. Chaque vétérinaire fixe son prix, affiché avant la réservation, frais de service compris." },
+      { q: "Combien coûte un téléconseil vétérinaire ?", a: "{?À partir de {video}. ?}Chaque vétérinaire fixe son prix, affiché avant la réservation, frais de service compris." },
       { q: "Puis-je obtenir une ordonnance en visio ?", a: "Non pour un téléconseil : en France, aucun diagnostic ni aucune ordonnance n'est établi lors d'un téléconseil vétérinaire. Pour une prescription, votre animal doit être examiné, par exemple lors d'une visite à domicile." },
       { q: "Faut-il installer une application ?", a: "Non. La visio s'ouvre dans le navigateur du téléphone ou de l'ordinateur, à partir du lien reçu." },
       { q: "Que se passe-t-il si le vétérinaire refuse ou annule ?", a: "Le montant réservé sur votre carte est libéré, ou remboursé s'il avait déjà été débité." },

@@ -11,9 +11,9 @@ cover: "/blog/canicule-et-chat-coup-de-chaleur-les-gestes-qui-sauvent-en-urgence
 ---
 _🔴_ **_VOTRE CHAT RESPIRE LA BOUCHE OUVERTE, SALIVE OU SEMBLE PROSTRÉ EN CE MOMENT ?_**_N'ATTENDEZ PAS — chez le chat, ces signes ne trompent jamais._
 
-[**_Téléconseil vétérinaire d'urgence — 20€_**](/fr/fr/) _Réponse en moins de 5 minutes · Disponible 24h/24 · 7j/7_
+[**_Téléconseil vétérinaire d'urgence{? — dès {video}?}_**](/fr/fr/) _Réponse en moins de 5 minutes · Disponible 24h/24 · 7j/7_
 
-[**_Vétérinaire à domicile — 80€_**](/fr/fr/veterinaire-a-domicile) _· Intervention en moins de 2h_
+[**_Vétérinaire à domicile{? — dès {home}?}_**](/fr/fr/veterinaire-a-domicile) _· Intervention en moins de 2h_
 
   
 
@@ -31,7 +31,7 @@ Ce guide vous donne le protocole exact — ce qu'il faut observer chez un chat, 
 
   
 
-_💬_ **_Vous avez un doute sur l'état de votre chat en ce moment ?_** _→_ [**_Téléconseil vétérinaire — 20€_**](/fr/fr/) _Un vétérinaire Televet vous guide en vidéo immédiatement, 7j/7_
+_💬_ **_Vous avez un doute sur l'état de votre chat en ce moment ?_** _→_ [**_Téléconseil vétérinaire{? — dès {video}?}_**](/fr/fr/) _Un vétérinaire Televet vous guide en vidéo immédiatement, 7j/7_
 
   
 
@@ -63,9 +63,9 @@ Ne laissez jamais un chat seul dans une voiture, même quelques minutes, et vér
 
 _🏠_ **_Vous venez de sortir votre chat d'un transport ou d'un espace surchauffé ?_** _C'est une urgence potentielle, même s'il semble "à peu près normal"._
 
-_→_ [](/fr/fr/veterinaire-a-domicile)[**_Vétérinaire à domicile — 80€_**](/fr/fr/veterinaire-a-domicile) _· Intervention en moins de 2h_
+_→_ [](/fr/fr/veterinaire-a-domicile)[**_Vétérinaire à domicile{? — dès {home}?}_**](/fr/fr/veterinaire-a-domicile) _· Intervention en moins de 2h_
 
-_→_ [**_Téléconseil immédiat — 20€_**](/fr/fr/) _pour les premiers gestes pendant que vous patientez_
+_→_ [**_Téléconseil immédiat{? — dès {video}?}_**](/fr/fr/) _pour les premiers gestes pendant que vous patientez_
 
   
 
@@ -151,15 +151,15 @@ Soulevez délicatement la babine de votre chat et observez la couleur de ses gen
 
   
 
-🟡 **Prostration inhabituelle, salivation, perte d'appétit, recherche insistante de fraîcheur** → Commencez le refroidissement immédiatement (voir protocole ci-dessous) → [**Téléconseil vétérinaire — 20€**](/fr/fr/) pour être guidé en temps réel
+🟡 **Prostration inhabituelle, salivation, perte d'appétit, recherche insistante de fraîcheur** → Commencez le refroidissement immédiatement (voir protocole ci-dessous) → [**Téléconseil vétérinaire{? — dès {video}?}**](/fr/fr/) pour être guidé en temps réel
 
   
 
 🔴 **Respiration la bouche ouverte, vomissements, diarrhée, titubation, gencives très rouges ou pâles, effondrement**→ URGENCE VITALE ABSOLUE
 
-→ [**Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [](/fr/fr/veterinaire-a-domicile)· Intervention en moins de 2h
+→ [**Vétérinaire à domicile{? — dès {home}?}**](/fr/fr/veterinaire-a-domicile) [](/fr/fr/veterinaire-a-domicile)· Intervention en moins de 2h
 
-→ [**Téléconseil — 20€**](/fr/fr/) pour les gestes immédiats pendant l'attente
+→ [**Téléconseil{? — dès {video}?}**](/fr/fr/) pour les gestes immédiats pendant l'attente
 
   
 
@@ -210,7 +210,7 @@ Transportez votre chat dans son panier habituel, jamais en liberté dans le véh
 
   
 
-_💬_ **_Vous êtes en train d'appliquer ces gestes et vous avez besoin d'être guidé(e) en direct ?_** _→_ [**_Téléconseil vétérinaire immédiat — 20€_**](/fr/fr/)
+_💬_ **_Vous êtes en train d'appliquer ces gestes et vous avez besoin d'être guidé(e) en direct ?_** _→_ [**_Téléconseil vétérinaire immédiat{? — dès {video}?}_**](/fr/fr/)
 
 _Un vétérinaire Televet vous accompagne en vidéo pendant que vous agissez_
 
@@ -340,13 +340,13 @@ Si ce guide est centré sur le chat, sachez que le chien est en réalité bien p
 
 **Q1. Un chat d'intérieur peut-il vraiment avoir un coup de chaleur ?** Oui, c'est même le scénario le plus fréquent. Un appartement mal ventilé en pleine canicule peut suffire, surtout chez un chat âgé, malade ou à risque. 👉 Doute sur le niveau de risque pour votre chat ?
 
-→ [**Téléconseil — 20€**](/fr/fr/)
+→ [**Téléconseil{? — dès {video}?}**](/fr/fr/)
 
   
 
 **Q2. Mon chat respire un peu plus vite mais reste actif, est-ce déjà un coup de chaleur ?** Pas nécessairement, mais chez le chat, toute respiration accélérée ou buccale doit être surveillée de près, contrairement au chien chez qui le halètement est plus banal.
 
-👉 → [**Téléconseil — 20€**](/fr/fr/) pour évaluer la situation précisément
+👉 → [**Téléconseil{? — dès {video}?}**](/fr/fr/) pour évaluer la situation précisément
 
   
 
@@ -360,15 +360,15 @@ Si ce guide est centré sur le chat, sachez que le chien est en réalité bien p
 
 **Q5. Combien de temps après les premiers signes le coup de chaleur devient-il dangereux ?** L'évolution peut être rapide, parfois en moins d'une heure dans les cas sévères. La discrétion des signes chez le chat rend la rapidité de réaction d'autant plus importante.
 
-👉 → [**Téléconseil immédiat — 20€**](/fr/fr/) dès les premiers signes
+👉 → [**Téléconseil immédiat{? — dès {video}?}**](/fr/fr/) dès les premiers signes
 
   
 
 **Q6. Mon chat va mieux après le refroidissement, dois-je quand même consulter un vétérinaire ?** Oui, toujours. Un chat prostré après un épisode de chaleur peut présenter des lésions internes invisibles. Une consultation est fortement recommandée même après amélioration apparente.
 
-👉 → [**Téléconseil — 20€**](/fr/fr/)
+👉 → [**Téléconseil{? — dès {video}?}**](/fr/fr/)
 
-ou → [](/fr/fr/veterinaire-a-domicile)[**Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile)
+ou → [](/fr/fr/veterinaire-a-domicile)[**Vétérinaire à domicile{? — dès {home}?}**](/fr/fr/veterinaire-a-domicile)
 
   
 
@@ -378,9 +378,9 @@ ou → [](/fr/fr/veterinaire-a-domicile)[**Vétérinaire à domicile — 80€**
 
 **Q8. Mon chat convulse pendant un épisode de forte chaleur, que faire ?** C'est un signe de gravité extrême, indiquant une atteinte cérébrale par hyperthermie. Commencez le refroidissement immédiatement et foncez aux urgences vétérinaires sans délai.
 
-[👉 →](/fr/fr/veterinaire-a-domicile) [**Vétérinaire à domicile — 80€**](/fr/fr/veterinaire-a-domicile) [·](/fr/fr/veterinaire-a-domicile)
+[👉 →](/fr/fr/veterinaire-a-domicile) [**Vétérinaire à domicile{? — dès {home}?}**](/fr/fr/veterinaire-a-domicile) [·](/fr/fr/veterinaire-a-domicile)
 
-→ [**Téléconseil — 20€**](/fr/fr/) pendant le trajet
+→ [**Téléconseil{? — dès {video}?}**](/fr/fr/) pendant le trajet
 
   
 
@@ -417,11 +417,11 @@ Deux options selon votre situation :
 
   
 
-**_📱 Téléconseil vétérinaire —_** _Votre chat respire anormalement, semble prostré par la chaleur, ou vous voulez être guidé(e) en temps réel pendant les gestes de refroidissement. Un vétérinaire Televet vous répond en vidéo en quelques minutes — disponible 24h/24, 7j/7. →_ [**_Prendre rendez-vous — 20€_**](/fr/fr/)
+**_📱 Téléconseil vétérinaire —_** _Votre chat respire anormalement, semble prostré par la chaleur, ou vous voulez être guidé(e) en temps réel pendant les gestes de refroidissement. Un vétérinaire Televet vous répond en vidéo en quelques minutes — disponible 24h/24, 7j/7. →_ [**_Prendre rendez-vous{? — dès {video}?}_**](/fr/fr/)
 
   
 
-**_🏠 Vétérinaire à domicile —_** _Votre chat présente des signes graves (vomissements, titubation, gencives très colorées) ou vous préférez un examen clinique complet sans déplacement supplémentaire pour un animal déjà affaibli. Un vétérinaire diplômé se déplace chez vous en moins de 2h. Vous choisissez votre vétérinaire parmi notre équipe — le seul service en France à vous offrir ce choix. →_ [**_Réserver une visite à domicile — 80€_**](/fr/fr/veterinaire-a-domicile)
+**_🏠 Vétérinaire à domicile —_** _Votre chat présente des signes graves (vomissements, titubation, gencives très colorées) ou vous préférez un examen clinique complet sans déplacement supplémentaire pour un animal déjà affaibli. Un vétérinaire diplômé se déplace chez vous en moins de 2h. Vous choisissez votre vétérinaire parmi notre équipe — le seul service en France à vous offrir ce choix. →_ [**_Réserver une visite à domicile{? — dès {home}?}_**](/fr/fr/veterinaire-a-domicile)
 
   
 

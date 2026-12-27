@@ -1,0 +1,20 @@
+# Durata in memoria del browser dei file statici, serviti da Cloudflare senza far girare il codice del sito.
+# I file di Next hanno il contenuto nel nome: un file che cambia cambia anche nome, quindi si tengono un anno.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Immagini degli articoli, logo, decorazioni, foto: cambiano di rado. Una settimana, poi il browser ricontrolla.
+/blog/*
+  Cache-Control: public, max-age=604800
+/brand/*
+  Cache-Control: public, max-age=604800
+/decor/*
+  Cache-Control: public, max-age=604800
+/illus/*
+  Cache-Control: public, max-age=604800
+/photos/*
+  Cache-Control: public, max-age=604800
+
+# Lettura del testo dalle foto (file grandi, copiati dalla libreria a ogni build)
+/ocr/*
+  Cache-Control: public, max-age=2592000

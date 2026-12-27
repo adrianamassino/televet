@@ -25,11 +25,11 @@ Comme toujours, la relation entre un lapin et son humain repose sur l’observat
 
 _Les lapins et NAC sont des animaux fragiles qui masquent leurs symptômes jusqu'au dernier moment. Un vétérinaire spécialisé lapin peut vous aider à évaluer la situation rapidement — sans attendre, sans se déplacer._
 
-[**_📱 Téléconseil vétérinaire — à partir de 20 €_**](/fr/fr/teleconsultation-veterinaire)
+[**_📱 Téléconseil vétérinaire{? — à partir de {video}?}_**](/fr/fr/teleconsultation-veterinaire)
 
 _Réponse rapide par un vétérinaire expert en lapins et NAC. Idéal pour savoir si la situation est urgente._
 
-[**_🏠 Vétérinaire à domicile — à partir de 80 €_**](/fr/fr/veterinaire-a-domicile)
+[**_🏠 Vétérinaire à domicile{? — à partir de {home}?}_**](/fr/fr/veterinaire-a-domicile)
 
 _Un vétérinaire spécialisé NAC se déplace chez vous. Examen complet dans l'environnement familier de votre lapin._
 
@@ -229,11 +229,11 @@ C’est une situation d’urgence chez le lapin.Un accès rapide à un **vétér
 
 _Les lapins et NAC sont des animaux fragiles qui masquent leurs symptômes jusqu'au dernier moment. Un vétérinaire spécialisé lapin peut vous aider à évaluer la situation rapidement — sans attendre, sans se déplacer._
 
-[**_📱 Téléconseil vétérinaire — à partir de 20 €_**](/fr/fr/teleconsultation-veterinaire)
+[**_📱 Téléconseil vétérinaire{? — à partir de {video}?}_**](/fr/fr/teleconsultation-veterinaire)
 
 _Réponse rapide par un vétérinaire expert en lapins et NAC. Idéal pour savoir si la situation est urgente._
 
-[**_🏠 Vétérinaire à domicile — à partir de 80 €_**](/fr/fr/veterinaire-a-domicile)
+[**_🏠 Vétérinaire à domicile{? — à partir de {home}?}_**](/fr/fr/veterinaire-a-domicile)
 
 _Un vétérinaire spécialisé NAC se déplace chez vous. Examen complet dans l'environnement familier de votre lapin._
 
@@ -253,9 +253,9 @@ _Chez le lapin, les signaux d'alarme peuvent évoluer très vite. Si votre lapin
 
 _Nos vétérinaires sont formés aux soins des lapins et NAC :_
 
-_👉_ [**_Téléconseil vétérinaire dès 20 €_**](/fr/fr/teleconsultation-veterinaire) _— pour une première évaluation immédiate_
+_👉_ [**_Téléconseil vétérinaire{? dès {video}?}_**](/fr/fr/teleconsultation-veterinaire) _— pour une première évaluation immédiate_
 
-_👉_ [**_Vétérinaire à domicile dès 80 €_**](/fr/fr/veterinaire-a-domicile) _— pour un examen complet chez vous_
+_👉_ [**_Vétérinaire à domicile{? dès {home}?}_**](/fr/fr/veterinaire-a-domicile) _— pour un examen complet chez vous_
 
   
 
@@ -369,7 +369,7 @@ Ce tableau nécessite une consultation sans délai. Une **téléconsultation vé
 
 **_Besoin d'un avis vétérinaire pour votre lapin ?_**
 
-_Televet propose un accompagnement par des vétérinaires spécialisés en lapins et NAC — en téléconseil (dès 20 €) ou à domicile (dès 80 €)._
+_Televet propose un accompagnement par des vétérinaires spécialisés en lapins et NAC — en téléconseil{? (dès {video})?} ou à domicile{? (dès {home})?}._
 
 _→_ [_Consulter à distance_](/fr/fr/teleconsultation-veterinaire) _·_ [_Vétérinaire à domicile_](/fr/fr/veterinaire-a-domicile)
 
