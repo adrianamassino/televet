@@ -34,6 +34,31 @@ Richiesta di Adriana: i prezzi annunciati sul sito devono essere quelli che i ve
 - Le pagine calcolate a ogni richiesta leggono le agende (memoria di 10 minuti). Quelle costruite in anticipo (articoli, prezzi, FAQ) prendono il valore alla pubblicazione: `.github/workflows/prices.yml` controlla ogni ora `/api/price-floors` e, se un minimo è cambiato, aggiorna `src/generated/price-floors.json` su `main`, cosa che ripubblica il sito. Quel file è anche il valore di riserva se le agende non si leggono. Non modificarlo a mano.
 - Due test lo fanno rispettare (`tests/real-prices.test.ts`): nessun importo nei testi del sito, nessun prezzo Televet negli articoli. Le cifre di mercato dei vecchi articoli (quanto costa in generale una clinica o un farmaco) sono elencate lì, riga per riga.
 
+## Crawler e carico: le pagine pubbliche non devono pesare sul database (dal 27 dicembre 2026)
+
+Il 27/12 i crawler hanno fatto cadere il database (36.000 ricerche in un'ora) e poi lo hanno tenuto occupato per ore
+(300-450 pagine al minuto sull'annuario): ricerca e prenotazione, per le persone, impiegavano fino a 25 secondi.
+Regole per ogni pagina che si apre senza login:
+
+- **Niente lettura del database a ogni richiesta.** Le letture stanno dentro `kept(chiave, durata, lettura, { staleMs })`
+  (`src/lib/kept.ts`): una lettura ogni tanto per istanza, e l'ultimo risultato se il database non risponde.
+- **Mai una tabella intera mentre il sito gira.** Gli elenchi grandi si scrivono alla build: `src/generated/`
+  (`top-towns.json`, `country-towns.json`) e `public/dir-data/` (l'annuario: `scripts/build-directory.ts`, letto da
+  `src/lib/directory-built.ts`). Le pagine dell'annuario e le sitemap non leggono il database.
+- **Mai aspettare una promessa avviata da un'altra richiesta** (registri di promesse a livello di modulo): su
+  Cloudflare Workers, se il primo visitatore se ne va il suo lavoro viene abbandonato e chi aspetta resta bloccato.
+  Tra richieste si condividono solo risultati finiti (`kept`).
+- **Liste di veterinari con orari:** `slotPreview` / `nextSlot`, che leggono l'agenda con `src/lib/agenda-reads.ts`
+  (una volta per veterinario). Non richiamare `busyFor` in un ciclo sulle prestazioni.
+- **Nessun link verso una pagina che può non esistere** (es. `/{servizio}/{città}`): prima `townHasService()` di
+  `src/lib/city-services.ts`. I link morti mandano i crawler su migliaia di 404.
+- **Crawler:** nessuno è bloccato nel codice. `src/middleware.ts` + `src/lib/crawl-budget.ts` rispondono 429 con
+  `Retry-After` a un crawler dichiarato che supera 6 pagine in 10 s per istanza; Google, Bing, Apple, anteprime dei
+  link e assistenti IA (`…-User`) non vengono mai rallentati. Farsi trovare dalle IA è una priorità di Adriana:
+  `robots.txt` resta aperto a tutti e `/llms.txt` (`src/lib/llms.ts`) descrive il sito con dati reali.
+- **Ogni push su `main` è una build che legge il database** (script di prebuild e pagine statiche): un solo push per
+  blocco di lavoro, non uno per correzione.
+
 ## Cosa non toccare senza accordo
 - Prenotazioni, pagamenti e disponibilità: `src/app/api/bookings`, `src/lib/payments`, `src/lib/availability.ts`, `src/lib/busy.ts`, `src/lib/travel.ts`, webhook Stripe/Mercado Pago.
 - Database: `supabase/migrations` (le migrazioni già applicate non si modificano mai; se serve, se ne aggiunge una nuova).

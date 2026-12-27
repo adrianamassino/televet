@@ -9,8 +9,8 @@ import { CANONICAL_HOST, INDEXABLE, SITE } from "@/lib/seo";
  * crawler, each one costs a full availability computation, and none of them is meant to be indexed.
  * Booking pages (/reserver/…) are blocked as well: they are never indexed and each one works out a vet's free times.
  * Crawl-delay asks crawlers to leave time between two pages (Google ignores it; Bing and most AI crawlers follow it).
- * ShapBot (Parallel's index for AI search) loaded 300 to 450 pages a minute on 27/12/2026: it gets its own, longer delay,
- * which its documentation says it follows. A group of its own replaces "*" for that crawler, so the paths are repeated.
+ * ShapBot (Parallel's index for AI search) loaded 300 to 450 pages a minute on 27/12/2026; its documentation says it
+ * follows Crawl-delay, so the general pause is enough for it too, now that the pages it walks no longer read the database.
  */
 const CLOSED = ["/api/", "/admin", "/visio/", "/auth/", "/m/", "/booking/", "/dir-data/", "/*/reserver/", "/*?*sort=", "/*/recherche?"];
 /** robots.txt for the address the visitor used. Only https://televet.co opens the site to crawlers: a test address
@@ -21,7 +21,6 @@ export function robotsFor(host: string): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: CLOSED, crawlDelay: 2 },
-      { userAgent: "ShapBot", allow: "/", disallow: CLOSED, crawlDelay: 10 },
     ],
     sitemap: `${SITE}/sitemap_index.xml`,
   };
