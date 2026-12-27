@@ -40,30 +40,31 @@ const nextConfig = {
     return indexable ? [{ source: "/:path*", missing: [{ type: "host", value: "televet.co" }], headers: noindex }, unlisted] : [{ source: "/:path*", headers: noindex }];
   },
   // 301 redirects from the current Wix site so existing Google rankings are kept
+  // A home is written without a final slash (/fr/fr): with one, Next answers with a second redirect to the form without.
   async redirects() {
     return [
       // one address only: www.televet.co always answers with a permanent redirect to televet.co (same page)
       { source: "/:path*", has: [{ type: "host", value: "www.televet.co" }], destination: "https://televet.co/:path*", permanent: true },
       { source: "/veterinaire", destination: "/fr/fr/pro", permanent: true },
-      { source: "/services-veterinaires-1-2", destination: "/fr/fr/", permanent: true },
+      { source: "/services-veterinaires-1-2", destination: "/fr/fr", permanent: true },
       { source: "/blog", destination: "/fr/fr/blog", permanent: true },
       // Wix category/tag pages have no equivalent: send them to the blog index
       { source: "/blog/categories/:path*", destination: "/fr/fr/blog", permanent: true },
       { source: "/blog/tags/:path*", destination: "/fr/fr/blog", permanent: true },
       // every Wix language version: home, blog, tags, pro page (the Polish home alone brings hundreds of clicks a month)
       ...Object.entries(HOME).filter(([l]) => l !== "fr").flatMap(([l, cc]) => [
-        { source: `/${l}`, destination: `/${l}/${cc}/`, permanent: true },
+        { source: `/${l}`, destination: `/${l}/${cc}`, permanent: true },
         { source: `/${l}/blog`, destination: `/${l}/${cc}/blog`, permanent: true },
         { source: `/${l}/blog/:kind(categories|tags)/:path*`, destination: `/${l}/${cc}/blog`, permanent: true },
         { source: `/${l}/veterinaire`, destination: `/${l}/${cc}/pro`, permanent: true },
       ]),
       ...OTHER_LANGS.flatMap((l) => [
-        { source: `/${l}`, destination: "/en/gb/", permanent: true },
-        { source: `/${l}/:path*`, destination: "/en/gb/", permanent: true },
+        { source: `/${l}`, destination: "/en/gb", permanent: true },
+        { source: `/${l}/:path*`, destination: "/en/gb", permanent: true },
       ]),
       // old Wix service pages (still indexed, and linked from the articles)
-      { source: "/home-a", destination: "/fr/fr/", permanent: true },
-      { source: "/services-veterinaires-:n(.*)", destination: "/fr/fr/", permanent: true },
+      { source: "/home-a", destination: "/fr/fr", permanent: true },
+      { source: "/services-veterinaires-:n(.*)", destination: "/fr/fr", permanent: true },
       { source: "/teleconsultation-veterinaire", destination: "/fr/fr/teleconsultation-veterinaire", permanent: true },
       { source: "/teleconsultation-veterinaire-:n(.*)", destination: "/fr/fr/teleconsultation-veterinaire", permanent: true },
       { source: "/veterinaire-a-domicile-paris", destination: "/fr/fr/veterinaire-a-domicile/paris", permanent: true },
@@ -78,9 +79,9 @@ const nextConfig = {
       { source: "/vet-setup", destination: "/fr/fr/pro", permanent: true },
       { source: "/vet-setup-es", destination: "/es/es/pro", permanent: true },
       { source: "/vet-setup-it", destination: "/it/it/pro", permanent: true },
-      { source: "/:p(partners|archos-yuko|animalis|veterinaire-pont-neuilly|blank|blank-1)", destination: "/fr/fr/", permanent: true },
+      { source: "/:p(partners|archos-yuko|animalis|veterinaire-pont-neuilly|blank|blank-1)", destination: "/fr/fr", permanent: true },
       ...Object.entries(HOME).filter(([l]) => l !== "fr").flatMap(([l, cc]) => [
-        { source: `/${l}/services-veterinaires-:n(.*)`, destination: `/${l}/${cc}/`, permanent: true },
+        { source: `/${l}/services-veterinaires-:n(.*)`, destination: `/${l}/${cc}`, permanent: true },
         { source: `/${l}/teleconsult:rest(.*)`, destination: `/${l}/${cc}/${VIDEO[l]}`, permanent: true },
         { source: `/${l}/blog/hashtags/:path*`, destination: `/${l}/${cc}/blog`, permanent: true },
       ]),

@@ -55,7 +55,8 @@ export interface SitemapData {
 export function buildEntries(d: SitemapData): Entry[] {
   const out: Entry[] = [];
   const live = d.countries.filter((c) => COUNTRIES[c] && !UNLISTED.has(c));
-  out.push(...group("pages", versionsOf(live, (l, c) => `/${l}/${c}/`)));
+  // The home is listed as the page names itself (canonical /fr/fr): with a final slash it is a redirect, and a sitemap lists pages, not redirects.
+  out.push(...group("pages", versionsOf(live, (l, c) => `/${l}/${c}`)));
   for (const pg of ["pro", "pricing", "contact"]) out.push(...group("pages", versionsOf(live, (l, c) => `/${l}/${c}/${pg}`)));
   out.push(...group("pages", versionsOf(live, (l, c) => `/${l}/${c}/faq`, (l) => d.faqLangs.includes(l))));
 

@@ -257,7 +257,7 @@ test("llms.txt: real countries, real prices, the vets that take bookings, and no
   assert.match(text, /in an emergency[^\n]*go straight to the nearest emergency veterinary clinic/i, "the rule for emergencies is in the summary");
   assert.match(text, /Vets can be booked today in: France \(1\), Italy \(1\)\./, "only practices that take bookings are counted");
   assert.match(text, /France: video consultation from 20[\s\u00a0\u202f]€, home visit from 85[\s\u00a0\u202f]€; Italy: video consultation from 15[\s\u00a0\u202f]€/, "the prices are the real lowest ones, per country");
-  assert.match(text, /## France \(français\)\n\n- \[Televet France\]\(https:\/\/televet\.co\/fr\/fr\/\)/);
+  assert.match(text, /## France \(français\)\n\n- \[Televet France\]\(https:\/\/televet\.co\/fr\/fr\)/);
   assert.match(text, /## France \(English\)/); assert.match(text, /## Italy \(italiano\)/);
   assert.match(text, /\[Questions fréquentes\]\(https:\/\/televet\.co\/fr\/fr\/faq\)/);
   assert.match(text, /\[Tous les articles\]\(https:\/\/televet\.co\/fr\/fr\/blog\): 67 pet health guides/);
@@ -268,7 +268,7 @@ test("llms.txt: real countries, real prices, the vets that take bookings, and no
   assert.match(text, /- \[Dr Exemple\]\(https:\/\/televet\.co\/fr\/fr\/veterinaire\/dr-exemple\): video consultation, home visit — Paris — France/);
   assert.doesNotMatch(text, /Clinique fermée|Sin servicios/, "a practice that takes no booking is not listed");
   assert.match(text, /## Other countries\n\nNo vet can be booked there yet\./);
-  assert.match(text, /- \[Televet Germany\]\(https:\/\/televet\.co\/de\/de\/\): Deutsch, English — \[Für Tierärzte\]/);
+  assert.match(text, /- \[Televet Germany\]\(https:\/\/televet\.co\/de\/de\): Deutsch, English — \[Für Tierärzte\]/);
   assert.match(text, /- \[Televet Spain\][^\n]*\[Directorio de clínicas\]\(https:\/\/televet\.co\/es\/es\/annuaire\)/);
   assert.doesNotMatch(text, /\{\?|\{video\}|\{home\}|undefined|null|NaN/, "no placeholder and no missing value");
   assert.doesNotMatch(text, /\bmg\b|\bdose|diagnos(e|is) online|prescri(be|ption)s? online/i, "no dose, and no promise of a diagnosis or a prescription online");

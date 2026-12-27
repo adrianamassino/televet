@@ -74,7 +74,7 @@ export function buildLlms(d: LlmsData): string {
     const L = linkCopy(l), base = `${SITE}/${l}/${cc.toLowerCase()}`, v = price(cc, "video"), h = price(cc, "home");
     const local = new Intl.DisplayNames([l], { type: "region" }).of(cc) ?? cc;
     out.push(`## ${english.of(cc)} (${LANG_NAME[l] ?? l})`, "",
-      `- [Televet ${local}](${base}/): home page`,
+      `- [Televet ${local}](${base}): home page`,
       // a kind of appointment is listed only where a vet of the country takes bookings for it
       ...(offers(cc, "video") ? [`- [${L.video}](${serviceHref(base, l, "video")}): video consultation with a vet${v ? `, from ${v}` : ""}`] : []),
       ...(offers(cc, "home") ? [`- [${L.home}](${serviceHref(base, l, "home")}): a vet comes to the owner's home${h ? `, from ${h}` : ""}`] : []),
@@ -98,7 +98,7 @@ export function buildLlms(d: LlmsData): string {
     out.push("## Other countries", "", "No vet can be booked there yet. Vets and clinics can sign up, and pet owners find the health guides in their language.", "");
     for (const cc of others) {
       const l = COUNTRIES[cc].languages[0], L = linkCopy(l), base = `${SITE}/${l}/${cc.toLowerCase()}`;
-      out.push(`- [Televet ${english.of(cc)}](${base}/): ${COUNTRIES[cc].languages.map((x) => LANG_NAME[x] ?? x).join(", ")} — [${L.pro}](${base}/pro)${d.directory.includes(cc) ? ` — [${L.dir}](${base}/annuaire)` : ""}`);
+      out.push(`- [Televet ${english.of(cc)}](${base}): ${COUNTRIES[cc].languages.map((x) => LANG_NAME[x] ?? x).join(", ")} — [${L.pro}](${base}/pro)${d.directory.includes(cc) ? ` — [${L.dir}](${base}/annuaire)` : ""}`);
     }
     out.push("");
   }
