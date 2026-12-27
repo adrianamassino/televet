@@ -49,7 +49,7 @@ export default async function ClinicPage({ params, searchParams }: P) {
   const base = `${SITE}/${lang}/${country}`, rel = `/${lang}/${country}`;
   const addr = [p.address, [p.postal_code, p.city].filter(Boolean).join(" ")].filter(Boolean).join(", ");
   const canBook = services.length > 0 && p.booking_enabled !== false;
-  const next = canBook ? await nextSlot(p.id, p.timezone) : null;
+  const next = canBook ? await nextSlot(p.id, p.timezone, ["video","clinic","home"].includes(mode) ? mode : undefined) : null;
   const fmtNext = next ? new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: p.timezone }).format(new Date(next.start)) : null;
   const book = `${rel}/reserver/${p.slug}?type=${mode}`;
   const nav = [

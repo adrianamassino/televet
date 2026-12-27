@@ -18,7 +18,9 @@ export default async function Page({ params, searchParams }: P) {
   const { data: p } = await db.from("practices")
     .select("id, name, timezone, country, logo_url, kind, postal_code, city, commission_pct, commission_fixed_cents, services(id, practitioner_id, type, custom_name, catalog_code, duration_min, price_cents, currency, online_payment, active), practitioners(id, active, approved, commission_pct, commission_fixed_cents)")
     .eq("slug", slug).eq("country", c.code).eq("published", true).maybeSingle();
-  const pr = p?.practitioners?.find((x: { id: string; active: boolean; approved: boolean }) => x.active && x.approved && (!vet || x.id === vet)) ?? p?.practitioners?.find((x: { active: boolean; approved: boolean }) => x.active && x.approved);
+  const preferred = p?.services?.find((s: {id:string; type:string; active:boolean; practitioner_id:string|null}) =>
+    s.active && s.practitioner_id && (service ? s.id === service : s.type === type))?.practitioner_id;
+  const pr = p?.practitioners?.find((x: { id: string; active: boolean; approved: boolean }) => x.active && x.approved && x.id === (vet || preferred)) ?? p?.practitioners?.find((x: { active: boolean; approved: boolean }) => x.active && x.approved);
   const priceOf = p ? await clientPricer(db, p) : (x: number) => x;
   const services: SvcIn[] = (p?.services ?? []).filter((s: { active: boolean; practitioner_id: string | null }) => s.active && (!s.practitioner_id || s.practitioner_id === pr?.id)).map((s: { id: string; type: SvcIn["type"]; custom_name: string | null; catalog_code: string | null; duration_min: number; price_cents: number; currency: string; online_payment: boolean }) => ({ id: s.id, type: s.type, name: serviceTitle(s, lang, "") || null, duration: s.duration_min, price: s.online_payment ? priceOf(s.price_cents, pr) : s.price_cents, currency: s.currency, onlinePayment: s.online_payment }));
   if (!p || !pr || services.length === 0) notFound();

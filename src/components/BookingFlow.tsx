@@ -59,8 +59,10 @@ const X: Record<string, { steps: [string, string, string, string]; sum: string; 
 function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void; onErr: (m: string) => void }) {
   const stripe = useStripe(), elements = useElements(); const [busy, setBusy] = useState(false);
   return <form onSubmit={async (e) => { e.preventDefault(); if (!stripe || !elements) return; setBusy(true);
-    const { error } = await stripe.confirmPayment({ elements, redirect: "if_required", confirmParams: { return_url: window.location.href } });
-    setBusy(false); if (error) onErr(error.message ?? "payment"); else onDone(); }}>
+    const { error, paymentIntent } = await stripe.confirmPayment({ elements, redirect: "if_required", confirmParams: { return_url: window.location.href } });
+    setBusy(false); if (error) onErr(error.message ?? t.retry);
+    else if (paymentIntent && ["succeeded", "requires_capture"].includes(paymentIntent.status)) onDone();
+    else onErr(t.retry); }}>
     <PaymentElement />
     <button className="btn" disabled={busy || !stripe}>{busy ? t.paying : t.pay}</button></form>;
 }
@@ -85,7 +87,7 @@ export default function BookingFlow({ lang, country, slug, practiceName, practit
   const [motive, setMotive] = useState(""), [address, setAddress] = useState(""), [access, setAccess] = useState(""), [consent, setConsent] = useState(false);
   const [secret, setSecret] = useState(""), [price, setPrice] = useState(0);
   const stripePromise = useMemo(() => (stripeKey ? loadStripe(stripeKey) : null), [stripeKey]);
-  const err = (m: string) => setMsg(t.err + m);
+  const err = (m: string) => setMsg(m.includes("internal_error") ? t.retry : t.err + m);
   const here = typeof window === "undefined" ? "" : window.location.pathname + window.location.search;
 
   // once, on arrival: who is signed in, and the form parked before a trip to Google or Apple (sent at once when it was complete)
@@ -235,12 +237,12 @@ export default function BookingFlow({ lang, country, slug, practiceName, practit
       {step === "pay" && stripePromise && secret && <section><h2>{t.total}: {money(price, svc!.currency)}</h2>
         <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={() => { track("booking_paid", { service: svc?.type }); setStep("done"); }} onErr={err} /></Elements></section>}
       {step === "pay" && !stripePromise && <p role="alert">{t.retry}</p>}
-      {step === "done" && <section><h2>{t.doneT}</h2><p>{practiceName} · {petName}</p>
+      {step === "done" && <section><h2>{t.doneT}</h2><p>{practiceName} · {pets.find(p => p.id === petId)?.name ?? petName}</p>
         {slot && <time dateTime={slot.start}>{new Date(slot.start).toLocaleString(lang, {timeZone: timezone})}</time>}
         <p><a className="btn" href={`/${lang}/${country.toLowerCase()}/compte`}>{t.appointments}</a></p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
       {msg && <p role="alert" className="alert">{msg}</p>}
       </div>
-      {step !== "done" && <aside className="bk-sum" aria-label={x.sum}>
+      {step !== "done" && <aside className="bk-sum" data-step={step} aria-label={x.sum}>
         <div className="bk-who">{logo ? <img src={logo} alt="" /> : <span className="bk-mono" aria-hidden>{practiceName.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>}<div><b>{practiceName}</b>{place && <small>{place}</small>}</div></div>
         <h2>{x.sum}</h2>
         {svc ? <dl>

@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
 type P = { params: Promise<{ lang: string; country: string }>; searchParams: Promise<{ q?: string; type?: string; when?: string; lang?: string; sp?: string }> };
 type Svc = { type: string; active: boolean; price_cents: number; currency: string; online_payment: boolean };
 type Row = { id: string; name: string; slug: string; kind: string; headline: string | null; address: string | null; postal_code: string | null; city: string | null; timezone: string; country: string;
-  logo_url: string | null; cover_url: string | null; languages: string[] | null; species: string[] | null; lat: number | null; lng: number | null; booking_enabled: boolean | null; commission_pct: number | null; commission_fixed_cents: number | null; featured_rank: number | null; services: Svc[]; service_zones: ServiceZone[] };
+  logo_url: string | null; cover_url: string | null; languages: string[] | null; species: string[] | null; lat: number | null; lng: number | null; booking_enabled: boolean | null; commission_pct: number | null; commission_fixed_cents: number | null; featured_rank: number | null; practitioners?: { display_name: string; photo_url: string | null; title: string | null; active: boolean; approved: boolean }[]; services: Svc[]; service_zones: ServiceZone[] };
 const TYPES = ["home", "video", "clinic"] as const;
 const ICON: Record<string, string> = { home: "housePaw", video: "monitor", clinic: "clinic" };
 
@@ -42,7 +42,7 @@ export default async function Results({ params, searchParams }: P) {
     // The vets of a country are read once a minute, not on every request: a wave of visits (or of robots) then costs
     // one read, and the last known list is shown if the database does not answer. The rows are shared: never modify them.
     list = await kept(`search:practices:${cc}`, 60_000, async () => {
-      const { data, error } = await db.from("practices").select("id, name, slug, kind, headline, address, postal_code, city, timezone, country, logo_url, cover_url, languages, species, lat, lng, booking_enabled, commission_pct, commission_fixed_cents, featured_rank, services(type, active, price_cents, currency, online_payment), service_zones(*)").eq("country", cc).eq("published", true).limit(500);
+      const { data, error } = await db.from("practices").select("id, name, slug, kind, headline, address, postal_code, city, timezone, country, logo_url, cover_url, languages, species, lat, lng, booking_enabled, commission_pct, commission_fixed_cents, featured_rank, practitioners(display_name,photo_url,title,active,approved), services(type, active, price_cents, currency, online_payment), service_zones(*)").eq("country", cc).eq("published", true).limit(500);
       if (error) throw new Error(error.message);
       return (data ?? []) as unknown as Row[];
     }, { staleMs: 15 * 60_000 });
@@ -148,16 +148,19 @@ export default async function Results({ params, searchParams }: P) {
     const areaLabel = areas.length ? areas.slice(0, 3).join(", ") : "";
     const showCity = p.city && !norm(areaLabel).includes(norm(p.city));
     const now = ymd(new Date(), p.timezone), today = !!next && ymd(new Date(next.first), p.timezone) === now;
-    const pin = k === "clinic" ? pinOf.get(`r-${p.slug}`) : undefined, pic = p.logo_url || p.cover_url;
+    const staff = p.practitioners?.filter(v => v.active && v.approved);
+    const vet = k !== "clinic" && p.kind === "vet" && staff?.length === 1 ? staff[0] : null;
+    const pin = k === "clinic" ? pinOf.get(`r-${p.slug}`) : undefined, pic = vet?.photo_url || p.logo_url || p.cover_url;
     let rank = 0; // days that have free times, in order: phones show the first three
     return (
       <li key={p.id} id={k === "clinic" ? `r-${p.slug}` : undefined} className="rs-card">
         <div className="rs-id">
           <a className={`rs-media${pic ? "" : ` rs-mono m${tint(p.name)}${initials(p.name).length < 2 ? " one" : ""}`}`} href={href} tabIndex={-1} aria-hidden>
-            {pic ? <img className={p.logo_url ? "rs-logo" : undefined} src={pic} alt="" loading="lazy" /> : initials(p.name)}
+            {pic ? <img className={!vet?.photo_url && p.logo_url ? "rs-logo" : undefined} src={pic} alt="" loading="lazy" /> : initials(p.name)}
           </a>
           <div className="rs-who">
-            <h3 className="rs-name"><a href={href}>{p.name}</a></h3>
+            <h3 className="rs-name"><a href={href}>{vet ? [vet.title,vet.display_name].filter(Boolean).join(" ") : p.name}</a></h3>
+            {vet && <small>{p.name}</small>}
             {k === "home" && <div className="rs-area">
               <VI n="pin" size={18} />
               <span>{areaLabel ? [showCity && p.city, areaLabel].filter(Boolean).join(" · ") : location || pick(welcome, lang, country).unknownArea}</span>
@@ -214,11 +217,11 @@ export default async function Results({ params, searchParams }: P) {
           <h1 className="rs-h1">{heading}</h1>
           <p className="rs-sub">{unique ? `${s.found(unique)} · ${s.sortNext}` : s.sortNext}</p>
           <div className="rs-bar">
-            <details className="mode-choice"><summary>{type ? t.tabs[type as keyof typeof t.tabs] : s.all}</summary>
+            <details name="results-options" className="mode-choice"><summary>{type ? t.tabs[type as keyof typeof t.tabs] : s.all}</summary>
             <nav className="rs-modes" aria-label={s.modes}>
               {MODES.map((k) => <a key={k || "all"} href={link(k)} className={type === k ? "on" : undefined} aria-current={type === k ? "page" : undefined}>{k ? <><VI n={ICON[k]} size={20} />{t.tabs[k]}</> : s.all}</a>)}
             </nav></details>
-            <details className="mode-choice"><summary>{fWhen === "3d" ? s.fSoon : fWhen ? s.fToday : s.sortNext}</summary>
+            <details name="results-options" className="mode-choice"><summary>{fWhen === "3d" ? s.fSoon : fWhen ? s.fToday : s.next}</summary>
               <nav className="rs-modes" aria-label={s.sortNext}>
                 <a href={withF({when:""})}>{s.fAll}</a>
                 <a href={withF({when:"today"})}>{s.fToday}</a>
@@ -256,7 +259,7 @@ export default async function Results({ params, searchParams }: P) {
             if (!type && g.k === "clinic" && !g.cards.length) return null;
             const [title, desc] = SEC[g.k];
             return <section key={g.k} className={`rs-sec rs-sec-${g.k}`} aria-labelledby={`rs-h-${g.k}`}>
-              <header className="rs-sec-head"><span className="rs-sec-ico"><VI n={ICON[g.k]} size={24} tone="white" /></span>
+              <header className={type ? "sr-only" : "rs-sec-head"}><span className="rs-sec-ico"><VI n={ICON[g.k]} size={24} tone="white" /></span>
                 <div><h2 id={`rs-h-${g.k}`}>{title}{g.cards.length ? <small>{s.found(g.cards.length)}</small> : null}</h2>{desc && <p>{desc}</p>}</div>
                 {!type && g.cards.length > 0 && <a className="rs-all" href={link(g.k)}>{s.seeAll}</a>}</header>
               {g.cards.length ? <ol className="rs-list">{g.cards.map((c) => card(c, g.k))}</ol>
