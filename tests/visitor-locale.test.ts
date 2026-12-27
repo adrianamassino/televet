@@ -30,3 +30,17 @@ test("visitor locale: always a pair the site really serves", () => {
     assert.ok(cfg.languages.includes(lang), `${lang} is not a language of ${country}`);
   }
 });
+
+// 27/12/2026: "every Spanish-speaking country should have its own page" (Adriana).
+test("every Spanish-speaking country has its own version, and its visitors land on it", () => {
+  const spanish = ["ES", "MX", "AR", "UY", "CL", "CO", "PE", "EC", "BO", "VE", "PY", "CR", "PA", "DO", "GT", "HN", "SV", "NI", "PR"];
+  for (const cc of spanish) {
+    assert.ok(COUNTRIES[cc], cc);
+    assert.equal(COUNTRIES[cc].languages.includes("es"), true, cc);
+    assert.deepEqual(visitorLocale(new Headers({ "cf-ipcountry": cc, "accept-language": "es-419,es;q=0.9" })), { lang: "es", country: cc.toLowerCase() }, cc);
+    assert.doesNotThrow(() => new Intl.NumberFormat(COUNTRIES[cc].locale, { style: "currency", currency: COUNTRIES[cc].currency }).format(20), cc);
+  }
+  assert.equal(COUNTRIES.CU, undefined, "Cuba is left out: the payment providers cannot serve it");
+  assert.deepEqual(visitorLocale(new Headers({ "cf-ipcountry": "PR", "accept-language": "en-US,en;q=0.9" })), { lang: "en", country: "pr" }, "Puerto Rico also speaks English");
+  assert.deepEqual(visitorLocale(new Headers({ "cf-ipcountry": "CU", "accept-language": "es" })), { lang: "es", country: "es" }, "a country we do not serve gets the default version of its language");
+});

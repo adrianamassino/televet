@@ -59,6 +59,13 @@ Regole per ogni pagina che si apre senza login:
 - **Ogni push su `main` è una build che legge il database** (script di prebuild e pagine statiche): un solo push per
   blocco di lavoro, non uno per correzione.
 
+## Paesi: una versione del sito per paese (dal 27 dicembre 2026)
+Adriana vuole che ogni paese abbia la sua versione (`/es/pe/`, `/en/au/`, `/pt/br/`…) e che compaia nelle ricerche del posto. Oggi i paesi sono 36: tutti quelli di lingua spagnola hanno la loro (Cuba no: i pagamenti non sono possibili).
+- **Aprire un paese**: una riga in `COUNTRIES` (`src/lib/countries.ts`: valuta, lingue, fuso, fornitore di pagamento, codice postale), la stessa riga nella tabella `countries` con una migrazione (le chiavi esterne di `practices`, `owners`, `cities`, `directory_listings` la richiedono) e nella tabella dell'app (`mobile/src/copy/index.ts`: un test tiene uguali app e sito). L'hreflang, il reindirizzamento della home secondo il paese del visitatore e le sitemap seguono da soli.
+- **Pubblicato** (`countries.published`) = nelle sitemap e in `llms.txt`. Lo decide Adriana, paese per paese.
+- **Non proposti** (`UNLISTED` in `countries.ts`: Madagascar e Bermuda, decisione di Adriana del 27/12): la versione esiste e un veterinario può iscriversi, ma i motori di ricerca non ne sanno nulla (nessun hreflang, `noindex`, mai in sitemap). `next.config.mjs` ripete i due codici: un test controlla che restino allineati.
+- **Pagamenti**: Stripe apre conti solo nei paesi del suo elenco, Mercado Pago in AR, BR, CL, CO, MX, PE, UY. Negli altri (gran parte dell'America centrale, EC, BO, VE, PY, PR, IL) il veterinario può iscriversi ma l'incasso online va organizzato a parte: non prometterlo nei testi.
+
 ## Cosa non toccare senza accordo
 - Prenotazioni, pagamenti e disponibilità: `src/app/api/bookings`, `src/lib/payments`, `src/lib/availability.ts`, `src/lib/busy.ts`, `src/lib/travel.ts`, webhook Stripe/Mercado Pago.
 - Database: `supabase/migrations` (le migrazioni già applicate non si modificano mai; se serve, se ne aggiunge una nuova).

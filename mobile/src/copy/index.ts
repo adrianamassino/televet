@@ -333,6 +333,7 @@ export const COUNTRY_LANGS: Record<string, string[]> = {
   FR: ["fr", "en"], BE: ["fr", "nl", "en"], CH: ["fr", "de", "it", "en"], IT: ["it", "en"], ES: ["es", "en"], PT: ["pt", "en"], DE: ["de", "en"], AT: ["de", "en"],
   PL: ["pl", "en"], GB: ["en"], US: ["en", "es"], AU: ["en"], MX: ["es", "en"], AR: ["es"], UY: ["es"], CL: ["es"], BR: ["pt"],
   CO: ["es"], AE: ["en"], RO: ["en"], IL: ["en"], MG: ["fr", "en"], BM: ["en"],
+  PE: ["es"], EC: ["es"], BO: ["es"], VE: ["es"], PY: ["es"], CR: ["es"], PA: ["es"], DO: ["es"], GT: ["es"], HN: ["es"], SV: ["es"], NI: ["es"], PR: ["es", "en"],
 };
 export const COUNTRY_NAMES: Record<string, E> = {
   FR: ["France", "Francia", "France", "Francia"], IT: ["Italie", "Italia", "Italy", "Italia"], ES: ["Espagne", "Spagna", "Spain", "España"], BE: ["Belgique", "Belgio", "Belgium", "Bélgica"],
@@ -341,7 +342,9 @@ export const COUNTRY_NAMES: Record<string, E> = {
   MX: ["Mexique", "Messico", "Mexico", "México"], AR: ["Argentine", "Argentina", "Argentina", "Argentina"], UY: ["Uruguay", "Uruguay", "Uruguay", "Uruguay"], CL: ["Chili", "Cile", "Chile", "Chile"], BR: ["Brésil", "Brasile", "Brazil", "Brasil"],
   CO: ["Colombie", "Colombia", "Colombia", "Colombia"], AE: ["Émirats arabes unis", "Emirati Arabi Uniti", "United Arab Emirates", "Emiratos Árabes Unidos"], RO: ["Roumanie", "Romania", "Romania", "Rumania"],
   IL: ["Israël", "Israele", "Israel", "Israel"], MG: ["Madagascar", "Madagascar", "Madagascar", "Madagascar"], BM: ["Bermudes", "Bermuda", "Bermuda", "Bermudas"],
+  PE: ["Pérou", "Perù", "Peru", "Perú"], EC: ["Équateur", "Ecuador", "Ecuador", "Ecuador"], BO: ["Bolivie", "Bolivia", "Bolivia", "Bolivia"], VE: ["Venezuela", "Venezuela", "Venezuela", "Venezuela"], PY: ["Paraguay", "Paraguay", "Paraguay", "Paraguay"], CR: ["Costa Rica", "Costa Rica", "Costa Rica", "Costa Rica"], PA: ["Panama", "Panama", "Panama", "Panamá"],
+  DO: ["République dominicaine", "Repubblica Dominicana", "Dominican Republic", "República Dominicana"], GT: ["Guatemala", "Guatemala", "Guatemala", "Guatemala"], HN: ["Honduras", "Honduras", "Honduras", "Honduras"], SV: ["Salvador", "El Salvador", "El Salvador", "El Salvador"], NI: ["Nicaragua", "Nicaragua", "Nicaragua", "Nicaragua"], PR: ["Porto Rico", "Porto Rico", "Puerto Rico", "Puerto Rico"],
 };
-export const COUNTRY_ORDER = ["FR", "IT", "ES", "BE", "CH", "PT", "DE", "AT", "PL", "GB", "US", "AU", "MX", "AR", "UY", "CL", "BR", "CO", "AE", "RO", "IL", "MG", "BM"] as const;
+export const COUNTRY_ORDER = ["FR", "IT", "ES", "BE", "CH", "PT", "DE", "AT", "PL", "GB", "US", "AU", "MX", "AR", "UY", "CL", "BR", "CO", "PE", "EC", "BO", "VE", "PY", "CR", "PA", "DO", "GT", "HN", "SV", "NI", "PR", "AE", "RO", "IL", "MG", "BM"] as const;
 /** Language to use in a website address for this country: the app's language when the site has it there, otherwise the country's main language. */
 export const siteLang = (lang: string, country: string) => { const l = COUNTRY_LANGS[country] ?? ["en"]; return l.includes(lang) ? lang : l[0]; };

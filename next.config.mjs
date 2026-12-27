@@ -35,7 +35,9 @@ const nextConfig = {
   async headers() {
     const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     const indexable = (process.env.APP_URL || "https://televet.co").replace(/\/$/, "") === "https://televet.co";
-    return indexable ? [{ source: "/:path*", missing: [{ type: "host", value: "televet.co" }], headers: noindex }] : [{ source: "/:path*", headers: noindex }];
+    // Countries that exist but are not put forward (UNLISTED in src/lib/countries.ts: Madagascar, Bermuda) are never indexed.
+    const unlisted = { source: "/:lang/:country(mg|bm)/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] };
+    return indexable ? [{ source: "/:path*", missing: [{ type: "host", value: "televet.co" }], headers: noindex }, unlisted] : [{ source: "/:path*", headers: noindex }];
   },
   // 301 redirects from the current Wix site so existing Google rankings are kept
   async redirects() {

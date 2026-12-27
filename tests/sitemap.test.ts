@@ -69,3 +69,24 @@ test("seo: the site is indexable only at its final address", async () => {
   const { INDEXABLE, SITE } = await import("../src/lib/seo");
   assert.equal(INDEXABLE, SITE === "https://televet.co");
 });
+
+// 27/12/2026, Adriana: "Madagascar non lo fare, neanche Bermuda", and "ogni paese ispanohablante avesse la sua pagina".
+import { readFileSync } from "node:fs";
+import { COUNTRIES, UNLISTED } from "../src/lib/countries";
+import { alternates, pageMetadata } from "../src/lib/seo";
+test("unlisted countries are not shown to search engines; every other country is", () => {
+  const home = (l: string, c: string) => `/${l}/${c.toLowerCase()}/`;
+  const langs = (alternates("fr", "fr", home) as { languages: Record<string, string> }).languages;
+  for (const cc of UNLISTED) {
+    assert.ok(COUNTRIES[cc], `${cc} still exists: a vet there can sign up`);
+    assert.equal(Object.keys(langs).some((k) => k.endsWith(`-${cc}`)), false, `no hreflang towards ${cc}`);
+    assert.deepEqual(pageMetadata({ title: "t", description: "d", lang: COUNTRIES[cc].languages[0], country: cc.toLowerCase(), path: home }).robots, { index: false, follow: true });
+    assert.match(readFileSync("next.config.mjs", "utf8"), new RegExp(`:country\\([a-z|]*\\b${cc.toLowerCase()}\\b[a-z|]*\\)`), `next.config.mjs sends noindex for ${cc}`);
+  }
+  for (const cc of Object.keys(COUNTRIES)) if (!UNLISTED.has(cc)) for (const l of COUNTRIES[cc].languages) assert.equal(langs[`${l}-${cc}`], `https://televet.co/${l}/${cc.toLowerCase()}/`, `${l}-${cc}`);
+  assert.deepEqual((pageMetadata({ title: "t", description: "d", lang: "es", country: "pe", path: home }).robots as { index: boolean }).index, true);
+  const e = buildEntries({ countries: ["FR", "MG", "BM", "PE", "BO"], faqLangs: [], blog: [], practices: [], directoryCities: [] });
+  assert.equal(e.some((x) => /^\/[a-z]{2}\/(mg|bm)\//.test(x.path)), false, "never in a sitemap, even if someone sets published in the database");
+  const pe = e.find((x) => x.path === "/es/pe/");
+  assert.ok(pe && pe.alternates["es-PE"] && pe.alternates["es-BO"] && pe.alternates["fr-FR"], "Peru is listed with its hreflang");
+});

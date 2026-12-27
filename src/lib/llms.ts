@@ -1,4 +1,4 @@
-import { COUNTRIES } from "./countries";
+import { COUNTRIES, UNLISTED } from "./countries";
 import { SITE } from "./seo";
 import { linkCopy, serviceHref, speciesLinks } from "./site-links";
 import { priceText, type Floors } from "./real-prices";
@@ -35,7 +35,7 @@ const bookable = (p: LlmsPractice) => p.booking_enabled !== false && (p.services
 const kindsOf = (p: LlmsPractice) => ["video", "home", "clinic"].filter((k) => (p.services ?? []).some((s) => s.active && s.type === k));
 
 export function buildLlms(d: LlmsData): string {
-  const open = d.countries.filter((c) => COUNTRIES[c]);
+  const open = d.countries.filter((c) => COUNTRIES[c] && !UNLISTED.has(c));
   const vets = (cc: string) => d.practices.filter((p) => p.country === cc && bookable(p));
   const withVets = open.filter((c) => vets(c).length > 0).sort((a, b) => vets(b).length - vets(a).length || a.localeCompare(b));
   const others = open.filter((c) => !withVets.includes(c)).sort((a, b) => (english.of(a) ?? a).localeCompare(english.of(b) ?? b));
