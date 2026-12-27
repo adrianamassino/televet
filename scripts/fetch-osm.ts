@@ -8,13 +8,14 @@ import { mkdirSync, writeFileSync } from "fs";
 import { execFileSync } from "child_process";
 import { slugForListing } from "../src/lib/directory";
 
-type El = { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> };
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+export type El = { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> };
+// Public Overpass servers, tried in turn: the main one answers 429 when asked too often, the others take over.
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Overpass via curl: a region can take more than the 5 minutes Node's fetch waits for the first byte. */
-async function overpass(q: string): Promise<El[]> {
-  for (let i = 0; i < 8; i++) {
+export async function overpass(q: string): Promise<El[]> {
+  for (let i = 0; i < 12; i++) {
     const url = OVERPASS[i % OVERPASS.length];
     try {
       const out = execFileSync("curl", ["-sS", "-f", "--max-time", "1200", "-A", "Televet directory (contact@televet.co)", "--data-urlencode", `data=${q}`, url], { maxBuffer: 512 * 1024 * 1024 }).toString();
@@ -22,7 +23,7 @@ async function overpass(q: string): Promise<El[]> {
       if (!j.remark) return j.elements;
       console.log(`overpass incomplete (${j.remark.slice(0, 120)}), retry`); // a time-out returns partial data: never keep it
     } catch (e) { console.log(`overpass error ${(e as Error).message.slice(0, 120)}, retry`); }
-    await wait(15000 * (i + 1));
+    await wait(Math.min(10000 * (i + 1), 60000));
   }
   throw new Error("overpass unavailable");
 }
@@ -38,12 +39,12 @@ const REGIONS: Record<string, string[]> = {
   DE: ["BW", "BY", "BE", "BB", "HB", "HH", "HE", "MV", "NI", "NW", "RP", "SL", "SN", "ST", "SH", "TH"].map((x) => `DE-${x}`),
   BR: ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"].map((x) => `BR-${x}`),
 };
-async function byArea(cc: string, what: string): Promise<El[]> {
+export async function byArea(cc: string, what: string): Promise<El[]> {
   const parts = REGIONS[cc]?.map((r) => `area["ISO3166-2"="${r}"]->.a;`) ?? [`area["ISO3166-1"="${cc}"][admin_level=2]->.a;`];
   const seen = new Map<string, El>();
   for (const area of parts) {
     for (const e of await overpass(`[out:json][timeout:1100][maxsize:1073741824];${area}${what}(area.a);out center tags;`)) seen.set(`${e.type}/${e.id}`, e);
-    await wait(3000);
+    await wait(parts.length > 12 ? 8000 : 3000); // many regions in a row: slower, or the main server answers 429
   }
   return [...seen.values()];
 }
@@ -83,7 +84,8 @@ async function country(cc: string) {
 
 // One country that cannot be fetched (the public servers are busy) does not lose the others: each file is written as
 // soon as its country is done, and the run ends in error only after every country has been tried.
-(async () => {
+// (only when this file is the one launched: scripts/collect-contacts.ts borrows the Overpass reader above)
+if (/fetch-osm\.ts$/.test(process.argv[1] ?? "")) (async () => {
   const failed: string[] = [];
   for (const cc of process.argv.slice(2).map((x) => x.toUpperCase())) {
     try { await country(cc); } catch (e) { failed.push(cc); console.error(`${cc}: ${(e as Error).message}`); }
