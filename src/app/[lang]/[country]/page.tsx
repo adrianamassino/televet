@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { welcome } from "@/lib/welcome-copy";
-import { Calendar, CircleCheck, FolderPlus } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import { areaCopy, regionName, regionsOf } from "@/lib/regions";
 import { pick } from "@/lib/pick";
 import { faqWithPrices } from "@/lib/faq";
@@ -100,27 +100,32 @@ export default async function OwnerHome({ params }: P) {
             <img src="/brand/care.webp" alt="" width={1536} height={1024} fetchPriority="high" />
           </picture>
         </div>
-        <div className="care-steps">
-          {[Calendar, Video, House, FolderPlus].map((Icon,i) =>
-            <a key={i} href={base + ["/recherche","/recherche?type=video","/recherche?type=home","/compte"][i]}>
-              <Icon aria-hidden /><strong>{w.steps[i][0]}</strong>{w.steps[i][1]}
-            </a>)}
-        </div>
         <nav className="care-pets" aria-label={w.animals}>
           <h2>{w.animals}</h2>
+          <p>{L.animalGuide}</p>
           <div>{["dog","cat","rabbit","bird","reptile","equine"].map(code =>
             <a key={code} href={`${base}/recherche?sp=${code}`}>
-              <img loading="lazy" src={`/illus/tech-soft-pastel/${code}.webp`} width={158} height={127} alt="" />{pageName(code === "equine" ? "horse" : code, lang)} →
+              <img loading="lazy" src={`/illus/tech-soft-pastel/${code}.webp`} width={158} height={127} alt="" /><span>{pageName(code === "equine" ? "horse" : code, lang)}</span><ArrowRight size={16} aria-hidden />
             </a>)}</div>
         </nav>
       </section>
 
       <section id="how" className="tl-sec tl-how" aria-labelledby="how2-h"><div className="tv-wrap tl-how-grid">
         <figure className="tl-how-img" aria-hidden><Image src="/illus/tech-soft-pastel/vet.webp" alt="" width={500} height={445} sizes="(max-width:860px) 90vw, 44vw" /></figure>
-        <div><p className="tl-eye">{L.howEyebrow}</p><h2 id="how2-h">{L.howH}</h2>
+        <div><h2 id="how2-h">{L.howH}</h2>
           <ol className="tl-steps">{L.steps.map((x, i) => <li key={x}><b>{i + 1}</b><span>{x}</span></li>)}</ol>
-          <a className="tl-btn" href={`${base}/faq`}>{L.seeHow}<ArrowRight aria-hidden /></a></div>
+          <a className="tl-btn" href={`${base}/recherche`}>{L.seeHow}<ArrowRight aria-hidden /></a></div>
       </div></section>
+
+      <section id="services" className="tl-sec tl-svc" aria-labelledby="svc2-h"><div className="tv-wrap tl-svc-grid">
+        <div className="tl-intro"><h2 id="svc2-h">{L.svcH}</h2><p>{L.svcP}</p><a className="tl-ul" href={`${base}/recherche`}>{L.explore}<ArrowRight aria-hidden /></a></div>
+        <ul className="tl-cards">{L.cards.map((x, i) => { const img = ["vet-dachshund", "vet-cat", "vet-pomeranian", "vet-family"][i]; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/recherche`, `${base}/recherche?type=video`, `${base}/${speciesSlug("exotic", lang)}`][i]; return <li key={x}><a href={to}><Image sizes="(max-width: 860px) 45vw, 23vw" src={`/photos/${img}.jpg`} alt="" loading="lazy" width={733} height={733} /><span>{x}<ArrowRight aria-hidden /></span></a></li>; })}</ul>
+      </div></section>
+
+      {lang === "fr" && <section className="tv-sec" aria-labelledby="spec-h">
+        <header className="tv-head"><h2 id="spec-h">{L.specialtyHeading}</h2><p>Leur bien-être, notre passion : des vétérinaires partenaires pour chaque besoin, en téléconseil.</p></header>
+        <ul className="tv-spec-grid">{SPECIALTIES_FR.map((x) => <li key={x.t}><span aria-hidden>{x.e}</span><h3>{x.t}</h3><p>{x.d}</p><a href={`${base}/recherche?type=video`}>Prendre RDV →</a></li>)}</ul>
+      </section>}
 
       <section className="tl-tm" aria-labelledby="tm-h">
         <div className="tl-tm-img tl-illus" aria-hidden><Image src="/brand/visit.webp" alt="" width={1080} height={720} sizes="(max-width:860px) 90vw, 44vw" /></div>
@@ -129,11 +134,6 @@ export default async function OwnerHome({ params }: P) {
           <a className="tl-btn tl-btn-line" href="#services">{TVc.discover}<ArrowRight aria-hidden /></a>
         </div></div>
       </section>
-
-      <section id="services" className="tl-sec tl-svc" aria-labelledby="svc2-h"><div className="tv-wrap tl-svc-grid">
-        <div className="tl-intro"><p className="tl-eye">{L.svcEyebrow}</p><h2 id="svc2-h">{L.svcH}</h2><p>{L.svcP}</p><a className="tl-ul" href={`${base}/recherche`}>{L.explore}<ArrowRight aria-hidden /></a></div>
-        <ul className="tl-cards">{L.cards.map((x, i) => { const img = ["vet-dachshund", "vet-cat", "vet-pomeranian", "vet-family"][i]; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/recherche`, `${base}/recherche?type=video`, `${base}/${speciesSlug("exotic", lang)}`][i]; return <li key={x}><a href={to}><Image sizes="(max-width: 860px) 45vw, 23vw" src={`/photos/${img}.jpg`} alt="" loading="lazy" width={733} height={733} /><span>{x}<ArrowRight aria-hidden /></span></a></li>; })}</ul>
-      </div></section>
 
       <section className="tl-sec tl-why" aria-labelledby="why-h"><div className="tv-wrap tl-why-grid">
         <div className="tl-intro"><p className="tl-eye">{L.whyEyebrow}</p><h2 id="why-h">{L.whyH}</h2>
@@ -171,11 +171,6 @@ export default async function OwnerHome({ params }: P) {
             <a className="tv-btn tv-btn-outline" href={`${base}/reserver/${v.slug}`}>{t.book}</a></li>))}</ul> : <p className="tv-muted">{t.none}</p>}
         {vets.length > 0 && <p className="tv-more"><a className="tv-link" href={`${base}/recherche`}>{t.all}<ArrowRight aria-hidden /></a></p>}
       </section>
-
-      {lang === "fr" && <section className="tv-sec" aria-labelledby="spec-h">
-        <header className="tv-head"><h2 id="spec-h">Nos domaines d&apos;expertise</h2><p>Leur bien-être, notre passion : des vétérinaires partenaires pour chaque besoin, en téléconseil.</p></header>
-        <ul className="tv-spec-grid">{SPECIALTIES_FR.map((x) => <li key={x.t}><span aria-hidden>{x.e}</span><h3>{x.t}</h3><p>{x.d}</p><a href={`${base}/recherche?type=video`}>Prendre RDV →</a></li>)}</ul>
-      </section>}
 
       <section className="tv-sec tv-about" aria-labelledby="about-h">
         <header className="tv-head"><h2 id="about-h">{A.aboutH}</h2></header>

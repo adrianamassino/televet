@@ -1881,3 +1881,48 @@ img.animal-art{object-fit:cover;border-radius:16px}
   body:has(.care) .site-burger[open] summary i:first-child{transform:translateY(11.5px) rotate(45deg)}
   body:has(.care) .site-burger[open] summary i:last-child{transform:translateY(-11.5px) rotate(-45deg)}
 }
+
+/* v83 — Final homepage, shared interaction states */
+:root{--care-blue:#1043bd;--care-berry:#bd1959;--care-lilac:#f2ecff;--care-mint:#eaf7ed;--care-peach:#fff3e5}
+:focus-visible{outline:3px solid var(--care-blue);outline-offset:4px}
+.care-actions a:first-child{background:var(--care-blue)}
+.care-pets{text-align:center}
+.tv .care-pets h2{margin:12px auto 6px;font-size:clamp(22px,3vw,40px)}
+.care-pets p{margin:0 auto 18px;font-size:clamp(12px,1.4vw,18px)}
+.care .care-pets>div{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1vw,14px)}
+.care .care-pets a{display:flex;flex-direction:column;align-items:center;color:var(--care-ink);font-size:clamp(12px,1.35vw,18px);line-height:1.16;border-radius:clamp(12px,2vw,24px);background:var(--care-peach)}
+.care .care-pets a:nth-child(2){background:var(--care-lilac)}
+.care .care-pets a:nth-child(4){background:var(--tp-ice)}
+.care .care-pets a:nth-child(5){background:var(--care-mint)}
+.care .care-pets a:nth-child(6){background:var(--care-pink)}
+.care-pets svg{margin-top:auto}
+.care-pets span{padding:0 2px 4px;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:540px){
+ .care .care-pets a{font-size:clamp(10px,2.7vw,13px);padding-bottom:5px;letter-spacing:-.04em}
+ .care-pets img{margin-bottom:4px}
+ .care-pets p{margin-bottom:12px}
+ .care-stage picture img{margin-top:-3%;clip-path:inset(5% 0 0)}
+}
+@media(min-width:861px){
+ .care{background:linear-gradient(var(--care-panel),white 70%)}
+ .care-wide{display:none}
+ .care-compact{display:block}
+ .care-actions a{flex-direction:column;gap:7px;text-align:center;padding:18px 12px;border-radius:24px}
+ .care-actions .care-compact{display:flex;flex:1;flex-direction:column;gap:9px;width:100%;text-wrap:balance}
+ .care-actions strong{font:800 clamp(19px,2vw,28px)/1.07 var(--display)}
+ .care-actions b{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:auto;border-radius:32px;min-height:44px;background:white;color:var(--care-blue);font-size:clamp(14px,1.35vw,18px)}
+ .care-actions a+a b{background:var(--care-berry);color:white}
+ .care-actions a b svg{color:inherit;width:20px}
+ .care .care-clinic{order:0;align-self:center;background:var(--tp-ice);border-radius:40px;padding:12px 24px}
+ .care-copy ul{width:160%;padding-inline:10%;justify-content:space-around}
+ .care-stage>picture{width:50%;top:12%}
+ .care-stage{margin-bottom:42px}
+ .care-stage::after{content:"";position:absolute;inset:auto 0 -18px;height:50px;background:var(--tp-ice);border-radius:0 100% 0 100%}
+ .tl #services .tl-svc-grid{display:block;text-align:center}
+ .tl #services .tl-intro{margin:auto}
+ .tl #services .tl-cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px}
+}
+@media(prefers-reduced-motion:no-preference){
+ :is(.care-actions,.care-pets,.tl-cards) a{transition:transform .18s,box-shadow .18s}
+ :is(.care-actions,.care-pets,.tl-cards) a:hover{transform:translateY(-3px);box-shadow:var(--tp-shadow)}
+}
