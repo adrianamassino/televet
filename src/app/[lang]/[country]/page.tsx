@@ -97,7 +97,7 @@ export default async function OwnerHome({ params }: P) {
           </div>
           <picture>
             <source media="(max-width: 860px)" srcSet="/brand/companions.webp" width={590} height={302} />
-            <img src="/brand/care.webp" alt="" width={1536} height={1024} fetchPriority="high" />
+            <img src="/brand/care.webp" alt={L.photoAlt.hero} width={1536} height={1024} fetchPriority="high" />
           </picture>
         </div>
         <nav id="animals" className="care-pets" aria-label={w.animals}>
@@ -156,7 +156,7 @@ export default async function OwnerHome({ params }: P) {
         <header className="tv-head"><h2 id="svc-h">{F.title}</h2><p>{A.specLead}</p></header>
         <div className="tv-focus">{(["home", "video"] as const).map((k) => (
           <article key={k} className={`tv-card tv-focus-card ${k}`}>
-            <figure className="tv-round"><img src={`/photos/${k === "home" ? "vet-family" : "vet-white-cat"}.jpg`} alt="" width={1100} height={734} loading="lazy" /></figure>
+            <figure className="tv-round"><img src={`/photos/${k === "home" ? "vet-family" : "vet-white-cat"}.jpg`} alt={L.photoAlt[k]} width={1100} height={734} loading="lazy" /></figure>
             <div><h3>{F[k].h}</h3><p>{F[k].p}</p><ul>{F[k].pts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
               <a className="tv-link" href={`${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}`}>{F[k].cta}<ArrowRight aria-hidden /></a></div>
           </article>))}</div>
