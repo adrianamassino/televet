@@ -83,11 +83,21 @@ Adriana vuole che ogni paese abbia la sua versione (`/es/pe/`, `/en/au/`, `/pt/b
 - SEO tecnico: `src/lib/seo.ts`, `src/lib/sitemap*.ts`, `robots.ts`, `llms.txt`, gli indirizzi (slug) delle pagine. Cambiare un indirizzo fa perdere posizioni su Google.
 - Liste condivise: `src/lib/species.ts`, `src/lib/consult-catalog.ts` (copiate anche in `mobile/src/lib/shared/`: un test controlla che siano uguali).
 
+## Lingue: otto lingue complete, e la variante del paese (dal 27 dicembre 2026)
+Adriana non vuole pagine metà in inglese, né la FAQ in francese fuori dalla Francia (27/12, sul polacco), e vuole che ogni paese legga la sua variante (portoghese del Brasile e del Portogallo, spagnolo per paese).
+- **Lingue complete**: fr, it, en, es, pl, pt, de, nl. `tests/languages.test.ts` (`COMPLETE`) fallisce se un testo di ricerca, profili, prezzi, pagine legali, annuario, FAQ, area cliente, pagamento, password, videochiamata o promemoria manca in una di queste lingue o è rimasto uguale all'inglese. Un testo nuovo si scrive in tutte e otto.
+- **Registro**: tedesco «Sie», olandese «u», francese «vous», portoghese in terza persona; italiano, spagnolo e polacco danno del tu. Vale anche per l'assistente del sito e per le pagine dei veterinari. Un testo tedesco con «du» o olandese con «je» accanto agli altri è un errore.
+- **Nomi dei servizi**, uno per lingua: téléconseil = «Teleaconselhamento», «Videoberatung», «Videoadvies»; teleconsulto = «Teleconsulta», «Videosprechstunde», «Videoconsult». Un secondo nome sembra un secondo servizio.
+- **Varianti per paese**: il portoghese si scrive una volta, per il Portogallo; il Brasile lo legge attraverso `brazilian()` (`src/lib/brazilian.ts`: parole, grafia, pronomi, e l'accordo quando cambia il genere: «a sua marcação» → «seu agendamento»). L'Argentina legge lo spagnolo attraverso `voseo()`. Si registra la variante accanto al testo (`T["pt-BR"] = brazilian(T.pt)`) e si sceglie con `pick(mappa, lingua, paese)` (`src/lib/pick.ts`) oppure con la funzione del file (`sr(lang, country)`, `pc(lang, country)`, `linkCopy(lang, country)`, `areaCopy(lang, country)`). **Mai `MAPPA[lang]` da solo in una pagina che conosce il paese.** Un testo costruito da una funzione va convertito sul risultato (`(n) => brazilian(pt.desc(n))`).
+- Scrivendo in portoghese: evitare «a» preposizione subito prima di «essa/esta/sua + morada/marcação», e una parola nuova del Portogallo senza regola (controllo: nessuna parola del Portogallo deve restare sulle pagine `/pt/br/`).
+- Restano in inglese per pt, de, nl: lo spazio dei veterinari dopo l'accesso (iscrizione, dashboard) e, per nl, le e-mail automatiche.
+
+
 ## Frontend: stile e contenuti
 - Colori e misure sono variabili CSS in `src/app/globals.css` (`:root`): usare quelle, non colori scritti a mano. Gli stili nuovi vanno in fondo al file, in un blocco con commento di versione (`/* vNN — … */`).
 - Font: Manrope (titoli) e Inter (testo), già caricati in `src/app/layout.tsx`.
 - Tono blu, gradienti, sobrio. Messi in avanti **videoconsulto e visita a domicilio**; la clinica viene dopo.
-- Il sito è multilingue: indirizzi `/{lingua}/{paese}/…` (es. `/fr/fr/`, `/it/it/`). **Nessun testo scritto fisso in una sola lingua**: i testi stanno nei file di copia (`src/lib/*copy*.ts`, `content/`) con almeno fr, it, en, es; le altre lingue ricadono sull'inglese.
+- Il sito è multilingue: indirizzi `/{lingua}/{paese}/…` (es. `/fr/fr/`, `/it/it/`). **Nessun testo scritto fisso in una sola lingua**: i testi stanno nei file di copia (`src/lib/*copy*.ts`, `content/`) nelle otto lingue del sito (vedi «Lingue»).
 - Francia: il téléconseil non è una diagnosi né una prescrizione. Non promettere diagnosi o ricette online.
 - **Nessun prezzo scritto a mano** (né «20 €» né «à partir de 80 €»): vedi «Prezzi» qui sotto.
 - Accessibilità: contrasto sufficiente, focus visibile, testo alternativo alle immagini, rispetto di `prefers-reduced-motion`.

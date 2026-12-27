@@ -1,3 +1,4 @@
+import { pick } from "@/lib/pick";
 import { kept } from "@/lib/kept";
 import { builtDirectory, claimedNow, withClaims } from "@/lib/directory-built";
 import { areaCopy, countryTowns, regionName, regionsOf } from "@/lib/regions";
@@ -51,17 +52,17 @@ async function read(cc: string, city: string) {
 }
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { lang, country, city } = await params; const t = DIR[lang] ?? DIR.en;
+  const { lang, country, city } = await params; const t = pick(DIR, lang, country);
   const d = await load(country, city);
   if (!d) return {};
-  return pageMetadata({ title: d.list.length ? `${t.h1} — ${d.cityName} (${d.list.length}) | Televet` : `${linkCopy(lang).vetIn.replace("{c}", d.cityName)} | Televet`, description: d.list.length ? `${t.clinics(d.list.length)} · ${d.cityName}. ${t.desc}` : areaCopy(lang).soon(d.cityName), lang, country: d.cc, onlyCountry: d.cc, index: true, path: (l, c) => `/${l}/${c.toLowerCase()}/annuaire/${city}` });
+  return pageMetadata({ title: d.list.length ? `${t.h1} — ${d.cityName} (${d.list.length}) | Televet` : `${linkCopy(lang, country).vetIn.replace("{c}", d.cityName)} | Televet`, description: d.list.length ? `${t.clinics(d.list.length)} · ${d.cityName}. ${t.desc}` : areaCopy(lang, country).soon(d.cityName), lang, country: d.cc, onlyCountry: d.cc, index: true, path: (l, c) => `/${l}/${c.toLowerCase()}/annuaire/${city}` });
 }
 
 export default async function DirectoryCity({ params }: P) {
-  const { lang, country, city } = await params; const t = DIR[lang] ?? DIR.en;
+  const { lang, country, city } = await params; const t = pick(DIR, lang, country);
   const d = await load(country, city);
   if (!d || !COUNTRIES[d.cc].languages.includes(lang)) notFound();
-  const A = areaCopy(lang), L = linkCopy(lang);
+  const A = areaCopy(lang, country), L = linkCopy(lang, country);
   const up = d.region ? { href: `/${lang}/${country}/annuaire/departement/${d.region.slug}`, name: regionName(d.region, lang) } : d.dep && ["fr", "en"].includes(lang) ? { href: `/${lang}/${country}/annuaire/departement/${depSlug(d.dep)}`, name: `${FR_DEPARTMENTS[d.dep]} (${d.dep})` } : null;
   const base = `${SITE}/${lang}/${country}`, rel = `/${lang}/${country}`;
   const ld = [organizationLd(), breadcrumbLd([{ name: "Televet", url: `${base}/` }, { name: t.back, url: `${base}/annuaire` }, { name: d.cityName, url: `${base}/annuaire/${city}` }]),

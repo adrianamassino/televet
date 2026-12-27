@@ -41,7 +41,7 @@ const T = (lang: string, name: string, code: string) => lang === "fr"
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country, code: slug } = await params; const code = codeOf(slug), cc = country.toUpperCase();
-  if (cc !== "FR") { const r = regionBySlug(cc, slug); if (!r || !COUNTRIES[cc]?.languages.includes(lang)) return {}; const A = areaCopy(lang), n = regionName(r, lang);
+  if (cc !== "FR") { const r = regionBySlug(cc, slug); if (!r || !COUNTRIES[cc]?.languages.includes(lang)) return {}; const A = areaCopy(lang, cc), n = regionName(r, lang);
     return pageMetadata({ title: `${linkCopy(lang).vetIn.replace("{c}", n)} | Televet`, description: A.lead(n), lang, country: cc, onlyCountry: cc, index: true, path: (l, c) => `/${l}/${c.toLowerCase()}/annuaire/departement/${slug}` }); }
   if (!code) return {};
   const t = T(lang, FR_DEPARTMENTS[code], code);
@@ -52,7 +52,7 @@ export default async function Department({ params }: P) {
   const { lang, country, code: slug } = await params; const code = codeOf(slug);
   if (country.toUpperCase() !== "FR") return <Area lang={lang} country={country} slug={slug} />;
   if (!code || !["fr", "en"].includes(lang)) notFound();
-  const name = FR_DEPARTMENTS[code], t = T(lang, name, code), L = linkCopy(lang), base = `/${lang}/${country}`;
+  const name = FR_DEPARTMENTS[code], t = T(lang, name, code), L = linkCopy(lang, country), base = `/${lang}/${country}`;
   const towns = await load(code).catch(() => []);
   const codes = DEP_CODES;
   return (
@@ -74,7 +74,7 @@ export default async function Department({ params }: P) {
 async function Area({ lang, country, slug }: { lang: string; country: string; slug: string }) {
   const cc = country.toUpperCase(), r = regionBySlug(cc, slug);
   if (!r || !COUNTRIES[cc]?.languages.includes(lang)) notFound();
-  const A = areaCopy(lang), L = linkCopy(lang), base = `/${lang}/${country}`, name = regionName(r, lang);
+  const A = areaCopy(lang, country), L = linkCopy(lang, country), base = `/${lang}/${country}`, name = regionName(r, lang);
   const towns = (await countryTowns(cc)).filter((t) => t.region === r.code).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, lang));
   return (
     <main className="wrap narrow">

@@ -18,6 +18,8 @@ test("visitor locale: the country wins when we serve it, with the visitor's lang
   assert.deepEqual(visitorLocale(h({ "x-country": "es", "accept-language": "es-ES" })), { lang: "es", country: "es" });
   // a country we do not serve falls back to the language
   assert.deepEqual(visitorLocale(h({ "x-nf-geo": geo("ZZ"), "accept-language": "de-DE" })), { lang: "de", country: "de" });
+  // Dutch is spoken on the Belgian version: a Dutch reader from a country we do not serve reads it there, not in English
+  assert.deepEqual(visitorLocale(h({ "x-country": "NL", "accept-language": "nl-NL,nl;q=0.9,en;q=0.8" })), { lang: "nl", country: "be" });
   // broken geo header: ignored
   assert.deepEqual(visitorLocale(h({ "x-nf-geo": "not-base64-json", "accept-language": "pl" })), { lang: "pl", country: "pl" });
 });

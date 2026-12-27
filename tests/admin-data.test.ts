@@ -36,6 +36,31 @@ test("Brazilian Portuguese derivation", () => {
   assert.equal(brazilian("Os nossos serviços e a nossa equipa"), "Nossos serviços e nossa equipe");
   assert.equal(brazilian("A casa e a mulher"), "A casa e a mulher"); // no false positives on plain articles
   assert.deepEqual(brazilian({ a: ["os seus cães"] }), { a: ["seus cachorros"] });
+  // 27/12/2026: the Brazilian pages said "vai sua casa", "a agendamento", "indica a endereço", "entre em contato o veterinário".
+  for (const [pt, br] of [
+    ["O veterinário vai a sua casa e o seu animal fica tranquilo.", "O veterinário vai até sua casa e seu animal fica tranquilo."],
+    ["A marcação faz-se online em poucos cliques.", "O agendamento faz-se online em poucos cliques."],
+    ["faça a sua marcação", "faça seu agendamento"], ["uma nova marcação", "um novo agendamento"], ["todas as suas marcações", "todos seus agendamentos"],
+    ["Marca um horário online, indica a morada e o motivo da consulta.", "Marca um horário online, indica o endereço e o motivo da consulta."],
+    ["a morada da clínica e a marcação", "o endereço da clínica e o agendamento"], ["no ecrã de início de sessão", "na tela de login"],
+    ["Para uma consulta já confirmada, contacte o veterinário.", "Para uma consulta já confirmada, entre em contato com o veterinário."],
+    ["contacte de imediato uma clínica de urgência", "entre em contato de imediato com uma clínica de urgência"], ["Contacte-nos", "Fale com a gente"],
+    ["Quando devo contactar a Televet?", "Quando devo entrar em contato com a Televet?"], ["Aceda à área para veterinários", "Acesse a área para veterinários"],
+    ["Encontre uma clínica perto de si", "Encontre uma clínica perto de você"], ["Menos stress, sem viagens stressantes", "Menos estresse, sem viagens estressantes"],
+    ["A guardar…", "Salvando…"], ["Guardar", "Salvar"], ["A aguardar confirmação", "Aguardando confirmação"], ["Total a pagar", "Total a pagar"],
+    ["Sem contacto", "Por aproximação"], ["Esqueceu-se da palavra-passe?", "Esqueceu a senha?"], ["Criar a minha conta", "Criar minha conta"],
+    ["Não é preciso descarregar nenhuma aplicação", "Não é preciso baixar nenhum aplicativo"], ["os preços variam consoante o país", "os preços variam conforme o país"],
+    ["no conforto da sua casa", "no conforto da sua casa"], ["peça conselho ao seu veterinário", "peça conselho ao seu veterinário"],
+    // the words before a noun follow it only inside its own group: "um novo" is the link, not the screen
+    ["Peça um novo no ecrã de início de sessão.", "Peça um novo na tela de login."], ["não se desloca a essa morada", "não se desloca a esse endereço"],
+    ["toda a marcação", "todo o agendamento"], ["Voltar à aplicação", "Voltar ao aplicativo"], ["Essa morada fica fora da zona", "Esse endereço fica fora da zona"],
+    ["Inicie sessão para marcar", "Entre para agendar"], ["De momento não há horários.", "No momento não há horários."], ["As duas palavras-passe não coincidem.", "As duas senhas não coincidem."],
+    ["Ainda não tem animais guardados.", "Ainda não tem animais salvos."], ["Terminar sessão", "Sair"], ["As minhas consultas", "Minhas consultas"],
+    // "consigo" is "with you" in Portugal, "with oneself" in Brazil; "não consigo" (I cannot) is left alone
+    ["O veterinário vai ter consigo: o seu animal fica no seu ambiente.", "O veterinário vai até você: seu animal fica no seu ambiente."],
+    ["os seus clientes ainda não podem marcar consigo", "seus clientes ainda não podem agendar com você"], ["Os preços e a zona são consigo.", "Os preços e a zona são com você."], ["Não consigo entrar", "Não consigo entrar"],
+    ["Entretanto, um veterinário por vídeo já pode aconselhá-lo e orientá-lo.", "Enquanto isso, um veterinário por vídeo já pode aconselhar e orientar você."],
+  ] as const) assert.equal(brazilian(pt), br, pt);
 });
 
 import { validate } from "../scripts/import-legacy-practices";

@@ -101,21 +101,21 @@ export const PRO: Record<string, ProCopy> = {
   de: {
     pets: "Hunde, Katzen, Kaninchen, Vögel: jedes Tier hat seinen Tierarzt.",
     ticket: { kind: "Video", when: "Heute · 18:30", s0: "Zu bestätigen", s1: "Bestätigt", paid: "Online bezahlt", sample: "Beispieltermin" },
-    title: "Televet Pro: Online-Tierarztsprechstunde für Tierärzte", description: "Erstelle dein Televet-Profil und erhalte Terminanfragen für Video-, Haus- und Praxisbesuche – mit synchronisiertem Kalender und Online-Zahlung.",
-    h1: "Dein Kalender, deine Patienten, dein Tempo", sub: "Televet verbindet Tierhalter und Tierärzte für Video-, Haus- und Praxisbesuche. Zeiten, Preise und Einsatzgebiet bestimmst du.", cta: "Mein Profil erstellen", ctaNote: "Wenige Minuten, unverbindlich.",
-    benefitsTitle: "Was Televet dir bietet", benefits: [
-      ["Dein Kalender bleibt deiner", "Verbinde Google Kalender, iCal, Vetup, VetIt oder Petbooqz: belegte Zeiten verschwinden, Doppelbuchungen gibt es nicht."],
-      ["Du bestimmst die Regeln", "Deine Zeiten, Urlaub, Dauer und Preis jeder Beratung sowie dein Hausbesuchsgebiet."],
-      ["Online-Zahlung", "Der Tierhalter zahlt bei der Buchung; du erhältst die Zahlung auf dein Konto, je nach Land über Stripe oder Mercado Pago."],
-      ["Integrierte Videosprechstunde", "Ein sicherer Raum pro Termin, ohne Installation. Mit Einwilligung des Tierhalters kann aus dem Gespräch ein Berichtsentwurf erstellt werden; du prüfst, korrigierst und bestätigst ihn."],
+    title: "Televet Pro: Online-Tierarztsprechstunde für Tierärzte", description: "Erstellen Sie Ihr Televet-Profil und erhalten Sie Terminanfragen für Video-, Haus- und Praxisbesuche – mit synchronisiertem Kalender und Online-Zahlung.",
+    h1: "Ihr Kalender, Ihre Patienten, Ihr Tempo", sub: "Televet verbindet Tierhalter und Tierärzte für Video-, Haus- und Praxisbesuche. Zeiten, Preise und Einsatzgebiet bestimmen Sie.", cta: "Mein Profil erstellen", ctaNote: "Wenige Minuten, unverbindlich.",
+    benefitsTitle: "Was Televet Ihnen bietet", benefits: [
+      ["Ihr Kalender bleibt Ihr Kalender", "Verbinden Sie Google Kalender, iCal, Vetup, VetIt oder Petbooqz: belegte Zeiten verschwinden, Doppelbuchungen gibt es nicht."],
+      ["Sie bestimmen die Regeln", "Ihre Zeiten, Ihr Urlaub, Dauer und Preis jeder Beratung sowie Ihr Hausbesuchsgebiet."],
+      ["Online-Zahlung", "Der Tierhalter zahlt bei der Buchung; Sie erhalten die Zahlung auf Ihr Konto, je nach Land über Stripe oder Mercado Pago."],
+      ["Integrierte Videosprechstunde", "Ein sicherer Raum pro Termin, ohne Installation. Mit Einwilligung des Tierhalters kann aus dem Gespräch ein Berichtsentwurf erstellt werden; Sie prüfen, korrigieren und bestätigen ihn."],
       ["Automatische Erinnerungen", "Bestätigung und Erinnerungen an den Tierhalter vor dem Termin – weniger Ausfälle."]],
-    stepsTitle: "So funktioniert es", steps: ["Wähle deine Tätigkeit: Praxis, selbstständiger Tierarzt oder Hausbesuche.", "Gib Name, Stadt und deine Leistungen mit Preisen an.", "Lege deinen Zugang mit E-Mail oder Google-Konto an.", "Verbinde Kalender und Zahlungen; das Televet-Team prüft dein Profil und veröffentlicht es."],
+    stepsTitle: "So funktioniert es", steps: ["Wählen Sie Ihre Tätigkeit: Praxis, selbstständiger Tierarzt oder Hausbesuche.", "Geben Sie Name, Stadt und Ihre Leistungen mit Preisen an.", "Legen Sie Ihren Zugang mit E-Mail oder Google-Konto an.", "Verbinden Sie Kalender und Zahlungen; das Televet-Team prüft Ihr Profil und veröffentlicht es."],
     faqTitle: "Fragen von Tierärzten", faq: [
-      ["Meine Praxis ist schon im Verzeichnis. Was tun?", "Du kannst sie beanspruchen: Wir prüfen den Google-Eintrag deiner Praxis, danach erhältst du einen Code an eine berufliche E-Mail-Adresse mit derselben Domain wie deine Website. Kostenlose Adressen (Gmail usw.) werden nicht akzeptiert. Alternativ kannst du ein Dokument hochladen, das unser Team prüft."],
-      ["Kann ich meine Praxissoftware behalten?", "Ja. Televet synchronisiert sich mit deinem Kalender und bietet nur wirklich freie Zeiten an."],
-      ["Wer legt meine Preise fest?", "Du. Der Preis jeder Beratung ist der, den du festlegst, und wird dem Tierhalter vor der Buchung angezeigt."],
+      ["Meine Praxis ist schon im Verzeichnis. Was tun?", "Sie können sie beanspruchen: Wir prüfen den Google-Eintrag Ihrer Praxis, danach erhalten Sie einen Code an eine berufliche E-Mail-Adresse mit derselben Domain wie Ihre Website. Kostenlose Adressen (Gmail usw.) werden nicht akzeptiert. Alternativ können Sie ein Dokument hochladen, das unser Team prüft."],
+      ["Kann ich meine Praxissoftware behalten?", "Ja. Televet synchronisiert sich mit Ihrem Kalender und bietet nur wirklich freie Zeiten an."],
+      ["Wer legt meine Preise fest?", "Sie. Der Preis jeder Beratung ist der, den Sie festlegen, und wird dem Tierhalter vor der Buchung angezeigt."],
       ["Was passiert mit den Daten der Beratung?", "Die Aufzeichnung des Gesprächs dient nur dem Berichtsentwurf, mit Einwilligung des Tierhalters, und wird nach der Freigabe des Berichts gelöscht."]],
-    legal: "Die Regeln zur tierärztlichen Telemedizin (Diagnose, Verschreibung, Erstkontakt) unterscheiden sich je nach Land: Du bleibst dafür verantwortlich, sie in deiner Praxis einzuhalten.", contact: "Fragen? Schreib uns", home: "Zur Startseite" },
+    legal: "Die Regeln zur tierärztlichen Telemedizin (Diagnose, Verschreibung, Erstkontakt) unterscheiden sich je nach Land: Sie bleiben dafür verantwortlich, sie in Ihrer Praxis einzuhalten.", contact: "Fragen? Schreiben Sie uns", home: "Zur Startseite" },
   pl: {
     pets: "Psy, koty, króliki, ptaki: każde zwierzę ma swojego weterynarza.",
     ticket: { kind: "Wideo", when: "Dziś · 18:30", s0: "Do potwierdzenia", s1: "Potwierdzona", paid: "Opłacona online", sample: "Przykładowa wizyta" },
@@ -137,21 +137,21 @@ export const PRO: Record<string, ProCopy> = {
   nl: {
     pets: "Honden, katten, konijnen, vogels: elk dier heeft zijn dierenarts.",
     ticket: { kind: "Video", when: "Vandaag · 18:30", s0: "Te bevestigen", s1: "Bevestigd", paid: "Online betaald", sample: "Voorbeeldafspraak" },
-    title: "Televet Pro: online dierenartsconsulten voor dierenartsen", description: "Maak je Televet-profiel en ontvang aanvragen voor video-, huis- en praktijkbezoeken, met gesynchroniseerde agenda en online betaling.",
-    h1: "Jouw agenda, jouw patiënten, jouw tempo", sub: "Televet verbindt dierhouders en dierenartsen voor video-, huis- en praktijkbezoeken. Jij bepaalt je uren, tarieven en werkgebied.", cta: "Mijn profiel maken", ctaNote: "Een paar minuten, vrijblijvend.",
-    benefitsTitle: "Wat Televet je biedt", benefits: [
-      ["Je agenda blijft van jou", "Koppel Google Agenda, iCal, Vetup, VetIt of Petbooqz: bezette tijden verdwijnen, dus geen dubbele boekingen."],
-      ["Jij bepaalt de regels", "Je uren, vrije dagen, de duur en prijs van elk consult en je gebied voor huisbezoeken."],
-      ["Online betaling", "De eigenaar betaalt bij het boeken; jij ontvangt de betaling op je rekening, via Stripe of Mercado Pago, afhankelijk van het land."],
-      ["Ingebouwde video", "Een beveiligde ruimte per afspraak, niets te installeren. Met toestemming van de eigenaar kan uit het gesprek een conceptverslag worden opgesteld; jij leest het na, past het aan en keurt het goed."],
+    title: "Televet Pro: online dierenartsconsulten voor dierenartsen", description: "Maak uw Televet-profiel en ontvang aanvragen voor video-, huis- en praktijkbezoeken, met gesynchroniseerde agenda en online betaling.",
+    h1: "Uw agenda, uw patiënten, uw tempo", sub: "Televet verbindt dierhouders en dierenartsen voor video-, huis- en praktijkbezoeken. U bepaalt uw uren, tarieven en werkgebied.", cta: "Mijn profiel maken", ctaNote: "Een paar minuten, vrijblijvend.",
+    benefitsTitle: "Wat Televet u biedt", benefits: [
+      ["Uw agenda blijft van u", "Koppel Google Agenda, iCal, Vetup, VetIt of Petbooqz: bezette tijden verdwijnen, dus geen dubbele boekingen."],
+      ["U bepaalt de regels", "Uw uren, vrije dagen, de duur en prijs van elk consult en uw gebied voor huisbezoeken."],
+      ["Online betaling", "De eigenaar betaalt bij het boeken; u ontvangt de betaling op uw rekening, via Stripe of Mercado Pago, afhankelijk van het land."],
+      ["Ingebouwde video", "Een beveiligde ruimte per afspraak, niets te installeren. Met toestemming van de eigenaar kan uit het gesprek een conceptverslag worden opgesteld; u leest het na, past het aan en keurt het goed."],
       ["Automatische herinneringen", "Bevestiging en herinneringen naar de eigenaar vóór het consult, voor minder gemiste afspraken."]],
-    stepsTitle: "Hoe het werkt", steps: ["Kies je soort praktijk: kliniek, zelfstandig dierenarts of huisbezoeken.", "Vul je naam, stad en je consulten met prijzen in.", "Maak je toegang aan met je e-mail of Google-account.", "Koppel je agenda en betalingen; het Televet-team controleert je profiel en publiceert het."],
+    stepsTitle: "Hoe het werkt", steps: ["Kies uw soort praktijk: kliniek, zelfstandig dierenarts of huisbezoeken.", "Vul uw naam, stad en uw consulten met prijzen in.", "Maak uw toegang aan met uw e-mail of Google-account.", "Koppel uw agenda en betalingen; het Televet-team controleert uw profiel en publiceert het."],
     faqTitle: "Vragen van dierenartsen", faq: [
-      ["Mijn praktijk staat al in de gids. Wat nu?", "Je kunt hem claimen: we controleren de Google-vermelding van je praktijk en je ontvangt een code op een zakelijk e-mailadres met hetzelfde domein als je website. Gratis adressen (Gmail enz.) worden niet geaccepteerd. Je kunt ook een document uploaden dat ons team controleert."],
-      ["Kan ik mijn praktijksoftware houden?", "Ja. Televet synchroniseert met je agenda en biedt alleen echt vrije tijden aan."],
-      ["Wie bepaalt mijn tarieven?", "Jij. De prijs van elk consult is die je zelf instelt en wordt vóór het boeken aan de eigenaar getoond."],
+      ["Mijn praktijk staat al in de gids. Wat nu?", "U kunt hem claimen: we controleren de Google-vermelding van uw praktijk en u ontvangt een code op een zakelijk e-mailadres met hetzelfde domein als uw website. Gratis adressen (Gmail enz.) worden niet geaccepteerd. U kunt ook een document uploaden dat ons team controleert."],
+      ["Kan ik mijn praktijksoftware houden?", "Ja. Televet synchroniseert met uw agenda en biedt alleen echt vrije tijden aan."],
+      ["Wie bepaalt mijn tarieven?", "U. De prijs van elk consult is de prijs die u zelf instelt; de eigenaar ziet hem vóór het boeken."],
       ["Wat gebeurt er met de gegevens van het consult?", "De opname van het gesprek wordt alleen gebruikt voor het conceptverslag, met toestemming van de eigenaar, en wordt verwijderd zodra het verslag is goedgekeurd."]],
-    legal: "De regels voor veterinaire telegeneeskunde (diagnose, voorschrijven, eerste contact) verschillen per land: je blijft zelf verantwoordelijk voor naleving in je praktijk.", contact: "Vragen? Schrijf ons", home: "Terug naar home" },
+    legal: "De regels voor veterinaire telegeneeskunde (diagnose, voorschrijven, eerste contact) verschillen per land: u blijft zelf verantwoordelijk voor de naleving in uw praktijk.", contact: "Vragen? Schrijf ons", home: "Terug naar home" },
 };
 
 import { voseo } from "@/lib/voseo";

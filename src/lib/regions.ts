@@ -3,6 +3,7 @@ import GENERATED from "../generated/country-towns.json";
 import { adminClient } from "./supabase";
 import { fetchAll } from "./fetch-all";
 import { kept } from "./kept";
+import { brazilian } from "./brazilian";
 import { fromRows, listedTowns, regionsOf, withMainTowns, type Placed, type Region, type Town, type TownRow } from "./geo/place";
 
 export { regionOfPoint, regionsOf } from "./geo/place";
@@ -51,4 +52,6 @@ export const AREA_COPY: Record<string, { byArea: string; towns: string; other: s
   pl: { byArea: "Weterynarze według regionu", towns: "Miasta i miejscowości", other: "Inne regiony", none: "W tym regionie nie ma jeszcze żadnej lecznicy na liście. Weterynarz online może już doradzić.", soon: (c) => `Na liście nie ma jeszcze lecznic: ${c}. Możesz już porozmawiać z weterynarzem online lub zamówić wizytę domową.`, clinics: (n) => `lecznice: ${n}`, lead: (a) => `Znajdź weterynarza — ${a}: lecznice według miejscowości, wizyty domowe i konsultacje wideo.` },
   nl: { byArea: "Dierenartsen per regio", towns: "Steden en gemeenten", other: "Andere regio's", none: "In deze regio staat nog geen praktijk vermeld. Een online dierenarts kan u al adviseren.", soon: (c) => `In ${c} staat nog geen praktijk vermeld. U kunt al videobellen met een dierenarts of een huisbezoek aanvragen.`, clinics: (n) => `${n} ${n === 1 ? "praktijk" : "praktijken"}`, lead: (a) => `Vind een dierenarts in ${a}: praktijken per plaats, dierenartsen aan huis en videoconsult.` },
 };
-export const areaCopy = (lang: string) => AREA_COPY[lang] ?? AREA_COPY.en;
+// Brazil reads the Portuguese texts in its own Portuguese (the sentences built by a function too)
+AREA_COPY["pt-BR"] = { ...brazilian(AREA_COPY.pt), soon: (c) => brazilian(AREA_COPY.pt.soon(c)), clinics: (n) => brazilian(AREA_COPY.pt.clinics(n)), lead: (a) => brazilian(AREA_COPY.pt.lead(a)) };
+export const areaCopy = (lang: string, country?: string) => (country ? AREA_COPY[`${lang}-${country.toUpperCase()}`] : undefined) ?? AREA_COPY[lang] ?? AREA_COPY.en;

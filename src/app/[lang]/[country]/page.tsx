@@ -58,11 +58,11 @@ export default async function OwnerHome({ params }: P) {
   } catch { /* no data yet */ }
   let cities: { slug: string; name: string; n: number }[] = [];
   try { cities = (await cityCounts(cc)).slice(0, 12); } catch { /* none */ }
-  const D = DIR[lang] ?? DIR.en, F = pick(FOCUS, lang, country);
+  const D = pick(DIR, lang, country), F = pick(FOCUS, lang, country);
   const A = pick(ABOUT, lang, country), TVc = pick(TV, lang, country);
   const faqItems = lang === "fr" ? (await faqWithPrices("fr", cc)).items : A.faq;   // prices in the answers: those vets really offer in this country
   const L = { ...pick(HOME_LIGHT, lang, country), book: pick(MENU, lang, country).book };
-  const LK = linkCopy(lang), latest = blogLanguages().includes(lang) ? listPosts(lang).slice(0, 12) : [];
+  const LK = linkCopy(lang, country), latest = blogLanguages().includes(lang) ? listPosts(lang).slice(0, 12) : [];
   const C = pick(CONSULT, lang, country), CP = { home: "vet-family", video: "vet-white-cat", clinic: "vet-dachshund" } as const;
   const AI = ["dog", "cat", "rabbit", "bird", "turtle", "hamster"], MI = ["stethoscope", "syringe", "bottle", "pill", "thermometer", "bandage", "bone", "pawHeart"], TI = ["shield", "calendar", "chat", "clipboard"], SI = ["magnifier", "calendar", "vet"];
   return (
@@ -196,7 +196,7 @@ export default async function OwnerHome({ params }: P) {
 
       <section className="tl-sec tl-links" aria-label={LK.dir}><div className="tv-wrap">
         {cc === "FR" && lang === "fr" && <><h2>{LK.byDep}</h2><ul className="link-grid">{DEP_CODES.map((c) => <li key={c}><a href={`${base}/annuaire/departement/${depSlug(c)}`}>Vétérinaire {FR_DEPARTMENTS[c]} ({c})</a></li>)}</ul></>}
-        {cc !== "FR" && regionsOf(cc).length > 0 && <><h2>{areaCopy(lang).byArea}</h2><ul className="link-grid">{regionsOf(cc).map((r) => <li key={r.code}><a href={`${base}/annuaire/departement/${r.slug}`}>{LK.vetIn.replace("{c}", regionName(r, lang))}</a></li>)}</ul></>}
+        {cc !== "FR" && regionsOf(cc).length > 0 && <><h2>{areaCopy(lang, cc).byArea}</h2><ul className="link-grid">{regionsOf(cc).map((r) => <li key={r.code}><a href={`${base}/annuaire/departement/${r.slug}`}>{LK.vetIn.replace("{c}", regionName(r, lang))}</a></li>)}</ul></>}
         <h2>{LK.animals}</h2><ul className="link-grid">{[...SPECIES_PAGES].map((c) => <li key={c}><a href={`${base}/${speciesSlug(c, lang)}`}>{pageName(c, lang)}</a></li>)}</ul>
         {latest.length > 0 && <><h2>{LK.latest}</h2><ul className="link-grid two">{latest.map((p) => <li key={p.slug}><a href={`${base}/blog/${encodeURIComponent(p.slug)}`}>{p.title}</a></li>)}</ul><p><a className="tl-ul" href={`${base}/blog`}>{LK.allGuides}<ArrowRight aria-hidden /></a></p></>}
       </div></section>

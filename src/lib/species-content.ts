@@ -1,3 +1,4 @@
+import { brazilian } from "./brazilian";
 /**
  * Texts of the species pages (/fr/fr/veterinaire-chats, /it/it/veterinario-roditori…).
  * Page frame in the 8 site languages; a short care note per animal in fr, it, en, es (other languages show the frame only).
@@ -72,13 +73,13 @@ export const FRAME: Record<string, SpeciesFrame> = {
   },
   de: {
     h1: "Tierarzt für {pl}", title: "Tierarzt für {pl}: per Video, Hausbesuch oder in der Praxis",
-    intro: "Finde einen Tierarzt, der {pl} behandelt, in {c}: eine Videosprechstunde für eine erste Einschätzung, ein Hausbesuch ohne Transportstress oder ein Termin in der Praxis für Untersuchungen.",
-    reasons: "Häufige Gründe für einen Tierarztbesuch", vets: "Tierärzte, die {pl} behandeln", noVets: "Tierärzte, die {pl} behandeln, kommen nach und nach zu Televet. Bis dahin kann dich ein Tierarzt per Video schon beraten.",
-    how: "Drei Wege zum Tierarzt", modes: { video: "Per Video: schnelle Einschätzung ohne Anfahrt, überall in {c}.", home: "Hausbesuch: der Tierarzt kommt zu dir – ideal für gestresste oder schwer transportierbare Tiere.", clinic: "In der Praxis: für Untersuchungen, Bildgebung und Operationen." },
+    intro: "Finden Sie einen Tierarzt, der {pl} behandelt, in {c}: eine Videosprechstunde für eine erste Einschätzung, ein Hausbesuch ohne Transportstress oder ein Termin in der Praxis für Untersuchungen.",
+    reasons: "Häufige Gründe für einen Tierarztbesuch", vets: "Tierärzte, die {pl} behandeln", noVets: "Tierärzte, die {pl} behandeln, kommen nach und nach zu Televet. Bis dahin kann Sie ein Tierarzt per Video schon beraten.",
+    how: "Drei Wege zum Tierarzt", modes: { video: "Per Video: schnelle Einschätzung ohne Anfahrt, überall in {c}.", home: "Hausbesuch: der Tierarzt kommt zu Ihnen – ideal für gestresste oder schwer transportierbare Tiere.", clinic: "In der Praxis: für Untersuchungen, Bildgebung und Operationen." },
     members: "Nach Tierart", others: "Andere Tiere", good: "Gut zu wissen", book: "Termin buchen", seeAll: "Verfügbare Tierärzte ansehen",
     faq: [
-      ["Kann ich per Video einen Tierarzt für {pl} sprechen?", "Ja, für eine erste Einschätzung, eine Frage zur Pflege oder um zu klären, ob du schnell in die Praxis musst. Der Tierarzt sagt dir, ob eine Untersuchung vor Ort nötig ist."],
-      ["Kann ein Tierarzt für {pl} nach Hause kommen?", "Ja, viele Tierärzte machen Hausbesuche. Gib in der Suche deine Adresse ein, um zu sehen, wer dein Gebiet abdeckt."],
+      ["Kann ich per Video einen Tierarzt für {pl} sprechen?", "Ja, für eine erste Einschätzung, eine Frage zur Pflege oder um zu klären, ob Sie schnell in die Praxis müssen. Der Tierarzt sagt Ihnen, ob eine Untersuchung vor Ort nötig ist."],
+      ["Kann ein Tierarzt für {pl} nach Hause kommen?", "Ja, viele Tierärzte machen Hausbesuche. Geben Sie in der Suche Ihre Adresse ein, um zu sehen, wer Ihr Gebiet abdeckt."],
       ["Woran erkenne ich einen Notfall?", "Atemnot, starke Blutung, Krampfanfälle, ein verschluckter Giftstoff oder ein Tier, das nicht mehr frisst: sofort einen Tierarzt oder Notdienst kontaktieren."],
     ],
   },
@@ -97,12 +98,12 @@ export const FRAME: Record<string, SpeciesFrame> = {
   nl: {
     h1: "Dierenarts voor {pl}", title: "Dierenarts voor {pl}: via video, aan huis of in de praktijk",
     intro: "Vind een dierenarts die {pl} behandelt in {c}: een videoconsult voor een eerste advies, een huisbezoek zonder transportstress of een afspraak in de praktijk voor onderzoeken.",
-    reasons: "Veelvoorkomende redenen voor een consult", vets: "Dierenartsen die {pl} behandelen", noVets: "Dierenartsen die {pl} behandelen sluiten zich aan bij Televet. Intussen kan een dierenarts via video je al adviseren.",
-    how: "Drie manieren om een dierenarts te zien", modes: { video: "Via video: snel advies zonder verplaatsing, overal in {c}.", home: "Aan huis: de dierenarts komt bij je langs, ideaal voor een gestrest dier.", clinic: "In de praktijk: voor onderzoeken, beeldvorming en operaties." },
+    reasons: "Veelvoorkomende redenen voor een consult", vets: "Dierenartsen die {pl} behandelen", noVets: "Dierenartsen die {pl} behandelen sluiten zich aan bij Televet. Intussen kan een dierenarts via video u al adviseren.",
+    how: "Drie manieren om een dierenarts te zien", modes: { video: "Via video: snel advies zonder verplaatsing, overal in {c}.", home: "Aan huis: de dierenarts komt bij u langs, ideaal voor een gestrest dier.", clinic: "In de praktijk: voor onderzoeken, beeldvorming en operaties." },
     members: "Per diersoort", others: "Andere dieren", good: "Goed om te weten", book: "Afspraak maken", seeAll: "Bekijk beschikbare dierenartsen",
     faq: [
-      ["Kan ik via video een dierenarts raadplegen voor {pl}?", "Ja, voor een eerste advies, een vraag over verzorging of om te weten of je snel moet langskomen. De dierenarts zegt of een onderzoek ter plaatse nodig is."],
-      ["Kan een dierenarts aan huis komen voor {pl}?", "Ja, veel dierenartsen doen huisbezoeken. Vul je adres in bij het zoeken om te zien wie jouw regio bedient."],
+      ["Kan ik via video een dierenarts raadplegen voor {pl}?", "Ja, voor een eerste advies, een vraag over verzorging of om te weten of u snel moet langskomen. De dierenarts zegt of een onderzoek ter plaatse nodig is."],
+      ["Kan een dierenarts aan huis komen voor {pl}?", "Ja, veel dierenartsen doen huisbezoeken. Vul uw adres in bij het zoeken om te zien wie uw regio bedient."],
       ["Hoe weet ik of het dringend is?", "Ademnood, hevig bloeden, aanvallen, een ingeslikt giftig product of een dier dat niet meer eet: neem meteen contact op met een dierenarts of spoeddienst."],
     ],
   },
@@ -155,6 +156,7 @@ const NOTES: Record<string, [string, string, string, string]> = {
 };
 
 /** Care note of an animal (or of its category when it has none), in fr/it/en/es; undefined in other languages. */
+FRAME["pt-BR"] = brazilian(FRAME.pt); // Brazil reads the Portuguese texts in its own Portuguese
 export function speciesNote(code: string, category: string | null, lang: string): string | undefined {
   const i = ["fr", "it", "en", "es"].indexOf(lang.slice(0, 2));
   if (i < 0) return undefined;

@@ -9,7 +9,7 @@ import { LEGAL, PRICING } from "../src/lib/site-copy";
 
 // A language the site is offered in must be complete: no page half in English, no FAQ in French (Adriana, 27/12/2026,
 // about Polish). COMPLETE lists the languages that are; add a language here once every text below exists in it.
-const COMPLETE = ["pl"];
+const COMPLETE = ["pl", "pt", "de", "nl"];
 
 type Tree = unknown;
 const leaves = (v: Tree, p = ""): [string, unknown][] =>
@@ -38,7 +38,7 @@ for (const lang of COMPLETE) {
 }
 
 // The FAQ page of a language shows that language (it used to show French everywhere but in France).
-for (const lang of ["it", "en", "es", "pl"]) {
+for (const lang of ["it", "en", "es", "pl", "pt", "de", "nl"]) {
   test(`${lang}: the FAQ exists in that language, question for question`, () => {
     assert.ok(faqLanguages().includes(lang));
     const fr = faqFor("fr").items, own = faqFor(lang);
@@ -70,6 +70,55 @@ test("Polish numbers: the word follows the number (1 rok, 3 lata, 5 lat; 1 klini
   assert.deepEqual([1, 2, 4, 5, 12, 14, 21, 22, 25, 30].map(years), ["1 rok doświadczenia", "2 lata doświadczenia", "4 lata doświadczenia", "5 lat doświadczenia", "12 lat doświadczenia", "14 lat doświadczenia", "21 lat doświadczenia", "22 lata doświadczenia", "25 lat doświadczenia", "30 lat doświadczenia"]);
   assert.deepEqual([1, 2, 5, 12, 22, 25].map(clinics), ["1 klinika", "2 kliniki", "5 klinik", "12 klinik", "22 kliniki", "25 klinik"]);
   assert.deepEqual([1, 2, 5].map(found), ["1 weterynarz", "2 weterynarzy", "5 weterynarzy"]);
+});
+
+test("German, Dutch and Portuguese numbers: one vet, two vets; one year, two years", () => {
+  assert.deepEqual([1, 2, 7].map(SR.de.found), ["1 Tierarzt", "2 Tierärzte", "7 Tierärzte"]);
+  assert.deepEqual([1, 2].map(SR.nl.found), ["1 dierenarts", "2 dierenartsen"]);
+  assert.deepEqual([1, 2].map(SR.pt.found), ["1 veterinário", "2 veterinários"]);
+  assert.deepEqual([1, 3].map(DIR.de.clinics), ["1 Praxis", "3 Praxen"]);
+  assert.deepEqual([1, 3].map(DIR.nl.clinics), ["1 praktijk", "3 praktijken"]);
+  assert.deepEqual([1, 3].map(DIR.pt.clinics), ["1 clínica", "3 clínicas"]);
+  assert.deepEqual([1, 4].map(PROFILE.de.yearsOf!), ["1 Jahr Erfahrung", "4 Jahre Erfahrung"]);
+  assert.deepEqual([1, 4].map(PROFILE.pt.yearsOf!), ["1 ano de experiência", "4 anos de experiência"]);
+});
+
+// Brazil and Portugal share the language, not the words (Adriana, 27/12/2026: every country reads its own variant).
+test("Brazil reads the Portuguese pages in its own Portuguese; Portugal keeps its own", async () => {
+  const { sr } = await import("../src/app/[lang]/[country]/recherche/copy");
+  const { pc } = await import("../src/lib/profile-copy");
+  const { pick } = await import("../src/lib/pick");
+  assert.equal(sr("pt", "pt").book, "Marcar"); assert.equal(sr("pt", "br").book, "Agendar");
+  assert.equal(sr("pt", "br").secH, "Veterinários a domicílio"); assert.equal(sr("pt", "br").covers, "Vai até sua casa");
+  assert.equal(pc("pt", "pt").team, "A equipa"); assert.equal(pc("pt", "br").team, "A equipe");
+  assert.equal(pc("pt", "BR").types.home, "A domicílio"); assert.equal(pc("pt", "br").yearsOf!(2), "2 anos de experiência");
+  assert.match(pick(LEGAL, "pt", "pt").terms[2][1], /antes da marcação/); assert.match(pick(LEGAL, "pt", "br").terms[2][1], /antes do agendamento/);
+  assert.equal(sr("de", "at"), sr("de", "de")); assert.equal(pc("nl", "be"), pc("nl"));
+  const { linkCopy } = await import("../src/lib/site-links");
+  const { FRAME } = await import("../src/lib/species-content");
+  assert.equal(linkCopy("pt", "pt").home, "Veterinário ao domicílio"); assert.equal(linkCopy("pt", "br").home, "Veterinário a domicílio"); assert.equal(linkCopy("pt").home, "Veterinário ao domicílio");
+  assert.equal(pick(DIR, "pt", "pt").book, "Marcar consulta"); assert.equal(pick(DIR, "pt", "br").book, "Agendar consulta");
+  assert.equal(FRAME.pt.book, "Marcar consulta"); assert.equal(FRAME["pt-BR"].book, "Agendar consulta"); assert.match(FRAME["pt-BR"].modes.home, /^A domicílio: o veterinário vai até sua casa/);
+  // Argentina: "vos" in the orders, never in "Habla" (= "speaks") in front of the languages of a vet
+  assert.equal(sr("es", "ar").emptyText.startsWith("Probá"), true); assert.equal(sr("es", "ar").langs, "Habla"); assert.equal(sr("es", "es").emptyText.startsWith("Prueba"), true);
+  const page = (f: string) => readFileSync(f, "utf8");
+  assert.match(page("src/app/[lang]/[country]/recherche/page.tsx"), /sr\(lang, country\)/);
+  for (const f of ["src/app/[lang]/[country]/veterinaire/[slug]/page.tsx", "src/app/[lang]/[country]/veterinaire/[slug]/[vet]/page.tsx"]) assert.doesNotMatch(page(f), /pc\(lang\)/, f);
+  assert.match(page("src/app/[lang]/[country]/legal/[doc]/page.tsx"), /pick\(LEGAL, lang, country\)/);
+  assert.match(page("src/lib/faq.ts"), /country\.toUpperCase\(\) === "BR" \? brazilian\(f\.items\)/);
+  assert.match(page("src/components/BookingFlow.tsx"), /br \? T_BR : T\[/);
+  assert.match(page("src/components/OwnerAccount.tsx"), /country\?\.toUpperCase\(\) === "BR" \? BR : T\[/);
+  for (const f of ["src/app/booking/[id]/page.tsx", "src/components/ResetPassword.tsx", "src/components/ClaimListing.tsx", "src/lib/pet-reminder-mail.ts"]) assert.match(page(f), /T\["pt-BR"\] = brazilian\(T\.pt\)/, f);
+  // no page reads the directory, footer or town texts by language alone any more
+  for (const f of ["src/app/[lang]/[country]/page.tsx", "src/app/[lang]/[country]/annuaire/page.tsx", "src/app/[lang]/[country]/annuaire/[city]/page.tsx", "src/app/[lang]/[country]/annuaire/[city]/[listing]/page.tsx"]) assert.doesNotMatch(page(f), /DIR\[lang\] \?\? DIR\.en/, f);
+  assert.match(page("src/components/FooterLinks.tsx"), /linkCopy\(lang, country\)/);
+  assert.doesNotMatch(page("src/app/[lang]/[country]/[service]/[city]/page.tsx"), /\[base\(lang\)\] \?\? (H1|META|UI)\.en/);
+});
+
+test("the names of the services are the same on every page of a language", () => {
+  // tele-advice and video consultation each have one name per language: a second name reads as a second service
+  const about = readFileSync("src/app/[lang]/[country]/about-copy.ts", "utf8");
+  for (const old of ["Teleconselho", "teleconselho", "Teleadvies", "teleadvies", "Telekonsultation", "Telefon-/Videoberatung"]) assert.doesNotMatch(about, new RegExp(old), old);
 });
 
 test("a page without a description of its own never shows the French one in another language", () => {

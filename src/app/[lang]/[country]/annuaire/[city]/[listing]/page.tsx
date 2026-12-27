@@ -8,6 +8,9 @@ import { builtDirectory, claimedNow, publishedPractices } from "@/lib/directory-
 import { ClaimListing } from "@/components/ClaimListing";
 import { breadcrumbLd, ldJson, organizationLd, pageMetadata, SERVICE_SLUGS, SITE, slugify } from "@/lib/seo";
 import { DIR } from "../../copy";
+import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
+import { pick } from "@/lib/pick";
 
 /** Directory pages show public facts that change rarely: each page is generated on its first visit, kept on the CDN and
  *  refreshed at most once a day, instead of being rebuilt (with its database queries) for every visitor and every crawler. */
@@ -19,7 +22,14 @@ type P = { params: Promise<{ lang: string; country: string; city: string; listin
 const L: Record<string, Record<string, string>> = {
   fr: { unclaimed: "Fiche non revendiquée", source: "Source : base SIRENE de l'INSEE (données publiques), vérifiée le", map: "Plan", nearby: "Vétérinaires réservables en ligne à", others: "Autres cliniques à", title: "{n} à {c} : adresse et plan", desc: "{n}, clinique vétérinaire à {c} ({a}). Adresse, plan et vétérinaires de {c} réservables en ligne sur Televet.", home: "Vétérinaire à domicile à", clinic: "Cliniques réservables à" },
   en: { unclaimed: "Unclaimed listing", source: "Source: INSEE SIRENE register (public data), checked on", map: "Map", nearby: "Vets bookable online in", others: "Other clinics in", title: "{n} in {c}: address and map", desc: "{n}, vet clinic in {c} ({a}). Address, map and vets in {c} you can book online on Televet.", home: "Home visit vets in", clinic: "Bookable clinics in" },
+  it: { unclaimed: "Scheda non rivendicata", source: "Fonte: registro SIRENE dell'INSEE (dati pubblici), verificata il", map: "Mappa", nearby: "Veterinari prenotabili online a", others: "Altre cliniche a", title: "{n} a {c}: indirizzo e mappa", desc: "{n}, clinica veterinaria a {c} ({a}). Indirizzo, mappa e veterinari di {c} prenotabili online su Televet.", home: "Veterinario a domicilio a", clinic: "Cliniche prenotabili a" },
+  es: { unclaimed: "Ficha no reclamada", source: "Fuente: registro SIRENE del INSEE (datos públicos), verificada el", map: "Mapa", nearby: "Veterinarios con reserva online en", others: "Otras clínicas en", title: "{n} en {c}: dirección y mapa", desc: "{n}, clínica veterinaria en {c} ({a}). Dirección, mapa y veterinarios de {c} con reserva online en Televet.", home: "Veterinario a domicilio en", clinic: "Clínicas con reserva online en" },
+  pl: { unclaimed: "Profil jeszcze nieprzejęty", source: "Źródło: rejestr SIRENE INSEE (dane publiczne), sprawdzono", map: "Mapa", nearby: "Weterynarze z rezerwacją online –", others: "Inne kliniki –", title: "{n}, {c}: adres i mapa", desc: "{n}, klinika weterynaryjna, {c} ({a}). Adres, mapa i weterynarze z rezerwacją online w Televet.", home: "Weterynarz z dojazdem do domu –", clinic: "Kliniki z rezerwacją online –" },
+  pt: { unclaimed: "Ficha não reivindicada", source: "Fonte: base SIRENE do INSEE (dados públicos), verificada em", map: "Mapa", nearby: "Veterinários com marcação online em", others: "Outras clínicas em", title: "{n} em {c}: morada e mapa", desc: "{n}, clínica veterinária em {c} ({a}). Morada, mapa e veterinários de {c} com marcação online na Televet.", home: "Veterinário ao domicílio em", clinic: "Clínicas com marcação online em" },
+  de: { unclaimed: "Eintrag noch nicht übernommen", source: "Quelle: SIRENE-Register des INSEE (öffentliche Daten), geprüft am", map: "Karte", nearby: "Online buchbare Tierärzte in", others: "Weitere Praxen in", title: "{n} in {c}: Adresse und Karte", desc: "{n}, Tierarztpraxis in {c} ({a}). Adresse, Karte und online buchbare Tierärzte in {c} bei Televet.", home: "Tierarzt für Hausbesuche in", clinic: "Online buchbare Praxen in" },
+  nl: { unclaimed: "Vermelding nog niet geclaimd", source: "Bron: SIRENE-register van het INSEE (openbare gegevens), gecontroleerd op", map: "Kaart", nearby: "Online te boeken dierenartsen in", others: "Andere praktijken in", title: "{n} in {c}: adres en kaart", desc: "{n}, dierenartspraktijk in {c} ({a}). Adres, kaart en online te boeken dierenartsen in {c} op Televet.", home: "Dierenarts aan huis in", clinic: "Online te boeken praktijken in" },
 };
+L["pt-BR"] = brazilian(L.pt); L["es-AR"] = voseo(L.es);
 
 /** The page is asked twice per visit (title, then content) and many times by crawlers: its three reads are kept ten
  *  minutes per server instance, and the last known result is shown for six hours if the database does not answer. */
@@ -63,7 +73,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country, city, listing } = await params;
   const d = await load(country, city, listing);
   if (!d) return {};
-  const t = L[lang.split("-")[0]] ?? L.en, c = d.x.city ?? "";
+  const t = pick(L, lang.split("-")[0], country), c = d.x.city ?? "";
   return pageMetadata({
     title: `${t.title.replace("{n}", d.x.name).replace("{c}", c)} | Televet`,
     description: t.desc.replace("{n}", d.x.name).replaceAll("{c}", c).replace("{a}", [d.x.address, d.x.postal_code].filter(Boolean).join(", ")),
@@ -80,7 +90,7 @@ export default async function Listing({ params }: P) {
   const p = x.practices as unknown as { slug: string; published: boolean } | null;
   if (x.status === "claimed" && p?.published) permanentRedirect(`${rel}/veterinaire/${p.slug}`); // the clinic's own page replaces the listing
   if (citySlug && city !== citySlug) permanentRedirect(`${rel}/annuaire/${citySlug}/${x.slug}`);
-  const t = L[lang.split("-")[0]] ?? L.en, dir = DIR[lang] ?? DIR.en;
+  const t = pick(L, lang.split("-")[0], country), dir = pick(DIR, lang, country);
   const addr = [x.address, [x.postal_code, x.city].filter(Boolean).join(" ")].filter(Boolean).join(", ");
   const checked = x.last_checked_at ?? x.updated_at;
   const date = checked ? new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(new Date(checked)) : "";

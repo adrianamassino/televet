@@ -21,7 +21,7 @@ const BLOG_META: Record<string, { title: string; desc: string }> = {
   pl: { title: "Blog — Porady weterynaryjne | Televet", desc: "Poradniki i wskazówki weterynarzy dotyczące zdrowia psa, kota i małych zwierząt." },
   pt: { title: "Blog — Conselhos veterinários | Televet", desc: "Guias e conselhos de veterinários para a saúde do seu cão, gato ou pequeno animal." },
   de: { title: "Blog — Tierärztliche Ratgeber | Televet", desc: "Ratgeber und Tipps von Tierärzten für die Gesundheit von Hund, Katze und Kleintier." },
-  nl: { title: "Blog — Advies van dierenartsen | Televet", desc: "Gidsen en advies van dierenartsen voor de gezondheid van je hond, kat of kleine huisdier." },
+  nl: { title: "Blog — Advies van dierenartsen | Televet", desc: "Gidsen en advies van dierenartsen voor de gezondheid van uw hond, kat of kleine huisdier." },
 };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {

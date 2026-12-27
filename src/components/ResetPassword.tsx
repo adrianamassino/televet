@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { brazilian } from "@/lib/brazilian";
 import { supabaseBrowser } from "@/lib/auth-client";
 
 /**
@@ -13,7 +14,11 @@ const T: Record<string, Record<string, string>> = {
   en: { title: "New password", p: "Choose a new password for your Televet account.", pass: "New password (8 characters minimum)", again: "Repeat the password", save: "Save", saving: "One moment…", short: "The password must be at least 8 characters long.", diff: "The two passwords don't match.", done: "Password changed", doneP: "You can go back to the app and sign in with your new password.", bad: "This link is no longer valid. Ask for a new one from the sign-in screen (\"Forgot your password?\").", err: "Something went wrong: " },
   es: { title: "Nueva contraseña", p: "Elige una nueva contraseña para tu cuenta de Televet.", pass: "Nueva contraseña (mínimo 8 caracteres)", again: "Repite la contraseña", save: "Guardar", saving: "Un momento…", short: "La contraseña debe tener al menos 8 caracteres.", diff: "Las dos contraseñas no coinciden.", done: "Contraseña cambiada", doneP: "Puedes volver a la app y entrar con tu nueva contraseña.", bad: "Este enlace ya no es válido. Pide uno nuevo desde la pantalla de acceso («¿Olvidaste tu contraseña?»).", err: "Hubo un problema: " },
   pl: { title: "Nowe hasło", p: "Wybierz nowe hasło do swojego konta Televet.", pass: "Nowe hasło (minimum 8 znaków)", again: "Powtórz hasło", save: "Zapisz", saving: "Chwileczkę…", short: "Hasło musi mieć co najmniej 8 znaków.", diff: "Hasła nie są takie same.", done: "Hasło zmienione", doneP: "Możesz wrócić do aplikacji i zalogować się nowym hasłem.", bad: "Ten link jest już nieważny. Poproś o nowy na ekranie logowania („Nie pamiętasz hasła?”).", err: "Coś poszło nie tak: " },
+  pt: { title: "Nova palavra-passe", p: "Escolha uma nova palavra-passe para a sua conta Televet.", pass: "Nova palavra-passe (mínimo de 8 caracteres)", again: "Repita a palavra-passe", save: "Guardar", saving: "Um momento…", short: "A palavra-passe deve ter pelo menos 8 caracteres.", diff: "As duas palavras-passe não coincidem.", done: "Palavra-passe alterada", doneP: "Pode voltar à aplicação e iniciar sessão com a nova palavra-passe.", bad: "Este link expirou. Peça um novo no ecrã de início de sessão («Esqueceu-se da palavra-passe?»).", err: "Ocorreu um erro: " },
+  de: { title: "Neues Passwort", p: "Wählen Sie ein neues Passwort für Ihr Televet-Konto.", pass: "Neues Passwort (mindestens 8 Zeichen)", again: "Passwort wiederholen", save: "Speichern", saving: "Einen Moment…", short: "Das Passwort muss mindestens 8 Zeichen lang sein.", diff: "Die beiden Passwörter stimmen nicht überein.", done: "Passwort geändert", doneP: "Sie können zur App zurückkehren und sich mit Ihrem neuen Passwort anmelden.", bad: "Dieser Link ist nicht mehr gültig. Fordern Sie auf dem Anmeldebildschirm einen neuen an („Passwort vergessen?“).", err: "Etwas ist schiefgelaufen: " },
+  nl: { title: "Nieuw wachtwoord", p: "Kies een nieuw wachtwoord voor uw Televet-account.", pass: "Nieuw wachtwoord (minimaal 8 tekens)", again: "Herhaal het wachtwoord", save: "Opslaan", saving: "Een ogenblik…", short: "Het wachtwoord moet minstens 8 tekens lang zijn.", diff: "De twee wachtwoorden komen niet overeen.", done: "Wachtwoord gewijzigd", doneP: "U kunt terug naar de app en inloggen met uw nieuwe wachtwoord.", bad: "Deze link is niet meer geldig. Vraag een nieuwe aan via het inlogscherm (‘Wachtwoord vergeten?’).", err: "Er ging iets mis: " },
 };
+T["pt-BR"] = brazilian(T.pt); // a phone set to Brazilian Portuguese reads "senha", not "palavra-passe"
 const field: React.CSSProperties = { width: "100%", minHeight: 50, borderRadius: 14, border: "1.5px solid #dce8fb", padding: "0 14px", font: "16px var(--body)", color: "#16275f", boxSizing: "border-box" };
 const label: React.CSSProperties = { display: "block", margin: "14px 0 6px", font: "500 14px var(--body)", color: "#16275f" };
 
@@ -23,7 +28,7 @@ export default function ResetPassword() {
   const [a, setA] = useState(""), [b, setB] = useState(""), [busy, setBusy] = useState(false), [msg, setMsg] = useState("");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search), h = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-    const l = (q.get("lang") ?? navigator.language ?? "en").slice(0, 2).toLowerCase(); setLang(T[l] ? l : "en");
+    const l = (q.get("lang") ?? navigator.language ?? "en").slice(0, 2).toLowerCase(); setLang(l === "pt" && /^pt-br/i.test(navigator.language ?? "") ? "pt-BR" : T[l] ? l : "en");
     if (h.get("error") || q.get("error")) { setState("bad"); return; }
     const { data: sub } = sb.auth.onAuthStateChange((event, session) => { if (session && (event === "PASSWORD_RECOVERY" || event === "SIGNED_IN" || event === "INITIAL_SESSION")) setState((s) => (s === "done" ? s : "form")); });
     // the recovery session is read from the address a moment after the page opens; with no session after a while the link is not usable

@@ -72,8 +72,8 @@ test("booking: the animal typed before signing in is not created twice", () => {
 test("booking flow: signing in is the last step before confirmation, in every language of the form", () => {
   const src = readFileSync("src/components/BookingFlow.tsx", "utf8");
   const rows = [...src.matchAll(/steps: \[("[^\]]+")\]/g)].map((m) => JSON.parse(`[${m[1]}]`) as string[]);
-  assert.ok(rows.length >= 5, "step labels found");
-  const account = new Set(["Compte", "Account", "Cuenta", "Konto"]);
+  assert.ok(rows.length >= 8, "step labels found in the eight languages");
+  const account = new Set(["Compte", "Account", "Cuenta", "Konto", "Conta"]);
   for (const r of rows) {
     assert.equal(r.length, 4);
     assert.ok(account.has(r[2]), `account is the third step: ${r.join(" → ")}`);
