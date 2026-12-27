@@ -52,8 +52,38 @@ export default function ChatWidget() {
   const lang = m ? m[1].toLowerCase() : T[nav] ? nav : "en", country = m ? m[2].toUpperCase() : "";
   const t = T[lang] ?? T.en;
 
+  const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+  const [obstructsAction, setObstructsAction] = useState(false);
   const [covered, setCovered] = useState(false);
+  useEffect(() => {
+    // Check nearby controls on scroll and resize, including fixed mobile navigation.
+    let frame = 0;
+    const avoidActions = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const fab = document.querySelector(".tvc-fab");
+        if (!fab) return;
+        const rect = fab.getBoundingClientRect();
+        const targets = ".book-card .btn, .profile-book, .rs-book, .rs-time, .sticky-cta, .claim-dock, .fab";
+        // Hit testing keeps the cost independent of the number of provider cards.
+        setObstructsAction([rect.top, rect.top + rect.height / 2, rect.bottom - 1].some(y =>
+          [rect.left, rect.right - 1].some(x =>
+            document.elementsFromPoint(x, y).some(el => el.closest(targets)))));
+      });
+    };
+    avoidActions();
+    const resize = new ResizeObserver(avoidActions);
+    resize.observe(document.body);
+    window.addEventListener("scroll", avoidActions, { passive: true });
+    window.addEventListener("resize", avoidActions);
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("scroll", avoidActions);
+      window.removeEventListener("resize", avoidActions);
+      cancelAnimationFrame(frame);
+    };
+  }, [path, covered, open]);
   useEffect(() => {
     const timeout = window.setTimeout(() => setCompact(true), 5000);
     const collapse = () => setCompact(true);
@@ -64,7 +94,6 @@ export default function ChatWidget() {
     else setCovered(false);
     return () => { observer.disconnect(); clearTimeout(timeout); window.removeEventListener("scroll",collapse); };
   }, [path]);
-  const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -105,8 +134,8 @@ export default function ChatWidget() {
     fetch("/api/chat/event", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ conversationId: convId.current, key }), keepalive: true }).catch(() => {});
   };
 
-  const launcher = <button className="tvc-fab" aria-label={String(t.open)} onClick={() => setOpen(true)}><MessageCircle aria-hidden size={29} fill="white" /><PawPrint className="chat-paw" aria-hidden size={22} fill="currentColor" />
-    {!compact && !path.includes("/reserver/") && !msgs.length && <span>{t.fab}</span>}</button>;
+  const launcher = <button className="tvc-fab" style={obstructsAction ? {visibility:"hidden"} : undefined} aria-label={String(t.open)} onClick={() => setOpen(true)}><MessageCircle aria-hidden size={29} fill="white" /><PawPrint className="chat-paw" aria-hidden size={22} fill="currentColor" />
+    {!compact && !path.includes("/veterinaire/") && !path.includes("/reserver/") && !msgs.length && <span>{t.fab}</span>}</button>;
   return (
     <>
       <style>{CSS}</style>
