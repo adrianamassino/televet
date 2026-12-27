@@ -93,7 +93,7 @@ export default async function ServicePage({ params }: P) {
   return (
     <main className={`wrap narrow svc-page svc-${d.svc}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <PageHero photo={d.svc}>
+      <PageHero lang={lang} country={country} photo={d.svc}>
         <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › {t.h1[d.svc]}</nav>
         <h1>{g ? g.title : t.h1[d.svc]}</h1>
         <p className="lead-p">{g ? g.lead : t.intro[d.svc].replace("{c}", d.countryName)}</p>

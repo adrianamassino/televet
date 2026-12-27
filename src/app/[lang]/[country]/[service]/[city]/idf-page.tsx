@@ -71,7 +71,7 @@ export default async function IdfPage({ area: a }: { area: Area }) {
   return (
     <main className="wrap narrow svc-page idf-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <PageHero photo="home">
+      <PageHero lang="fr" country="fr" photo="home">
         <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/${SVC}`}>Vétérinaire à domicile</a>{crumbs.map((c, i) => <span key={c.slug}> › {i < crumbs.length - 1 ? <a href={`${rel}/${SVC}/${c.slug}`}>{c.name}</a> : c.name}</span>)}</nav>
         <h1>Vétérinaire à domicile {here}</h1>
         <p className="lead-p">Un vétérinaire se déplace chez vous {here}{zip(a)}{a.quartiers ? `, quartiers ${a.quartiers.join(", ")}` : ""} : votre animal reste au calme, sans transport ni salle d&apos;attente. Vous choisissez l&apos;horaire en ligne et le prix est affiché avant de réserver.</p>

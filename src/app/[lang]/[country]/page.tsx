@@ -20,6 +20,7 @@ import { ABOUT } from "./about-copy";
 import { TV } from "./tv-copy";
 import "./home-brand.css";
 import "./home-light.css";
+import { PHOTO_ALT } from "@/lib/photo-alt";
 import { HOME_LIGHT } from "./home-light-copy";
 import { DEP_CODES, FR_DEPARTMENTS, depSlug } from "@/lib/fr-departments";
 import { cityCounts, linkCopy } from "@/lib/site-links";
@@ -61,6 +62,7 @@ export default async function OwnerHome({ params }: P) {
   const D = pick(DIR, lang, country), F = pick(FOCUS, lang, country);
   const A = pick(ABOUT, lang, country), TVc = pick(TV, lang, country);
   const faqItems = lang === "fr" ? (await faqWithPrices("fr", cc)).items : A.faq;   // prices in the answers: those vets really offer in this country
+  const alt = pick(PHOTO_ALT, lang, country);
   const L = { ...pick(HOME_LIGHT, lang, country), book: pick(MENU, lang, country).book };
   const LK = linkCopy(lang, country), latest = blogLanguages().includes(lang) ? listPosts(lang).slice(0, 12) : [];
   const C = pick(CONSULT, lang, country), CP = { home: "vet-family", video: "vet-white-cat", clinic: "vet-dachshund" } as const;
@@ -97,7 +99,7 @@ export default async function OwnerHome({ params }: P) {
           </div>
           <picture>
             <source media="(max-width: 860px)" srcSet="/brand/companions.webp" width={590} height={302} />
-            <img src="/brand/care.webp" alt={L.photoAlt.hero} width={1536} height={1024} fetchPriority="high" />
+            <img src="/brand/care.webp" alt={alt.hero} width={1536} height={1024} fetchPriority="high" />
           </picture>
         </div>
         <nav id="animals" className="care-pets" aria-label={w.animals}>
@@ -156,7 +158,7 @@ export default async function OwnerHome({ params }: P) {
         <header className="tv-head"><h2 id="svc-h">{F.title}</h2><p>{A.specLead}</p></header>
         <div className="tv-focus">{(["home", "video"] as const).map((k) => (
           <article key={k} className={`tv-card tv-focus-card ${k}`}>
-            <figure className="tv-round"><img src={`/photos/${k === "home" ? "vet-family" : "vet-white-cat"}.jpg`} alt={L.photoAlt[k]} width={1100} height={734} loading="lazy" /></figure>
+            <figure className="tv-round"><img src={`/photos/${k === "home" ? "vet-family" : "vet-white-cat"}.jpg`} alt={k === "home" ? alt.family : alt.kitten} width={1100} height={734} loading="lazy" /></figure>
             <div><h3>{F[k].h}</h3><p>{F[k].p}</p><ul>{F[k].pts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
               <a className="tv-link" href={`${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}`}>{F[k].cta}<ArrowRight aria-hidden /></a></div>
           </article>))}</div>

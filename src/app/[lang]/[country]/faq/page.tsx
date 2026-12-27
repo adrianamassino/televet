@@ -31,7 +31,7 @@ export default async function FaqPage({ params }: P) {
   return (
     <main className="wrap narrow">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <PageHero photo="faq">
+      <PageHero lang={lang} country={country} photo="faq">
         <nav aria-label="breadcrumb"><a href={`/${lang}/${country}/`}>Televet</a> › FAQ</nav>
         <h1>{H1[lang] ?? H1.en}</h1>
       </PageHero>

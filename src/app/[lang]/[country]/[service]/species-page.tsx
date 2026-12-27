@@ -67,7 +67,7 @@ export default async function SpeciesPage({ lang, cc, code }: { lang: string; cc
   return (
     <main className="wrap narrow svc-page species-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <PageHero photo={speciesPhoto(code, cat)}>
+      <PageHero lang={lang} country={cc} photo={speciesPhoto(code, cat)}>
         <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a>{cat && <> › <a href={`${rel}/${speciesSlug(cat, lang)}`}>{pageName(cat, lang)}</a></>} › {pageName(code, lang)}</nav>
         <h1><PetPortrait species={code} /> {title}</h1>
         <p className="lead-p">{fill(f.intro, pl, countryName)}</p>
