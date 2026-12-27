@@ -88,7 +88,8 @@ export default async function Listing({ params }: P) {
         {svc("home") && citySlug && d.townPages.home && <a href={`${rel}/${svc("home")}/${citySlug}`}>{t.home} {x.city}</a>}
         {svc("clinic") && citySlug && d.townPages.clinic && <a href={`${rel}/${svc("clinic")}/${citySlug}`}>{t.clinic} {x.city}</a>}
       </p>
-      <ClaimListing lang={lang} country={country} listingId={x.id} />
+      <p><a className="btn" href={`${rel}/recherche?type=clinic&q=${encodeURIComponent(x.city ?? "")}`}>{t.nearby} {x.city}</a></p>
+      <ClaimListing name={x.name} lang={lang} country={country} listingId={x.id} />
       {d.others.length > 0 && <section style={{ marginTop: 24 }}><h2 style={{ fontSize: 20 }}>{t.others} {x.city}</h2>
         <ul>{d.others.map((o) => <li key={o.slug}><a href={`${rel}/annuaire/${citySlug}/${o.slug}`}>{o.name}</a></li>)}</ul></section>}
       <p style={{ fontSize: 12, marginTop: 24 }}>{x.source === "sirene" ? `${t.source} ${date}.` : dir.osm}</p>

@@ -1976,3 +1976,18 @@ html:has(.reservation[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#chat-entry .tvc-fab span{animation:none;display:none}}
 body:has(.sticky-cta,.fab,.claim-dock) #chat-entry .tvc-fab{bottom:calc(82px + env(safe-area-inset-bottom))}
 body:has(.bk-page) #chat-entry{display:none}
+
+/* v87 — Directory and care pages */
+#claim-profile{scroll-margin:100px;background:var(--care-lilac);display:flow-root;padding:clamp(16px,3vw,32px);border-radius:24px}
+#claim-profile img{float:right;max-width:32%;border-radius:24px;margin:0 0 12px 12px}
+.claim-dock{position:sticky;top:80px;z-index:4;margin:12px auto;width:fit-content;display:flex;align-items:center;background:var(--care-blue);border-radius:32px;box-shadow:var(--tp-shadow)}
+.claim-dock a,.claim-dock button{padding:12px;color:white;background:none;border:0;min-height:44px;font-weight:700;cursor:pointer}
+.claim-dock button{font-size:20px;min-width:44px}
+.owner-overview .next-visit,.ph .pet-heading,.ag-bar{border-radius:18px;background:var(--tp-ice);padding:14px}
+.owner-overview .next-visit{border-left:4px solid var(--care-blue)}
+.ph .pet-heading{background:var(--care-peach)}
+.svc-page h1 .animal-art{vertical-align:middle;border-radius:20px}
+.svc-page section{margin-block:28px;line-height:1.65}
+.svc-page .svc-faq summary{min-height:44px;cursor:pointer;color:var(--care-blue)}
+.svc-page .svc-steps li,.species-page .species-modes li{border-radius:16px;background:var(--tp-ice);padding:14px}
+.svc-page .svc-steps li:nth-child(2),.species-page .species-modes li:nth-child(2){background:var(--care-lilac)}

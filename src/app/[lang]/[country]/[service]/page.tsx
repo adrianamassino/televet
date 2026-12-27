@@ -101,7 +101,7 @@ export default async function ServicePage({ params }: P) {
       </PageHero>
       {d.list.length === 0
         ? (!g && <p>{t.empty.replace("{c}", d.countryName)} <a href="mailto:contact@televet.co">{t.ask}</a></p>)
-        : (<><h2>{t.list}</h2><ul className="cards">{d.list.map((p) => <li key={p.id}><h3><a href={`${rel}/veterinaire/${p.slug}`}>{p.name}</a></h3><p>{p.headline}</p></li>)}</ul></>)}
+        : (<><h2>{t.list}</h2><ul className="cards">{d.list.map((p) => <li key={p.id}><h3><a href={`${rel}/veterinaire/${p.slug}?type=${d.svc}`}>{p.name}</a></h3><p>{p.headline}</p></li>)}</ul></>)}
       {g && <>
         <h2>Comment ça marche</h2>
         <ol className="svc-steps">{g.steps.map((x) => <li key={x}>{x}</li>)}</ol>
