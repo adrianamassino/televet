@@ -1966,3 +1966,13 @@ html:has(.reservation[open]){overflow:hidden}
  @keyframes tv-in{from{opacity:0;transform:translateY(6px)}}
  .reservation[open],.reservation .bk-main section,.tvc-panel{animation:tv-in .2s ease-out}
 }
+
+/* v86 — Chat */
+#chat-entry{padding:0}
+#chat-entry .tvc-fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));right:16px;display:grid;place-items:center;background:var(--care-blue);color:white;width:52px;height:52px;border-radius:50%;padding:0;box-shadow:var(--tp-shadow)}
+#chat-entry .chat-paw{position:absolute;right:-3px;top:-5px;color:var(--care-stroke);background:white;border-radius:50%;padding:2px;transform:rotate(22deg)}
+#chat-entry .tvc-fab span{position:absolute;right:62px;bottom:0;background:var(--care-pink);border-radius:20px 20px 4px 20px;color:var(--care-ink);padding:10px 14px;width:186px;font:700 14px/1.35 var(--body);box-shadow:var(--tp-shadow);animation:chat-hint 6s forwards;pointer-events:none}
+@keyframes chat-hint{0%,90%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#chat-entry .tvc-fab span{animation:none;display:none}}
+body:has(.sticky-cta,.fab,.claim-dock) #chat-entry .tvc-fab{bottom:calc(82px + env(safe-area-inset-bottom))}
+body:has(.bk-page) #chat-entry{display:none}
