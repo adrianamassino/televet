@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { welcome } from "@/lib/welcome-copy";
-import { Calendar, CircleCheck, FolderPlus } from "lucide-react";
+import { MENU } from "@/lib/site-copy";
+import { HomeCare } from "./HomeCare";
 import { areaCopy, regionName, regionsOf } from "@/lib/regions";
 import { pick } from "@/lib/pick";
 import { faqWithPrices } from "@/lib/faq";
@@ -8,24 +8,23 @@ import { kept } from "@/lib/kept";
 import { SPECIALTIES_FR } from "./specialties-fr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Globe, Activity, ArrowRight, Brain, Check, Clock, Leaf, MapPin, MessageCircle, Mic, PhoneOff, Salad, Siren, Bird, Cat, CalendarCheck, ClipboardList, Dog, FileText, Fish, Hospital, House, Rabbit, Rat, Search, ShieldCheck, Stethoscope, Turtle, Video, BellRing, HeartPulse, Syringe, Pill, Microscope, Bone, PawPrint, Sparkles, Heart, Cross, Thermometer } from "lucide-react";
+import { Globe, Activity, ArrowRight, Brain, Check, Leaf, MapPin, Salad, Siren, Hospital, House, Rabbit, Search, Stethoscope, Video, HeartPulse, PawPrint } from "lucide-react";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import { breadcrumbLd, faqLd, ldJson, organizationLd, pageMetadata, SITE } from "@/lib/seo";
-import { VI } from "@/components/VI";
 import { DIR } from "./annuaire/copy";
 import { slugify } from "@/lib/seo";
-import { CONSULT, FOCUS, HOME } from "./home-copy";
+import { FOCUS, HOME } from "./home-copy";
 import { ABOUT } from "./about-copy";
 import { TV } from "./tv-copy";
 import "./home-brand.css";
 import "./home-light.css";
+import { PHOTO_ALT } from "@/lib/photo-alt";
 import { HOME_LIGHT } from "./home-light-copy";
 import { DEP_CODES, FR_DEPARTMENTS, depSlug } from "@/lib/fr-departments";
 import { cityCounts, linkCopy } from "@/lib/site-links";
 import { blogLanguages, listPosts } from "@/lib/blog";
 import { SPECIES_PAGES, SPECIES_LANGS, pageName } from "@/lib/species";
-import { MENU } from "@/lib/site-copy";
 import { speciesSlug } from "@/lib/species";
 import { SERVICE_SLUGS } from "@/lib/seo";
 
@@ -45,7 +44,6 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function OwnerHome({ params }: P) {
   const { lang, country } = await params; const cc = country.toUpperCase(), t = pick(HOME, lang, country);
   if (!COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang)) notFound();
-  const w = pick(welcome, lang, country);
   const base = `/${lang}/${country}`;
   let vets: { id: string; name: string; slug: string; kind: string; headline: string | null; address: string | null }[] = [];
   // read once a minute per country (the page is asked far more often than vets change), last known list if the database does not answer
@@ -61,66 +59,13 @@ export default async function OwnerHome({ params }: P) {
   const D = pick(DIR, lang, country), F = pick(FOCUS, lang, country);
   const A = pick(ABOUT, lang, country), TVc = pick(TV, lang, country);
   const faqItems = lang === "fr" ? (await faqWithPrices("fr", cc)).items : A.faq;   // prices in the answers: those vets really offer in this country
-  const L = { ...pick(HOME_LIGHT, lang, country), book: pick(MENU, lang, country).book };
+  const alt = pick(PHOTO_ALT, lang, country);
+  const L = pick(HOME_LIGHT, lang, country);
   const LK = linkCopy(lang, country), latest = blogLanguages().includes(lang) ? listPosts(lang).slice(0, 12) : [];
-  const C = pick(CONSULT, lang, country), CP = { home: "vet-family", video: "vet-white-cat", clinic: "vet-dachshund" } as const;
-  const AI = ["dog", "cat", "rabbit", "bird", "turtle", "hamster"], MI = ["stethoscope", "syringe", "bottle", "pill", "thermometer", "bandage", "bone", "pawHeart"], TI = ["shield", "calendar", "chat", "clipboard"], SI = ["magnifier", "calendar", "vet"];
   return (
-    <main className="tv tl">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organizationLd(), breadcrumbLd([{ name: "Televet", url: `${SITE}${base}/` }]), faqLd(A.faq), ...(["home", "video"] as const).map((k) => ({ "@context": "https://schema.org", "@type": "Service", name: (pick(FOCUS, lang, country))[k].h, description: (FOCUS[lang] ?? FOCUS.en)[k].p, serviceType: k === "home" ? "Veterinary home visit" : "Veterinary telemedicine", provider: { "@type": "Organization", name: "Televet", url: SITE }, areaServed: { "@type": "Country", name: COUNTRIES[cc].code }, url: `${SITE}${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}` }))]) }} />
-      <section className="care" aria-labelledby="tv-h1">
-        <div className="care-stage">
-          <div className="care-copy">
-            <h1 id="tv-h1">{w.title[0]} <span>{w.title[1]}</span></h1>
-            <p className="care-wide">{w.intro}</p>
-            <p className="care-compact">{w.mobile.intro}</p>
-            <div className="care-actions">
-              {(["video","home"] as const).map(mode => {
-                const Icon = mode === "video" ? Video : House;
-                return <a key={mode} href={`${base}/recherche?type=${mode}`}>
-                  <Icon aria-hidden />
-                  <span className="care-wide"><strong>{w[mode][0]}</strong><small>{w[mode][1]} →</small></span>
-                  <span className="care-compact">
-                    <strong>{mode === "video" ? w.mobile.videoTitle : w.home[0]}</strong>
-                    <small>{mode === "video" ? w.mobile.videoText : w.mobile.homeText}</small>
-                    <b>{mode === "video" ? w.mobile.videoAction : w.mobile.homeAction}<ArrowRight aria-hidden /></b>
-                  </span>
-                </a>;
-              })}
-            </div>
-            <a className="care-clinic" href={`${base}/recherche?type=clinic`}>
-              <Hospital className="care-compact" aria-hidden />
-              <span className="care-compact">{w.mobile.clinic}</span>
-              <span className="care-wide">{w.clinic}</span><ArrowRight aria-hidden />
-            </a>
-            <ul>{w.trust.map(label => <li key={label}><CircleCheck aria-hidden />{label}</li>)}</ul>
-          </div>
-          <picture>
-            <source media="(max-width: 860px)" srcSet="/brand/companions.webp" width={590} height={302} />
-            <img src="/brand/care.webp" alt="" width={1536} height={1024} fetchPriority="high" />
-          </picture>
-        </div>
-        <div className="care-steps">
-          {[Calendar, Video, House, FolderPlus].map((Icon,i) =>
-            <a key={i} href={base + ["/recherche","/recherche?type=video","/recherche?type=home","/compte"][i]}>
-              <Icon aria-hidden /><strong>{w.steps[i][0]}</strong>{w.steps[i][1]}
-            </a>)}
-        </div>
-        <nav className="care-pets" aria-label={w.animals}>
-          <h2>{w.animals}</h2>
-          <div>{["dog","cat","rabbit","bird","reptile","equine"].map(code =>
-            <a key={code} href={`${base}/recherche?sp=${code}`}>
-              <img loading="lazy" src={`/illus/tech-soft-pastel/${code}.webp`} width={158} height={127} alt="" />{pageName(code === "equine" ? "horse" : code, lang)} →
-            </a>)}</div>
-        </nav>
-      </section>
-
-      <section id="how" className="tl-sec tl-how" aria-labelledby="how2-h"><div className="tv-wrap tl-how-grid">
-        <figure className="tl-how-img" aria-hidden><Image src="/illus/tech-soft-pastel/vet.webp" alt="" width={500} height={445} sizes="(max-width:860px) 90vw, 44vw" /></figure>
-        <div><p className="tl-eye">{L.howEyebrow}</p><h2 id="how2-h">{L.howH}</h2>
-          <ol className="tl-steps">{L.steps.map((x, i) => <li key={x}><b>{i + 1}</b><span>{x}</span></li>)}</ol>
-          <a className="tl-btn" href={`${base}/faq`}>{L.seeHow}<ArrowRight aria-hidden /></a></div>
-      </div></section>
+    <main lang={lang} className="tv tl">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([organizationLd(), breadcrumbLd([{ name: "Televet", url: `${SITE}${base}` }]), faqLd(A.faq), ...(["home", "video"] as const).map((k) => ({ "@context": "https://schema.org", "@type": "Service", name: (pick(FOCUS, lang, country))[k].h, description: (FOCUS[lang] ?? FOCUS.en)[k].p, serviceType: k === "home" ? "Veterinary home visit" : "Veterinary telemedicine", provider: { "@type": "Organization", name: "Televet", url: SITE }, areaServed: { "@type": "Country", name: COUNTRIES[cc].code }, url: `${SITE}${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}` }))]) }} />
+      <HomeCare lang={lang} country={country} copy={L} heroAlt={alt.hero} />
 
       <section className="tl-tm" aria-labelledby="tm-h">
         <div className="tl-tm-img tl-illus" aria-hidden><Image src="/brand/visit.webp" alt="" width={1080} height={720} sizes="(max-width:860px) 90vw, 44vw" /></div>
@@ -129,11 +74,6 @@ export default async function OwnerHome({ params }: P) {
           <a className="tl-btn tl-btn-line" href="#services">{TVc.discover}<ArrowRight aria-hidden /></a>
         </div></div>
       </section>
-
-      <section id="services" className="tl-sec tl-svc" aria-labelledby="svc2-h"><div className="tv-wrap tl-svc-grid">
-        <div className="tl-intro"><p className="tl-eye">{L.svcEyebrow}</p><h2 id="svc2-h">{L.svcH}</h2><p>{L.svcP}</p><a className="tl-ul" href={`${base}/recherche`}>{L.explore}<ArrowRight aria-hidden /></a></div>
-        <ul className="tl-cards">{L.cards.map((x, i) => { const img = ["vet-dachshund", "vet-cat", "vet-pomeranian", "vet-family"][i]; const to = [`${base}/${SERVICE_SLUGS.video[lang] ?? SERVICE_SLUGS.video.en}`, `${base}/recherche`, `${base}/recherche?type=video`, `${base}/${speciesSlug("exotic", lang)}`][i]; return <li key={x}><a href={to}><Image sizes="(max-width: 860px) 45vw, 23vw" src={`/photos/${img}.jpg`} alt="" loading="lazy" width={733} height={733} /><span>{x}<ArrowRight aria-hidden /></span></a></li>; })}</ul>
-      </div></section>
 
       <section className="tl-sec tl-why" aria-labelledby="why-h"><div className="tv-wrap tl-why-grid">
         <div className="tl-intro"><p className="tl-eye">{L.whyEyebrow}</p><h2 id="why-h">{L.whyH}</h2>
@@ -155,13 +95,18 @@ export default async function OwnerHome({ params }: P) {
         <header className="tv-head"><h2 id="svc-h">{F.title}</h2><p>{A.specLead}</p></header>
         <div className="tv-focus">{(["home", "video"] as const).map((k) => (
           <article key={k} className={`tv-card tv-focus-card ${k}`}>
-            <figure className="tv-round"><img src={`/photos/${k === "home" ? "vet-family" : "vet-white-cat"}.jpg`} alt="" width={1100} height={734} loading="lazy" /></figure>
+            <figure className="tv-round"><img src={`/photos/${k === "home" ? "vet-family" : "vet-white-cat"}.jpg`} alt={k === "home" ? alt.family : alt.kitten} width={1100} height={734} loading="lazy" /></figure>
             <div><h3>{F[k].h}</h3><p>{F[k].p}</p><ul>{F[k].pts.map((x) => <li key={x}><Check aria-hidden />{x}</li>)}</ul>
               <a className="tv-link" href={`${base}/${SERVICE_SLUGS[k][lang] ?? SERVICE_SLUGS[k].en}`}>{F[k].cta}<ArrowRight aria-hidden /></a></div>
           </article>))}</div>
         <ul className="tv-spec">{A.spec.map((x, i) => { const Ic = [Siren, Salad, Brain, Leaf, Rabbit, Activity][i] ?? Stethoscope; return <li key={x.t} className="tv-card"><span className="tv-ico"><Ic aria-hidden /></span><h3>{x.t}</h3><p>{x.d}</p></li>; })}</ul>
         <p className="tv-more"><a className="tv-link" href={`${base}/${SERVICE_SLUGS.clinic[lang] ?? SERVICE_SLUGS.clinic.en}`}>{F.clinic}<ArrowRight aria-hidden /></a></p>
       </section>
+
+      {lang === "fr" && <section className="tv-sec home-specialties" aria-labelledby="spec-h">
+        <header className="tv-head"><h2 id="spec-h">Les domaines du téléconseil</h2><p>Leur bien-être, notre passion : des vétérinaires partenaires pour chaque besoin, en téléconseil.</p></header>
+        <ul className="tv-spec-grid">{SPECIALTIES_FR.map((x,i) => {const Icon = [HeartPulse,Salad,Brain,Leaf,Rabbit,PawPrint][i] ?? Stethoscope; return <li key={x.t}><Icon aria-hidden /><h3>{x.t}</h3><p>{x.d}</p><a href={`${base}/recherche?type=video`}>Prendre RDV →</a></li>})}</ul>
+      </section>}
 
       <section className="tv-sec" aria-labelledby="vets-h">
         <header className="tv-head"><h2 id="vets-h">{t.vets}</h2></header>
@@ -171,11 +116,6 @@ export default async function OwnerHome({ params }: P) {
             <a className="tv-btn tv-btn-outline" href={`${base}/reserver/${v.slug}`}>{t.book}</a></li>))}</ul> : <p className="tv-muted">{t.none}</p>}
         {vets.length > 0 && <p className="tv-more"><a className="tv-link" href={`${base}/recherche`}>{t.all}<ArrowRight aria-hidden /></a></p>}
       </section>
-
-      {lang === "fr" && <section className="tv-sec" aria-labelledby="spec-h">
-        <header className="tv-head"><h2 id="spec-h">Nos domaines d&apos;expertise</h2><p>Leur bien-être, notre passion : des vétérinaires partenaires pour chaque besoin, en téléconseil.</p></header>
-        <ul className="tv-spec-grid">{SPECIALTIES_FR.map((x) => <li key={x.t}><span aria-hidden>{x.e}</span><h3>{x.t}</h3><p>{x.d}</p><a href={`${base}/recherche?type=video`}>Prendre RDV →</a></li>)}</ul>
-      </section>}
 
       <section className="tv-sec tv-about" aria-labelledby="about-h">
         <header className="tv-head"><h2 id="about-h">{A.aboutH}</h2></header>
@@ -205,7 +145,7 @@ export default async function OwnerHome({ params }: P) {
         <svg className="tl-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden><path d="M0 90V52C240 8 470 0 720 30s520 44 720-8v68z" /></svg>
         <Paw className="tl-paw" aria-hidden />
         <div className="tv-wrap tl-final-in"><div><h2 id="fin-h">{TVc.finalH}</h2><p>{TVc.finalP}</p></div>
-          <a className="tl-btn tl-btn-white" href={`${base}/recherche`}>{L.book}<ArrowRight aria-hidden /></a></div>
+          <a className="tl-btn tl-btn-white" href={`${base}/recherche`}>{pick(MENU, lang, country).book}<ArrowRight aria-hidden /></a></div>
         <p className="tl-pro"><a href={`${base}/pro`}>{t.pro} {t.proBtn}</a> · <a href="mailto:contact@televet.co">{A.contactBtn}</a></p>
       </section>
     </main>
