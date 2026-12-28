@@ -174,12 +174,12 @@ export const bookingCopy = {
 
 /** Texts of the page frame (steps and summary); the form texts are in T. */
 export const bookingFrame: Record<string, { steps: [string, string, string, string]; sum: string; change: string; pick: string; week: string; all: string }> = {
-  de: { steps: ["Zeit", "Konto", "Tier", "Bestätigung"], sum: "Ihr Termin", change: "Zeit ändern", pick: "Wählen Sie eine Uhrzeit", week: "Vorige Woche", all: "Weitere Zeiten" },
-  nl: { steps: ["Tijd", "Account", "Dier", "Bevestiging"], sum: "Je afspraak", change: "Tijd wijzigen", pick: "Kies een tijdstip", week: "Vorige week", all: "Meer tijden" },
-  pt: { steps: ["Horário", "Conta", "Animal", "Confirmação"], sum: "A sua marcação", change: "Alterar horário", pick: "Escolha um horário", week: "Semana anterior", all: "Mais horários" },
-  fr: { steps: ["Horaire", "Compte", "Votre animal", "Confirmation"], sum: "Votre rendez-vous", change: "Changer d'horaire", pick: "Choisissez un horaire pour continuer", week: "Semaine précédente", all: "Voir plus d'horaires" },
-  it: { steps: ["Orario", "Account", "Il tuo animale", "Conferma"], sum: "Il tuo appuntamento", change: "Cambia orario", pick: "Scegli un orario per continuare", week: "Settimana precedente", all: "Vedi altri orari" },
-  en: { steps: ["Time", "Account", "Your pet", "Confirmation"], sum: "Your appointment", change: "Change time", pick: "Pick a time to continue", week: "Previous week", all: "See more times" },
-  es: { steps: ["Horario", "Cuenta", "Tu mascota", "Confirmación"], sum: "Tu cita", change: "Cambiar horario", pick: "Elige un horario para continuar", week: "Semana anterior", all: "Ver más horarios" },
-  pl: { steps: ["Termin", "Konto", "Twoje zwierzę", "Potwierdzenie"], sum: "Twoja wizyta", change: "Zmień termin", pick: "Wybierz termin, aby kontynuować", week: "Poprzedni tydzień", all: "Pokaż więcej godzin" },
+  de: { steps: ["Zeit", "Besuch", "Konto", "Tier"], sum: "Ihr Termin", change: "Zeit ändern", pick: "Wählen Sie eine Uhrzeit", week: "Vorige Woche", all: "Weitere Zeiten" },
+  nl: { steps: ["Tijd", "Bezoek", "Account", "Dier"], sum: "Je afspraak", change: "Tijd wijzigen", pick: "Kies een tijdstip", week: "Vorige week", all: "Meer tijden" },
+  pt: { steps: ["Horário", "Consulta", "Conta", "Animal"], sum: "A sua marcação", change: "Alterar horário", pick: "Escolha um horário", week: "Semana anterior", all: "Mais horários" },
+  fr: { steps: ["Horaire", "Visite", "Compte", "Votre animal"], sum: "Votre rendez-vous", change: "Changer d'horaire", pick: "Choisissez un horaire pour continuer", week: "Semaine précédente", all: "Voir plus d'horaires" },
+  it: { steps: ["Orario", "Visita", "Account", "Il tuo animale"], sum: "Il tuo appuntamento", change: "Cambia orario", pick: "Scegli un orario per continuare", week: "Settimana precedente", all: "Vedi altri orari" },
+  en: { steps: ["Time", "Visit", "Account", "Your pet"], sum: "Your appointment", change: "Change time", pick: "Pick a time to continue", week: "Previous week", all: "See more times" },
+  es: { steps: ["Horario", "Consulta", "Cuenta", "Tu mascota"], sum: "Tu cita", change: "Cambiar horario", pick: "Elige un horario para continuar", week: "Semana anterior", all: "Ver más horarios" },
+  pl: { steps: ["Termin", "Wizyta", "Konto", "Twoje zwierzę"], sum: "Twoja wizyta", change: "Zmień termin", pick: "Wybierz termin, aby kontynuować", week: "Poprzedni tydzień", all: "Pokaż więcej godzin" },
 };

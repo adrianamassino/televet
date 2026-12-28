@@ -64,7 +64,10 @@ export default async function VetPage({ params, searchParams }: P) {
           {v.specialties?.length > 0 && <p className="lead">{v.specialties.join(" · ")}</p>}
           <p className="addr"><VI n="clinic" size={20} tone="white" /> {t.clinic} <a href={`${rel}/veterinaire/${p.slug}`}>{p.name}</a>{addr ? ` · ${addr}` : ""}</p>
         </div>
+        <img className="practice-scene" src="/brand/companions.webp" width={590} height={302} alt="" />
       </header>
+      {canBook && <a className="btn profile-book" href={`${rel}/reserver/${p.slug}?vet=${v.id}`}>{t.book}</a>}
+      {v.species?.length > 0 && <Section id="animals" title={t.animals}><Animals lang={lang} items={v.species} /></Section>}
       <div className="profile-cols">
         <div className="profile-main">
           {v.bio && <Section id="about" title={t.bio}><p style={{ whiteSpace: "pre-line" }}>{v.bio}</p></Section>}
@@ -76,7 +79,7 @@ export default async function VetPage({ params, searchParams }: P) {
             <li key={i} className="svc"><span className="ico"><VI n={SI[s.type as keyof typeof SI] ?? "stethoscope"} size={38} /></span>
               <div><strong>{serviceTitle(s, lang, t.types[s.type])}</strong><small>{serviceTitle(s, lang, "") ? `${t.types[s.type]} · ` : ""}{s.duration_min} {t.min}</small>{s.description && <p>{s.description}</p>}</div>
               <span className="price">{money(s.online_payment ? priceOf(s.price_cents, v, s.currency) : s.price_cents, s.currency)}</span></li>))}</ul></Section>}
-          {v.species?.length > 0 && <Section id="animals" title={t.animals}><Animals lang={lang} items={v.species} /></Section>}
+
           {rules.length > 0 && <Section id="hours" title={t.hours}><Hours t={t} rules={rules} /></Section>}
           {colleagues.length > 0 && <Section id="team" title={t.others}><ul className="team-grid">{colleagues.map((c) => (
             <li key={c.id}><Avatar src={c.photo_url} name={c.display_name} size={64} /><div><strong>{[c.title, c.display_name].filter(Boolean).join(" ")}</strong>

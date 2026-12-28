@@ -279,6 +279,14 @@ export default async function Results({ params, searchParams }: P) {
 
       <div className="rs-in rs-body">
         <div className="rs-results">
+          <nav className="pet-choices" aria-label={s.fAnimal}>
+            {SP.filter(code => code !== "rodent").map(code =>
+              <a key={code} href={withF({ sp: fSp === code ? "" : code })}
+                aria-current={fSp === code ? "true" : undefined}>
+                <AnimalPortrait code={code} />
+                <span>{speciesName(code, lang, true)}</span>
+              </a>)}
+          </nav>
           {total === 0 && <div className="rs-empty"><Search size={56} aria-hidden /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="rs-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
             <p className="rs-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}><ModeIcon mode={k} />{t.tabs[k]}</a>)}</p></div>}
           {groups.map((g) => {
