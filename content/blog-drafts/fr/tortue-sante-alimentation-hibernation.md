@@ -578,6 +578,6 @@ Oui, pour savoir rapidement si un symptôme est urgent, vérifier l'installation
 
 Bien installée et bien suivie, une tortue est une compagne étonnante, qui peut partager votre vie pendant des dizaines d'années.
 
-> 🐾 **Un doute sur la santé de votre tortue ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
+> 🐾 **Un doute sur la santé de votre tortue ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

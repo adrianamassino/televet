@@ -607,6 +607,6 @@ Oui, pour savoir rapidement si un symptôme est urgent, ou pour améliorer son l
 
 Bien installées et bien observées, vos gerbilles vous offriront des heures de spectacle et de complicité.
 
-> 🐾 **Un doute sur la santé de vos gerbilles ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
+> 🐾 **Un doute sur la santé de vos gerbilles ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

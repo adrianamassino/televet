@@ -1,5 +1,6 @@
 // Puts the blog DRAFTS (content/blog-drafts) where the running site can read them: public/draft-data/<lang>/<slug>.json
-// (one draft: front matter + text), public/draft-data/<lang>.json (the list of a language) and index.json (how many).
+// (one draft: front matter + text + the fingerprint of its file), public/draft-data/<lang>.json (the list of a language)
+// and index.json (how many).
 // Drafts are not articles of the blog: they wait for a vet's review. The site shows them on pages apart
 // (/<lang>/<country>/blog/brouillons), out of the blog, the sitemaps and the search engines. Why files and not pages
 // built ahead: 2,000 long pages would triple the build; a draft is read by a few people, so it is rendered when asked.
@@ -7,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { AMOUNT, fingerprint } from "./publish-approved.mjs";
 
 const SRC = path.join(process.cwd(), "content", "blog-drafts"), OUT = path.join(process.cwd(), "public", "draft-data");
 const asDate = (v) => (v instanceof Date ? v.toISOString() : String(v ?? ""));
@@ -42,8 +44,9 @@ export function build(src = SRC, out = OUT) {
   for (const lang of langs) for (const f of fs.readdirSync(path.join(src, lang)).filter((x) => x.endsWith(".md")).sort()) {
     const slug = f.slice(0, -3);
     if (!/^[a-z0-9-]+$/.test(slug)) { console.warn(`draft left out (its address has other characters than letters, digits and hyphens): ${lang}/${f}`); continue; }
-    const { data, content } = matter(fs.readFileSync(path.join(src, lang, f), "utf8"));
-    all.push({ lang, slug, content, photos: new Set(`${data.cover ?? ""}\n${content}`.match(PHOTO) ?? []),
+    const raw = fs.readFileSync(path.join(src, lang, f), "utf8"), { data, content } = matter(raw);
+    // hash: what a vet's approval is tied to. held: the text quotes an amount by hand, so it cannot be approved yet.
+    all.push({ lang, slug, content, hash: fingerprint(raw), held: raw.split("\n").some((l) => AMOUNT.test(l)), photos: new Set(`${data.cover ?? ""}\n${content}`.match(PHOTO) ?? []),
       meta: { slug, lang, title: String(data.title ?? slug), description: String(data.description ?? ""), published: asDate(data.published), modified: asDate(data.modified), author: String(data.author ?? ""), category: String(data.category ?? ""), cover: String(data.cover ?? "") } });
   }
   const versions = versionsOf(all), counts = {};
@@ -52,8 +55,8 @@ export function build(src = SRC, out = OUT) {
     const rows = [];
     for (const d of all.filter((x) => x.lang === lang)) {
       const v = versions.get(`${lang}/${d.slug}`) ?? { [lang]: d.slug };
-      fs.writeFileSync(path.join(out, lang, `${d.slug}.json`), JSON.stringify({ ...d.meta, versions: v, content: d.content }));
-      rows.push([d.slug, d.meta.title, d.meta.category, d.content.split(/\s+/).filter(Boolean).length, Object.keys(v).length]);
+      fs.writeFileSync(path.join(out, lang, `${d.slug}.json`), JSON.stringify({ ...d.meta, versions: v, hash: d.hash, held: d.held, content: d.content }));
+      rows.push([d.slug, d.meta.title, d.meta.category, d.content.split(/\s+/).filter(Boolean).length, Object.keys(v).length, d.hash]);
     }
     rows.sort((a, b) => a[2].localeCompare(b[2], lang) || a[1].localeCompare(b[1], lang));
     fs.writeFileSync(path.join(out, `${lang}.json`), JSON.stringify(rows));

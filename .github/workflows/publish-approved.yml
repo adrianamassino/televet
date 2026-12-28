@@ -1,0 +1,44 @@
+# Publishes the blog drafts a Televet vet has approved on the site (the «approve» button under each draft).
+# Twice a day, or by hand: asks the running site which drafts are approved, moves their files from content/blog-drafts
+# to content/blog, runs the site's checks, and commits on main. That commit publishes the site (Cloudflare builds main).
+# Nothing is committed when no draft was approved, or when a check fails: an article never goes online unchecked.
+# No secret: the job proves who it is with its short-lived GitHub token, and commits with this run's own token.
+name: Publish approved drafts
+on:
+  schedule:
+    - cron: "17 5,17 * * *"   # GitHub does not guarantee the exact minute
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  id-token: write
+concurrency: { group: publish-approved, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Move the approved drafts to the blog
+        id: move
+        env:
+          APP_URL: ${{ vars.APP_URL || 'https://televet.co' }}
+        run: node scripts/publish-approved.mjs
+      - name: The site's checks, before anything goes online
+        if: steps.move.outputs.published != '0'
+        run: |
+          set -e
+          npm ci
+          node scripts/build-blog-index.mjs
+          npx tsc --noEmit
+          TZ=UTC npm test
+      - name: Publish
+        if: steps.move.outputs.published != '0'
+        run: |
+          set -e
+          git config user.name "televet-bot"; git config user.email "bot@televet.co"
+          git add -A content/blog content/blog-drafts src/generated/blog-index.json
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"

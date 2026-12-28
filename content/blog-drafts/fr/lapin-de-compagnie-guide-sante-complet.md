@@ -514,6 +514,6 @@ Oui, pour savoir rapidement si un changement d'appétit, de crottes ou de compor
 
 Le lapin vous le rendra au centuple : un lapin bien nourri, bien logé et bien suivi est un compagnon joueur, affectueux et étonnamment expressif pendant de longues années.
 
-> 🐾 **Votre lapin mange moins, ses crottes ont changé ?** Un vétérinaire vous répond en vidéo, sans transport stressant pour votre lapin, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
+> 🐾 **Votre lapin mange moins, ses crottes ont changé ?** Un vétérinaire vous répond en vidéo, sans transport stressant pour votre lapin, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

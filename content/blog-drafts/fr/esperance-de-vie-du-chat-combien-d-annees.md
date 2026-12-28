@@ -646,6 +646,6 @@ Un **téléconseil** permet de faire le point sur des changements que vous obser
 - À partir de **10 ans**, faites un bilan **tous les six mois** et demandez un **dépistage** des maladies du chat âgé.
 - Une soif augmentée, un amaigrissement ou un changement de comportement ne sont **pas de simples signes de vieillesse** : consultez.
 
-> 🐾 **Votre chat prend de l'âge et vous vous posez des questions ?** Un vétérinaire fait le point avec vous en vidéo : poids, appétit, soif, comportement, et les examens à prévoir. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
+> 🐾 **Votre chat prend de l'âge et vous vous posez des questions ?** Un vétérinaire fait le point avec vous en vidéo : poids, appétit, soif, comportement, et les examens à prévoir. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

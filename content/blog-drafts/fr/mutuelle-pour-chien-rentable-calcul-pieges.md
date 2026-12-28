@@ -715,6 +715,6 @@ Cela dépend des offres disponibles, de leur prix et des exclusions liées à so
 
 Bien choisie, une assurance santé peut vous permettre de soigner votre chien sereinement, sans que le coût soit le premier critère de décision. Et quel que soit votre choix, assurance, épargne ou les deux, l'essentiel est d'y réfléchir **avant** d'en avoir besoin.
 
-> 🐾 **Un doute sur la santé de votre chien, ou sur la prévention adaptée à sa race et à son âge ?** Un vétérinaire vous répond en vidéo et vous aide à savoir s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Vétérinaire à domicile](/fr/fr/veterinaire-a-domicile)
+> 🐾 **Un doute sur la santé de votre chien, ou sur la prévention adaptée à sa race et à son âge ?** Un vétérinaire vous répond en vidéo et vous aide à savoir s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Vétérinaire à domicile](/fr/fr/veterinaire-a-domicile)
 
 *Cet article est une information générale. Il ne constitue pas un conseil en assurance ni un conseil financier, et ne remplace pas l'examen de votre animal par un vétérinaire.*

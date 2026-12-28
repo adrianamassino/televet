@@ -652,6 +652,6 @@ Oui. Lors d'un **téléconseil**, un vétérinaire peut vérifier une tique sur 
 - **Attention au chat** : certains produits pour chien lui sont très toxiques.
 - Pensez aussi à **vous protéger** : les tiques piquent l'être humain.
 
-> 🐾 **Une tique sur votre chien, un doute après une promenade ?** Un vétérinaire vous aide en vidéo : identification sur photo, retrait, signes à surveiller et protection adaptée à votre chien et à votre foyer. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Une tique sur votre chien, un doute après une promenade ?** Un vétérinaire vous aide en vidéo : identification sur photo, retrait, signes à surveiller et protection adaptée à votre chien et à votre foyer. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signes d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

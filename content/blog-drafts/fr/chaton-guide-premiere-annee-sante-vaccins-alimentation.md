@@ -486,6 +486,6 @@ Oui, pour savoir si un symptôme est urgent, poser vos questions sur l'alimentat
 
 Cette première année demande de l'attention, mais elle pose les bases de toute la vie de votre chat. Un chaton bien suivi, bien nourri et bien socialisé a toutes les chances de devenir un adulte en bonne santé et équilibré.
 
-> 🐾 **Les vaccins et le bilan de votre chaton, sans le stresser.** Un vétérinaire se déplace chez vous, ou vous répond en vidéo pour toutes vos questions sur sa santé. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Vétérinaire à domicile](/fr/fr/veterinaire-a-domicile)
+> 🐾 **Les vaccins et le bilan de votre chaton, sans le stresser.** Un vétérinaire se déplace chez vous, ou vous répond en vidéo pour toutes vos questions sur sa santé. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Vétérinaire à domicile](/fr/fr/veterinaire-a-domicile)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

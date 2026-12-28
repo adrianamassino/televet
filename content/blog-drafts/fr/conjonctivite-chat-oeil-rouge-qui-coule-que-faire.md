@@ -712,6 +712,6 @@ Oui, pour évaluer l'urgence et vous conseiller sur les premiers gestes. Mais l'
 - Prévention : **vaccination**, **moins de stress**, **hygiène**, **quarantaine** des nouveaux venus.
 - En cas de récidives, un **bilan** avec le vétérinaire permet souvent de trouver la cause.
 
-> 🐾 **Votre chat a l'œil rouge ou qui coule ?** Un vétérinaire évalue avec vous la situation en vidéo et vous dit quoi faire tout de suite. Pour un chat stressé par les trajets, un vétérinaire peut venir l'examiner à domicile, selon les disponibilités. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
+> 🐾 **Votre chat a l'œil rouge ou qui coule ?** Un vétérinaire évalue avec vous la situation en vidéo et vous dit quoi faire tout de suite. Pour un chat stressé par les trajets, un vétérinaire peut venir l'examiner à domicile, selon les disponibilités. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

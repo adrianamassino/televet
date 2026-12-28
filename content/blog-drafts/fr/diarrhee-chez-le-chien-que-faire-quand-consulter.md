@@ -675,6 +675,6 @@ Oui. En **téléconseil**, un vétérinaire peut évaluer la situation à partir
 - Une diarrhée qui **dure** ou **revient** doit être explorée.
 - Prévenez-la : **transitions alimentaires** lentes, pas de restes, **vermifuges** et **vaccins** à jour.
 
-> 🐾 **Votre chien a la diarrhée et vous hésitez à consulter ?** Un vétérinaire fait le point avec vous en vidéo : signes d'alerte, alimentation, hydratation, et la conduite à tenir. Si un examen est nécessaire, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Votre chien a la diarrhée et vous hésitez à consulter ?** Un vétérinaire fait le point avec vous en vidéo : signes d'alerte, alimentation, hydratation, et la conduite à tenir. Si un examen est nécessaire, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

@@ -652,6 +652,6 @@ Oui. En **téléconseil**, un vétérinaire regarde la plaie en vidéo, évalue 
 - Pour éviter les récidives, il faut **trouver la cause** : puces, allergie, otite, glandes anales, douleur, humidité.
 - Prévention : **antiparasitaire** régulier, **brossage**, **séchage** soigneux après les baignades.
 
-> 🐾 **Votre chien a une plaie rouge et suintante qui s'étend ?** Un vétérinaire l'examine avec vous en vidéo, vous dit quoi faire tout de suite et s'il faut un examen. Si des soins sont nécessaires, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Votre chien a une plaie rouge et suintante qui s'étend ?** Un vétérinaire l'examine avec vous en vidéo, vous dit quoi faire tout de suite et s'il faut un examen. Si des soins sont nécessaires, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

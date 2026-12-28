@@ -524,6 +524,6 @@ Oui, pour évaluer l'urgence et pour un premier avis. En **téléconseil**, un v
 - **Jamais** d'antidouleur humain ni de dentifrice humain.
 - Le **brossage** régulier et les **contrôles** sont la meilleure prévention.
 
-> 🐾 **Votre chat a les gencives rouges, mauvaise haleine ou du mal à manger ?** Un vétérinaire vous aide à évaluer la situation en vidéo, à partir de vos photos, et vous dit s'il faut un examen rapide. Pour un premier examen sans le stress du transport, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
+> 🐾 **Votre chat a les gencives rouges, mauvaise haleine ou du mal à manger ?** Un vétérinaire vous aide à évaluer la situation en vidéo, à partir de vos photos, et vous dit s'il faut un examen rapide. Pour un premier examen sans le stress du transport, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

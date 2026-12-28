@@ -748,6 +748,6 @@ Le vétérinaire ne vend pas d'assurance et ne peut pas choisir à votre place, 
 - La **prévention** reste le meilleur investissement.
 - Cet article ne constitue pas un conseil en assurance : lisez toujours les conditions générales avant de signer.
 
-> 🐾 **Vous voulez savoir quels risques de santé concernent vraiment votre chat ?** Un vétérinaire fait le point avec vous en vidéo : âge, race, mode de vie, prévention, et les soins à anticiper. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
+> 🐾 **Vous voulez savoir quels risques de santé concernent vraiment votre chat ?** Un vétérinaire fait le point avec vous en vidéo : âge, race, mode de vie, prévention, et les soins à anticiper. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
 *Cet article est une information générale. Il ne constitue pas un conseil en assurance ni un conseil financier, et ne remplace pas l'examen de votre animal par un vétérinaire.*

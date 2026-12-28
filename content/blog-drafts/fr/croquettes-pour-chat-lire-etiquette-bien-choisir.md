@@ -674,6 +674,6 @@ Oui. Lors d'un **téléconseil**, un vétérinaire peut analyser avec vous l'ét
 - Changez d'aliment **progressivement**, et ne laissez **jamais** un chat jeûner.
 - Les **aliments vétérinaires** s'utilisent sur avis du vétérinaire.
 
-> 🐾 **Vous hésitez entre plusieurs croquettes, votre chat grossit ou boude sa gamelle ?** Un vétérinaire fait le point avec vous en vidéo : étiquette, ration, transition, hydratation, et les signes qui demandent un examen. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
+> 🐾 **Vous hésitez entre plusieurs croquettes, votre chat grossit ou boude sa gamelle ?** Un vétérinaire fait le point avec vous en vidéo : étiquette, ration, transition, hydratation, et les signes qui demandent un examen. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

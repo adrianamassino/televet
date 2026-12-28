@@ -677,6 +677,6 @@ Beaucoup de contrats d'assurance santé animale couvrent les urgences, mais avec
 
 Être prêt, c'est gagner de précieuses minutes le jour où votre animal en aura besoin. Prenez dix minutes dès aujourd'hui pour enregistrer les numéros utiles, repérer la clinique d'urgence la plus proche et préparer la caisse de transport : vous serez soulagé de les avoir sous la main le jour venu.
 
-> 🐾 **Un doute sur l'urgence, le soir ou le week-end ?** Un vétérinaire vous répond en vidéo, selon les disponibilités, pour évaluer la situation et vous dire s'il faut partir tout de suite chez un vétérinaire de garde. En cas de signe grave, rendez-vous directement aux urgences. → [**Téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Vétérinaire à domicile](/fr/fr/veterinaire-a-domicile)
+> 🐾 **Un doute sur l'urgence, le soir ou le week-end ?** Un vétérinaire vous répond en vidéo, selon les disponibilités, pour évaluer la situation et vous dire s'il faut partir tout de suite chez un vétérinaire de garde. En cas de signe grave, rendez-vous directement aux urgences. → [**Téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Vétérinaire à domicile](/fr/fr/veterinaire-a-domicile)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas d'urgence, contactez immédiatement un vétérinaire de garde.*

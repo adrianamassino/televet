@@ -517,6 +517,6 @@ Oui, pour savoir si un symptôme est urgent, comprendre ce qui peut l'expliquer 
 
 Le furet est un compagnon exigeant mais généreux. Avec une alimentation adaptée, une maison sûre et un suivi régulier, il vous accompagnera de longues années.
 
-> 🐾 **Un doute sur la santé de votre furet ?** Un vétérinaire vous répond en vidéo ou par message et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
+> 🐾 **Un doute sur la santé de votre furet ?** Un vétérinaire vous répond en vidéo ou par message et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

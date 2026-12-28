@@ -588,6 +588,6 @@ Oui. En téléconseil, le vétérinaire analyse avec vous l'étiquette, la ratio
 
 Une alimentation bien choisie et bien dosée est l'un des plus beaux cadeaux que vous puissiez faire à votre chien : elle l'accompagnera tout au long de sa vie.
 
-> 🐾 **Besoin d'aide pour choisir l'alimentation de votre chien ?** Un vétérinaire analyse avec vous ses croquettes, sa ration et sa silhouette, en vidéo. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
+> 🐾 **Besoin d'aide pour choisir l'alimentation de votre chien ?** Un vétérinaire analyse avec vous ses croquettes, sa ration et sa silhouette, en vidéo. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

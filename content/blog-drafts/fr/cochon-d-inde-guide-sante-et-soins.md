@@ -563,6 +563,6 @@ Oui, pour savoir rapidement si un symptôme est urgent, et pour ajuster l'alimen
 
 Avec un peu d'attention chaque jour, vos cochons d'Inde vous le rendront par leurs sifflements de joie, leurs petits bonds et leur présence douce pendant de nombreuses années.
 
-> 🐾 **Un doute sur la santé de votre cochon d'Inde ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire)
+> 🐾 **Un doute sur la santé de votre cochon d'Inde ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

@@ -722,6 +722,6 @@ Oui, et c'est souvent une bonne option : pas de salle d'attente, examen de tous 
 
 Avec un diagnostic précoce, un traitement bien suivi et une maison bien décontaminée, la teigne guérit dans la grande majorité des cas, sans séquelles pour votre chat ni pour votre famille.
 
-> 🐾 **Des plaques sans poils, des croûtes ou des pellicules chez votre chat ?** Un vétérinaire vient l'examiner chez vous, avec tous les animaux du foyer, sans passer par une salle d'attente, et vous conseille pour décontaminer la maison. → [**Réserver une visite à domicile**](/fr/fr/veterinaire-a-domicile) · [Téléconseil à partir de 20 €](/fr/fr/teleconsultation-veterinaire)
+> 🐾 **Des plaques sans poils, des croûtes ou des pellicules chez votre chat ?** Un vétérinaire vient l'examiner chez vous, avec tous les animaux du foyer, sans passer par une salle d'attente, et vous conseille pour décontaminer la maison. → [**Réserver une visite à domicile**](/fr/fr/veterinaire-a-domicile) · [Téléconseil{? à partir de {video}?}](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire, ni l'avis de votre médecin pour les lésions chez l'humain.*

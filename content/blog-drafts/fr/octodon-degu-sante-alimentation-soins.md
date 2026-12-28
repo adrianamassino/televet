@@ -775,6 +775,6 @@ Un vétérinaire habitué aux NAC et aux petits rongeurs. Repérez-le avant d'en
 
 Avec une installation adaptée, une alimentation sans sucre et une vraie vie de groupe, vos octodons vous offriront de longues années de complicité, de bavardages et de spectacle.
 
-> 🐾 **Un doute sur la santé de vos octodons ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Trouver un vétérinaire pour octodons](/fr/fr/veterinaire-octodons)
+> 🐾 **Un doute sur la santé de vos octodons ?** Un vétérinaire vous répond en vidéo, sans transport stressant, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Trouver un vétérinaire pour octodons](/fr/fr/veterinaire-octodons)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

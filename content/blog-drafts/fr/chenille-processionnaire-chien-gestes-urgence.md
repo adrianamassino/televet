@@ -723,6 +723,6 @@ Oui, en cas de doute ou pour le suivi après les soins. Mais en cas de contact c
 - Prévention : **laisse** et **vigilance** près des pins, des cèdres et des chênes pendant la saison.
 - Ne détruisez **jamais un nid** vous-même : faites appel à un professionnel.
 
-> 🐾 **Un doute après une promenade sous les pins, ou un suivi après un contact ?** Un vétérinaire vous aide en vidéo à évaluer la situation et à suivre la guérison. En cas de contact certain, rincez la bouche et partez tout de suite chez le vétérinaire le plus proche. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Un doute après une promenade sous les pins, ou un suivi après un contact ?** Un vétérinaire vous aide en vidéo à évaluer la situation et à suivre la guérison. En cas de contact certain, rincez la bouche et partez tout de suite chez le vétérinaire le plus proche. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

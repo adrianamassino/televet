@@ -12,12 +12,31 @@ e i link alla stessa bozza nelle altre lingue. Queste pagine non sono nel blog, 
 e nessuna pagina del sito le collega: l'indirizzo si dà a mano a chi rilegge. Le prepara `scripts/build-drafts.mjs` a ogni
 pubblicazione (`public/draft-data`, mai nel repository); le legge `src/lib/drafts.ts`.
 
-## Per pubblicare un articolo
+## Rilettura e pubblicazione (dal 28 dicembre 2026)
 
-1. Un veterinario rilegge il testo e segnala le correzioni.
-2. Si sposta il file da `content/blog-drafts/fr/` a `content/blog/fr/` (stesso nome).
-3. Si aggiornano `published` e `modified` con la data del giorno.
-4. Nel foglio "Articoli" lo stato passa a "Pubblicato".
+Sotto ogni bozza c'è il riquadro «Rilettura veterinaria». Un veterinario approvato su Televet, collegato con il proprio
+account, può **approvare** il testo o **chiedere una correzione** (con una nota). Chi può decidere, e con quale nome:
+
+- l'account di un veterinario approvato e attivo firma con il nome del veterinario;
+- l'account di una clinica approvata (con almeno un veterinario approvato e attivo) firma con il nome della clinica,
+  mai con quello di un veterinario;
+- nessun altro: né un proprietario di animali, né una clinica in attesa di approvazione.
+
+Ogni decisione vale **per una lingua** (la versione italiana si approva a parte) e **per il testo letto**: resta
+registrata con l'impronta del file della bozza. Se il file cambia dopo l'approvazione, la bozza va riletta.
+
+Le bozze approvate vanno online da sole: il job «Publish approved drafts» (`.github/workflows/publish-approved.yml`,
+due volte al giorno, o lanciato a mano) chiede al sito l'elenco delle approvate, sposta i file da `content/blog-drafts/<lingua>/`
+a `content/blog/<lingua>/` con la data del giorno e `reviewed_by` / `reviewed_at`, lancia i controlli del sito e fa un
+commit su `main` (che pubblica). Resta bozza, con il motivo scritto nel log del job:
+
+- una bozza il cui testo è cambiato dopo l'approvazione;
+- una bozza che cita un importo scritto a mano (oggi otto bozze francesi su assicurazioni, vaccini, sterilizzazione…):
+  sul sito non ha il pulsante «approvo», solo la richiesta di correzione;
+- una bozza il cui indirizzo è già quello di un articolo.
+
+Una bozza mai approvata non viene mai spostata: niente si pubblica in blocco. Dopo la pubblicazione, nel foglio
+"Articoli" lo stato passa a "Pubblicato" (a mano).
 
 ## Regole seguite in ogni bozza
 
