@@ -25,7 +25,7 @@ function layout(t: Record<string, string>, intro: string, d: MailData) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" style="max-width:520px;background:#fff;border:1px solid #E3E8EF;border-radius:14px" cellpadding="0" cellspacing="0"><tr><td style="padding:24px">
 <p style="margin:0 0 4px;font-size:20px;font-weight:bold;color:#053ABE">televet</p>
-<p style="margin:16px 0 8px;font-size:16px">${esc(t.hello)} ${esc(d.name)},</p>
+<p style="margin:16px 0 8px;font-size:16px">${esc(t.hello)}${d.name.trim() ? ` ${esc(d.name.trim())}` : ""},</p>
 <p style="margin:0 0 16px;font-size:16px">${esc(intro)}</p>
 <table role="presentation" width="100%" style="background:#F6F8FB;border-radius:10px" cellpadding="10">${rows.map(([k, v]) => `<tr><td style="font-size:13px;color:#526077;width:90px">${esc(k)}</td><td style="font-size:15px;font-weight:bold">${esc(v)}</td></tr>`).join("")}</table>
 ${d.note ? `<p style="margin:16px 0 0;font-size:14px;color:#344054">${esc(d.note)}</p>` : ""}

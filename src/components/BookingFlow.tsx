@@ -21,6 +21,18 @@ interface Props { lang: string; country: string; slug: string; practiceName: str
 type Slot = { start: string; end: string; day: string };
 type Pet = { id: string; name: string; species: string };
 /** Everything a request needs, as filled in by the owner. */
+// Shown at the end when the appointment is confirmed at once (automatic confirmation), instead of "request sent".
+const CONFIRMED: Record<string, { t: string; d: string; see: string }> = {
+  fr: { t: "Rendez-vous confirmé", d: "Votre rendez-vous est confirmé. Vous recevez un e-mail avec tous les détails.", see: "Voir mes rendez-vous" },
+  it: { t: "Appuntamento confermato", d: "Il tuo appuntamento è confermato. Ricevi un'e-mail con tutti i dettagli.", see: "Vedi i miei appuntamenti" },
+  en: { t: "Appointment confirmed", d: "Your appointment is confirmed. You'll get an e-mail with all the details.", see: "See my appointments" },
+  es: { t: "Cita confirmada", d: "Tu cita está confirmada. Recibirás un e-mail con todos los detalles.", see: "Ver mis citas" },
+  pl: { t: "Wizyta potwierdzona", d: "Twoja wizyta jest potwierdzona. Otrzymasz e-mail ze wszystkimi szczegółami.", see: "Zobacz moje wizyty" },
+  pt: { t: "Consulta confirmada", d: "A sua consulta está confirmada. Vai receber um e-mail com todos os detalhes.", see: "Ver as minhas consultas" },
+  de: { t: "Termin bestätigt", d: "Ihr Termin ist bestätigt. Sie erhalten eine E-Mail mit allen Details.", see: "Meine Termine ansehen" },
+  nl: { t: "Afspraak bevestigd", d: "Uw afspraak is bevestigd. U ontvangt een e-mail met alle details.", see: "Mijn afspraken bekijken" },
+};
+
 type Filled = { svc: SvcIn; slot: Slot; petId: string; petName: string; species: string; motive: string; address: string; access: string; consent: boolean };
 
 const T = {
@@ -76,6 +88,7 @@ function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void
 export default function BookingFlow({ lang, country, practiceName, practitionerId, timezone, services, preselect, stripeKey, preslot, logo, place }: Props) {
   const br = lang === "pt" && country.toUpperCase() === "BR";
   const t = (br ? T_BR : T[lang as keyof typeof T] ?? T.en) as (typeof T)["en"];
+  const conf0 = CONFIRMED[lang] ?? CONFIRMED.en, conf = br ? { t: brazilian(conf0.t), d: brazilian(conf0.d), see: brazilian(conf0.see) } : conf0;
   const x = br ? X_BR : X[lang] ?? X.en;
   const svc0 = services.length === 1 ? services[0] : services.find((s) => s.id === preselect);
   // a time picked on the results page: the slot step is skipped (the server checks again that it is still free)
@@ -84,6 +97,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   useEffect(() => { track("booking_start", { service: svc0?.type }); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once per booking page
   const [step, setStep] = useState<"svc" | "slot" | "details" | "auth" | "pay" | "done">(slot0 ? "details" : svc0 ? "slot" : "svc");
   const [svc, setSvc] = useState<SvcIn | undefined>(svc0);
+  const [confirmedNow, setConfirmedNow] = useState(false);
   const [slots, setSlots] = useState<Slot[] | null>(null), [slot, setSlot] = useState<Slot | null>(slot0), [offset, setOffset] = useState(0), [allTimes, setAllTimes] = useState(false);
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [signedIn, setSignedIn] = useState(false);
   const [login, setLogin] = useState(false), [name, setName] = useState(""), [email, setEmail] = useState(""), [pass, setPass] = useState("");
@@ -173,6 +187,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
       const j = await r.json();
       if (!r.ok) { setBusy(false); setStep("details"); return setMsg(j.error === "slot_unavailable" ? t.taken : j.error === "out_of_zone" ? t.zone : j.error === "payments_not_enabled" ? t.nopay : t.err + (j.error ?? r.status)); }
       track("booking_sent", { service: v.svc.type }); // request created (the payment, if any, comes next)
+      setConfirmedNow(j.status === "confirmed" || j.autoConfirm === true);
       if (!j.payment) setStep("done");
       else if (j.payment.provider === "stripe") { setSecret(j.payment.clientSecret); setPrice(typeof j.total === "number" ? j.total : v.svc.price); setStep("pay"); }
       else window.location.href = j.payment.redirectUrl;
@@ -238,7 +253,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
       {step === "pay" && stripePromise && secret && <section><h2>{t.total}: {money(price, svc!.currency)}</h2>
         <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={() => { track("booking_paid", { service: svc?.type }); setStep("done"); }} onErr={err} /></Elements></section>}
       {step === "pay" && !stripePromise && <p role="alert">{t.err}NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</p>}
-      {step === "done" && <section><h2>{t.doneT}</h2><p>{t.done}</p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
+      {step === "done" && <section><h2>{confirmedNow ? conf.t : t.doneT}</h2><p>{confirmedNow ? conf.d : t.done}</p><p><a className="btn" href={`/${lang}/${country.toLowerCase()}/compte`}>{conf.see}</a></p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
       {msg && <p role="alert" className="alert">{msg}</p>}
       </div>
       {step !== "done" && <aside className="bk-sum" aria-label={x.sum}>

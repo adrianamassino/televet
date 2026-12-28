@@ -30,7 +30,7 @@ export async function loadBooking(id: string): Promise<BookingCtx | null> {
     practice: r.practices as BookingCtx["practice"],
     practitioner: r.practitioners as BookingCtx["practitioner"],
     service: r.services as BookingCtx["service"],
-    owner: { name: owner?.full_name ?? "", email: u.user?.email ?? null, language: owner?.language ?? "fr" },
+    owner: { name: owner?.full_name || String(u.user?.user_metadata?.full_name ?? u.user?.user_metadata?.name ?? ""), email: u.user?.email ?? null, language: owner?.language ?? "fr" },
   };
 }
 
