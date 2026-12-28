@@ -15,7 +15,7 @@ export const POST = handle(async (req, { params }) => {
     const me = { name: "Dr. Esempio", organization: "Clinica Esempio", country: k.country, unsub_token: "00000000-0000-0000-0000-000000000000" };
     const ok = await sendEmail(staff.email!, `[PROVA] ${fillSubject(k.subject, me)}`, renderMail(k.body, me), { replyTo: process.env.CRM_REPLY_TO || "info@televet.co" });
     if (ok && k.followup_body) await sendEmail(staff.email!, `[PROVA rilancio] ${fillSubject(k.followup_subject || `Re: ${k.subject}`, me)}`, renderMail(k.followup_body, me));
-    if (!ok) throw new HttpError(502, "E-mail non inviata: controlla le chiavi Brevo/Resend su Netlify");
+    if (!ok) throw new HttpError(502, "E-mail non inviata: controlla le chiavi Brevo/Resend su Cloudflare");
     return json({ ok: true, to: staff.email });
   }
   if (action === "start") {

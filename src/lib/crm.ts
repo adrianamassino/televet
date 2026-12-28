@@ -5,7 +5,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendEmail } from "./notify";
 
-export const CRM_STATUS = ["new", "contacted", "interested", "signed_up", "not_interested", "unsubscribed", "bounced"] as const;
+/** replied: the contact answered an e-mail; a person takes over (no automatic follow-up, which only goes to "contacted"). */
+export const CRM_STATUS = ["new", "contacted", "replied", "interested", "signed_up", "not_interested", "unsubscribed", "bounced"] as const;
 export type CrmStatus = (typeof CRM_STATUS)[number];
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 const STOP: CrmStatus[] = ["unsubscribed", "bounced"];
@@ -82,15 +83,15 @@ export async function addEvent(db: SupabaseClient, contactId: string, type: stri
 
 /**
  * Adds contacts that are not there yet (the e-mail address is the key) and, for the ones already known, only adds the
- * new labels: a contact's status and history are never overwritten by an import. Every new contact gets an "imported"
- * line in its history with where it came from.
+ * new labels and fills what was empty (town, phone, clinic): nothing already written, and never a contact's status or
+ * history, is overwritten by an import. Every new contact gets an "imported" line in its history with where it came from.
  */
 export async function importContacts(db: SupabaseClient, rows: ImportRow[], o: { country?: string | null; tags?: string[]; source?: string | null }) {
   const country = (o.country ?? "").toUpperCase().slice(0, 2) || null, source = o.source?.trim() || "import";
   const extra = (o.tags ?? []).map((t) => t.trim().toLowerCase()).filter(Boolean);
-  const existing = new Map<string, { id: string; tags: string[] }>();
+  const existing = new Map<string, { id: string; tags: string[]; city: string | null; phone: string | null; organization: string | null }>();
   for (let i = 0; i < rows.length; i += 200) {
-    const { data } = await db.from("crm_contacts").select("id, email, tags").in("email", rows.slice(i, i + 200).map((r) => r.email));
+    const { data } = await db.from("crm_contacts").select("id, email, tags, city, phone, organization").in("email", rows.slice(i, i + 200).map((r) => r.email));
     for (const c of data ?? []) existing.set(c.email, c);
   }
   let added = 0, updated = 0;
@@ -104,8 +105,13 @@ export async function importContacts(db: SupabaseClient, rows: ImportRow[], o: {
   for (const r of rows) {
     const e = existing.get(r.email);
     if (!e) continue;
-    const tags = [...new Set([...(e.tags ?? []), ...(r.tags ?? []), ...extra])];
-    if (tags.length !== (e.tags ?? []).length) { await db.from("crm_contacts").update({ tags }).eq("id", e.id); await addEvent(db, e.id, "imported", `Etichette aggiunte: ${tags.filter((t) => !(e.tags ?? []).includes(t)).join(", ")}`); updated++; }
+    const tags = [...new Set([...(e.tags ?? []), ...(r.tags ?? []), ...extra])], newTags = tags.length !== (e.tags ?? []).length;
+    const fill: Record<string, string> = {};
+    for (const k of ["city", "phone", "organization"] as const) if (!e[k]?.trim() && r[k]?.trim()) fill[k] = r[k]!.trim();
+    if (!newTags && !Object.keys(fill).length) continue;
+    await db.from("crm_contacts").update({ ...(newTags ? { tags } : {}), ...fill }).eq("id", e.id);
+    if (newTags) await addEvent(db, e.id, "imported", `Etichette aggiunte: ${tags.filter((t) => !(e.tags ?? []).includes(t)).join(", ")}`);
+    updated++;
   }
   return { added, updated, known: existing.size };
 }

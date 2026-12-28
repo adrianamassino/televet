@@ -55,7 +55,9 @@ test("harvest: home visits and telemedicine are read from the name and the page,
 });
 
 import { readSite, type Page } from "../src/lib/contact-harvest";
-import { CRM_COLLECT, cleanCollected } from "../src/lib/crm-collect";
+import { CRM_COLLECT, cleanCollected, townsFromDirectory } from "../src/lib/crm-collect";
+import { importContacts } from "../src/lib/crm";
+import { memory } from "./helpers/memory-db";
 const site = (pages: Record<string, string | number>) => {
   const asked: string[] = [];
   const get = async (url: string): Promise<Page> => { asked.push(url); const p = pages[url]; return typeof p === "string" ? { ok: true, status: 200, text: p, url } : { ok: false, status: p ?? 404, text: "", url }; };
@@ -63,7 +65,7 @@ const site = (pages: Record<string, string | number>) => {
 };
 test("harvest: a site is read robots first, home page next, a contact page only when needed", async () => {
   const a = site({ "https://clinique-parc.example/robots.txt": "User-agent: *\nDisallow: /admin", "https://clinique-parc.example/": `<a href="/contact">Contact</a> Consultations à domicile`, "https://clinique-parc.example/contact": `<a href="mailto:accueil@clinique-parc.example">x</a>` });
-  assert.deepEqual(await readSite("clinique-parc.example", "Clinique du Parc", a.get), { email: "accueil@clinique-parc.example", tags: ["domicilio"], pages: 2, blocked: false });
+  assert.deepEqual(await readSite("clinique-parc.example", "Clinique du Parc", a.get), { email: "accueil@clinique-parc.example", tags: ["domicilio"], pages: 2, blocked: false, unreachable: false });
   assert.deepEqual(a.asked, ["https://clinique-parc.example/robots.txt", "https://clinique-parc.example/", "https://clinique-parc.example/contact"]);
   const b = site({ "https://b.example/": `info@b.example <a href="/contact">Contact</a>` });
   assert.equal((await readSite("https://b.example/", "B", b.get)).email, "info@b.example");
@@ -71,17 +73,18 @@ test("harvest: a site is read robots first, home page next, a contact page only 
 });
 test("harvest: a site closed to robots, or whose robots.txt fails, is not read at all", async () => {
   const closed = site({ "https://c.example/robots.txt": "User-agent: *\nDisallow: /", "https://c.example/": "info@c.example" });
-  assert.deepEqual(await readSite("https://c.example", "C", closed.get), { email: null, tags: [], pages: 0, blocked: true });
+  assert.deepEqual(await readSite("https://c.example", "C", closed.get), { email: null, tags: [], pages: 0, blocked: true, unreachable: false }, "closed by its robots.txt: reachable, and left alone");
   assert.deepEqual(closed.asked, ["https://c.example/robots.txt"]);
   const down = site({ "https://d.example/robots.txt": 503, "https://d.example/": "info@d.example" });
   assert.equal((await readSite("https://d.example", "D", down.get)).blocked, true);
+  assert.equal((await readSite("https://d.example", "D", down.get)).unreachable, true, "a server that does not answer is counted apart from a site closed to robots");
   const page = site({ "https://e.example/robots.txt": "User-agent: *\nDisallow: /contact", "https://e.example/": `<a href="/contact">Contact</a>`, "https://e.example/contact": "info@e.example" });
   assert.equal((await readSite("https://e.example", "E", page.get)).email, null, "the contact page is closed to robots");
 });
 test("harvest: only public host names are read, and the robots file is asked once per site", async () => {
   for (const bad of ["http://127.0.0.1/", "http://localhost/", "http://169.254.169.254/latest", "ftp://x.example/", "javascript:alert(1)", "http://intranet/"]) {
     const s = site({});
-    assert.deepEqual(await readSite(bad, "X", s.get), { email: null, tags: [], pages: 0, blocked: false }); assert.deepEqual(s.asked, [], bad);
+    assert.deepEqual(await readSite(bad, "X", s.get), { email: null, tags: [], pages: 0, blocked: false, unreachable: false }); assert.deepEqual(s.asked, [], bad);
   }
   const g = site({ "https://groupe.example/robots.txt": "", "https://groupe.example/lyon": "lyon@groupe.example", "https://groupe.example/paris": "paris@groupe.example" });
   const robots = new Map<string, string | null>();
@@ -96,4 +99,26 @@ test("collection: Germany, Austria and Poland stay out; Belgium keeps impersonal
   assert.equal(cleanCollected([{ email: "dr.martin@clinique.example" }, { email: "cabinet@gmail.com" }], "FR").length, 2);
   assert.equal(cleanCollected(Array.from({ length: 900 }, (_, i) => ({ email: `c${i}@x.example` })), "PT").length, 500);
   assert.deepEqual(cleanCollected("nope", "FR"), []);
+});
+
+test("collected contacts: the town comes from our directory when the map gives none, for that same clinic only", async () => {
+  const rows = cleanCollected([{ email: "a@clinique.example", organization: "Clinique A", ref: "node/101", tags: ["clinica", "osm"] }, { email: "b@clinique.example", organization: "Clinique B", city: "Nantes", ref: "way/202" },
+    { email: "c@clinique.example", organization: "Clinique C", ref: "node/303" }, { email: "d@clinique.example", organization: "Clinique D", ref: "node/1; drop table" }, { email: "e@clinique.example", organization: "Clinique E" }], "FR");
+  assert.deepEqual(rows.map((r) => r.ref), ["node/101", "way/202", "node/303", undefined, undefined], "a reference that is not a plain map id is dropped");
+  const { db } = memory({ directory_listings: [{ country: "FR", source: "osm", source_ref: "node/101", city: "Lyon" }, { country: "FR", source: "osm", source_ref: "way/202", city: "Rennes" }, { country: "BE", source: "osm", source_ref: "node/303", city: "Liège" }, { country: "FR", source: "sirene", source_ref: "node/303", city: "Paris" }] });
+  assert.equal(await townsFromDirectory(db, "FR", rows), 1);
+  assert.deepEqual(rows.map((r) => r.city), ["Lyon", "Nantes", undefined, undefined, undefined], "a town given by the map is kept; another country's or another source's clinic is not this clinic");
+});
+
+test("contacts import: a known contact keeps what it has; only what was empty is filled, and new labels are added", async () => {
+  const { db, tables } = memory({ crm_contacts: [{ id: "c1", email: "a@clinique.example", name: "Dr A", organization: "Clinique A", city: null, phone: "", country: "FR", tags: ["clinica"], status: "interested" },
+    { id: "c2", email: "b@clinique.example", name: null, organization: "Clinique B", city: "Nantes", phone: "02 00 00 00 00", country: "FR", tags: ["clinica", "osm"], status: "contacted" }] });
+  const r = await importContacts(db, [{ email: "a@clinique.example", organization: "Autre nom", city: "Lyon", phone: "04 00 00 00 00", tags: ["clinica", "domicilio"] }, { email: "b@clinique.example", organization: "B", city: "Rennes", phone: "09", tags: ["osm"] },
+    { email: "n@clinique.example", organization: "Clinique N", city: "Lille" }], { country: "FR", source: "Sito web della clinica" });
+  assert.deepEqual(r, { added: 1, updated: 1, known: 2 });
+  const [a, b, n] = tables.crm_contacts;
+  assert.deepEqual([a.city, a.phone, a.organization, a.status, a.tags], ["Lyon", "04 00 00 00 00", "Clinique A", "interested", ["clinica", "domicilio"]], "the empty town and phone are filled; the clinic's name and the status stay");
+  assert.deepEqual([b.city, b.phone, b.organization, b.tags], ["Nantes", "02 00 00 00 00", "Clinique B", ["clinica", "osm"]], "nothing new: nothing touched");
+  assert.equal(n.email, "n@clinique.example"); assert.equal(n.source, "Sito web della clinica");
+  assert.deepEqual(tables.crm_events.map((e) => `${e.type}:${e.contact_id}`).sort(), ["imported:c1", `imported:${n.id}`].sort());
 });

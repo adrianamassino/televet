@@ -57,4 +57,7 @@ test("inbound: a request to stop, an absence message and a delivery failure are 
 test("inbound: a draft keeps the site's own links only", () => {
   assert.equal(onlyOurLinks("Inscrivez-vous sur https://televet.co/fr/fr/pro ou https://evil.example/login maintenant."), "Inscrivez-vous sur https://televet.co/fr/fr/pro ou maintenant.");
   assert.equal(onlyOurLinks("Voir http://televet.co.evil.example/x et https://app.televet.co/y."), "Voir et https://app.televet.co/y.");
+  assert.equal(onlyOurLinks("Votre profil se crée ici : https://televet.co/fr/fr/pro/inscription\nUne question ? Écrivez-nous !"), "Votre profil se crée ici : https://televet.co/fr/fr/pro/inscription\nUne question ? Écrivez-nous !", "nothing else in the text is touched: French keeps its space before « : » and « ? »");
+  assert.equal(onlyOurLinks("Rendez-vous sur https://evil.example/a .\nMerci"), "Rendez-vous sur.\nMerci"); assert.equal(onlyOurLinks("Lien : https://evil.example/a"), "Lien :");
+  assert.equal(onlyOurLinks("Écrivez à paiement@evil.example ou à info@televet.co, merci."), "Écrivez à ou à info@televet.co, merci.", "the same for an e-mail address that is not the site's");
 });

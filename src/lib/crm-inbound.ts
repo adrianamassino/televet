@@ -81,7 +81,14 @@ export function classify(m: { from: string; subject?: string | null; text?: stri
   return "reply";
 }
 
-/** Links a draft may keep: the site's own. Any other address written by the assistant is removed before a person sees the draft. */
+/**
+ * Addresses a draft may keep: the site's own links and e-mail addresses. Any other link or e-mail address written by
+ * the assistant is removed before a person sees the draft. Only the place where an address stood is tidied: the rest
+ * of the text keeps its spaces (in French a space stands before a colon or a question mark).
+ */
 export function onlyOurLinks(text: string): string {
-  return text.replace(/\bhttps?:\/\/[^\s<>()"']+/gi, (u) => { try { const host = new URL(u).hostname.toLowerCase(); return host === "televet.co" || host.endsWith(".televet.co") ? u : ""; } catch { return ""; } }).replace(/[ \t]{2,}/g, " ").replace(/ +([.,;:!?])/g, "$1");
+  const GONE = "\u0000";
+  return text.replace(/\u0000/g, "").replace(/\bhttps?:\/\/[^\s<>()"']+/gi, (u) => { try { const host = new URL(u).hostname.toLowerCase(); return host === "televet.co" || host.endsWith(".televet.co") ? u : GONE; } catch { return GONE; } })
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, (e) => (/@televet\.co$/i.test(e) ? e : GONE))
+    .replace(/[ \t]*\u0000[ \t]*(?=[.,;:!?])/g, "").replace(/[ \t]*\u0000[ \t]*/g, " ").replace(/[ \t]+$/gm, "");
 }

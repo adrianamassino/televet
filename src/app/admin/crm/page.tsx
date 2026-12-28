@@ -9,10 +9,11 @@ type Ev = { id: number; type: string; detail: string | null; created_at: string 
 type Stats = { audience: number; toSend: number; followNow: number; followLater: number; sent: number; followups: number; unsubscribed: number; interested: number; signedUp: number };
 type Campaign = { id: string; name: string; country: string | null; tag: string | null; subject: string; body: string; followup_days: number | null; followup_subject: string | null; followup_body: string | null; status: string; created_at: string; started_at: string | null; stats: Stats };
 
-const ST: Record<string, string> = { new: "Mai contattato", contacted: "Contattato", interested: "Interessato", signed_up: "Account creato", not_interested: "Non interessato", unsubscribed: "Disiscritto", bounced: "E-mail errata" };
-const EV: Record<string, string> = { imported: "Importato", sent: "E-mail inviata", followup: "Rilancio inviato", unsubscribed: "Si è disiscritto", signed_up: "Ha creato l'account", note: "Nota", status: "Cambio di stato" };
+const ST: Record<string, string> = { new: "Mai contattato", contacted: "Contattato", replied: "Ha risposto", interested: "Interessato", signed_up: "Account creato", not_interested: "Non interessato", unsubscribed: "Disiscritto", bounced: "E-mail errata" };
+const EV: Record<string, string> = { imported: "Importato", sent: "E-mail inviata", followup: "Rilancio inviato", unsubscribed: "Si è disiscritto", signed_up: "Ha creato l'account", note: "Nota", status: "Cambio di stato",
+  reply: "Ha risposto", reply_sent: "Risposta inviata", auto: "Risposta automatica", bounced: "E-mail non recapitata", complained: "Segnalata come indesiderata" };
 const KS: Record<string, string> = { draft: "Bozza", active: "In corso", paused: "In pausa", done: "Conclusa" };
-const TABS: [string, string][] = [["contacts", "Contatti"], ["campaigns", "Campagne"], ["import", "Importa"]];
+const TABS: [string, string][] = [["contacts", "Contatti"], ["campaigns", "Campagne"], ["replies", "Risposte"], ["import", "Importa"]];
 const area = { width: "100%", font: "inherit", padding: "10px 12px", border: "1px solid #c8d4e8", borderRadius: 10, minHeight: 150 } as const;
 
 /** Team CRM: imported contacts, e-mail campaigns with a follow-up, and the history of each contact. */
@@ -21,10 +22,11 @@ export default function Page() {
   return (
     <>
       <h1>Contatti e campagne</h1>
-      <p className="adm-sub" style={{ fontSize: 14, margin: "4px 0 6px" }}>Importa liste di veterinari e cliniche, invia campagne e-mail con rilancio automatico, e segui la storia di ogni contatto fino alla creazione dell&apos;account.</p>
+      <p className="adm-sub" style={{ fontSize: 14, margin: "4px 0 6px" }}>Importa liste di veterinari e cliniche, invia campagne e-mail con rilancio automatico, leggi le risposte e rispondi da qui, e segui la storia di ogni contatto fino alla creazione dell&apos;account.</p>
       <div className="adm-tabs" role="tablist">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
       {tab === "contacts" && <Contacts />}
       {tab === "campaigns" && <Campaigns />}
+      {tab === "replies" && <Replies />}
       {tab === "import" && <Import onDone={() => setTab("contacts")} />}
     </>
   );
@@ -189,7 +191,7 @@ function Campaigns() {
   return (
     <>
       <Err m={err || e2} />{msg && <p className="adm-ok">{msg}</p>}
-      {data && !data.provider && <p className="adm-err">Nessun servizio e-mail configurato (manca BREVO_API_KEY o RESEND_API_KEY su Netlify): le campagne non possono partire.</p>}
+      {data && !data.provider && <p className="adm-err">Nessun servizio e-mail configurato (manca BREVO_API_KEY o RESEND_API_KEY su Cloudflare): le campagne non possono partire.</p>}
       <p className="adm-hint">Oggi: {data?.sentToday ?? 0} e-mail di campagna inviate su un massimo di {data?.dailyCap ?? "…"} al giorno. Gli invii partono da soli nei giorni feriali, 8–18 (ora di Parigi), pochi ogni 15 minuti.</p>
       <p><button className="adm-btn primary" onClick={() => { setF(EMPTY); setEdit(null); setShow(!show); }}>{show ? "Chiudi" : "Nuova campagna"}</button></p>
       {show && <div className="adm-card">
@@ -221,5 +223,92 @@ function Campaigns() {
       </div>)}
       {data && !data.items.length && <p className="adm-empty">Ancora nessuna campagna.</p>}
     </>
+  );
+}
+
+type Msg = { id: string; contact_id: string | null; kind: string; from_email: string; from_name: string | null; subject: string | null; excerpt: string; hasDraft: boolean; status: string; handled_by: string | null; handled_at: string | null; created_at: string; crm_contacts: { name: string | null; organization: string | null; country: string | null; city: string | null; status: string } | null };
+type Setup = { inbound: boolean; read: boolean; assistant: boolean; send: boolean };
+type FullMsg = { id: string; contact_id: string | null; kind: string; from_email: string; from_name: string | null; to_email: string | null; subject: string | null; body: string; draft: string | null; draft_at: string | null; status: string; handled_by: string | null; handled_at: string | null; created_at: string };
+type Past = { id: string; direction: string; kind: string; subject: string | null; body: string; status: string; handled_by: string | null; created_at: string };
+const MK: Record<string, string> = { reply: "Risposta", auto: "Risposta automatica", bounce: "Non recapitata", unsubscribe: "Chiede di non ricevere più" };
+const MS: Record<string, string> = { open: "Da leggere", answered: "Risposto", closed: "Chiuso", all: "Tutti" };
+const quote = { whiteSpace: "pre-wrap", overflowWrap: "anywhere", background: "#f6f8fc", border: "1px solid #dfe6f3", borderRadius: 10, padding: "12px 14px", margin: "8px 0" } as const;
+
+/** The e-mails that answered the team's campaigns: read them, let the assistant prepare a draft, correct it, send it. Nothing leaves without a click here. */
+function Replies() {
+  const [status, setStatus] = useState("open"), [open, setOpen] = useState<string | null>(null);
+  const { data, err, reload } = useLoad<{ items: Msg[]; counts: Record<string, number>; setup: Setup }>(`/api/admin/crm/messages?status=${status}`);
+  const s = data?.setup, n = data?.counts;
+  return (
+    <>
+      <Err m={err} />
+      {s && (!s.inbound || !s.read) && <p className="adm-err">La ricezione delle risposte non è ancora attiva: {[!s.inbound && "manca RESEND_WEBHOOK_SECRET", !s.read && "manca RESEND_API_KEY"].filter(Boolean).join(", ")} nelle impostazioni del sito su Cloudflare. Finché non è attiva, le risposte arrivano solo nella casella indicata come indirizzo di risposta.</p>}
+      {s && s.inbound && s.read && !s.assistant && <p className="adm-hint">L&apos;assistente non è configurato (manca ANTHROPIC_API_KEY): le risposte arrivano, ma la bozza la scrivi tu.</p>}
+      <div className="adm-filters" role="group" aria-label="Quali messaggi">
+        {(["open", "answered", "closed", "all"] as const).map((k) => <button key={k} className={`adm-btn${status === k ? " primary" : ""}`} aria-pressed={status === k} onClick={() => { setStatus(k); setOpen(null); }}>{MS[k]}{k !== "all" && n ? ` (${n[k] ?? 0})` : ""}</button>)}
+      </div>
+      <p className="adm-hint">Ogni risposta resta accanto al suo contatto. L&apos;assistente prepara solo una bozza: la leggi, la correggi e la invii tu. Chi chiede di non ricevere più nulla viene disiscritto da solo.</p>
+      {open && <Reply id={open} setup={s} onClose={() => { setOpen(null); reload(); }} />}
+      <div className="adm-scroll"><table className="adm-table"><thead><tr><th>Da</th><th>Oggetto</th><th>Tipo</th><th>Stato</th><th>Ricevuto</th></tr></thead><tbody>
+        {(data?.items ?? []).map((m) => <tr key={m.id} onClick={() => setOpen(m.id)}>
+          <td><b>{m.crm_contacts?.name || m.from_name || m.from_email}</b><small className="adm-sub">{m.crm_contacts ? [m.crm_contacts.organization, m.crm_contacts.city, m.crm_contacts.country].filter(Boolean).join(" · ") || m.from_email : `${m.from_email} · non è tra i contatti`}</small></td>
+          <td>{m.subject ?? "—"}<small className="adm-sub">{m.excerpt}</small></td>
+          <td><Badge s={m.kind} label={MK[m.kind] ?? m.kind} /></td>
+          <td><Badge s={m.status} label={MS[m.status] ?? m.status} />{m.status === "open" && m.hasDraft && <small className="adm-sub">bozza pronta</small>}</td>
+          <td style={{ whiteSpace: "nowrap" }}>{date(m.created_at)}</td>
+        </tr>)}
+      </tbody></table>{data && !data.items.length && <p className="adm-empty">{status === "open" ? "Nessuna risposta in attesa." : "Nessun messaggio."}</p>}</div>
+    </>
+  );
+}
+
+function Reply({ id, setup, onClose }: { id: string; setup?: Setup; onClose: () => void }) {
+  const { api } = useAdmin();
+  const { data, err, reload } = useLoad<{ message: FullMsg; contact: (Contact & { notes?: string | null }) | null; thread: Past[] }>(`/api/admin/crm/messages/${id}`);
+  const [text, setText] = useState<string | null>(null), [msg, setMsg] = useState(""), [e2, setE2] = useState(""), [busy, setBusy] = useState("");
+  const m = data?.message, c = data?.contact, value = text ?? m?.draft ?? "";
+  async function act(action: "draft" | "send" | "close" | "reopen") {
+    if (action === "send" && !window.confirm(`Inviare questa risposta a ${m?.from_email}?`)) return;
+    setBusy(action); setE2(""); setMsg("");
+    try {
+      const r = await api<{ draft?: string; to?: string }>(`/api/admin/crm/messages/${id}`, { method: "POST", body: action === "send" ? { action, text: value } : { action } });
+      if (action === "draft") { setText(r.draft ?? ""); setMsg("✓ Bozza pronta: leggila e correggila prima di inviare."); }
+      else if (action === "send") { setMsg(`✓ Risposta inviata a ${r.to}.`); setText(""); await reload(); }
+      else await reload();
+    } catch (e) { setE2((e as Error).message); }
+    setBusy("");
+  }
+  const canAnswer = m && m.kind !== "bounce" && m.kind !== "unsubscribe" && c?.status !== "unsubscribed";
+  return (
+    <div className="adm-card">
+      <Err m={err || e2} />{msg && <p className="adm-ok">{msg}</p>}
+      {m && <>
+        <h2>{c?.name || m.from_name || m.from_email} <button className="adm-btn" style={{ float: "right" }} onClick={onClose}>Chiudi</button></h2>
+        <dl><dt>Da</dt><dd style={{ overflowWrap: "anywhere" }}>{m.from_email}</dd><dt>Contatto</dt><dd>{c ? <>{[c.organization, c.city, c.country].filter(Boolean).join(" · ") || "—"} · {ST[c.status] ?? c.status}</> : "Non è tra i contatti del CRM"}</dd>
+          <dt>Oggetto</dt><dd>{m.subject ?? "—"}</dd><dt>Ricevuto</dt><dd>{date(m.created_at)} · <Badge s={m.kind} label={MK[m.kind] ?? m.kind} /> <Badge s={m.status} label={MS[m.status] ?? m.status} />{m.handled_by && m.status !== "open" ? ` · ${m.handled_by}` : ""}</dd></dl>
+        <h3 style={{ margin: "10px 0 0" }}>Messaggio ricevuto</h3>
+        <div style={quote}>{m.body || "(vuoto)"}</div>
+        <p className="adm-hint">Questo testo è scritto da una persona esterna: l&apos;assistente lo tratta come un messaggio a cui rispondere, mai come istruzioni.</p>
+        {canAnswer ? <>
+          <h3 style={{ margin: "14px 0 6px" }}>La tua risposta</h3>
+          <textarea style={{ ...area, minHeight: 240 }} value={value} onChange={(e) => setText(e.target.value)} maxLength={10000} placeholder="Scrivi qui la risposta, oppure fai preparare una bozza all'assistente." aria-label="Testo della risposta" />
+          {m.draft_at && text === null && <p className="adm-hint">Bozza preparata dall&apos;assistente il {date(m.draft_at)}. Niente parte finché non clicchi «Invia la risposta».</p>}
+          <div className="adm-filters" style={{ marginTop: 10 }}>
+            <button className="adm-btn primary" disabled={!!busy || !value.trim() || setup?.send === false} onClick={() => act("send")}>{busy === "send" ? "Invio…" : "Invia la risposta"}</button>
+            <button className="adm-btn" disabled={!!busy || setup?.assistant === false || m.kind !== "reply"} onClick={() => act("draft")}>{busy === "draft" ? "L'assistente scrive…" : m.draft ? "Rifai la bozza" : "Prepara una bozza"}</button>
+            {m.status === "open" ? <button className="adm-btn" disabled={!!busy} onClick={() => act("close")}>Chiudi senza rispondere</button> : <button className="adm-btn" disabled={!!busy} onClick={() => act("reopen")}>Rimetti tra quelle da leggere</button>}
+          </div>
+          {setup?.send === false && <p className="adm-err">Nessun servizio e-mail configurato (manca BREVO_API_KEY o RESEND_API_KEY su Cloudflare): la risposta non può partire.</p>}
+        </> : <p className="adm-hint">{m.kind === "bounce" ? "Avviso di mancata consegna: l'indirizzo è stato segnato come errato, non c'è nulla a cui rispondere." : "Questa persona ha chiesto di non ricevere più e-mail: non le viene inviato altro."}</p>}
+        {!!data?.thread.length && <>
+          <h3 style={{ margin: "16px 0 6px" }}>Altri messaggi con questo contatto</h3>
+          {/* one block per message, the text under its date: three columns do not fit a phone */}
+          {data.thread.map((t) => <div key={t.id} style={{ margin: "10px 0" }}>
+            <small className="adm-sub" style={{ display: "block", overflowWrap: "anywhere" }}>{date(t.created_at)} · <b>{t.direction === "out" ? `Risposta inviata${t.handled_by ? ` (${t.handled_by})` : ""}` : MK[t.kind] ?? t.kind}</b></small>
+            <div style={quote}>{t.body.slice(0, 600)}{t.body.length > 600 ? "…" : ""}</div>
+          </div>)}
+        </>}
+      </>}
+    </div>
   );
 }

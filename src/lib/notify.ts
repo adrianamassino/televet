@@ -12,8 +12,16 @@ export function parseFrom(from: string): { name?: string; email: string } {
   return m ? { ...(m[1] ? { name: m[1].replace(/^"|"$/g, "") } : {}), email: m[2] } : { email: from.trim() };
 }
 
-export type MailOpts = { replyTo?: string; unsubscribeUrl?: string };
-const extra = (o?: MailOpts) => (o?.unsubscribeUrl ? { "List-Unsubscribe": `<${o.unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined);
+/** threadOf: the Message-ID of the e-mail this one answers, so that the answer shows in the same conversation in the reader's mailbox. */
+export type MailOpts = { replyTo?: string; unsubscribeUrl?: string; threadOf?: string };
+/** A Message-ID as it may be put in a header: "<…@…>" on one line, or nothing. */
+export const messageIdHeader = (v?: string | null): string | null => { const m = /^\s*<?([^\s<>]{3,300}@[^\s<>]{1,255})>?\s*$/.exec(v ?? ""); return m ? `<${m[1]}>` : null; };
+export const extraHeaders = (o?: MailOpts): Record<string, string> | undefined => {
+  const thread = messageIdHeader(o?.threadOf);
+  const h: Record<string, string> = { ...(o?.unsubscribeUrl ? { "List-Unsubscribe": `<${o.unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : {}), ...(thread ? { "In-Reply-To": thread, References: thread } : {}) };
+  return Object.keys(h).length ? h : undefined;
+};
+const extra = extraHeaders;
 const viaBrevo = (key: string, from: string, to: string, subject: string, html: string, o?: MailOpts) =>
   fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
