@@ -41,8 +41,8 @@ export default async function Page({ params, searchParams }: P) {
     );
   }
   const pr = p?.practitioners?.find((x: { id: string; active: boolean; approved: boolean }) => x.active && x.approved && (vet ? x.id === vet : !impliedVet || x.id === impliedVet)) ?? p?.practitioners?.find((x: { active: boolean; approved: boolean }) => x.active && x.approved);
-  const priceOf = p ? await clientPricer(db, p) : (x: number) => x;
-  const services: SvcIn[] = (p?.services ?? []).filter((s: { active: boolean; practitioner_id: string | null }) => s.active && (!s.practitioner_id || s.practitioner_id === pr?.id)).map((s: { id: string; type: SvcIn["type"]; custom_name: string | null; catalog_code: string | null; duration_min: number; price_cents: number; currency: string; online_payment: boolean }) => ({ id: s.id, type: s.type, name: serviceTitle(s, lang, "") || null, duration: s.duration_min, price: s.online_payment ? priceOf(s.price_cents, pr) : s.price_cents, currency: s.currency, onlinePayment: s.online_payment }));
+  const priceOf = p ? await clientPricer(db, p) : (x: number, _vet?: unknown, _currency?: string) => x;
+  const services: SvcIn[] = (p?.services ?? []).filter((s: { active: boolean; practitioner_id: string | null }) => s.active && (!s.practitioner_id || s.practitioner_id === pr?.id)).map((s: { id: string; type: SvcIn["type"]; custom_name: string | null; catalog_code: string | null; duration_min: number; price_cents: number; currency: string; online_payment: boolean }) => ({ id: s.id, type: s.type, name: serviceTitle(s, lang, "") || null, duration: s.duration_min, price: s.online_payment ? priceOf(s.price_cents, pr, s.currency) : s.price_cents, currency: s.currency, onlinePayment: s.online_payment }));
   if (!p || !pr || services.length === 0) notFound();
   return (
     <main className="wrap bk-page">

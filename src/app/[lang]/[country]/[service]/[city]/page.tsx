@@ -104,7 +104,7 @@ export default async function CityPage({ params }: P) {
   const rows = await Promise.all(d.list.slice(0, 30).map(async (p) => {
     const svcs = ((p.services ?? []) as { type: string; active: boolean; price_cents: number; currency: string; online_payment: boolean }[]).filter((x) => x.active && x.type === d.svc);
     const pricer = await clientPricer(db, p);
-    const prices = svcs.filter(isOffered).map((x) => ({ c: x.online_payment ? pricer(x.price_cents) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
+    const prices = svcs.filter(isOffered).map((x) => ({ c: x.online_payment ? pricer(x.price_cents, null, x.currency) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
     const next = p.booking_enabled !== false ? await nextSlot(p.id, p.timezone, d.svc).catch(() => null) : null;
     return { p, from: prices[0], next };
   }));

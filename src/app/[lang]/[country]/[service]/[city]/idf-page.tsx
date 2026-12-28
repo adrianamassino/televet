@@ -42,7 +42,7 @@ export default async function IdfPage({ area: a }: { area: Area }) {
   const money = (c: number, cur: string) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(ZERO_DECIMAL.has(cur) ? c : c / 100);
   const rows = await Promise.all(vets.slice(0, 30).map(async (p) => {
     const pricer = await clientPricer(db, p as never);
-    const prices = p.services.filter((s) => s.type === "home" && isOffered(s)).map((s) => ({ c: s.online_payment ? pricer(s.price_cents) : s.price_cents, cur: s.currency })).sort((x, y) => x.c - y.c);
+    const prices = p.services.filter((s) => s.type === "home" && isOffered(s)).map((s) => ({ c: s.online_payment ? pricer(s.price_cents, null, s.currency) : s.price_cents, cur: s.currency })).sort((x, y) => x.c - y.c);
     const next = p.booking_enabled !== false ? await nextSlot(p.id, p.timezone, "home").catch(() => null) : null;
     return { p, from: prices[0], next };
   }));

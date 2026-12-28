@@ -5,7 +5,7 @@ import { busyFor, expireUnpaid, travelMinOf } from "@/lib/busy";
 import { checkAddress } from "@/lib/zone-check";
 import { refreshCalendars } from "@/lib/calendar/sync";
 import { tooClose, TRAVEL_MAX } from "@/lib/travel";
-import { amounts, resolveRule } from "@/lib/commission";
+import { amounts, feeKnown, resolveRule } from "@/lib/commission";
 import { notifyVetNewBooking } from "@/lib/vet-notify";
 import { createBookingPayment } from "@/lib/payments/stripe";
 import { createPreference } from "@/lib/payments/mercadopago";
@@ -70,7 +70,8 @@ export const POST = handle(async (req) => {
   const rule = resolveRule({ practitioner: { pct: pr.commission_pct, fixed: pr.commission_fixed_cents }, practice: { pct: practice.commission_pct, fixed: practice.commission_fixed_cents }, country: { pct: country?.default_commission_pct, fixed: country?.default_commission_fixed_cents } });
   // fixed fee: the client pays the vet's price + the fee; percentage: taken out of the vet's price
   const base = svc.price_cents + extraFee;
-  const { total: price, fee } = svc.online_payment || rule.mode === "pct" ? amounts(base, rule) : { total: base, fee: 0 }; // a fixed fee is only charged on online payments
+  if (svc.online_payment && !feeKnown(rule, svc.currency)) throw new HttpError(409, "payments_not_enabled"); // fixed fee in euros, no rate for this currency yet (src/lib/fx.ts)
+  const { total: price, fee } = svc.online_payment || rule.mode === "pct" ? amounts(base, rule, svc.currency) : { total: base, fee: 0 }; // a fixed fee is only charged on online payments
   const provider = providerFor(practice.country);
   // online payment must be possible before anything is reserved (otherwise a booking nobody can pay would hold the time)
   let mpToken: string | null = null;
