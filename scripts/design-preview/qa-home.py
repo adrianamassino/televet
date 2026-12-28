@@ -11,6 +11,9 @@ def check_layout(page, locale):
     page.goto(f"{BASE}/{locale}")
     expect(page.locator(".care-pets")).to_be_visible()
     page.evaluate("document.fonts.ready")
+    expect(page.locator(".care-symbol")).to_have_count(13)
+    expect(page.locator(".care-species svg.pet-mark")).to_have_count(6)
+    expect(page.locator(".home-more section")).to_have_count(8 if page.locator(".more-guides").count() else 7)
     for width in (360, 390, 768, 1111, 1280, 1440):
         page.set_viewport_size({"width": width, "height": 844})
         # Allow Chromium to apply the new media queries before measuring the logo and menu.
@@ -33,6 +36,7 @@ def check_layout(page, locale):
           return problems;
         }""")
         assert not issues, (locale, width, issues)
+        expect(page.locator(".foot-bird" if width <= 700 else ".foot-pair" if width <= 1110 else ".foot-sleep")).to_be_visible()
     print("PASS layout", locale)
 
 
@@ -75,6 +79,65 @@ def check_controls(page):
     print("PASS navigation, topics, small pets, footer and search modes")
 
 
+def check_results(page):
+    from urllib.parse import urlparse, parse_qs
+
+    def choose(pos, part):
+        menu = page.locator(".find-tools details").nth(pos)
+        menu.locator("summary").click()
+        menu.locator(f'a[href*="{part}"]').first.click()
+        page.wait_for_url(lambda url: part in url)
+
+    for locale in LOCALES:
+        page.goto(f"{BASE}/{locale}/recherche?type=video")
+        page.evaluate("document.fonts.ready")
+        expect(page.locator(".rs-top input[name=q]")).to_have_count(0)
+        expect(page.locator(".find-tools summary")).to_have_count(3)
+        for width in (320, 360, 390, 768, 1280):
+            page.set_viewport_size({"width": width, "height": 810})
+            issues = page.evaluate("""() => {
+              const nodes = [...document.querySelectorAll('.rs-card, .rs-time, .rs-act, .find-tools summary, .rs-head, .rs-empty, .rs-sub, .rs-day, .rs-book')];
+              return nodes.filter(el => el.clientWidth && (el.scrollWidth > el.clientWidth + 2 ||
+                el.getBoundingClientRect().right > innerWidth + 1)).map(el=>el.className || el.textContent);
+            }""")
+            assert not issues, (locale, width, issues)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (locale, width)
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(f"{BASE}/fr/fr")
+    page.locator(".more-faq summary").first.click()
+    expect(page.locator(".more-faq details p").first).to_be_visible()
+    page.locator(".more-dir summary").first.click()
+    expect(page.locator(".more-dir .more-links a").first).to_be_visible()
+    assert page.locator(".more-dir .more-links a").count() > 90
+    page.locator(".more-vets label").filter(has=page.locator('input[value=video]')).click()
+    expect(page.locator(".more-vets input[name=q]")).to_be_hidden()
+    page.locator(".more-vets button").click()
+    expect(page.locator(".rs-card").first).to_be_visible()
+    page.locator(".find-tools summary").nth(2).click()
+    page.keyboard.press("Escape")
+    expect(page.locator(".find-panel").last).to_be_hidden()
+    choose(0, "sp=cat")
+    choose(1, "when=3d")
+    choose(0, "lang=fr")
+    choose(2, "type=home")
+    page.locator(".rs-top input[name=q]").fill("Paris")
+    page.locator(".rs-top button").click()
+    page.wait_for_url(lambda url: 'q=Paris' in url)
+    assert parse_qs(urlparse(page.url).query) == {"type":["home"],"sp":["cat"],"q":["Paris"],"when":["3d"],"lang":["fr"]}
+    choose(2, "type=video")
+    assert "q=Paris" not in page.url
+    page.goto(f"{BASE}/fr/fr/recherche?type=video&sp=equine")
+    expect(page.locator(".rs-empty")).to_be_visible()
+    page.locator(".rs-empty .rs-book").click()
+    expect(page.locator("a.rs-time").first).to_be_visible()
+    href = page.locator("a.rs-time").first.get_attribute("href")
+    assert "/reserver/" in href and "at=" in href and "service=" in href
+    page.locator("a.rs-time").first.click()
+    page.wait_for_url(f"{BASE}/fr/fr/reserver/**")
+    expect(page.locator(".bk").first).to_be_visible()
+    print("PASS search, filters, city, empty state, time slot and booking handoff")
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
@@ -84,5 +147,6 @@ if __name__ == "__main__":
         for locale in LOCALES:
             check_layout(page, locale)
         check_controls(page)
+        check_results(page)
         assert not errors, errors
         browser.close()
