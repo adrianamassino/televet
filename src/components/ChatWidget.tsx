@@ -65,7 +65,7 @@ export default function ChatWidget() {
         const fab = document.querySelector(".tvc-fab");
         if (!fab) return;
         const rect = fab.getBoundingClientRect();
-        const targets = ".book-card .btn, .profile-book, .rs-book, .rs-time, .sticky-cta, .claim-dock, .fab, .care a, .care button";
+        const targets = ".book-card .btn, .profile-book, .rs a, .rs-who, .rs-info, .rs-urgent, .find-tools summary, .care-location button, .care-location input, .care summary, .sticky-cta, .claim-dock, .fab, .care a, .care button";
         // Hit testing keeps the cost independent of the number of provider cards.
         setObstructsAction([rect.top - 6, rect.top + rect.height / 2, rect.bottom - 1].some(y =>
           [rect.left, rect.left + rect.width / 2, rect.right - 1].some(x =>

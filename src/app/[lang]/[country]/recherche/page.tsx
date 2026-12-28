@@ -6,7 +6,8 @@ import { notFound } from "next/navigation";
 import { byFeaturedThenSoonest } from "@/lib/featured";
 import { kept } from "@/lib/kept";
 import { isOffered } from "@/lib/real-prices";
-import { VI } from "@/components/VI";
+import { CalendarDays, ChevronDown, ChevronRight, CircleCheck, Cross, Hospital, House, MapPin, PawPrint, Search, SlidersHorizontal, Video, Stethoscope, X, type LucideIcon } from "lucide-react";
+import { ResultsTools } from "./ResultsTools";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
 import { pageMetadata } from "@/lib/seo";
@@ -24,7 +25,11 @@ type Svc = { type: string; active: boolean; price_cents: number; currency: strin
 type Row = { id: string; name: string; slug: string; kind: string; headline: string | null; address: string | null; postal_code: string | null; city: string | null; timezone: string; country: string;
   logo_url: string | null; cover_url: string | null; languages: string[] | null; species: string[] | null; lat: number | null; lng: number | null; booking_enabled: boolean | null; commission_pct: number | null; commission_fixed_cents: number | null; featured_rank: number | null; practitioners?: { display_name: string; photo_url: string | null; title: string | null; active: boolean; approved: boolean }[]; services: Svc[]; service_zones: ServiceZone[] };
 const TYPES = ["home", "video", "clinic"] as const;
-const ICON: Record<string, string> = { home: "housePaw", video: "monitor", clinic: "clinic" };
+const icons: Record<string, LucideIcon> = { home: House, video: Video, clinic: Hospital, "": Stethoscope };
+function ModeIcon({ mode }: { mode: string }) {
+  const Icon = icons[mode];
+  return <Icon size={19} aria-hidden />;
+}
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, country } = await params; const t = pick(HOME, lang, country);
@@ -134,7 +139,8 @@ export default async function Results({ params, searchParams }: P) {
   const tint = (name: string) => [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
   const kmText = (n: number) => `${new Intl.NumberFormat(loc, { maximumFractionDigits: n < 10 ? 1 : 0 }).format(n)} km`;
   const unique = new Set(groups.flatMap((g) => g.cards.map((c) => c.p.id))).size;
-  const heading = `${s.vets} ${raw && type !== "video" ? `${s.near} ${raw}` : s.anywhere}`;
+  const heading = raw && type !== "video" ? `${s.vets} ${s.near} ${raw}`
+    : (lang === "it" && cc !== "IT") || (lang === "fr" && cc !== "FR") ? s.vets : `${s.vets} ${s.anywhere}`;
   const MODES = ["", "video", "home", "clinic"] as const;
 
   const card = ({ p, from, next, kinds, goesHome, km }: Card, k: string) => {
@@ -162,7 +168,7 @@ export default async function Results({ params, searchParams }: P) {
             <h3 className="rs-name"><a href={href}>{vet ? [vet.title,vet.display_name].filter(Boolean).join(" ") : p.name}</a></h3>
             {vet && <small>{p.name}</small>}
             {k === "home" && <div className="rs-area">
-              <VI n="pin" size={18} />
+              <MapPin size={18} aria-hidden />
               <span>{areaLabel ? [showCity && p.city, areaLabel].filter(Boolean).join(" · ") : location || pick(welcome, lang, country).unknownArea}</span>
               {areas.length > 3 && <details><summary>+{areas.length - 3}</summary>{areas.slice(3).join(", ")}</details>}
             </div>}
@@ -173,12 +179,12 @@ export default async function Results({ params, searchParams }: P) {
         </div>
         <div className="rs-info">
           {k === "clinic" && (p.address || place) ? (
-            <p className="rs-where">{pin != null ? <span className="rs-pin" aria-hidden><b>{pin}</b></span> : <VI n="pin" size={20} />}
+            <p className="rs-where">{pin != null ? <span className="rs-pin" aria-hidden><b>{pin}</b></span> : <MapPin size={20} aria-hidden />}
               <span>{[p.address, place].filter(Boolean).join(", ")}</span>{km != null && <span className="rs-km">{kmText(km)}</span>}</p>
           ) : null}
-          {goesHome && k !== "video" && <p className="rs-ok"><VI n="check" size={18} />{s.covers}</p>}
+          {goesHome && k !== "video" && <p className="rs-ok"><CircleCheck size={18} aria-hidden />{s.covers}</p>}
           {p.headline && <p className="rs-head">{p.headline}</p>}
-          <ul className="rs-kinds">{kinds.map((x) => <li key={x} className={x === k ? "on" : undefined}><VI n={ICON[x]} size={18} />{t.tabs[x as "home"]}</li>)}</ul>
+          <ul className="rs-kinds">{kinds.map((x) => <li key={x} className={x === k ? "on" : undefined}><ModeIcon mode={x} />{t.tabs[x as "home"]}</li>)}</ul>
         </div>
         {next ? (
           <div className="rs-avail" role="group" aria-label={s.next}>
@@ -188,7 +194,7 @@ export default async function Results({ params, searchParams }: P) {
                 const r = d.slots.length ? ++rank : 0;
                 return (
                   <li key={d.day} className={[d.slots.length ? "" : "empty", r > 3 ? "late" : "", d.day === now ? "now" : ""].filter(Boolean).join(" ") || undefined}>
-                    <span className="rs-day">{dayHead(d.day, p.timezone)}</span>
+                    <span className="rs-day"><CalendarDays size={18} aria-hidden />{dayHead(d.day, p.timezone)}</span>
                     <span className="rs-times">
                       {d.slots.slice(0, 3).map((iso) => <a key={iso} className={`rs-time${iso === next.first ? " first" : ""}`} href={`${base}/reserver/${p.slug}?${new URLSearchParams({ service: next.serviceId, at: iso })}`}>{hm(iso, p.timezone)}</a>)}
                       {d.slots.length === 0 && <span className="rs-time none" aria-label={s.noDay}>—</span>}
@@ -198,7 +204,7 @@ export default async function Results({ params, searchParams }: P) {
                 );
               })}
             </ol>
-            <a className="rs-more" href={`${base}/reserver/${p.slug}?service=${next.serviceId}`}>{s.moreTimes}</a>
+            <a className="rs-more" href={`${base}/reserver/${p.slug}?service=${next.serviceId}`}>{s.moreTimes}<ChevronRight aria-hidden size={18} /></a>
           </div>
         ) : p.booking_enabled !== false ? <p className="rs-avail rs-noslot">{s.noSlot}</p> : null}
         <div className="rs-act">
@@ -210,66 +216,80 @@ export default async function Results({ params, searchParams }: P) {
   };
 
   return (
-    <main className="rs">
+    <main className="rs" lang={lang}>
       <section className="rs-top">
         <div className="rs-in">
-          <nav aria-label="breadcrumb" className="rs-crumb"><a href={`${base}/`}>Televet</a> › {t.results}</nav>
+          <PawPrint className="find-paw" aria-hidden />
+          <nav aria-label="breadcrumb" className="rs-crumb"><a href={base}>Televet</a> › {t.results}</nav>
           <h1 className="rs-h1">{heading}</h1>
-          <p className="rs-sub">{unique ? `${s.found(unique)} · ${s.sortNext}` : s.sortNext}</p>
-          <div className="rs-bar">
-            <details name="results-options" className="mode-choice"><summary>{type ? t.tabs[type as keyof typeof t.tabs] : s.all}</summary>
-            <nav className="rs-modes" aria-label={s.modes}>
-              {MODES.map((k) => <a key={k || "all"} href={link(k)} className={type === k ? "on" : undefined} aria-current={type === k ? "page" : undefined}>{k ? <><VI n={ICON[k]} size={20} />{t.tabs[k]}</> : s.all}</a>)}
-            </nav></details>
-            <details name="results-options" className="mode-choice"><summary>{fWhen === "3d" ? s.fSoon : fWhen ? s.fToday : s.next}</summary>
-              <nav className="rs-modes" aria-label={s.sortNext}>
-                <a href={withF({when:""})}>{s.fAll}</a>
-                <a href={withF({when:"today"})}>{s.fToday}</a>
-                <a href={withF({when:"3d"})}>{s.fSoon}</a>
-              </nav></details>
-            {(type === "home" || type === "clinic") && <form className="rs-search" action={`${base}/recherche`} method="get" role="search">
-              {Object.entries(cur).map(([name, value]) => name !== "q" && value
-                ? <input key={name} type="hidden" name={name} value={value} /> : null)}
-              <label className="rs-field">
-                <VI n="pin" size={22} />
-                <span>{t.ph}</span>
-                <input name="q" type="search" defaultValue={raw} autoComplete="address-level2" />
-              </label>
-              <button className="rs-go" type="submit">{t.go}</button>
-            </form>}
-          </div>
+          <p className="find-caption">{type === "video" ? s.secVd : s.find}</p>
+          <ResultsTools>
+            <details name="results-options">
+              <summary><SlidersHorizontal aria-hidden />{s.filters}{(fSp || fLang) && <i />}</summary>
+              <nav className="find-panel find-filters" aria-label={s.filters}>
+                <strong>{s.fAnimal}</strong>
+                <div>{SP.map(c => <a key={c} aria-current={fSp === c || undefined} href={withF({ sp: c === fSp ? "" : c })}>
+                  <AnimalPortrait code={c} />{speciesName(c, lang, true)}</a>)}</div>
+                {spoken.length > 1 && <>
+                  <strong>{s.fLang}</strong>
+                  <div>{spoken.map(c => <a key={c} aria-current={fLang === c || undefined} href={withF({ lang: c === fLang ? "" : c })}>{langName(c)}</a>)}</div>
+                </>}
+                {filtered && <a href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a>}
+              </nav>
+            </details>
+            <details name="results-options">
+              <summary><CalendarDays aria-hidden />{s.availability}{fWhen && <i />}</summary>
+              <nav className="find-panel" aria-label={s.availability}>
+                {(["", "today", "3d"] as const).map(when => <a key={when} aria-current={when === fWhen || undefined} href={withF({ when })}>
+                  {when === "today" ? s.fToday : when ? s.fSoon : s.fAll}</a>)}
+              </nav>
+            </details>
+            <details name="results-options">
+              <summary><ModeIcon mode={type} />{type ? t.tabs[type as keyof typeof t.tabs] : s.all}<ChevronDown aria-hidden /></summary>
+              <nav className="find-panel" aria-label={s.modes}>
+                {MODES.map(k => <a key={k} href={link(k)} aria-current={type === k ? "page" : undefined}>
+                  <ModeIcon mode={k} />{k ? t.tabs[k] : s.all}</a>)}
+              </nav>
+            </details>
+          </ResultsTools>
+          {type !== "video" && <form className="care-location" action={`${base}/recherche`} method="get" role="search">
+            {Object.entries(cur).map(([name, value]) => name !== "q" && value
+              ? <input key={name} type="hidden" name={name} value={value} /> : null)}
+            <label><MapPin aria-hidden />
+              <input name="q" type="search" defaultValue={raw} maxLength={80} aria-label={t.ph} placeholder={t.ph} autoComplete="address-level2" />
+            </label>
+            <button type="submit"><Search aria-hidden />{t.go}</button>
+          </form>}
+          {filtered && <nav className="find-active" aria-label={s.fClear}>
+            {fWhen && <a href={withF({ when: "" })}>{fWhen === "today" ? s.fToday : s.fSoon}<X aria-hidden /></a>}
+            {fSp && <a href={withF({ sp: "" })}>{speciesName(fSp, lang, true)}<X aria-hidden /></a>}
+            {fLang && <a href={withF({ lang: "" })}>{langName(fLang)}<X aria-hidden /></a>}
+          </nav>}
+          {unique > 0 && <p className="rs-sub"><strong>{s.found(unique)}</strong> · {s.sortNext}
+            {pins.length > 0 && <a href="#rs-map"><MapPin size={16} aria-hidden />{s.seeMap}</a>}</p>}
         </div>
       </section>
 
       <div className="rs-in rs-body">
         <div className="rs-results">
-          <details className="filter-panel" open={!!(fSp || fLang)}>
-          <summary>{s.filters}</summary>
-          <nav className="rs-filters" aria-label={s.filters}>
-            <details className={fSp ? "on" : undefined}><summary>{fSp ? speciesName(fSp, lang, true) : s.fAnimal}</summary><div>
-              {fSp && <a href={withF({ sp: "" })}>{s.fAll}</a>}{SP.map((c) => <a key={c} className={fSp === c ? "on" : undefined} href={withF({ sp: c })}><AnimalPortrait code={c} />{speciesName(c, lang, true)}</a>)}</div></details>
-            {spoken.length > 1 && <details className={fLang ? "on" : undefined}><summary>{fLang ? langName(fLang) : s.fLang}</summary><div>
-              {fLang && <a href={withF({ lang: "" })}>{s.fAll}</a>}{spoken.map((c) => <a key={c} className={fLang === c ? "on" : undefined} href={withF({ lang: c })}>{langName(c)}</a>)}</div></details>}
-            {filtered && <a className="clear" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a>}
-            {pins.length > 0 && <a className="tomap" href="#rs-map"><VI n="pin" size={18} />{s.seeMap}</a>}
-          </nav></details>
-          {total === 0 && <div className="rs-empty"><VI n="magnifier" size={56} /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="rs-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
-            <p className="rs-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}><VI n={ICON[k]} size={20} />{t.tabs[k]}</a>)}</p></div>}
+          {total === 0 && <div className="rs-empty"><Search size={56} aria-hidden /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="rs-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
+            <p className="rs-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}><ModeIcon mode={k} />{t.tabs[k]}</a>)}</p></div>}
           {groups.map((g) => {
-            if (!type && g.k === "clinic" && !g.cards.length) return null;
+            if (!g.cards.length && (type || !total || g.k === "clinic")) return null;
             const [title, desc] = SEC[g.k];
             return <section key={g.k} className={`rs-sec rs-sec-${g.k}`} aria-labelledby={`rs-h-${g.k}`}>
-              <header className={type ? "sr-only" : "rs-sec-head"}><span className="rs-sec-ico"><VI n={ICON[g.k]} size={24} tone="white" /></span>
+              <header className={type ? "sr-only" : "rs-sec-head"}><span className="rs-sec-ico"><ModeIcon mode={g.k} /></span>
                 <div><h2 id={`rs-h-${g.k}`}>{title}{g.cards.length ? <small>{s.found(g.cards.length)}</small> : null}</h2>{desc && <p>{desc}</p>}</div>
                 {!type && g.cards.length > 0 && <a className="rs-all" href={link(g.k)}>{s.seeAll}</a>}</header>
               {g.cards.length ? <ol className="rs-list">{g.cards.map((c) => card(c, g.k))}</ol>
                 : <p className="rs-none">{g.k === "video" ? s.noVideo : s.noHome}</p>}
             </section>;
           })}
+          <p className="rs-urgent"><Cross size={20} aria-hidden />{s.urgent}</p>
         </div>
         <aside className="rs-aside">
           {pins.length > 0 && <div id="rs-map" className="rs-mapbox"><h3>{s.mapTitle}</h3><ResultsMap points={pins} label={s.mapTitle} /></div>}
-          {type && type !== "video" && <div className="rs-promo"><VI n="monitor" size={40} tone="white" /><h3>{s.videoTitle}</h3><p>{s.videoText}</p><a href={link("video")}>{s.videoBtn}</a></div>}
+          {type && type !== "video" && <div className="rs-promo"><Video size={40} aria-hidden /><h3>{s.videoTitle}</h3><p>{s.videoText}</p><a href={link("video")}>{s.videoBtn}</a></div>}
           {city && <div className="rs-note"><h3>{s.dirTitle}</h3><p>{s.dirText}</p><a href={`${base}/annuaire/${city}`}>{s.dirBtn}</a></div>}
         </aside>
       </div>
