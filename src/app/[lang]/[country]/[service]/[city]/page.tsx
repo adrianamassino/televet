@@ -1,4 +1,5 @@
 import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 import { pick } from "@/lib/pick";
 import { practicesOffering, servesTown } from "@/lib/city-services";
 import { kept } from "@/lib/kept";
@@ -43,6 +44,7 @@ const META: Record<string, { title: string; desc: (n: number) => string }> = {
 const base = (l: string) => l.split("-")[0];
 // Brazil reads the Portuguese texts in its own Portuguese (the texts built by a function too)
 H1["pt-BR"] = brazilian(H1.pt); META["pt-BR"] = { title: brazilian(META.pt.title), desc: (n) => brazilian(META.pt.desc(n)) };
+H1["es-AR"] = voseo(H1.es); // Argentina reads the Spanish texts in rioplatense Spanish
 
 async function load(lang: string, country: string, service: string, city: string) {
   const cc = country.toUpperCase();
@@ -104,7 +106,7 @@ export default async function CityPage({ params }: P) {
   const rows = await Promise.all(d.list.slice(0, 30).map(async (p) => {
     const svcs = ((p.services ?? []) as { type: string; active: boolean; price_cents: number; currency: string; online_payment: boolean }[]).filter((x) => x.active && x.type === d.svc);
     const pricer = await clientPricer(db, p);
-    const prices = svcs.filter(isOffered).map((x) => ({ c: x.online_payment ? pricer(x.price_cents) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
+    const prices = svcs.filter(isOffered).map((x) => ({ c: x.online_payment ? pricer(x.price_cents, null, x.currency) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
     const next = p.booking_enabled !== false ? await nextSlot(p.id, p.timezone, d.svc).catch(() => null) : null;
     return { p, from: prices[0], next };
   }));

@@ -10,6 +10,6 @@ export async function clientPricer(db: Db, practice: { country: string; commissi
     if (error) throw new Error(error.message);
     return data as { default_commission_pct: number | string | null; default_commission_fixed_cents: number | null } | null;
   }, { staleMs: 30 * 60_000 }).catch(() => null);
-  return (priceCents: number, vet?: { commission_pct?: number | null; commission_fixed_cents?: number | null } | null) =>
-    amounts(priceCents, resolveRule({ practitioner: vet ? { pct: vet.commission_pct, fixed: vet.commission_fixed_cents } : null, practice: { pct: practice.commission_pct, fixed: practice.commission_fixed_cents }, country: { pct: c?.default_commission_pct, fixed: c?.default_commission_fixed_cents } })).total;
+  return (priceCents: number, vet: { commission_pct?: number | null; commission_fixed_cents?: number | null } | null | undefined, currency: string) =>
+    amounts(priceCents, resolveRule({ practitioner: vet ? { pct: vet.commission_pct, fixed: vet.commission_fixed_cents } : null, practice: { pct: practice.commission_pct, fixed: practice.commission_fixed_cents }, country: { pct: c?.default_commission_pct, fixed: c?.default_commission_fixed_cents } }), currency).total;
 }

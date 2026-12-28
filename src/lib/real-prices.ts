@@ -59,7 +59,7 @@ export function floorsFrom(practices: PricedPractice[], countries: CountryRule[]
     const payable = p.stripe_status === "active" || p.mp_status === "active";
     for (const s of p.services ?? []) {
       if (!isKind(s.type) || !isOffered(s) || (s.online_payment && !payable)) continue;
-      const cents = s.online_payment ? amounts(s.price_cents, rule).total : s.price_cents;
+      const cents = s.online_payment ? amounts(s.price_cents, rule, s.currency).total : s.price_cents;
       const key = `${p.country}/${s.type}`, byCur = seen.get(key) ?? new Map<string, { n: number; min: number }>();
       const cur = byCur.get(s.currency) ?? { n: 0, min: Infinity };
       byCur.set(s.currency, { n: cur.n + 1, min: Math.min(cur.min, cents) });

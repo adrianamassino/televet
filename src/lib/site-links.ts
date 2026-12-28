@@ -3,6 +3,7 @@ import { listPosts, type Post } from "./blog";
 import { SERVICE_SLUGS } from "./seo";
 import { speciesSlug, pageName } from "./species";
 import { brazilian } from "./brazilian";
+import { voseo } from "./voseo";
 
 /**
  * Internal linking (SEO): the same blocks of links in the footer of every page, on the home and under the articles,
@@ -20,6 +21,7 @@ export const LINK_COPY: Record<string, LinkCopy> = {
   nl: { services: "Diensten", video: "Online dierenarts", home: "Dierenarts aan huis", clinic: "Dierenartspraktijk", search: "Dierenarts zoeken", pricing: "Tarieven", animals: "Per diersoort", towns: "Steden", vetIn: "Dierenarts {c}", guides: "Gezondheidsgidsen", allGuides: "Alle artikelen", televet: "Televet", about: "Over ons", faq: "Veelgestelde vragen", pro: "Voor dierenartsen", contact: "Contact", dir: "Praktijkgids", byDep: "Dierenartsen per regio", allTowns: "Alle steden", seeAlso: "Lees ook", latest: "Nieuwste dierenartsadvies", account: "Mijn account" },
 };
 LINK_COPY["pt-BR"] = brazilian(LINK_COPY.pt); // Brazil reads the Portuguese texts in its own Portuguese
+LINK_COPY["es-AR"] = voseo(LINK_COPY.es); // Argentina reads the Spanish texts in rioplatense Spanish
 export const linkCopy = (lang: string, country?: string) => (country ? LINK_COPY[`${lang.slice(0, 2)}-${country.toUpperCase()}`] : undefined) ?? LINK_COPY[lang.slice(0, 2)] ?? LINK_COPY.en;
 
 /**

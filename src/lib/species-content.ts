@@ -1,4 +1,5 @@
 import { brazilian } from "./brazilian";
+import { voseo } from "./voseo";
 /**
  * Texts of the species pages (/fr/fr/veterinaire-chats, /it/it/veterinario-roditori…).
  * Page frame in the 8 site languages; a short care note per animal in fr, it, en, es (other languages show the frame only).
@@ -157,6 +158,7 @@ const NOTES: Record<string, [string, string, string, string]> = {
 
 /** Care note of an animal (or of its category when it has none), in fr/it/en/es; undefined in other languages. */
 FRAME["pt-BR"] = brazilian(FRAME.pt); // Brazil reads the Portuguese texts in its own Portuguese
+FRAME["es-AR"] = voseo(FRAME.es); // Argentina reads the Spanish texts in rioplatense Spanish
 export function speciesNote(code: string, category: string | null, lang: string): string | undefined {
   const i = ["fr", "it", "en", "es"].indexOf(lang.slice(0, 2));
   if (i < 0) return undefined;

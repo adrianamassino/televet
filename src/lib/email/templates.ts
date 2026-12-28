@@ -15,6 +15,8 @@ const T: Record<Lang, Record<string, string>> = {
 export interface MailData {
   lang: string; name: string; when: string; withName: string; service: string;
   address?: string | null; joinUrl?: string | null; note?: string | null; appUrl: string;
+  /** the owner's appointments page: shown as a "manage or cancel" button when given */
+  manageUrl?: string | null;
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
@@ -25,11 +27,12 @@ function layout(t: Record<string, string>, intro: string, d: MailData) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" style="max-width:520px;background:#fff;border:1px solid #E3E8EF;border-radius:14px" cellpadding="0" cellspacing="0"><tr><td style="padding:24px">
 <p style="margin:0 0 4px;font-size:20px;font-weight:bold;color:#053ABE">televet</p>
-<p style="margin:16px 0 8px;font-size:16px">${esc(t.hello)} ${esc(d.name)},</p>
+<p style="margin:16px 0 8px;font-size:16px">${esc(t.hello)}${d.name.trim() ? ` ${esc(d.name.trim())}` : ""},</p>
 <p style="margin:0 0 16px;font-size:16px">${esc(intro)}</p>
 <table role="presentation" width="100%" style="background:#F6F8FB;border-radius:10px" cellpadding="10">${rows.map(([k, v]) => `<tr><td style="font-size:13px;color:#526077;width:90px">${esc(k)}</td><td style="font-size:15px;font-weight:bold">${esc(v)}</td></tr>`).join("")}</table>
 ${d.note ? `<p style="margin:16px 0 0;font-size:14px;color:#344054">${esc(d.note)}</p>` : ""}
 ${d.joinUrl ? `<p style="margin:22px 0 8px"><a href="${esc(d.joinUrl)}" style="display:inline-block;background:#053ABE;color:#fff;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:10px">${esc(t.join)}</a></p><p style="margin:0;font-size:13px;color:#526077">${esc(t.joinNote)}</p>` : ""}
+${d.manageUrl ? `<p style="margin:22px 0 0"><a href="${esc(d.manageUrl)}" style="color:#053ABE;font-weight:bold;font-size:15px">${esc(MANAGE[langOf(d.lang)])} →</a></p><p style="margin:6px 0 0;font-size:13px;color:#526077">${esc(MANAGE_NOTE[langOf(d.lang)])}</p>` : ""}
 <p style="margin:22px 0 0;font-size:13px;color:#526077">${esc(t.manage)} <a href="${esc(d.appUrl)}" style="color:#053ABE">${esc(d.appUrl.replace(/^https?:\/\//, ""))}</a></p>
 </td></tr></table></td></tr></table></body></html>`;
 }
@@ -114,6 +117,41 @@ function frame(hello: string, intro: string, rows: [string, string][], after: st
 ${rows.length ? `<table role="presentation" width="100%" style="background:#F6F8FB;border-radius:10px" cellpadding="10">${rows.map(([k, v]) => `<tr><td style="font-size:13px;color:#526077;width:110px;vertical-align:top">${esc(k)}</td><td style="font-size:15px;font-weight:bold">${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table>` : ""}
 ${after}
 </td></tr></table></td></tr></table></body></html>`;
+}
+
+/** Owner e-mails: the link to see or cancel the appointment, and what cancelling means. */
+const MANAGE: L7 = { fr: "Gérer ou annuler mon rendez-vous", it: "Gestisci o annulla il mio appuntamento", en: "Manage or cancel my appointment", es: "Gestionar o cancelar mi cita", pt: "Gerir ou anular a minha consulta", de: "Meinen Termin verwalten oder absagen", pl: "Zarządzaj wizytą lub ją odwołaj", nl: "Mijn afspraak beheren of annuleren" };
+const MANAGE_NOTE: L7 = {
+  fr: "Un empêchement ? Prévenez le vétérinaire en annulant en un clic. Jusqu'à 24 h avant le rendez-vous, vous pouvez demander le remboursement d'un paiement en ligne : l'équipe Televet traite la demande. À moins de 24 h, le paiement n'est plus remboursable, mais vous pouvez demander à reprogrammer.",
+  it: "Un imprevisto? Avvisa il veterinario annullando con un clic. Fino a 24 ore prima dell'appuntamento puoi chiedere il rimborso di un pagamento online: il team Televet gestisce la richiesta. A meno di 24 ore il pagamento non è più rimborsabile, ma puoi chiedere di riprogrammare.",
+  en: "Something came up? Tell the vet by cancelling in one click. Up to 24 hours before the appointment you can ask for an online payment to be refunded: the Televet team handles the request. Less than 24 hours before, the payment can no longer be refunded, but you can ask to reschedule.",
+  es: "¿Un imprevisto? Avisa al veterinario cancelando con un clic. Hasta 24 horas antes de la cita puedes pedir el reembolso de un pago online: el equipo de Televet gestiona la solicitud. Con menos de 24 horas el pago ya no es reembolsable, pero puedes pedir que se reprograme.",
+  pt: "Um imprevisto? Avise o veterinário anulando com um clique. Até 24 horas antes da consulta pode pedir o reembolso de um pagamento online: a equipa da Televet trata do pedido. A menos de 24 horas o pagamento já não é reembolsável, mas pode pedir para reagendar.",
+  de: "Etwas dazwischengekommen? Informieren Sie den Tierarzt, indem Sie mit einem Klick absagen. Bis 24 Stunden vor dem Termin können Sie die Erstattung einer Online-Zahlung anfragen: Das Televet-Team bearbeitet die Anfrage. Weniger als 24 Stunden vorher ist die Zahlung nicht mehr erstattbar, Sie können aber um eine Verlegung bitten.",
+  pl: "Coś wypadło? Daj znać weterynarzowi, odwołując wizytę jednym kliknięciem. Do 24 godzin przed wizytą możesz poprosić o zwrot płatności online: prośbą zajmuje się zespół Televet. Później niż 24 godziny przed wizytą płatność nie podlega zwrotowi, ale możesz poprosić o zmianę terminu.",
+  nl: "Komt er iets tussen? Verwittig de dierenarts door met één klik te annuleren. Tot 24 uur voor de afspraak kunt u de terugbetaling van een onlinebetaling aanvragen: het Televet-team behandelt het verzoek. Minder dan 24 uur vooraf is de betaling niet meer terugbetaalbaar, maar u kunt vragen om de afspraak te verplaatsen.",
+};
+const VR: Record<string, L7> = {
+  s: { fr: "Demande de report d'un rendez-vous", it: "Richiesta di spostare un appuntamento", en: "Request to reschedule an appointment", es: "Solicitud para reprogramar una cita", pt: "Pedido para reagendar uma consulta", de: "Bitte um Terminverlegung", pl: "Prośba o zmianę terminu wizyty", nl: "Verzoek om een afspraak te verplaatsen" },
+  i: { fr: "Le client souhaite déplacer ce rendez-vous. Contactez-le pour convenir d'un nouvel horaire. Tant que rien n'est décidé, le rendez-vous reste dans votre agenda.", it: "Il cliente vorrebbe spostare questo appuntamento. Contattalo per concordare un nuovo orario. Finché non decidete, l'appuntamento resta nella tua agenda.", en: "The client would like to move this appointment. Please contact them to agree on a new time. Until you decide, the appointment stays in your diary.", es: "El cliente quiere cambiar esta cita. Contacta con él para acordar un nuevo horario. Mientras no se decida, la cita sigue en tu agenda.", pt: "O cliente gostaria de mudar esta consulta. Contacte-o para combinar um novo horário. Enquanto nada for decidido, a consulta mantém-se na sua agenda.", de: "Der Kunde möchte diesen Termin verlegen. Bitte nehmen Sie Kontakt auf, um eine neue Uhrzeit zu vereinbaren. Bis zur Entscheidung bleibt der Termin in Ihrem Kalender.", pl: "Klient chciałby przenieść tę wizytę. Skontaktuj się z nim, aby ustalić nowy termin. Do tego czasu wizyta zostaje w Twoim kalendarzu.", nl: "De klant wil deze afspraak verplaatsen. Neem contact op om een nieuw tijdstip af te spreken. Tot er iets beslist is, blijft de afspraak in uw agenda." },
+};
+/** To the vet when the owner asks to move a confirmed appointment. */
+export function vetRescheduleEmail(d: { lang: string; vetName: string; when: string; client: string; contact: string; pet?: string | null; service: string; dashboardUrl: string }) {
+  const l = langOf(d.lang), t = T[l], v = (k: string) => V[k][l];
+  const rows: [string, string][] = [[t.when, d.when], [v("client"), [d.client, d.contact].filter(Boolean).join(" · ")], ...(d.pet ? [[v("pet"), d.pet] as [string, string]] : []), [v("service"), d.service]];
+  return { subject: `${VR.s[l]} · ${d.when}`, html: frame(`${t.hello} ${d.vetName},`, VR.i[l], rows, `<p style="margin:22px 0 0"><a href="${esc(d.dashboardUrl)}" style="${BTN}">${esc(v("bookedCta"))}</a></p>`) };
+}
+const VC: Record<string, L7> = {
+  s: { fr: "Rendez-vous annulé par le client", it: "Appuntamento annullato dal cliente", en: "Appointment cancelled by the client", es: "Cita cancelada por el cliente", pt: "Consulta anulada pelo cliente", de: "Termin vom Kunden abgesagt", pl: "Wizyta odwołana przez klienta", nl: "Afspraak geannuleerd door de klant" },
+  i: { fr: "Le client a annulé ce rendez-vous. Le créneau est de nouveau libre dans votre agenda Televet.", it: "Il cliente ha annullato questo appuntamento. L'orario è di nuovo libero nella tua agenda Televet.", en: "The client has cancelled this appointment. The slot is free again in your Televet diary.", es: "El cliente ha cancelado esta cita. El horario vuelve a estar libre en tu agenda de Televet.", pt: "O cliente anulou esta consulta. O horário está novamente livre na sua agenda Televet.", de: "Der Kunde hat diesen Termin abgesagt. Der Termin ist in Ihrem Televet-Kalender wieder frei.", pl: "Klient odwołał tę wizytę. Termin jest znów wolny w Twoim kalendarzu Televet.", nl: "De klant heeft deze afspraak geannuleerd. Het tijdstip is weer vrij in uw Televet-agenda." },
+  pay: { fr: "Le paiement en ligne n'est pas remboursé automatiquement : l'équipe Televet traite la demande de remboursement.", it: "Il pagamento online non viene rimborsato automaticamente: il team Televet gestisce la richiesta di rimborso.", en: "The online payment is not refunded automatically: the Televet team handles the refund request.", es: "El pago online no se reembolsa automáticamente: el equipo de Televet gestiona la solicitud de reembolso.", pt: "O pagamento online não é reembolsado automaticamente: a equipa da Televet trata do pedido de reembolso.", de: "Die Online-Zahlung wird nicht automatisch erstattet: Das Televet-Team bearbeitet die Erstattungsanfrage.", pl: "Płatność online nie wraca automatycznie: prośbą o zwrot zajmuje się zespół Televet.", nl: "De onlinebetaling wordt niet automatisch terugbetaald: het Televet-team behandelt het terugbetalingsverzoek." },
+};
+/** To the vet when the owner cancels a confirmed appointment. */
+export function vetCancelledEmail(d: { lang: string; vetName: string; when: string; client: string; pet?: string | null; service: string; paidOnline: boolean; dashboardUrl: string }) {
+  const l = langOf(d.lang), t = T[l], v = (k: string) => V[k][l];
+  const rows: [string, string][] = [[t.when, d.when], [v("client"), d.client], ...(d.pet ? [[v("pet"), d.pet] as [string, string]] : []), [v("service"), d.service]];
+  const after = `${d.paidOnline ? `<p style="margin:16px 0 0;font-size:14px;color:#344054">${esc(VC.pay[l])}</p>` : ""}<p style="margin:22px 0 0"><a href="${esc(d.dashboardUrl)}" style="${BTN}">${esc(v("bookedCta"))}</a></p>`;
+  return { subject: `${VC.s[l]} · ${d.when}`, html: frame(`${t.hello} ${d.vetName},`, VC.i[l], rows, after) };
 }
 
 export interface VetMailData {

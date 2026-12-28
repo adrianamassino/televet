@@ -11,6 +11,7 @@ import { errText, signInWithEmail, signInWithProvider, signUpWithEmail, supabase
 import { ZERO_DECIMAL } from "@/lib/countries";
 import { track } from "@/lib/track";
 import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 import { clearDraft, loadDraft, petChoice, saveDraft, tabStore } from "@/lib/booking-draft";
 
 /**
@@ -22,9 +23,23 @@ interface Props { lang: string; country: string; slug: string; practiceName: str
 type Slot = { start: string; end: string; day: string };
 type Pet = { id: string; name: string; species: string };
 /** Everything a request needs, as filled in by the owner. */
+// Shown at the end when the appointment is confirmed at once (automatic confirmation), instead of "request sent".
+const CONFIRMED: Record<string, { t: string; d: string; see: string }> = {
+  fr: { t: "Rendez-vous confirmé", d: "Votre rendez-vous est confirmé. Vous recevez un e-mail avec tous les détails.", see: "Voir mes rendez-vous" },
+  it: { t: "Appuntamento confermato", d: "Il tuo appuntamento è confermato. Ricevi un'e-mail con tutti i dettagli.", see: "Vedi i miei appuntamenti" },
+  en: { t: "Appointment confirmed", d: "Your appointment is confirmed. You'll get an e-mail with all the details.", see: "See my appointments" },
+  es: { t: "Cita confirmada", d: "Tu cita está confirmada. Recibirás un e-mail con todos los detalles.", see: "Ver mis citas" },
+  pl: { t: "Wizyta potwierdzona", d: "Twoja wizyta jest potwierdzona. Otrzymasz e-mail ze wszystkimi szczegółami.", see: "Zobacz moje wizyty" },
+  pt: { t: "Consulta confirmada", d: "A sua consulta está confirmada. Vai receber um e-mail com todos os detalhes.", see: "Ver as minhas consultas" },
+  de: { t: "Termin bestätigt", d: "Ihr Termin ist bestätigt. Sie erhalten eine E-Mail mit allen Details.", see: "Meine Termine ansehen" },
+  nl: { t: "Afspraak bevestigd", d: "Uw afspraak is bevestigd. U ontvangt een e-mail met alle details.", see: "Mijn afspraken bekijken" },
+};
+
 type Filled = { svc: SvcIn; slot: Slot; petId: string; petName: string; species: string; motive: string; address: string; access: string; consent: boolean };
 
 const T_BR = brazilian(T.pt), X_BR = brazilian(X.pt);
+const T_AR = voseo(T.es), X_AR = voseo(X.es); // Argentina: rioplatense Spanish
+
 function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void; onErr: (m: string) => void }) {
   const stripe = useStripe(), elements = useElements(); const [busy, setBusy] = useState(false);
   return <form onSubmit={async (e) => { e.preventDefault(); if (!stripe || !elements) return; setBusy(true);
@@ -38,8 +53,10 @@ function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void
 
 export default function BookingFlow({ lang, country, slug, practiceName, practitionerId, timezone, services, mode, preselect, stripeKey, preslot, logo, place }: Props) {
   const br = lang === "pt" && country.toUpperCase() === "BR";
-  const t = (br ? T_BR : T[lang as keyof typeof T] ?? T.en) as (typeof T)["en"];
-  const x = br ? X_BR : X[lang] ?? X.en;
+  const ar = lang === "es" && country.toUpperCase() === "AR";
+  const t = (ar ? T_AR : br ? T_BR : T[lang as keyof typeof T] ?? T.en) as (typeof T)["en"];
+  const conf0 = CONFIRMED[lang] ?? CONFIRMED.en, conf = br ? { t: brazilian(conf0.t), d: brazilian(conf0.d), see: brazilian(conf0.see) } : ar ? voseo(conf0) : conf0;
+  const x = br ? X_BR : ar ? X_AR : X[lang] ?? X.en;
   const [allModes, setAllModes] = useState(false);
   const matching = services.filter(s => s.type === mode);
   const choices = !allModes && matching.length ? matching : services;
@@ -50,6 +67,7 @@ export default function BookingFlow({ lang, country, slug, practiceName, practit
   useEffect(() => { track("booking_start", { service: svc0?.type }); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once per booking page
   const [step, setStep] = useState<"svc" | "slot" | "details" | "auth" | "pay" | "done">(slot0 ? "auth" : svc0 ? "slot" : "svc");
   const [svc, setSvc] = useState<SvcIn | undefined>(svc0);
+  const [confirmedNow, setConfirmedNow] = useState(false);
   const [slots, setSlots] = useState<Slot[] | null>(null), [slot, setSlot] = useState<Slot | null>(slot0), [offset, setOffset] = useState(0), [allTimes, setAllTimes] = useState(false);
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [signedIn, setSignedIn] = useState(false);
   const [usePassword, setUsePassword] = useState(false);
@@ -170,6 +188,7 @@ export default function BookingFlow({ lang, country, slug, practiceName, practit
       const j = await r.json();
       if (!r.ok) { setBusy(false); setStep("details"); return setMsg(j.error === "slot_unavailable" ? t.taken : j.error === "out_of_zone" ? t.zone : j.error === "payments_not_enabled" ? t.nopay : t.retry); }
       track("booking_sent", { service: v.svc.type }); // request created (the payment, if any, comes next)
+      setConfirmedNow(j.status === "confirmed" || j.autoConfirm === true);
       if (!j.bookingId) setMsg(t.retry);
       else if (!j.payment) setStep("done");
       else if (j.payment.provider === "stripe") { setSecret(j.payment.clientSecret); setPrice(typeof j.total === "number" ? j.total : v.svc.price); setStep("pay"); }
@@ -251,7 +270,7 @@ export default function BookingFlow({ lang, country, slug, practiceName, practit
       {step === "pay" && stripePromise && secret && <section><h2>{t.total}: {money(price, svc!.currency)}</h2>
         <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={() => { track("booking_paid", { service: svc?.type }); setStep("done"); }} onErr={err} /></Elements></section>}
       {step === "pay" && !stripePromise && <p role="alert">{t.retry}</p>}
-      {step === "done" && <section><h2>{t.doneT}</h2><p>{practiceName} · {pets.find(p => p.id === petId)?.name ?? petName}</p>
+      {step === "done" && <section><h2>{confirmedNow ? conf.t : t.doneT}</h2>{confirmedNow && <p>{conf.d}</p>}<p>{practiceName} · {pets.find(p => p.id === petId)?.name ?? petName}</p>
         {slot && <time dateTime={slot.start}>{new Date(slot.start).toLocaleString(lang, {timeZone: timezone})}</time>}
         <p><a className="btn" href={`/${lang}/${country.toLowerCase()}/compte`}>{t.appointments}</a></p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
       {msg && <p role="alert" className="alert">{msg}</p>}

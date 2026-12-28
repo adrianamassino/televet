@@ -23,7 +23,7 @@ async function earliest(cc: string): Promise<Hit> {
   const svc = (best.p.services as { id: string; price_cents: number; currency: string; online_payment: boolean }[]).find((s) => s.id === best.next!.serviceId);
   const pricer = await clientPricer(db, best.p as never);
   return { slug: best.p.slug, name: best.p.name, start: best.next!.start, serviceId: best.next!.serviceId,
-    price: svc ? (svc.online_payment ? pricer(svc.price_cents) : svc.price_cents) : null, currency: svc?.currency ?? null };
+    price: svc ? (svc.online_payment ? pricer(svc.price_cents, null, svc.currency) : svc.price_cents) : null, currency: svc?.currency ?? null };
 }
 
 export async function GET(req: Request) {

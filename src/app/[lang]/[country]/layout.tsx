@@ -7,6 +7,7 @@ import { COUNTRIES } from "@/lib/countries";
 import { ShapeDefs } from "@/components/ShapeDefs";
 import type { ReactNode } from "react";
 import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 import { pick } from "@/lib/pick";
 import { LEGAL_LABEL, MENU } from "@/lib/site-copy";
 import { HOME_LIGHT } from "./home-light-copy";
@@ -27,6 +28,8 @@ const NAV: Record<string, { vets: string; faq: string; blog: string; contact: st
 };
 
 NAV["pt-BR"] = brazilian(NAV.pt);
+
+NAV["es-AR"] = voseo(NAV.es); // Argentina reads the Spanish texts in rioplatense Spanish
 
 /** Pages without a description of their own (account, booking steps) get the home page's one in their language, not a French default. */
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; country: string }> }) {

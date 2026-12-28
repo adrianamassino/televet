@@ -5,6 +5,7 @@ import { COUNTRIES } from "./countries";
 import { reminderStage, daysUntil, type Stage } from "./pet-health";
 import { pushPetDue } from "./push";
 import { brazilian } from "./brazilian";
+import { voseo } from "./voseo";
 import { pick } from "./pick";
 
 /** d1 / late1: "tomorrow" / "yesterday", for languages where "in 1 days" cannot be written with the plural (Polish). */
@@ -20,6 +21,7 @@ const T: Record<string, L> = {
   nl: { s: "Gezondheidsherinnering voor uw huisdier", hi: "Hallo", intro: "Volgens het gezondheidsdossier in uw Televet-account:", d30: "over {n} dagen", d7: "over {n} dagen", d0: "vandaag", late: "{n} dagen geleden", d1: "morgen", late1: "gisteren", cta: "Dossier bekijken en een afspraak maken", note: "Deze herinneringen zijn indicatief en gebaseerd op de ingevulde data: vraag uw dierenarts om advies.", kinds: { vaccine: "Vaccinatie", antiparasitic: "Parasietenbehandeling", treatment: "Behandeling", surgery: "Ingreep", visit: "Consult", test: "Onderzoek", other: "Zorg" } },
 };
 T["pt-BR"] = brazilian(T.pt);
+T["es-AR"] = voseo(T.es); // Argentina reads the Spanish texts in rioplatense Spanish
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 export type Item = { pet: string; petId: string; kind: string; name: string; due: string; days: number };
 

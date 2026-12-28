@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 import { supabaseBrowser } from "@/lib/auth-client";
 
 /**
@@ -19,6 +20,7 @@ const T: Record<string, Record<string, string>> = {
   nl: { title: "Nieuw wachtwoord", p: "Kies een nieuw wachtwoord voor uw Televet-account.", pass: "Nieuw wachtwoord (minimaal 8 tekens)", again: "Herhaal het wachtwoord", save: "Opslaan", saving: "Een ogenblik…", short: "Het wachtwoord moet minstens 8 tekens lang zijn.", diff: "De twee wachtwoorden komen niet overeen.", done: "Wachtwoord gewijzigd", doneP: "U kunt terug naar de app en inloggen met uw nieuwe wachtwoord.", bad: "Deze link is niet meer geldig. Vraag een nieuwe aan via het inlogscherm (‘Wachtwoord vergeten?’).", err: "Er ging iets mis: " },
 };
 T["pt-BR"] = brazilian(T.pt); // a phone set to Brazilian Portuguese reads "senha", not "palavra-passe"
+T["es-AR"] = voseo(T.es); // Argentina reads the Spanish texts in rioplatense Spanish
 const field: React.CSSProperties = { width: "100%", minHeight: 50, borderRadius: 14, border: "1.5px solid #dce8fb", padding: "0 14px", font: "16px var(--body)", color: "#16275f", boxSizing: "border-box" };
 const label: React.CSSProperties = { display: "block", margin: "14px 0 6px", font: "500 14px var(--body)", color: "#16275f" };
 

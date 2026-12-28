@@ -1,4 +1,5 @@
 import { brazilian } from "./brazilian";
+import { voseo } from "./voseo";
 
 /** What a vet still has to set up before the profile can take bookings. */
 export type Missing = "profile" | "services" | "hours" | "payments";
@@ -34,6 +35,7 @@ const T: Record<string, L> = {
     items: { profile: "Gegevens aanvullen (telefoon, postcode, adres)", services: "Minstens één consult met prijs toevoegen", hours: "Openingstijden invullen", payments: "Uw betaalaccount koppelen om betaald te worden" }, cta: "Mijn profiel afronden", help: "Het kost maar enkele minuten. Vragen? Beantwoord gewoon deze e-mail.", stop: "U ontvangt deze e-mail omdat u een account bij Televet hebt aangemaakt." },
 };
 T["pt-BR"] = brazilian(T.pt);
+T["es-AR"] = voseo(T.es); // Argentina reads the Spanish texts in rioplatense Spanish
 export const ONBOARDING_COPY = T;
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 /** Days after sign-up at which reminder 1, 2, 3, 4 and 5 are sent. */

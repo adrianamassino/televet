@@ -165,3 +165,14 @@ test("Polish pages do not show the French abbreviation NAC", () => {
   assert.ok(pl.length > 3, "the Polish lines are found");
   for (const line of pl) assert.doesNotMatch(line, /\bNAC\b/, line.slice(0, 80));
 });
+
+test("Argentina reads rioplatense Spanish: voseo, 'turno' with its gender, no change to nouns", async () => {
+  const { voseo } = await import("../src/lib/voseo");
+  assert.equal(voseo("Elige tu veterinario y reserva una cita."), "Elegí tu veterinario y reservá un turno.");
+  assert.equal(voseo("Puedes pedir el reembolso. Si tienes dudas, escríbenos."), "Podés pedir el reembolso. Si tenés dudas, escribinos.");
+  assert.equal(voseo("Tu reserva está confirmada. Consulta tu cuenta."), "Tu reserva está confirmada. Consultá tu cuenta.");
+  assert.equal(voseo("las notas del veterinario"), "las notas del veterinario");
+  assert.equal(voseo("¿Cancelar esta cita?"), "¿Cancelar este turno?");
+  const src = (f: string) => readFileSync(f, "utf8");
+  for (const f of ["src/components/BookingFlow.tsx", "src/components/OwnerAccount.tsx", "src/components/ChatWidget.tsx", "src/lib/profile-copy.ts", "src/lib/species-content.ts"]) assert.match(src(f), /voseo\(/, `${f}: Argentine variant`);
+});

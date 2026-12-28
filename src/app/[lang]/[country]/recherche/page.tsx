@@ -89,7 +89,7 @@ export default async function Results({ params, searchParams }: P) {
     const out = await Promise.all(ps.map(async (p) => {
       const prc = await clientPricer(db, p).catch(() => pricer);
       const svcs = (p.services ?? []).filter((x) => x.active && (!k || x.type === k));
-      const prices = svcs.filter(isOffered).map((x) => ({ c: x.online_payment ? prc(x.price_cents) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
+      const prices = svcs.filter(isOffered).map((x) => ({ c: x.online_payment ? prc(x.price_cents, null, x.currency) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
       const next = p.booking_enabled !== false ? await slotPreview(p.id, p.timezone, k || undefined).catch(() => null) : null;
       return { p, from: prices[0], next, kinds: TYPES.filter((t2) => offers(p, t2)), goesHome: !!q && offers(p, "home") && covers(p),
         km: point && p.lat != null && p.lng != null ? haversineKm(point.lat, point.lng, p.lat, p.lng) : undefined };

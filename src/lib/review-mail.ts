@@ -2,6 +2,7 @@ import { adminClient } from "./supabase";
 import { sendEmail } from "./notify";
 import { SITE } from "./seo";
 import { brazilian } from "./brazilian";
+import { voseo } from "./voseo";
 
 type L = { s: string; hi: string; q: string; sub: string; foot: string; stars: string };
 const T: Record<string, L> = {
@@ -15,6 +16,7 @@ const T: Record<string, L> = {
   nl: { s: "Hoe was uw afspraak bij Televet?", hi: "Hallo", q: "Hoe beoordeelt u uw ervaring met Televet?", sub: "Eén klik is genoeg: 1 ster = zeer teleurgesteld, 5 sterren = perfect. Het helpt ons verbeteren.", foot: "Bedankt dat u Televet vertrouwde met uw trouwe vriend.", stars: "sterren" },
 };
 T["pt-BR"] = brazilian(T.pt);
+T["es-AR"] = voseo(T.es); // Argentina reads the Spanish texts in rioplatense Spanish
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
 export const reviewUrl = (lang: string, country: string, token: string, rating?: number) => `${SITE}/${lang}/${country.toLowerCase()}/avis/${token}${rating ? `?r=${rating}` : ""}`;
