@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { clientPricer } from "@/lib/client-price";
 import { VI } from "@/components/VI";
-import { Animals, Avatar, Hours, Section } from "@/components/ProfileParts";
+import { Animals, Avatar, Hours, ProfileModes, Section } from "@/components/ProfileParts";
 import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
 import { pc } from "@/lib/profile-copy";
 import { absUrl, breadcrumbLd, ldJson, pageMetadata, SITE } from "@/lib/seo";
@@ -35,7 +35,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 }
 
 export default async function VetPage({ params, searchParams }: P) {
-  const mode = encodeURIComponent((await searchParams).type ?? "");
+  const { type } = await searchParams;
+  const mode = type && ["home", "clinic", "video", "expertise"].includes(type) ? type : "";
+  const selection = mode ? `?type=${mode}` : "";
   const { lang, country, slug, vet } = await params;
   const d = await load(lang, country, slug, vet);
   if (!d) notFound();
@@ -49,21 +51,24 @@ export default async function VetPage({ params, searchParams }: P) {
   const names = (l: string[]) => l.map((x) => { try { return new Intl.DisplayNames([lang], { type: "language" }).of(x) ?? x; } catch { return x; } }).join(", ");
   const addr = [p.address, [p.postal_code, p.city].filter(Boolean).join(" ")].filter(Boolean).join(", ");
   const canBook = services.length > 0 && p.booking_enabled !== false;
+  const practice = `${rel}/veterinaire/${p.slug}`;
+  const booking = `${rel}/reserver/${p.slug}?vet=${v.id}&type=`;
   const SI = { video: "monitor", home: "housePaw", clinic: "clinic", expertise: "stethoscope" } as const;
   const ld = [{ "@context": "https://schema.org", "@type": "Person", name, jobTitle: t.kind.vet, image: absUrl(v.photo_url), knowsLanguage: v.languages, worksFor: { "@type": "VeterinaryCare", name: p.name, url: `${base}/veterinaire/${p.slug}` } },
     breadcrumbLd([{ name: "Televet", url: `${base}/` }, { name: p.name, url: `${base}/veterinaire/${p.slug}` }, { name, url: `${base}/veterinaire/${p.slug}/${v.slug}` }])];
   return (
     <main className="wrap profile">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <nav className="crumbs"><a href={`${rel}/`}>{t.home}</a> › <a href={`${rel}/veterinaire/${p.slug}`}>{p.name}</a></nav>
+      <nav className="crumbs"><a href={`${rel}/`}>{t.home}</a> › <a href={practice + selection}>{p.name}</a></nav>
       <header className="profile-head vet">
         <Avatar src={v.photo_url} name={v.display_name} size={120} />
-        <div>
+        <div className="profile-identity">
           <span className="chip">{t.kind.vet}</span>
           <h1>{name}</h1>
           {v.specialties?.length > 0 && <p className="lead">{v.specialties.join(" · ")}</p>}
-          <p className="addr"><VI n="clinic" size={20} tone="white" /> {t.clinic} <a href={`${rel}/veterinaire/${p.slug}`}>{p.name}</a>{addr ? ` · ${addr}` : ""}</p>
+          <p className="addr"><VI n="clinic" size={20} /> <span>{t.clinic} <a href={practice + selection}>{p.name}</a>{addr ? ` · ${addr}` : ""}</span></p>
         </div>
+        <ProfileModes services={services} mode={mode} t={t} booking={canBook ? booking : undefined} />
       </header>
       <div className="profile-cols">
         <div className="profile-main">
@@ -80,11 +85,11 @@ export default async function VetPage({ params, searchParams }: P) {
           {rules.length > 0 && <Section id="hours" title={t.hours}><Hours t={t} rules={rules} /></Section>}
           {colleagues.length > 0 && <Section id="team" title={t.others}><ul className="team-grid">{colleagues.map((c) => (
             <li key={c.id}><Avatar src={c.photo_url} name={c.display_name} size={64} /><div><strong>{[c.title, c.display_name].filter(Boolean).join(" ")}</strong>
-              {c.specialties?.length > 0 && <small>{c.specialties.join(" · ")}</small>}<a href={`${rel}/veterinaire/${p.slug}/${c.slug}`}>{t.seeProfile}</a></div></li>))}</ul></Section>}
+              {c.specialties?.length > 0 && <small>{c.specialties.join(" · ")}</small>}<a href={`${practice}/${c.slug}${selection}`}>{t.seeProfile}</a></div></li>))}</ul></Section>}
         </div>
         <aside className="book-card">
-          {canBook ? <><strong>{t.bookFor} {name}</strong><a className="btn btn-lg" href={`${rel}/reserver/${p.slug}?vet=${v.id}&type=${mode}`}>{t.book}</a></> : <p className="muted">{t.verified}</p>}
-          <ul className="contact-list"><li><VI n="clinic" size={22} /><a href={`${rel}/veterinaire/${p.slug}`}>{p.name}</a></li>{addr && <li><VI n="pin" size={22} />{addr}</li>}</ul>
+          {canBook ? <><strong>{t.bookFor} {name}</strong><a className="btn btn-lg" href={booking + mode}>{t.book}</a></> : <p className="muted">{t.verified}</p>}
+          <ul className="contact-list"><li><VI n="clinic" size={22} /><a href={practice + selection}>{p.name}</a></li>{addr && <li><VI n="pin" size={22} />{addr}</li>}</ul>
         </aside>
       </div>
     </main>

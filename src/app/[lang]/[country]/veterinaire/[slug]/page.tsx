@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { clientPricer } from "@/lib/client-price";
 import { VI } from "@/components/VI";
-import { Animals, Avatar, Chips, Hours, Section, mapsUrl } from "@/components/ProfileParts";
+import { Animals, Avatar, Chips, Hours, ProfileModes, Section, mapsUrl } from "@/components/ProfileParts";
 import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
 import { nextSlot } from "@/lib/next-slot";
 import { pc } from "@/lib/profile-copy";
@@ -35,7 +35,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 }
 
 export default async function ClinicPage({ params, searchParams }: P) {
-  const mode = encodeURIComponent((await searchParams).type ?? "");
+  const { type } = await searchParams;
+  const mode = type && ["home", "clinic", "video", "expertise"].includes(type) ? type : "";
+  const selection = mode ? `?type=${mode}` : "";
   const { lang, country, slug } = await params;
   const d = await load(lang, country, slug);
   if (!d) notFound();
@@ -51,7 +53,7 @@ export default async function ClinicPage({ params, searchParams }: P) {
   const canBook = services.length > 0 && p.booking_enabled !== false;
   const next = canBook ? await nextSlot(p.id, p.timezone, ["video","clinic","home"].includes(mode) ? mode : undefined) : null;
   const fmtNext = next ? new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: p.timezone }).format(new Date(next.start)) : null;
-  const book = `${rel}/reserver/${p.slug}?type=${mode}`;
+  const booking = `${rel}/reserver/${p.slug}?type=`;
   const nav = [
     p.about && ["about", t.nav.about], team.length > 0 && ["team", t.nav.team], services.length > 0 && ["services", t.nav.services],
     rules.length > 0 && ["hours", t.nav.hours], (addr || p.access_info) && ["access", t.nav.access], p.species?.length > 0 && ["animals", t.nav.animals],
@@ -63,18 +65,22 @@ export default async function ClinicPage({ params, searchParams }: P) {
     <main className="wrap profile">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <nav className="crumbs"><a href={`${rel}/`}>{t.home}</a></nav>
-      <header className="profile-head" style={p.cover_url ? { "--profile-cover": `linear-gradient(180deg, rgba(16,29,68,.58), rgba(8,60,120,.8)), url(${p.cover_url})` } as React.CSSProperties : undefined}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {p.logo_url ? <img className="p-logo" src={p.logo_url} alt="" /> : <span className="p-logo ph" aria-hidden><VI n="clinic" size={54} tone="white" /></span>}
-        <div>
+      <header className="profile-head clinic">
+        <div className="profile-brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {p.cover_url && <img className="profile-cover" src={p.cover_url} alt={p.name} />}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {p.logo_url ? <img className="p-logo" src={p.logo_url} alt="" /> : !p.cover_url && <span className="p-logo ph" aria-hidden><VI n="clinic" size={54} tone="white" /></span>}
+        </div>
+        <div className="profile-identity">
           <span className="chip">{t.kind[p.kind] ?? t.kind.vet}</span>
           <h1>{p.name}</h1>
           {p.headline && <p className="lead">{p.headline}</p>}
-          {addr && <p className="addr"><VI n="pin" size={20} tone="white" /> {addr}</p>}
+          {addr && <p className="addr"><VI n="pin" size={20} /> <span>{addr}</span></p>}
         </div>
+        <ProfileModes services={services} mode={mode} t={t} booking={canBook ? booking : undefined} />
       </header>
-      {canBook && <a className="btn profile-book" href={book}>{t.book}</a>}
-      {nav.length > 0 && <nav className="anchor-nav" aria-label="Sections">{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>}
+      {nav.length > 0 && <nav className="anchor-nav" aria-label={p.name}>{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>}
       <div className="profile-cols">
         <div className="profile-main">
           {p.about && <Section id="about" title={t.about}><p style={{ whiteSpace: "pre-line" }}>{p.about}</p>
@@ -83,7 +89,7 @@ export default async function ClinicPage({ params, searchParams }: P) {
             <li key={v.id}><Avatar src={v.photo_url} name={v.display_name} size={72} />
               <div><strong>{[v.title, v.display_name].filter(Boolean).join(" ")}</strong>
                 {v.specialties?.length > 0 && <small>{v.specialties.join(" · ")}</small>}
-                {v.slug && <a href={`${rel}/veterinaire/${p.slug}/${v.slug}?type=${mode}`}>{t.seeProfile}</a>}</div></li>))}</ul></Section>}
+                {v.slug && <a href={`${rel}/veterinaire/${p.slug}/${v.slug}${selection}`}>{t.seeProfile}</a>}</div></li>))}</ul></Section>}
           {services.length > 0 && <Section id="services" title={t.services}><ul className="svc-list">{services.map((s, i) => (
             <li key={i} className="svc"><span className="ico"><VI n={SI[s.type as keyof typeof SI] ?? "stethoscope"} size={38} /></span>
               <div><strong>{serviceTitle(s, lang, t.types[s.type])}</strong><small>{serviceTitle(s, lang, "") ? `${t.types[s.type]} · ` : ""}{s.duration_min} {t.min}</small>{s.description && <p>{s.description}</p>}</div>
@@ -102,7 +108,7 @@ export default async function ClinicPage({ params, searchParams }: P) {
           {canBook ? <>
             <strong>{t.next}</strong>
             <p className={fmtNext ? "next date" : "next"}>{fmtNext ?? t.noSlot}</p>
-            <a className="btn btn-lg" href={book}>{t.book}</a></> : <p className="muted">{t.verified}</p>}
+            <a className="btn btn-lg" href={booking + mode}>{t.book}</a></> : <p className="muted">{t.verified}</p>}
           <ul className="contact-list">
             {p.phone && <li><VI n="phone" size={22} /><a href={`tel:${p.phone}`}>{p.phone}</a></li>}
             {p.website && <li><VI n="mail" size={22} /><a href={p.website} target="_blank" rel="noopener noreferrer nofollow">{t.website}</a></li>}

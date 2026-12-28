@@ -1,3 +1,4 @@
+import { PetMark } from "./CareArt";
 import { PetPortrait, portraitCode } from "./AnimalPortrait";
 import { VI } from "@/components/VI";
 import { CATEGORIES, COMMON, categoryOf, speciesName } from "@/lib/species";
@@ -20,7 +21,29 @@ export const speciesIcon = (k: string) => SPECIES_ICON[k] ?? SPECIES_ICON[catego
 export function Animals({ lang, items }: { lang: string; items: string[] }) {
   const order = [...COMMON, ...CATEGORIES.flatMap((c) => [c.code, ...c.members]), "other"];
   const shown = items.filter((k) => !categoryOf(k) || !items.includes(categoryOf(k)!)).sort((a, b) => order.indexOf(a) - order.indexOf(b));
-  return <ul className="animal-tiles">{shown.map((k) => <li key={k}>{portraitCode(k) ? <PetPortrait species={k} /> : <span className="ico"><VI n={speciesIcon(k)} size={40} /></span>}{speciesName(k, lang, true)}</li>)}</ul>;
+  return <ul className="animal-tiles">{shown.map((k) => {
+    const code = portraitCode(k);
+    return <li key={k} data-pet={code}>
+      {code === "rodent" ? <PetPortrait species={k} /> : code ? <PetMark code={code} /> : <span className="ico"><VI n={speciesIcon(k)} size={40} /></span>}
+      {speciesName(k, lang, true)}
+    </li>;
+  })}</ul>;
+}
+
+const modeIcons = { video: "monitor", home: "housePaw", clinic: "clinic", expertise: "stethoscope" };
+
+/** Let the practice pick the right practitioner for a mode. A personal profile keeps its own vet. */
+export function ProfileModes({ services, t, mode, booking }: {
+  services: { type: string }[]; t: PC; mode: string; booking?: string;
+}) {
+  const available = Object.entries(modeIcons).filter(([type]) => services.some(s => s.type === type));
+  if (!available.length) return null;
+  return <ul className="profile-modes">{available.map(([type, icon]) => {
+    const label = <><VI n={icon} size={22} />{t.types[type]}</>;
+    return <li key={type}>
+      {booking ? <a href={booking + type} data-selected={mode === type} aria-label={t.book + " · " + t.types[type]}>{label}</a> : <span>{label}</span>}
+    </li>;
+  })}</ul>;
 }
 
 export function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
