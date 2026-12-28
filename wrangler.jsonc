@@ -30,6 +30,10 @@
 	// Keys and settings are entered once in the Cloudflare dashboard (Worker > Settings > Variables and Secrets) and
 	// are never written in this public repository: a publication must leave them as they are.
 	"keep_vars": true,
+	// The one setting written here: the public address of the site (not a key). The code builds its links from it:
+	// links in e-mails, the way back from Stripe, Mercado Pago and Google Calendar. A value entered in the dashboard
+	// under the same name is replaced by this one at each publication.
+	"vars": { "APP_URL": "https://televet.co" },
 	// Logs: only what the site itself writes (errors), not one line per request. The volume stays tiny whatever
 	// the traffic, far inside what the plan includes (logs are billed by size beyond 50 GB a month).
 	"observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 } },
