@@ -87,13 +87,11 @@ import { cleanNote, latestOf, reviewerOf, stillHolds, type Review } from "../src
 import { REVIEW_COPY } from "../src/lib/draft-review-copy";
 import { pick } from "../src/lib/pick";
 
-test("drafts: the price of a consultation is never typed, and the few drafts quoting market prices are known", () => {
-  const market = ["croquettes-pour-chat-lire-etiquette-bien-choisir", "gale-oreilles-chat-cerumen-noir-demangeaisons", "gingivite-chat-gencives-rouges-douleur-manger", "glandes-anales-chien-signes-engorgement-vidange",
-    "mutuelle-chat-bien-choisir-prix-remboursements", "mutuelle-pour-chien-rentable-calcul-pieges", "prix-vaccin-chat-ce-qui-fait-varier-la-facture", "sterilisation-chatte-age-prix-suites-idees-recues"];
+test("drafts: no amount is typed by hand, in any language (a Televet price is a placeholder, a market price is not quoted)", () => {
   const withAmount: string[] = [];
   for (const lang of DRAFT_LANGS) for (const f of readdirSync(path.join("content/blog-drafts", lang)).filter((x) => x.endsWith(".md")))
     if (readFileSync(path.join("content/blog-drafts", lang, f), "utf8").split("\n").some((l) => AMOUNT.test(l))) withAmount.push(`${lang}/${f.slice(0, -3)}`);
-  for (const d of withAmount) assert.ok(d.startsWith("fr/") && market.includes(d.slice(3)), `${d}: write {?… à partir de {video}?} instead of an amount`);
+  assert.deepEqual(withAmount, [], "write {?… à partir de {video}?} for a Televet price, and no figure for a market price: a draft with an amount cannot be approved");
 });
 
 test("review: the latest decision of a draft is its state", () => {

@@ -15,7 +15,7 @@ Ce guide répond à toutes ces questions, simplement : le **bon moment** pour la
 
 ![Chatte tricolore assise sur une table blanche : les chats tricolores sont presque toujours des femelles](https://images.unsplash.com/photo-1698208842175-816639ec9ca3?ixlib=rb-4.1.0#ar=6240x4160 "unsplash:ingridphotographyuk:Ingrid Halim")
 
-> **L'essentiel.** La stérilisation de la chatte se fait sous **anesthésie générale**, le plus souvent **dès 4 à 6 mois**, idéalement **avant les premières chaleurs**. La chatte rentre en général **le soir même**. Les suites sont le plus souvent simples : **une dizaine de jours** de calme, une **plaie à surveiller**, une **collerette** ou un body si elle se lèche. Comptez le plus souvent **entre 120 et 250 €** selon la région et la clinique. Après l'opération, ses **besoins en énergie diminuent** : il faut **adapter ses rations** pour éviter la prise de poids. Ne lui donnez **jamais de médicament humain** : le paracétamol, notamment, est mortel pour le chat.
+> **L'essentiel.** La stérilisation de la chatte se fait sous **anesthésie générale**, le plus souvent **dès 4 à 6 mois**, idéalement **avant les premières chaleurs**. La chatte rentre en général **le soir même**. Les suites sont le plus souvent simples : **une dizaine de jours** de calme, une **plaie à surveiller**, une **collerette** ou un body si elle se lèche. Le **prix** varie selon la **région** et la **clinique** : demandez un **devis**. Après l'opération, ses **besoins en énergie diminuent** : il faut **adapter ses rations** pour éviter la prise de poids. Ne lui donnez **jamais de médicament humain** : le paracétamol, notamment, est mortel pour le chat.
 
 | La stérilisation de la chatte en bref | Repères |
 | --- | --- |
@@ -24,7 +24,7 @@ Ce guide répond à toutes ces questions, simplement : le **bon moment** pour la
 | Durée de l'opération | Souvent moins d'une heure |
 | Hospitalisation | En général une journée : retour le soir même |
 | Convalescence | Environ 10 jours de calme et de surveillance de la plaie |
-| Prix constatés | Le plus souvent entre 120 et 250 €, plus cher dans les grandes villes |
+| Prix | Libre : il varie selon la région et la clinique, et il est souvent plus élevé dans les grandes villes |
 | Bénéfices | Fin des chaleurs et des portées, risque de tumeurs mammaires très réduit, plus d'infection de l'utérus |
 | Point de vigilance | Le poids : besoins en énergie plus faibles, appétit souvent plus grand |
 | Obligation légale | Non obligatoire pour les particuliers, mais fortement recommandée |
@@ -172,7 +172,7 @@ Dans tous les cas, signalez au vétérinaire si votre chatte a eu des **chaleurs
 
 ## 12. Combien coûte la stérilisation d'une chatte ?
 
-En France, les **tarifs vétérinaires sont libres** : le prix varie d'une clinique à l'autre et d'une région à l'autre. Les relevés publiés en 2026 situent le plus souvent la stérilisation d'une chatte **entre 120 et 250 € environ**, avec des tarifs plus élevés dans les grandes villes, en particulier à Paris.
+En France, les **tarifs vétérinaires sont libres** : le prix varie d'une clinique à l'autre et d'une région à l'autre, avec des tarifs souvent plus élevés dans les grandes villes, en particulier à Paris. Le seul chiffre fiable est celui du **devis** que vous remet votre clinique.
 
 Elle coûte plus cher que la castration du chat mâle, car c'est une **chirurgie abdominale**, plus longue et plus technique.
 
@@ -570,7 +570,7 @@ Le plus souvent dès 4 à 6 mois, idéalement avant ses premières chaleurs. Vot
 
 ### Combien coûte la stérilisation d'une chatte ?
 
-Le plus souvent entre 120 et 250 € environ en France, selon la région, la clinique et ce qui est inclus. Demandez un devis détaillé.
+Le prix est libre en France : il dépend de la région, de la clinique et de ce qui est inclus. Demandez un devis détaillé avant l'intervention.
 
 ### Combien de temps dure l'opération ?
 
@@ -666,7 +666,7 @@ Oui. En **téléconseil**, un vétérinaire peut vous aider à choisir le bon mo
 - Elle supprime les **chaleurs** et les **portées**, et réduit fortement le risque de **tumeurs mammaires** et d'**infection de l'utérus**.
 - La chatte rentre en général **le soir même** ; la convalescence dure **une dizaine de jours**.
 - Surveillez la **plaie** chaque jour et empêchez le **léchage**.
-- Comptez le plus souvent **entre 120 et 250 €**, selon la région et la clinique.
+- Le prix est libre et varie selon la région et la clinique : demandez un **devis**.
 - **Adaptez la ration** dès le retour : ses besoins diminuent, son appétit augmente.
 - **Aucun médicament humain** : le paracétamol est mortel pour le chat.
 - Avoir eu une portée n'apporte **aucun bénéfice** : c'est une idée reçue.

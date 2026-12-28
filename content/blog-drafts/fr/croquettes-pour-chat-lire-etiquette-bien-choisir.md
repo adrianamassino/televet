@@ -493,10 +493,10 @@ Le prix au kilo est trompeur. Un aliment plus dense en énergie se donne en plus
 
 | | Aliment A | Aliment B |
 | --- | --- | --- |
-| Prix au kilo | 8 € | 12 € |
+| Prix au kilo | Prix de référence | 50 % de plus que l'aliment A |
 | Densité énergétique | 3 500 kcal/kg | 4 200 kcal/kg |
 | Ration quotidienne | Environ 69 g | Environ 57 g |
-| Coût par jour | Environ 0,55 € | Environ 0,69 € |
+| Coût par jour | Coût de référence | Environ 25 % de plus que l'aliment A |
 
 L'aliment B coûte 50 % plus cher au kilo, mais seulement **environ 25 % de plus par jour**. Ces chiffres sont des exemples, mais le calcul est valable pour tous les aliments.
 

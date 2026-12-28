@@ -401,11 +401,11 @@ L'inflammation et les bactéries de la bouche peuvent aussi passer dans la circu
 
 ## 21. Combien coûte la prise en charge d'une gingivite ?
 
-Les tarifs vétérinaires sont **libres** en France et varient selon la région, la clinique et l'état de la bouche. À titre indicatif :
+Les tarifs vétérinaires sont **libres** en France et varient selon la région, la clinique et l'état de la bouche. La facture se compose le plus souvent de plusieurs postes :
 
-- une **consultation** de médecine générale coûte souvent entre **30 et 60 €** ;
-- un **détartrage simple** sous anesthésie générale coûte souvent entre **120 et 300 €** environ ;
-- les **radiographies dentaires**, les **extractions** et les éventuelles analyses s'ajoutent : le total peut alors atteindre **plusieurs centaines d'euros**, surtout pour une stomatite qui demande de nombreuses extractions.
+- la **consultation**, qui permet d'examiner la bouche et de décider de la suite ;
+- le **détartrage** sous anesthésie générale, quand il est nécessaire ;
+- les **radiographies dentaires**, les **extractions** et les éventuelles analyses, qui s'ajoutent : ce sont elles qui font le plus grimper le total, surtout pour une stomatite qui demande de nombreuses extractions.
 
 Demandez un **devis** avant l'intervention : il est souvent présenté sous forme de fourchette, car le nombre exact de dents à soigner n'est connu qu'une fois le chat endormi et les radiographies faites. Une gingivite prise tôt coûte presque toujours **moins cher** qu'une parodontite avancée. Si votre chat est assuré, vérifiez dans votre contrat si les soins dentaires sont couverts, car les conditions varient beaucoup d'un contrat à l'autre. Ces repères ne constituent pas un conseil en assurance ni un conseil financier.
 
