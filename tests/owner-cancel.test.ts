@@ -9,6 +9,10 @@ test("owner cancellation: confirmed appointments too, until they start; the refu
   assert.match(src, /already_started/, "not after the start");
   assert.doesNotMatch(src, /refundPayment/, "cancelling never refunds a captured payment by itself");
   assert.match(src, /notifyStaffRefundWaiting\(id\)/, "staff are told that a refund waits for approval");
+  assert.match(src, /REFUND_NOTICE_MS = 24 \* 3600 \* 1000/, "a refund can be asked up to 24 hours before");
+  assert.match(src, /refundWaiting = wasConfirmed && paid && inTime/, "later than that no refund request is opened");
+  const rs = readFileSync("src/app/api/bookings/[id]/reschedule-request/route.ts", "utf8");
+  assert.match(rs, /b\.owner_id !== user\.id/); assert.match(rs, /not_confirmed/);
   const adm = readFileSync("src/app/api/admin/bookings/[id]/refund/route.ts", "utf8");
   assert.ok(adm.indexOf("requireStaff(req)") > 0 && adm.indexOf("requireStaff(req)") < adm.indexOf("refundPayment(b.payment_ref)"), "only staff approve a refund");
   assert.match(adm, /\.eq\("payment_status", b\.payment_status\)/, "no double refund");

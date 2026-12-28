@@ -2,7 +2,7 @@ import { adminClient } from "./supabase";
 import { sendEmail } from "./notify";
 import { pushBooking } from "./push";
 import { COUNTRIES, ZERO_DECIMAL } from "./countries";
-import { serviceLabel, vetBookingEmail, vetCancelledEmail } from "./email/templates";
+import { serviceLabel, vetBookingEmail, vetCancelledEmail, vetRescheduleEmail } from "./email/templates";
 import { directionsUrl } from "./travel";
 
 type Row = {
@@ -86,4 +86,27 @@ export async function notifyStaffRefundWaiting(bookingId: string): Promise<void>
 <p><b>${esc(b.practices.name)}</b> · ${esc(b.practitioners?.display_name ?? "")}<br>${esc(when)}<br>Cliente: ${esc(b.owners?.full_name || "—")}<br>Importo: ${esc(amount)}</p>
 <p><a href="${process.env.APP_URL}/admin/bookings">Apri gli appuntamenti nell'admin</a> e premi «Approva rimborso».</p>`);
   } catch (e) { console.error("refund notice", e); }
+}
+
+/** Tells the vet (copy to Televet staff) that the owner asks to move a confirmed appointment. Never throws. */
+export async function notifyRescheduleRequest(bookingId: string, ownerEmail: string | null): Promise<void> {
+  try {
+    const db = adminClient();
+    const { data } = await db.from("bookings").select(COLS).eq("id", bookingId).maybeSingle();
+    const b = data as unknown as Row | null;
+    if (!b || !b.practices || b.status !== "confirmed") return;
+    const p = b.practices, c = COUNTRIES[p.country];
+    let to = p.email;
+    if (!to) to = (await db.auth.admin.getUserById(p.owner_user_id)).data.user?.email ?? null;
+    const lang = p.email_language || c?.languages[0] || "en", pathLang = c?.languages[0] ?? "en";
+    const fmt = (l: string) => new Intl.DateTimeFormat(`${l}-${p.country}`, { dateStyle: "full", timeStyle: "short", timeZone: p.timezone }).format(new Date(b.starts_at));
+    let when: string; try { when = fmt(lang); } catch { when = fmt("en"); }
+    const m = vetRescheduleEmail({
+      lang, vetName: b.practitioners?.display_name ?? p.name, when, client: b.owners?.full_name || "—", contact: [b.owners?.phone, ownerEmail].filter(Boolean).join(" · "),
+      pet: b.pets ? `${b.pets.name} (${b.pets.species})` : null, service: serviceLabel(b.services?.custom_name, b.type, lang, b.services?.catalog_code),
+      dashboardUrl: `${process.env.APP_URL}/${pathLang}/${p.country.toLowerCase()}/pro/dashboard`,
+    });
+    if (to) await sendEmail(to, m.subject, m.html);
+    await sendEmail(process.env.CONTACT_TO || "contact@televet.co", `[Televet] ${m.subject} · ${p.name}`, m.html);
+  } catch (e) { console.error("reschedule notify", e); }
 }

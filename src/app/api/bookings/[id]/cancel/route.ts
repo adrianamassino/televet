@@ -12,7 +12,13 @@ import { notifyVetCancelled, notifyStaffRefundWaiting } from "@/lib/vet-notify";
  *   is cancelled and the vet is told by push and e-mail, but the money does NOT move here. Adriana: the refund must be
  *   approved, never automatic. The booking stays "cancelled" with its payment as it was; staff approve the refund in the
  *   admin (POST /api/admin/bookings/:id/refund) and are told by e-mail that one is waiting.
+ *   Rule set by Adriana the same day: a refund can be asked only 24 hours or more before the start. Later than that the
+ *   client can still cancel (the vet must know), but no refund request is opened: they can ask to reschedule instead
+ *   (POST /api/bookings/:id/reschedule-request).
  */
+/** A refund can be asked up to this long before the appointment starts. */
+const REFUND_NOTICE_MS = 24 * 3600 * 1000;
+
 export const POST = handle(async (req, ctx) => {
   const { id } = await ctx.params;
   const user = await userFromRequest(req);
@@ -39,8 +45,10 @@ export const POST = handle(async (req, ctx) => {
   const { data: won } = await db.from("bookings").update({ status: "cancelled", payment_status }).eq("id", id).eq("status", b.status).select("id");
   if (!won?.length) throw new HttpError(409, "not_pending");
   if (b.payment_status !== "pending" || wasConfirmed) await pushBooking(id, "vet_cancelled"); // the vet had been told about this booking
-  const refundWaiting = wasConfirmed && (b.payment_status === "captured" || b.payment_status === "authorized");
+  const paid = b.payment_status === "captured" || b.payment_status === "authorized";
+  const inTime = Date.parse(b.starts_at) - Date.now() >= REFUND_NOTICE_MS;
+  const refundWaiting = wasConfirmed && paid && inTime;
   if (wasConfirmed) await notifyVetCancelled(id); // an appointment in the vet's diary: by e-mail too
   if (refundWaiting) await notifyStaffRefundWaiting(id);
-  return json({ ok: true, refund: refundWaiting ? "to_approve" : "none" });
+  return json({ ok: true, refund: refundWaiting ? "to_approve" : wasConfirmed && paid ? "too_late" : "none" });
 });
