@@ -1,3 +1,4 @@
+import { CareSymbol, HeartLine, PetMark, PetTrail } from "@/components/CareArt";
 import { ArrowRight, CircleCheck, Hospital, House, Video } from "lucide-react";
 import { CONSULT_CATEGORIES, consultName, consultCategoryName } from "@/lib/consult-catalog";
 import { pick } from "@/lib/pick";
@@ -6,10 +7,7 @@ import { welcome } from "@/lib/welcome-copy";
 import type { HL } from "./home-light-copy";
 import { CareTopic } from "./CareTopic";
 
-const pets = [
-  ["dog", "chien"], ["cat", "chat"], ["rabbit", "lapin"],
-  ["bird", "oiseau"], ["reptile", "reptile"], ["equine", "cheval"],
-] as const;
+const pets = ["dog", "cat", "rabbit", "bird", "reptile", "equine"] as const;
 const services = [
   ["consultation", ["general_consult", "annual_checkup", "followup"]],
   ["prevention", ["vaccination", "deworming", "microchip"]],
@@ -24,7 +22,7 @@ const specialties = [
   ["dentaire", ["dental_check", "dental_scaling", "tooth_extraction"]],
   ["autres", ["eyes", "ears", "neurology"]],
 ] as const;
-const stepIcons = ["compte", "calendrier", "visio"];
+const stepIcons = ["compte", "calendrier", "visio"] as const;
 
 export function HomeCare({ lang, country, copy, heroAlt }: {
   lang: string; country: string; copy: HL; heroAlt: string;
@@ -68,6 +66,7 @@ export function HomeCare({ lang, country, copy, heroAlt }: {
             <source media="(max-width: 760px)" srcSet="/brand/home/mobile-hero-chien-chat.webp" width={852} height={297} />
             <img src="/brand/home/hero-chien-chat.webp" alt={heroAlt} width={317} height={258} fetchPriority="high" />
           </picture>
+          <HeartLine />
         </div>
       </section>
 
@@ -75,9 +74,9 @@ export function HomeCare({ lang, country, copy, heroAlt }: {
         <h2 id="pets-heading">{w.animals}</h2>
         <p>{copy.animalGuide}</p>
         <div className="care-species">
-          {pets.map(([code, image]) =>
+          {pets.map(code =>
             <a key={code} href={code === "rabbit" ? "#small-pets" : `${search}?sp=${code}`}>
-              <img src={`/brand/home/${image}.webp`} width={78} height={62} alt="" />
+              <PetMark code={code} />
               <span>{code === "rabbit" ? copy.rabbits : pageName(code === "equine" ? "horse" : code, lang)} <ArrowRight aria-hidden /></span>
             </a>
           )}
@@ -85,6 +84,7 @@ export function HomeCare({ lang, country, copy, heroAlt }: {
         <div id="small-pets">
           {["rabbit", "rodent"].map(code => <a key={code} href={`${search}?sp=${code}`}>{pageName(code, lang)}</a>)}
         </div>
+        <PetTrail cat />
       </nav>
 
       <section id="how" className="care-how" aria-labelledby="how2-h">
@@ -96,7 +96,7 @@ export function HomeCare({ lang, country, copy, heroAlt }: {
               {copy.steps.map((title, i) =>
                 <li key={title}>
                   <b aria-hidden>{i + 1}</b>
-                  <img loading="lazy" src={`/brand/home/${stepIcons[i]}.webp`} alt="" width={30} height={29} />
+                  <CareSymbol name={stepIcons[i]} />
                   <div><h3>{title}</h3><p>{copy.stepDetails[i]}</p></div>
                 </li>
               )}
@@ -112,13 +112,14 @@ export function HomeCare({ lang, country, copy, heroAlt }: {
         <div className="care-options">
           {services.map(([image, codes], i) =>
             <CareTopic key={image} {...topic} title={copy.cards[i]} items={names(codes)}>
-              <img loading="lazy" src={`/brand/home/${image}.webp`} width={48} height={41} alt="" />
+              <CareSymbol name={image} />
               <strong>{copy.cards[i]}</strong>
               <span>{copy.descriptions[i]}</span>
               <ArrowRight aria-hidden />
             </CareTopic>
           )}
         </div>
+        <PetTrail />
       </section>
 
       <section id="specialties" className="care-specialties" aria-labelledby="specialties-heading">
@@ -130,7 +131,7 @@ export function HomeCare({ lang, country, copy, heroAlt }: {
             <div className="care-fields">
               {specialties.map(([image, codes], i) =>
                 <CareTopic key={image} {...topic} title={copy.specialties[i]} items={names(codes)}>
-                  <img loading="lazy" src={`/brand/home/${image}.webp`} width={26} height={26} alt="" />
+                  <CareSymbol name={image} />
                   {copy.specialties[i]}
                 </CareTopic>
               )}

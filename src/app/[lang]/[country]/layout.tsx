@@ -1,3 +1,4 @@
+import { FooterCompanions, FooterTrail } from "@/components/FooterArt";
 import { HeaderMenu } from "./HeaderMenu";
 import { welcome } from "@/lib/welcome-copy";
 import { Globe, ChevronDown, Mail } from "lucide-react";
@@ -94,8 +95,10 @@ export default async function Layout({ children, params }: { children: ReactNode
           <div className="foot-brand">
             <a href={base}><img src="/logo-white.svg" alt="Televet" width={188} height={44} /></a>
             <p>{t.rights}</p>
+            <FooterCompanions />
           </div>
           <FooterLinks lang={lang} country={country} />
+          <FooterTrail />
         </div>
         <div className="foot-end">
           <nav aria-label={t.rights}>

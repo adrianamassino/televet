@@ -1899,13 +1899,11 @@ main.wrap.profile .anchor-nav a{min-height:44px}
 .foot-social a{width:44px;height:44px}
 .foot-social svg{width:33px;height:33px;padding:6px;color:var(--foot-ink);background:white;border-radius:50%}
 .foot-social a:hover svg{background:var(--care-pink)}
-.foot-top::after{content:"";position:absolute;inset:auto -3% -30px auto;width:32%;height:64px;border-radius:70% 40% 0 0;background:var(--foot-light);transform:rotate(-4deg);z-index:-1}
 .foot-top{overflow:hidden}
 @media(max-width:1110px){
  .foot-top{display:block;padding:0 0 38px}
  .foot-brand{padding:20px 6% 30px;min-height:130px;overflow:hidden}
  .foot-brand p{max-width:55%}
- .foot-brand::before{content:"";position:absolute;bottom:-45px;right:-6%;width:63%;height:96px;transform:rotate(-4deg);z-index:-1;border-radius:50% 35% 0 0;background:linear-gradient(100deg,var(--foot-light),var(--care-pink))}
  .foot-groups{padding:20px 2% 0;grid-template-columns:1.18fr 1fr 1fr 1.17fr 1fr}
  .foot-group{padding:0 10px}
  .foot-group:first-child{border:0}
@@ -1922,7 +1920,6 @@ main.wrap.profile .anchor-nav a{min-height:44px}
  .foot-brand{padding:16px 18px 10px;min-height:92px}
  .foot-brand img{width:140px}
  .foot-brand p{font-size:13px;margin:6px 0;max-width:73%}
- .foot-brand::before{height:60px;width:42%;bottom:-32px}
  .foot-groups{display:block;padding:0 20px}
  .foot-top{padding-bottom:50px}
  .foot-group{padding:0;border-left:0;border-bottom:1px solid var(--foot-line)}
@@ -1934,7 +1931,6 @@ main.wrap.profile .anchor-nav a{min-height:44px}
  .foot-group h2 button[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
  .foot-group li a,.foot-group:nth-child(4) li:not(:last-child) a{display:flex;align-items:center;min-height:44px;padding:8px 0 8px 29px;white-space:normal;font-size:15px}
  .foot-end{background:var(--foot-light);color:var(--foot-ink);flex-direction:column;border:0;padding:0 12px 10px;font-weight:650;gap:4px}
- .foot-top::after{width:130%;height:48px;bottom:-27px;right:-9%;border-radius:40% 60% 0 0;transform:rotate(1deg)}
  .foot-end nav{gap:0 14px;font-size:13px}
  .foot-end nav a{padding:8px 0}
  .foot-social{order:-1}
@@ -1945,11 +1941,34 @@ main.wrap.profile .anchor-nav a{min-height:44px}
 }
 @media(prefers-reduced-motion:no-preference){.foot-group h2 button svg:last-child{transition:transform .18s ease}}
 
-/* v91 — Artwork extracted from the approved footer, independent of the link columns */
+/* v91 — Responsive footer art, independent of the navigation */
+.foot-trail,.foot-companions{pointer-events:none;position:absolute;inset:0;z-index:-1}
+.foot-sleep{position:absolute;bottom:0;left:0;width:22%;height:min(53%,15vw,214px)}
+.foot-sleep::before{
+ content:"";position:absolute;inset:0;
+ background:url(/brand/sleeping-pets.jpg) 55% 40%/cover;
+ clip-path:ellipse(76% 88% at 33% 93%)
+}
+.foot-sleep .heart-line{position:absolute;width:24%;right:5%;top:-9%;color:var(--care-stroke);transform:rotate(12deg)}
+.foot-paw{position:absolute;bottom:4%;right:2%;width:9%;max-width:125px}
+.foot-walk,.foot-companions,.foot-bird{display:none}
+@media(max-width:1110px){
+ .foot-group:first-child::before,.foot-sleep{display:none}
+ .foot-companions{display:block}
+ .foot-hill{position:absolute;right:0;bottom:0;width:68%;height:52%}
+ .foot-pair{position:absolute;right:4%;bottom:3%;width:40%;display:flex;align-items:flex-end}
+ .foot-pair .pet-mark{width:41%;max-height:118px}
+ .foot-pair .heart-line{width:17%;align-self:center;color:var(--care-stroke)}
+ .foot-paw{bottom:4px;right:2%;width:72px}
+}
+@media(max-width:700px){
+ .foot-pair,.foot-paw{display:none}
+ .foot-bird{display:block;position:absolute;right:0;bottom:0;height:96%;max-width:33%}
+ .foot-hill{width:42%;height:39%}
+ .foot-walk{display:block;position:absolute;bottom:15px;left:50%;width:160px;transform:translateX(-50%)}
+ .foot-trail::before{content:"";position:absolute;inset:auto -12% -30px;width:124%;height:52px;background:var(--foot-light);border-radius:52% 62% 0 0}
+}
 .foot-short{display:none}
-.foot-top::before,.foot-brand::after{content:"";position:absolute;pointer-events:none;z-index:-1;background-repeat:no-repeat;background-size:100% 100%}
-.foot-top::before{left:0;bottom:0;width:min(30%,465px);aspect-ratio:380/165;background-image:url(/brand/footer/sleep.webp)}
-.foot-top::after{inset:auto 0 0 auto;width:13%;height:auto;aspect-ratio:150/81;background:url(/brand/footer/paw.webp) center/contain no-repeat;transform:none;border-radius:0}
 .foot-group:first-child h2 svg:last-child{fill:none}
 .foot-group:nth-child(4) li:not(:last-child) a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0;margin:6px 0}
 .foot-group:nth-child(4) li:not(:last-child) a:is(:hover,:focus-visible){display:block;white-space:normal}
@@ -1964,21 +1983,14 @@ main.wrap.profile .anchor-nav a{min-height:44px}
  .foot-group a{line-height:1.28}
 }
 @media(max-width:1110px){
- .foot-top::before,.foot-group:first-child::before{display:none}
- .foot-brand::after{bottom:0;right:0;width:min(48%,460px);aspect-ratio:370/110;background-image:url(/brand/footer/companions.webp)}
- .foot-brand::before{right:25%;bottom:-75px;width:98%;height:94px}
  .foot-short{display:inline}
  .foot-long{display:none}
  .foot-group:nth-child(4) li:not(:last-child) a{-webkit-line-clamp:1;margin:10px 0}
 }
 @media(max-width:700px){
- .foot-brand::after{right:0;width:min(33%,160px);aspect-ratio:117/74;background-image:url(/brand/footer/bird.webp)}
- .foot-brand::before{display:none}
  .foot-brand{min-height:clamp(90px,21vw,104px)}
  .foot-brand p{max-width:67%;font-size:clamp(12px,3.3vw,15px)}
  .foot-top{padding-bottom:62px}
- .foot-top::before{display:block;left:50%;bottom:16px;transform:translateX(-50%);width:148px;height:42px;background-image:url(/brand/footer/cat.webp)}
- .foot-top::after{inset:auto auto -30px -5%;width:115%;height:52px;aspect-ratio:auto;background:var(--foot-light);border-radius:50% 35% 0 0}
  .foot-group:nth-child(4) li:not(:last-child) a{white-space:normal;display:flex;margin:0;padding:8px 0 8px 29px}
  .foot-group:first-child:not(:last-child){border-bottom:1px solid var(--foot-line)}
  .foot-end nav a{min-height:44px;display:grid;align-items:center}
@@ -1989,14 +2001,7 @@ main.wrap.profile .anchor-nav a{min-height:44px}
  .foot-group h2 span,.foot-group ul[data-expanded=false]{display:block}
 }
 
-/* v92 — Blend decorative edges and leave guide titles accessible */
-@media(min-width:701px){
- .foot-top::after{mask-image:linear-gradient(90deg,transparent,#000 22%)}
- .foot-brand::after{mask-image:linear-gradient(90deg,transparent,#000 10%)}
-}
-@media(min-width:701px) and (max-width:1110px){
- .foot-brand::before{height:clamp(72px,12vw,110px);bottom:-60%;right:40%;background:var(--foot-light);transform:rotate(-6deg)}
-}
+/* v92 — Leave guide titles accessible */
 @media(max-width:700px){
  .foot-end nav{gap:0 10px}
  .foot-end nav a{font-size:clamp(12px,3.3vw,14px)}
@@ -2009,6 +2014,8 @@ main.wrap.profile .anchor-nav a{min-height:44px}
   --care-video:#0755b8;
   --care-ice:#eff3fd;
   --care-ray:#f65c94;
+  --care-copper:#b65708;
+  --care-purple:#9446ca;
   --care-blush:#ffdfeb;
   --care-rose:#cf2468;
   --care-violet:#f3eafa;
@@ -2053,10 +2060,8 @@ body:has(.care-menu) .care-menu{margin-inline:auto;gap:clamp(16px,2.5vw,36px)}
 .care-copy p{max-width:20.8em;margin:1.25em 0 1em 3.3%;font-size:clamp(16px,1.65vw,23px);line-height:1.28;text-wrap:balance}
 .care-stage picture{position:relative;grid-column:2;grid-row:1;align-self:end;margin-bottom:5%}
 .care-stage picture img{width:100%;mask-image:linear-gradient(90deg,transparent,black 3%),linear-gradient(transparent,black 3% 95%,transparent);mask-composite:intersect}
-.care-stage picture::after{
-  content:"";position:absolute;width:30%;top:-7.7%;right:13%;aspect-ratio:95/60;
-  background:url(/brand/home/coeur-rose.webp) center/contain no-repeat;mask-image:radial-gradient(ellipse,black 60%,transparent 77%);
-}
+.care-stage{position:relative}
+.care-stage>.heart-line{position:absolute;width:12%;top:9%;right:6%;color:var(--care-ray)}
 .care-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .care-actions a{
   display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(6px,.78vw,11px);
@@ -2135,7 +2140,7 @@ body:has(.care-menu) .care-menu{margin-inline:auto;gap:clamp(16px,2.5vw,36px)}
   .care-trust svg{width:1.48em;stroke-width:2.2}
   .care-stage picture{display:block;margin:0}
   .care-stage picture img{mask-image:none}
-  .care-stage picture::after{display:none}
+  .care-stage>.heart-line{display:none}
 }
 
 /* v94 — Species, steps, services and specialties */
@@ -2150,11 +2155,9 @@ body:has(.care-menu) .care-menu{margin-inline:auto;gap:clamp(16px,2.5vw,36px)}
   .care-how h2{width:fit-content;max-width:91%}
   .care-how h2::before{font-size:.52em;left:103%;top:.02em;transform:rotate(55deg)}
 }
-.care-pets::after,.care-services::after{
-  content:"";display:block;width:66%;aspect-ratio:440/64;margin:1% auto -1.6%;
-  background:url(/brand/home/trace-chat.webp) center/contain no-repeat;mix-blend-mode:multiply;
-}
-.care-services::after{width:55%;aspect-ratio:358/54;margin-top:0;background-image:url(/brand/home/trace-chien.webp)}
+.pet-trail{width:66%;margin:1% auto -1.6%}
+.pet-trail>svg{display:block;width:100%;height:auto}
+.care-services .pet-trail{width:55%;margin-top:0}
 .care-species,.care-options,.care-fields{
   display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.3vw,20px);
 }
@@ -2168,10 +2171,9 @@ body:has(.care-menu) .care-menu{margin-inline:auto;gap:clamp(16px,2.5vw,36px)}
 .care-species a:nth-child(3){background:var(--care-peach)}
 .care-species a:nth-child(5){background:var(--care-mint)}
 .care-species a:nth-child(6){background:var(--tp-blush-2)}
-.care-species img,.care-options img,.care-how li img{mix-blend-mode:darken;mask-image:radial-gradient(ellipse closest-side,black 88%,transparent 120%)}
-.care-species img{width:83%}
+.care-species .pet-mark{width:83%;margin:0;stroke-width:2.25}
 .care-species span{margin:auto;max-width:100%;text-wrap:balance}
-.care-species svg{display:inline-block;width:1em;height:auto;vertical-align:-.15em;stroke-width:3}
+.care-species span svg{display:inline-block;width:1em;height:auto;vertical-align:-.15em;stroke-width:3}
 .care-how,.care-specialties{position:relative;background:var(--care-panel)}
 .care-how::before,.care-how::after,.care-specialties::before{
   content:"";position:absolute;inset:-1px 0 auto;height:min(4vw,60px);pointer-events:none;
@@ -2197,7 +2199,7 @@ body:has(.care-menu) .care-menu{margin-inline:auto;gap:clamp(16px,2.5vw,36px)}
   content:"";position:absolute;top:50%;left:1.16em;height:calc(100% + 1.55em);border-left:1px solid var(--care-stroke);
 }
 .care-how li b::after{content:"";position:absolute;left:100%;width:.85em;border-top:1px solid var(--care-stroke)}
-.care-how li img{width:3.1em;border-radius:30%;box-shadow:var(--care-shadow)}
+.care-how li .care-symbol{width:3.1em;height:auto;padding:.66em;color:var(--care-blue);background:white;border-radius:30%;box-shadow:var(--care-shadow)}
 .tv .care-how h3{font-size:1.14em;font-weight:800;line-height:1.2}
 .care-how li p{font-size:.92em;margin-top:.17em}
 .care a.care-link{color:white;background:var(--care-blue);width:fit-content;padding:.76em 1.65em}
@@ -2211,9 +2213,12 @@ body:has(.care-menu) .care-menu{margin-inline:auto;gap:clamp(16px,2.5vw,36px)}
 .care-options button:nth-of-type(2){background:var(--tp-blush)}
 .care-options button:nth-of-type(3){background:var(--care-peach)}
 .care-options button:nth-of-type(4){background:var(--care-lilac)}
-.care-options img{width:34%}
+.care-options .care-topic .care-symbol{width:30%;height:auto;color:var(--care-blue);stroke-width:1.75}
+.care-options .care-topic .prevention{color:var(--care-rose)}
+.care-options .care-topic .nutrition{color:var(--care-copper)}
+.care-options .care-topic .comportement{color:var(--care-purple)}
 .care-options strong{font-size:clamp(17px,1.85vw,26px);max-width:7.6em}
-.care-options .care-topic svg{width:2em;padding:.35em;color:var(--care-blue);margin-top:auto;background:white;border-radius:50%;box-shadow:var(--care-shadow)}
+.care-options .care-topic svg:last-child{width:2em;padding:.35em;color:var(--care-blue);margin-top:auto;background:white;border-radius:50%;box-shadow:var(--care-shadow)}
 .care-specialties{background:var(--care-violet);text-align:center}
 .care-specialties .care-band{grid-template-columns:43% 51%;align-items:end}
 .care-specialties .care-band>div{padding-block:10% 7%;position:relative}
@@ -2221,7 +2226,8 @@ body:has(.care-menu) .care-menu{margin-inline:auto;gap:clamp(16px,2.5vw,36px)}
 .care-specialties h2::after{margin-inline:auto;background:var(--care-stroke);width:6em}
 .care-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:.66em}
 .care-specialties .care-fields .care-topic{font-size:clamp(13px,1.36vw,19px);padding:.5em .4em;box-shadow:var(--care-shadow)}
-.care-fields img{width:2em}
+.care-fields .care-topic .care-symbol{width:1.72em;height:auto;color:var(--care-rose);stroke-width:2.1}
+.care-fields .care-topic .dermatologie{fill:currentColor}
 .care-specialties .care-band>div>.care-topic{margin:1.5em auto 0;color:var(--care-blue);background:transparent;border:1.5px solid currentColor}
 .care-dialog{
   width:min(440px,93vw);max-height:85dvh;border:0;border-radius:var(--care-radius);padding:0;
@@ -2250,7 +2256,7 @@ html:has(.care-dialog[open]){overflow:hidden}
   .care-how .care-band{grid-template-columns:45% 1fr;padding-block:5%}
   .care-specialties .care-band{grid-template-columns:37% 60%}
   .care-specialties .care-fields .care-topic{gap:.3em}
-  .care-fields img{width:1.6em}
+  .care-fields .care-topic .care-symbol{width:1.47em}
 }
 @media(max-width:760px){
   .tv .care h2{font-size:clamp(21px,5.75vw,30px)}
@@ -2258,19 +2264,18 @@ html:has(.care-dialog[open]){overflow:hidden}
   .care-pets h2+p{font-size:clamp(11px,2.93vw,16px);margin:1.6% 0 3.2%;letter-spacing:-.03em}
   .care-species{gap:min(1.25vw,9px)}
   .care-species a{padding:6% 1% 8%;gap:.15em;font-size:clamp(10px,2.55vw,15px);border-radius:clamp(11px,3vw,18px)}
-  .care-species img{width:85%}
+  .care-species .pet-mark{width:85%}
   .care-species a:first-child{background:var(--care-peach)}
-  .care-species a:first-child img{mix-blend-mode:multiply;mask-image:radial-gradient(ellipse,black 41%,transparent 73%)}
   .care-species span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow-wrap:anywhere;line-height:1.07}
-  .care-species svg{width:1.2em;margin-top:.22em}
-  .care-pets::after,.care-services::after{width:83%;margin:4% auto 0}
+  .care-species span svg{width:1.2em;margin-top:.22em}
+  .care-pets .pet-trail,.care-services .pet-trail{width:83%;margin:4% auto 0}
   .care-how .care-band,.care-specialties .care-band{display:flex;flex-direction:column-reverse;align-items:center;padding:32px 5% 0}
   .care-how h2{text-align:center}
   .care-how h2::after{margin-inline:auto}
   .care-how .care-band>div{width:min(100%,400px)}
   .care-how ol{padding:22px 0;gap:1.35em}
   .care-how li{gap:.85em}
-  .care-how li img{width:2.6em}
+  .care-how li .care-symbol{width:2.6em;padding:.5em}
   .care-how .care-link{margin:auto}
   .care-how .care-band>img{width:min(82%,345px);margin:18px auto 0}
   .care-services{margin-top:24px}
@@ -2284,7 +2289,7 @@ html:has(.care-dialog[open]){overflow:hidden}
 }
 @media(min-width:360px) and (max-width:500px){
   .care:lang(nl) .care-species{grid-template-columns:repeat(2,1fr) 1.28fr repeat(3,1fr)}
-  .care:lang(nl) .care-species img{max-width:11vw}
+  .care:lang(nl) .care-species .pet-mark{max-width:11vw}
 }
 @media(max-width:359px){
   .care-species{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
