@@ -22,6 +22,8 @@ import ResultsMap, { type MapPoint } from "@/components/ResultsMap";
 import { speciesName, treats } from "@/lib/species";
 import { builtDirectory, type DirListing } from "@/lib/directory-built";
 import { slugify } from "@/lib/seo";
+import PlaceInput from "@/components/PlaceInput";
+import TOP_TOWNS from "@/generated/top-towns.json";
 
 export const dynamic = "force-dynamic";
 type P = { params: Promise<{ lang: string; country: string }>; searchParams: Promise<{ q?: string; type?: string; when?: string; lang?: string; sp?: string }> };
@@ -155,6 +157,7 @@ export default async function Results({ params, searchParams }: P) {
       dirTown = loose.length ? [...loose].sort((x, y) => y[1].length - x[1].length)[0][0] : "";
     }
   }
+  const townNames = ((TOP_TOWNS as Record<string, { name: string }[]>)[cc] ?? []).slice(0, 80).map((x) => x.name);
   const SEC: Record<string, [string, string]> = { video: [s.secV, s.secVd], home: [s.secH, s.secHd], clinic: [s.secC, ""] };
 
   // monogram when there is no logo: the meaningful words of the name ("Dr Léa Moreau" → LM, "Clinique des Deux Rives" → DR), in one of four brand tints
@@ -283,7 +286,7 @@ export default async function Results({ params, searchParams }: P) {
             {Object.entries(cur).map(([name, value]) => name !== "q" && value
               ? <input key={name} type="hidden" name={name} value={value} /> : null)}
             <label><MapPin aria-hidden />
-              <input name="q" type="search" defaultValue={raw} maxLength={80} aria-label={t.ph} placeholder={t.ph} autoComplete="address-level2" />
+              <PlaceInput defaultValue={raw} placeholder={t.ph} country={cc} lang={lang} towns={townNames} />
             </label>
             <button type="submit"><Search aria-hidden />{t.go}</button>
           </form>}
@@ -299,7 +302,18 @@ export default async function Results({ params, searchParams }: P) {
 
       <div className="rs-in rs-body">
         <div className="rs-results">
-          {total === 0 && <div className="rs-empty"><Search size={56} aria-hidden /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="rs-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
+          {total === 0 && dirHits.length > 0 && <p className="rs-none rs-none-dir"><Search size={18} aria-hidden /> {s.emptyTitle}. <span className="rs-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}><ModeIcon mode={k} />{t.tabs[k]}</a>)}</span></p>}
+          {dirHits.length > 0 && <section className="rs-group" id="rs-directory">
+            <header><h2>{s.dirTitle}</h2><p>{s.dirText}</p></header>
+            <ul className="rs-dir">
+              {dirHits.map((l) => <li key={l.slug}><a href={`${base}/annuaire/${slugify(l.city ?? "")}/${l.slug}`}>
+                <span className="rs-dir-ico" aria-hidden><Hospital size={22} /></span>
+                <span className="rs-dir-txt"><strong>{l.name}</strong><small>{[l.address, l.postal_code, l.city].filter(Boolean).join(", ")}</small></span>
+                <ChevronRight size={20} aria-hidden /></a></li>)}
+            </ul>
+            {dirTown && <p className="rs-dir-all"><a className="rs-book" href={`${base}/annuaire/${dirTown}`}>{s.dirBtn}</a></p>}
+          </section>}
+          {total === 0 && dirHits.length === 0 && <div className="rs-empty"><Search size={56} aria-hidden /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="rs-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
             <p className="rs-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}><ModeIcon mode={k} />{t.tabs[k]}</a>)}</p></div>}
           {groups.map((g) => {
             if (!g.cards.length && (type || !total || g.k === "clinic")) return null;
@@ -312,14 +326,6 @@ export default async function Results({ params, searchParams }: P) {
                 : <p className="rs-none">{g.k === "video" ? s.noVideo : s.noHome}</p>}
             </section>;
           })}
-          {dirHits.length > 0 && <section className="rs-group" id="rs-directory">
-            <header><h2>{s.dirTitle}</h2><p>{s.dirText}</p></header>
-            <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: 10 }}>
-              {dirHits.map((l) => <li key={l.slug} className="rs-note" style={{ margin: 0 }}><h3 style={{ margin: 0 }}><a href={`${base}/annuaire/${slugify(l.city ?? "")}/${l.slug}`}>{l.name}</a></h3>
-                <p style={{ margin: "4px 0 0" }}><MapPin size={16} aria-hidden /> {[l.address, l.postal_code, l.city].filter(Boolean).join(", ")}</p></li>)}
-            </ul>
-            {dirTown && <p><a className="rs-book" href={`${base}/annuaire/${dirTown}`}>{s.dirBtn}</a></p>}
-          </section>}
           <p className="rs-urgent"><Cross size={20} aria-hidden />{s.urgent}</p>
         </div>
         <aside className="rs-aside">
