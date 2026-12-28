@@ -70,6 +70,15 @@ export function postalMatches(code: string | null | undefined, patterns: string[
   });
 }
 
+/**
+ * The postal codes a searched place may have: the one typed if any, else what the address lookup knows —
+ * for a whole city that can be several in one text ("75001;75002;…"), and a list never equals a vet's code.
+ */
+export function placeCodes(typed: string | null | undefined, found: string | null | undefined): string[] {
+  if (typed) return [typed];
+  return [...new Set(String(found ?? "").split(/[;,/]+/).map((c) => c.trim()).filter(Boolean))].slice(0, 60);
+}
+
 export interface ZoneMatch { covered: boolean; extraFeeCents: number }
 
 /**

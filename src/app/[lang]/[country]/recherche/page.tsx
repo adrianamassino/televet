@@ -14,7 +14,8 @@ import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
 import { pageMetadata } from "@/lib/seo";
 import { slotPreview, type SlotPreview } from "@/lib/slot-preview";
 import { clientPricer } from "@/lib/client-price";
-import { coarsePlace, extractPostalCode, haversineKm, locate, matchZones, type ServiceZone } from "@/lib/zones";
+import { coarsePlace, extractPostalCode, haversineKm, locate, matchZones, placeCodes, type ServiceZone } from "@/lib/zones";
+import { coversArea, idfAreaOf } from "@/lib/idf";
 import { HOME } from "../home-copy";
 import { sr } from "./copy";
 import ResultsMap, { type MapPoint } from "@/components/ResultsMap";
@@ -66,7 +67,12 @@ export default async function Results({ params, searchParams }: P) {
   const q = norm(raw), postal = raw ? extractPostalCode(raw, cc) ?? (/^\d{4,5}$/.test(raw) ? raw : null) : null;
   const point = raw && type !== "video" ? await locate(raw, cc).catch(() => null) : null;
   const offers = (p: Row, k: string) => (p.services ?? []).some((x) => x.active && x.type === k);
-  const covers = (p: Row) => (p.service_zones ?? []).length > 0 && matchZones(p.service_zones, { postalCode: postal ?? point?.postcode ?? null, lat: point?.lat ?? null, lng: point?.lng ?? null, weekday: new Date().getDay() }).covered;
+  // a place typed by name: the address lookup may give several postal codes for a whole city, or none. Each code is tried, and Paris and
+  // its region ("Paris", "Vincennes", "92") are matched on the vets' zones directly, so the result does not depend on the lookup
+  const codes = placeCodes(postal, point?.postcode), area = cc === "FR" && raw ? idfAreaOf(raw) : undefined;
+  const covers = (p: Row) => (p.service_zones ?? []).length > 0 && (
+    (codes.length ? codes : [null]).some((pc) => matchZones(p.service_zones, { postalCode: pc, lat: point?.lat ?? null, lng: point?.lng ?? null, weekday: new Date().getDay() }).covered)
+    || (!!area && coversArea(area, { service_zones: p.service_zones })));
   const textHit = (p: Row) => norm([p.address, p.postal_code, p.city, p.name].join(" ")).includes(q);
   const hits = list.filter((p) => {
     if (type && !offers(p, type)) return false;

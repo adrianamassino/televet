@@ -94,3 +94,18 @@ export function coversArea(a: Area, p: { postal_code?: string | null; service_zo
   }
   return false;
 }
+
+/**
+ * The area of Paris and its region that a search text names: "Paris", "paris 11e", "Vincennes", "Hauts-de-Seine", "92", "75011".
+ * The search uses it to find the vets whose zones cover a place typed by name without depending on the address lookup,
+ * which for a whole city may give no postal code, or several. Undefined for anything else: the lookup then decides.
+ */
+export function idfAreaOf(text: string): Area | undefined {
+  const t = String(text ?? "").split(",")[0].trim();
+  if (!t || t.length > 60) return undefined;
+  if (/^\d{2}$/.test(t)) return t === "75" ? BY.get("paris") : AREAS.find((a) => a.kind === "dep" && a.codes[0] === t);
+  if (/^\d{5}$/.test(t)) return AREAS.find((a) => (a.kind === "arr" || a.kind === "town") && a.codes.includes(t));
+  const arr = /^paris[\s-]*(\d{1,2})\s*(?:er|e|eme|ème)?(?:\s+arrondissement)?$/i.exec(t);
+  if (arr) return BY.get(arrSlug(Number(arr[1])));
+  return BY.get(slug(t));
+}
