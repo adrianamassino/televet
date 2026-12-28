@@ -9,6 +9,7 @@ import { errText, signInWithEmail, signInWithProvider, signUpWithEmail, supabase
 import { ZERO_DECIMAL } from "@/lib/countries";
 import { track } from "@/lib/track";
 import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 import { clearDraft, loadDraft, petChoice, saveDraft, tabStore } from "@/lib/booking-draft";
 
 /**
@@ -75,6 +76,7 @@ const X: Record<string, { steps: [string, string, string, string]; sum: string; 
 };
 // Brazil reads the Portuguese texts in its own Portuguese
 const T_BR = brazilian(T.pt), X_BR = brazilian(X.pt);
+const T_AR = voseo(T.es), X_AR = voseo(X.es); // Argentina: rioplatense Spanish
 
 function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void; onErr: (m: string) => void }) {
   const stripe = useStripe(), elements = useElements(); const [busy, setBusy] = useState(false);
@@ -87,9 +89,10 @@ function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void
 
 export default function BookingFlow({ lang, country, practiceName, practitionerId, timezone, services, preselect, stripeKey, preslot, logo, place }: Props) {
   const br = lang === "pt" && country.toUpperCase() === "BR";
-  const t = (br ? T_BR : T[lang as keyof typeof T] ?? T.en) as (typeof T)["en"];
-  const conf0 = CONFIRMED[lang] ?? CONFIRMED.en, conf = br ? { t: brazilian(conf0.t), d: brazilian(conf0.d), see: brazilian(conf0.see) } : conf0;
-  const x = br ? X_BR : X[lang] ?? X.en;
+  const ar = lang === "es" && country.toUpperCase() === "AR";
+  const t = (ar ? T_AR : br ? T_BR : T[lang as keyof typeof T] ?? T.en) as (typeof T)["en"];
+  const conf0 = CONFIRMED[lang] ?? CONFIRMED.en, conf = br ? { t: brazilian(conf0.t), d: brazilian(conf0.d), see: brazilian(conf0.see) } : ar ? voseo(conf0) : conf0;
+  const x = br ? X_BR : ar ? X_AR : X[lang] ?? X.en;
   const svc0 = services.length === 1 ? services[0] : services.find((s) => s.id === preselect);
   // a time picked on the results page: the slot step is skipped (the server checks again that it is still free)
   const slot0: Slot | null = svc0 && preslot && !Number.isNaN(Date.parse(preslot)) && Date.parse(preslot) > Date.now()

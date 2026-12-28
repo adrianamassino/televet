@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 import { pick } from "@/lib/pick";
 import { ReviewForm } from "./ReviewForm";
 import "../../home-brand.css";
@@ -23,6 +24,8 @@ const COPY: Record<string, any> = {
 };
 
 COPY["pt-BR"] = brazilian(COPY.pt);
+
+COPY["es-AR"] = voseo(COPY.es); // Argentina reads the Spanish texts in rioplatense Spanish
 
 export default async function ReviewPage({ params, searchParams }: P) {
   const { lang, country, token } = await params, { r } = await searchParams;

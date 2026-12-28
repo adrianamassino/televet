@@ -4,6 +4,7 @@ import { SpeciesSelect } from "@/components/SpeciesPicker";
 import { categoryOf, speciesName } from "@/lib/species";
 import JoinVideo from "@/components/JoinVideo";
 import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 import { useEffect, useState } from "react";
 import { signInWithProvider, signOut, supabaseBrowser } from "@/lib/auth-client";
 import { VI } from "@/components/VI";
@@ -19,6 +20,7 @@ const T = {
   nl: { title: "Mijn account", login: "Log in om uw afspraken te zien", google: "Doorgaan met Google", apple: "Doorgaan met Apple", bookings: "Mijn afspraken", none: "Nog geen afspraken.", pets: "Mijn huisdieren", noPets: "Nog geen huisdieren opgeslagen.", add: "Toevoegen", name: "Naam", out: "Uitloggen", st: { pending: "In afwachting", confirmed: "Bevestigd", declined: "Geweigerd", cancelled: "Geannuleerd" }, sp: { dog: "Hond", cat: "Kat", rabbit: "Konijn", ferret: "Fret", bird: "Vogel", horse: "Paard", other: "Anders" } },
 } as const;
 type L = keyof typeof T;
+const AR = voseo(T.es);
 const BR = brazilian(T.pt); // Brazil reads the Portuguese texts in its own Portuguese
 // Cancelling an appointment (pending or confirmed, until it starts). Rule set by Adriana (28/12/2026): a refund can be asked
 // up to 24 hours before the start; later the client can only ask to reschedule (or cancel without a refund, so the vet knows).
@@ -41,10 +43,11 @@ const ICON: Record<string, string> = { video: "monitor", home: "housePaw", clini
 const PET: Record<string, string> = { dog: "dog", cat: "cat", rabbit: "rabbit", bird: "bird", ferret: "paw", horse: "paw", other: "paw" };
 
 export default function OwnerAccount({ lang, country }: { lang: string; country?: string }) {
-  const t = lang === "pt" && country?.toUpperCase() === "BR" ? BR : T[(lang in T ? lang : "en") as L];
+  const ar = lang === "es" && country?.toUpperCase() === "AR"; // Argentina: rioplatense Spanish
+  const t = ar ? AR : lang === "pt" && country?.toUpperCase() === "BR" ? BR : T[(lang in T ? lang : "en") as L];
   const [user, setUser] = useState<boolean | null>(null);
   const [bookings, setBookings] = useState<B[]>([]);
-  const cx0 = CX[lang] ?? CX.en, cx = lang === "pt" && country?.toUpperCase() === "BR" ? (Object.fromEntries(Object.entries(cx0).map(([k, v]) => [k, brazilian(v)])) as typeof cx0) : cx0;
+  const cx0 = CX[lang] ?? CX.en, cx = lang === "pt" && country?.toUpperCase() === "BR" ? (Object.fromEntries(Object.entries(cx0).map(([k, v]) => [k, brazilian(v)])) as typeof cx0) : ar ? voseo(cx0) : cx0;
   const [asking, setAsking] = useState(""), [cxBusy, setCxBusy] = useState(false), [cxMsg, setCxMsg] = useState("");
   async function askReschedule(id: string) {
     setCxBusy(true); setCxMsg("");

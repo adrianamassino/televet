@@ -1,4 +1,5 @@
 import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 import { pick } from "@/lib/pick";
 import { practicesOffering, servesTown } from "@/lib/city-services";
 import { kept } from "@/lib/kept";
@@ -43,6 +44,7 @@ const META: Record<string, { title: string; desc: (n: number) => string }> = {
 const base = (l: string) => l.split("-")[0];
 // Brazil reads the Portuguese texts in its own Portuguese (the texts built by a function too)
 H1["pt-BR"] = brazilian(H1.pt); META["pt-BR"] = { title: brazilian(META.pt.title), desc: (n) => brazilian(META.pt.desc(n)) };
+H1["es-AR"] = voseo(H1.es); // Argentina reads the Spanish texts in rioplatense Spanish
 
 async function load(lang: string, country: string, service: string, city: string) {
   const cc = country.toUpperCase();

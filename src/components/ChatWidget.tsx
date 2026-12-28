@@ -1,4 +1,5 @@
 "use client";
+import { voseo } from "@/lib/voseo";
 import { MessageCircle, PawPrint } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -50,7 +51,7 @@ export default function ChatWidget() {
   const [nav, setNav] = useState("");
   useEffect(() => { setNav((navigator.language || "").slice(0, 2).toLowerCase()); }, []);
   const lang = m ? m[1].toLowerCase() : T[nav] ? nav : "en", country = m ? m[2].toUpperCase() : "";
-  const t = T[lang] ?? T.en;
+  const t = lang === "es" && country === "AR" ? voseo(T.es) : T[lang] ?? T.en; // Argentina: rioplatense Spanish
 
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
