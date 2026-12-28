@@ -665,6 +665,6 @@ Oui, pour un premier avis et pour le suivi. En **téléconseil**, un vétérinai
 - N'achetez **pas** de traitement sur Internet en dehors d'une prescription vétérinaire.
 - La PIF **ne se transmet pas à l'humain**.
 
-> 🐾 **Votre chat a de la fièvre, maigrit ou semble abattu ?** Un vétérinaire évalue la situation avec vous en vidéo et vous dit s'il faut consulter rapidement. Pour les contrôles d'un chat fatigué ou en traitement, une visite à domicile peut être organisée selon les disponibilités, sans le stress du transport. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
+> 🐾 **Votre chat a de la fièvre, maigrit ou semble abattu ?** Un vétérinaire évalue la situation avec vous en vidéo et vous dit s'il faut consulter rapidement. Pour les contrôles d'un chat fatigué ou en traitement, une visite à domicile peut être organisée selon les disponibilités, sans le stress du transport. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

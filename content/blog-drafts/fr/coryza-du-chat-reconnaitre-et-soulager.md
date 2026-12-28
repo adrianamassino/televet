@@ -644,6 +644,6 @@ Oui, pour évaluer la gravité des symptômes à partir d'une vidéo de votre ch
 
 Avec des soins attentifs et un suivi vétérinaire, la plupart des chats se remettent bien d'un coryza.
 
-> 🐾 **Votre chat éternue, pleure des yeux ou ne mange plus ?** Un vétérinaire vient l'examiner chez vous, sans transport ni contact avec d'autres chats, ou vous répond en vidéo pour évaluer l'urgence. → [**Réserver une visite à domicile**](/fr/fr/veterinaire-a-domicile) · [Téléconseil à partir de 20 €](/fr/fr/teleconsultation-veterinaire)
+> 🐾 **Votre chat éternue, pleure des yeux ou ne mange plus ?** Un vétérinaire vient l'examiner chez vous, sans transport ni contact avec d'autres chats, ou vous répond en vidéo pour évaluer l'urgence. → [**Réserver une visite à domicile**](/fr/fr/veterinaire-a-domicile) · [Téléconseil{? à partir de {video}?}](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

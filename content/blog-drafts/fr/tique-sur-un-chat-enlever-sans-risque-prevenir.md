@@ -718,6 +718,6 @@ Oui. Lors d'un **téléconseil**, un vétérinaire peut identifier une tique sur
 - Protégez-le avec un antiparasitaire **conçu pour le chat**, actif contre les tiques.
 - **Jamais de produit pour chien** sur un chat : la perméthrine peut le tuer.
 
-> 🐾 **Une tique sur votre chat, ou un doute sur sa protection ?** Un vétérinaire vous aide en vidéo : identification sur photo, retrait, signes à surveiller, et une prévention compatible avec tous vos animaux. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
+> 🐾 **Une tique sur votre chat, ou un doute sur sa protection ?** Un vétérinaire vous aide en vidéo : identification sur photo, retrait, signes à surveiller, et une prévention compatible avec tous vos animaux. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

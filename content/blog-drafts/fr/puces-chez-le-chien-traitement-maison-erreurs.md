@@ -668,6 +668,6 @@ Oui. Lors d'un **téléconseil**, un vétérinaire peut vous aider à choisir un
 - Méfiez-vous des remèdes « naturels » : l'**ail** et certaines **huiles essentielles** sont toxiques.
 - Prévenez les puces **toute l'année**.
 
-> 🐾 **Votre chien se gratte ou les puces reviennent sans cesse ?** Un vétérinaire fait le point avec vous en vidéo : signes, produits utilisés, sécurité du chat de la maison, et un plan complet pour vos animaux et votre logement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Votre chien se gratte ou les puces reviennent sans cesse ?** Un vétérinaire fait le point avec vous en vidéo : signes, produits utilisés, sécurité du chat de la maison, et un plan complet pour vos animaux et votre logement. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

@@ -718,6 +718,6 @@ Non : la teigne se confirme par des examens, comme la culture fongique. En revan
 - Faites **examiner tous les animaux**, surtout le chat, souvent porteur.
 - La guérison se confirme par des **contrôles**, pas seulement par la repousse du poil.
 
-> 🐾 **Des plaques sans poils sur votre chien, un doute sur une teigne ?** Un vétérinaire peut venir chez vous pour examiner votre chien et les autres animaux, réaliser les prélèvements sans passer par une salle d'attente, et vous aider à organiser la maison. Pour une première évaluation sur photos, un téléconseil est aussi possible. → [**Demander une visite à domicile**](/fr/fr/veterinaire-a-domicile) · [Téléconseil à partir de 20 €](/fr/fr/teleconsultation-veterinaire) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Des plaques sans poils sur votre chien, un doute sur une teigne ?** Un vétérinaire peut venir chez vous pour examiner votre chien et les autres animaux, réaliser les prélèvements sans passer par une salle d'attente, et vous aider à organiser la maison. Pour une première évaluation sur photos, un téléconseil est aussi possible. → [**Demander une visite à domicile**](/fr/fr/veterinaire-a-domicile) · [Téléconseil{? à partir de {video}?}](/fr/fr/teleconsultation-veterinaire) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire, ni l'avis d'un médecin pour les lésions chez l'être humain.*

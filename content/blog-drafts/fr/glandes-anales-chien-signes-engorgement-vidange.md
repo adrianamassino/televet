@@ -637,6 +637,6 @@ Oui, pour un premier avis. En **téléconseil**, un vétérinaire vous aide à i
 - Pour prévenir : des **selles bien moulées**, des **fibres** sur conseil vétérinaire, un **poids de forme** et de **l'activité**.
 - Chez le **chien âgé**, faites **palper la zone** à chaque visite.
 
-> 🐾 **Votre chien se frotte les fesses ou se lèche sans arrêt ?** Un vétérinaire évalue la situation avec vous en vidéo et vous dit s'il faut un examen. Si une vidange ou des soins sont nécessaires, une visite à domicile peut être organisée selon les disponibilités, sans le stress du transport. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Votre chien se frotte les fesses ou se lèche sans arrêt ?** Un vétérinaire évalue la situation avec vous en vidéo et vous dit s'il faut un examen. Si une vidange ou des soins sont nécessaires, une visite à domicile peut être organisée selon les disponibilités, sans le stress du transport. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

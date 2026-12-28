@@ -637,6 +637,6 @@ Oui. En vidéo, un vétérinaire peut observer le comportement de votre chat, re
 - Le **vaccin coryza** réduit fortement la gravité de la maladie, sans protéger à 100 %.
 - Le calicivirus félin **ne se transmet pas à l'humain**.
 
-> 🐾 **Votre chat bave, éternue ou ne mange plus ?** Un vétérinaire évalue la situation en vidéo, à partir de vos observations et de photos ou de vidéos de votre chat, et vous dit s'il faut un examen rapide, sans exposer d'autres chats en salle d'attente. Pour un examen sans déplacement, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
+> 🐾 **Votre chat bave, éternue ou ne mange plus ?** Un vétérinaire évalue la situation en vidéo, à partir de vos observations et de photos ou de vidéos de votre chat, et vous dit s'il faut un examen rapide, sans exposer d'autres chats en salle d'attente. Pour un examen sans déplacement, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

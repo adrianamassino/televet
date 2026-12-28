@@ -718,6 +718,6 @@ Un vétérinaire habitué aux **reptiles** et aux NAC. Préparez des photos de l
 
 Bien installé, bien nourri et bien suivi, votre pogona vous accompagnera de longues années, avec son calme et sa curiosité si attachants.
 
-> 🐾 **Un doute sur la santé de votre pogona ou sur son installation ?** Un vétérinaire regarde avec vous en vidéo votre lézard, son terrarium et ses lampes, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Trouver un vétérinaire pour reptiles](/fr/fr/veterinaire-reptiles)
+> 🐾 **Un doute sur la santé de votre pogona ou sur son installation ?** Un vétérinaire regarde avec vous en vidéo votre lézard, son terrarium et ses lampes, et vous dit s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Trouver un vétérinaire pour reptiles](/fr/fr/veterinaire-reptiles)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

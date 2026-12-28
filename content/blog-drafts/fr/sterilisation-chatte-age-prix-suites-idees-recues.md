@@ -671,6 +671,6 @@ Oui. En **téléconseil**, un vétérinaire peut vous aider à choisir le bon mo
 - **Aucun médicament humain** : le paracétamol est mortel pour le chat.
 - Avoir eu une portée n'apporte **aucun bénéfice** : c'est une idée reçue.
 
-> 🐾 **Vous hésitez sur le bon moment, ou vous avez une question après l'opération ?** Un vétérinaire vous répond en vidéo : âge idéal, préparation, cicatrisation, alimentation après la stérilisation. Si un examen est nécessaire, il vous orientera. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
+> 🐾 **Vous hésitez sur le bon moment, ou vous avez une question après l'opération ?** Un vétérinaire vous répond en vidéo : âge idéal, préparation, cicatrisation, alimentation après la stérilisation. Si un examen est nécessaire, il vous orientera. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

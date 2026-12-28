@@ -700,6 +700,6 @@ Oui, pour vous expliquer la méthode, vous montrer en vidéo comment tenir votre
 - Chez le chat âgé, **contrôlez toutes les deux semaines** : attention aux **griffes incarnées**.
 - Des **griffoirs** adaptés restent indispensables ; le **dégriffage** est une mutilation interdite.
 
-> 🐾 **Couper les griffes de votre chat vous inquiète ?** Un vétérinaire peut vous montrer la méthode en vidéo, ou venir à domicile pour couper ses griffes et vérifier ses pattes sans le stress du transport, selon les disponibilités. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
+> 🐾 **Couper les griffes de votre chat vous inquiète ?** Un vétérinaire peut vous montrer la méthode en vidéo, ou venir à domicile pour couper ses griffes et vérifier ses pattes sans le stress du transport, selon les disponibilités. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

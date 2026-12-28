@@ -666,6 +666,6 @@ Quand votre chat ne se gratte plus, que le test du papier mouillé reste négati
 
 Avec un produit adapté, appliqué régulièrement, et un peu de persévérance à la maison, vous viendrez à bout des puces et protégerez durablement votre chat.
 
-> 🐾 **Votre chat se gratte ou les puces reviennent sans cesse ?** Un vétérinaire fait le point avec vous en vidéo : signes, produits utilisés, risques, et un plan complet pour le chat, les autres animaux et la maison. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile)
+> 🐾 **Votre chat se gratte ou les puces reviennent sans cesse ?** Un vétérinaire fait le point avec vous en vidéo : signes, produits utilisés, risques, et un plan complet pour le chat, les autres animaux et la maison. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

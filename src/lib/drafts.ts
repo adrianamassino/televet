@@ -7,8 +7,9 @@
  */
 import { kept } from "./kept";
 
-export type DraftRow = [slug: string, title: string, category: string, words: number, versions: number];
-export type Draft = { slug: string; lang: string; title: string; description: string; published: string; modified: string; author: string; category: string; cover: string; versions: Record<string, string>; content: string };
+export type DraftRow = [slug: string, title: string, category: string, words: number, versions: number, hash: string];
+/** hash: the fingerprint of the draft's file, which a vet's approval is tied to. held: the text quotes an amount by hand (it cannot be approved yet). */
+export type Draft = { slug: string; lang: string; title: string; description: string; published: string; modified: string; author: string; category: string; cover: string; versions: Record<string, string>; hash: string; held: boolean; content: string };
 export const DRAFT_LANGS = ["fr", "it", "en", "es", "pt", "de", "nl", "pl"];
 const SAFE = /^[a-z0-9-]+$/;
 
@@ -60,5 +61,8 @@ export const DRAFT_COPY: Record<string, Copy> = {
   nl: { title: "Conceptartikelen", lead: "Deze artikelen zijn niet gepubliceerd: ze wachten op de controle door een dierenarts. Ze staan niet in de blog en niet in zoekmachines.", notice: "Concept, niet gepubliceerd. Deze tekst is nog niet door een dierenarts nagelezen.", count: (n) => (n === 1 ? "1 concept" : `${n} concepten`), words: "woorden", all: "Alle concepten", versions: "Hetzelfde artikel in de andere talen", onlyThis: "alleen in deze taal", langs: (n) => `${n} talen`, none: "Geen concept in deze taal.", minutes: "min leestijd" },
   pl: { title: "Wersje robocze artykułów", lead: "Te artykuły nie są opublikowane: czekają na sprawdzenie przez lekarza weterynarii. Nie ma ich ani na blogu, ani w wyszukiwarkach.", notice: "Wersja robocza, nieopublikowana. Ten tekst nie został jeszcze sprawdzony przez lekarza weterynarii.", count: (n) => (n === 1 ? "1 wersja robocza" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? `${n} wersje robocze` : `${n} wersji roboczych`), words: "słów", all: "Wszystkie wersje robocze", versions: "Ten sam artykuł w innych językach", onlyThis: "tylko w tym języku", langs: (n) => (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? `${n} języki` : `${n} języków`), none: "Brak wersji roboczych w tym języku.", minutes: "min czytania" },
 };
+// Brazil reads its own Portuguese (AGENTS.md, «Lingue»): pages choose with pick(DRAFT_COPY, lang, country).
+DRAFT_COPY["pt-BR"] = { ...DRAFT_COPY.pt, lead: "Estes artigos não estão publicados: aguardam a revisão de um veterinário. Não aparecem no blog nem nos mecanismos de busca.", notice: "Rascunho, não publicado. Este texto ainda não foi revisado por um veterinário.",
+  versions: "O mesmo artigo nos outros idiomas", onlyThis: "apenas neste idioma", langs: (n) => `${n} idiomas`, none: "Nenhum rascunho neste idioma." };
 /** The name of each language, in itself (the links from one version of a draft to the others). */
 export const LANG_NAME: Record<string, string> = { fr: "Français", it: "Italiano", en: "English", es: "Español", pt: "Português", de: "Deutsch", nl: "Nederlands", pl: "Polski" };

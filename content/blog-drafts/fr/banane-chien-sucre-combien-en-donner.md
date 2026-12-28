@@ -693,6 +693,6 @@ Oui. En **téléconseil**, un vétérinaire peut calculer les besoins de votre c
 - Avis vétérinaire en cas de **diabète**, de **surpoids**, de maladie des **reins** ou du **cœur**.
 - En cas de doute sur une friandise, **demandez conseil** avant de la donner.
 
-> 🐾 **Des questions sur l'alimentation de votre chien ?** Un vétérinaire fait le point avec vous en vidéo : besoins, friandises, perte de poids, fruits et légumes autorisés selon sa santé. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Des questions sur l'alimentation de votre chien ?** Un vétérinaire fait le point avec vous en vidéo : besoins, friandises, perte de poids, fruits et légumes autorisés selon sa santé. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

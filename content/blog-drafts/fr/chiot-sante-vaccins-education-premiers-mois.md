@@ -617,6 +617,6 @@ Oui. La visite à domicile évite le transport et la salle d'attente, ce qui est
 
 Avec de la patience, de la cohérence et un bon suivi vétérinaire, votre chiot deviendra un adulte équilibré et en bonne santé.
 
-> 🐾 **Les vaccins et le bilan de votre chiot, sans stress.** Un vétérinaire se déplace chez vous pour la première visite et les vaccins, ou vous répond en vidéo pour toutes vos questions sur sa santé. → [**Réserver une visite à domicile**](/fr/fr/veterinaire-a-domicile) · [Téléconseil à partir de 20 €](/fr/fr/teleconsultation-veterinaire)
+> 🐾 **Les vaccins et le bilan de votre chiot, sans stress.** Un vétérinaire se déplace chez vous pour la première visite et les vaccins, ou vous répond en vidéo pour toutes vos questions sur sa santé. → [**Réserver une visite à domicile**](/fr/fr/veterinaire-a-domicile) · [Téléconseil{? à partir de {video}?}](/fr/fr/teleconsultation-veterinaire)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

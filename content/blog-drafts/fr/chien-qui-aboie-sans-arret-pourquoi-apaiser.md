@@ -700,6 +700,6 @@ Oui. En **téléconseil**, un vétérinaire peut analyser des vidéos de votre c
 - Ne criez pas, ne punissez pas, et évitez les **colliers anti-aboiements**.
 - L'**anxiété de séparation** et les **peurs** importantes méritent l'aide d'un vétérinaire.
 
-> 🐾 **Votre chien aboie sans arrêt et vous ne savez plus quoi faire ?** Un vétérinaire fait le point avec vous en vidéo : analyse de vos vidéos, recherche d'une douleur, et un premier plan d'action adapté à votre chien. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Votre chien aboie sans arrêt et vous ne savez plus quoi faire ?** Un vétérinaire fait le point avec vous en vidéo : analyse de vos vidéos, recherche d'une douleur, et un premier plan d'action adapté à votre chien. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

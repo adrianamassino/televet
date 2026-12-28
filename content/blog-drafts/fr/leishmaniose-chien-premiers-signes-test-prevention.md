@@ -659,6 +659,6 @@ Oui, pour vous conseiller sur la prévention, préparer un voyage, faire le poin
 - Le **traitement** est souvent efficace sur les signes, mais **long**, avec un **suivi à vie**.
 - Prévention : **répulsif adapté**, chien **rentré le soir**, **vaccin** à discuter avec le vétérinaire.
 
-> 🐾 **Vous partez dans le Sud avec votre chien, ou un signe vous inquiète ?** Un vétérinaire fait le point avec vous en vidéo : prévention, signes à surveiller, résultats d'analyses. Si un examen ou une prise de sang sont nécessaires, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Vous partez dans le Sud avec votre chien, ou un signe vous inquiète ?** Un vétérinaire fait le point avec vous en vidéo : prévention, signes à surveiller, résultats d'analyses. Si un examen ou une prise de sang sont nécessaires, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*

@@ -737,6 +737,6 @@ Il peut être désorienté, un peu triste ou plus calme les premiers jours. Acco
 
 Quelques jours de patience avec la collerette, c'est la meilleure garantie d'une cicatrisation rapide et sans complication.
 
-> 🐾 **Un doute sur la cicatrice de votre chien ou sur sa collerette ?** Montrez la plaie en vidéo à un vétérinaire, qui vous dira si tout évolue bien ou s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Contrôle à domicile](/fr/fr/veterinaire-a-domicile)
+> 🐾 **Un doute sur la cicatrice de votre chien ou sur sa collerette ?** Montrez la plaie en vidéo à un vétérinaire, qui vous dira si tout évolue bien ou s'il faut consulter rapidement. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Contrôle à domicile](/fr/fr/veterinaire-a-domicile)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire.*

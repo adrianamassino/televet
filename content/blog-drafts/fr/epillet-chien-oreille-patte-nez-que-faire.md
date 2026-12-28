@@ -643,6 +643,6 @@ Oui, pour évaluer l'urgence. En **téléconseil**, un vétérinaire observe vot
 - **Aucun médicament humain** sans avis vétérinaire.
 - Prévention : **éviter** les herbes sèches, **inspecter** et **brosser** après chaque sortie, **couper les poils** des zones à risque.
 
-> 🐾 **Votre chien secoue la tête, éternue ou lèche une patte après la promenade ?** Un vétérinaire évalue la situation avec vous en vidéo et vous dit s'il faut consulter tout de suite. Si un examen est nécessaire, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil à partir de 20 €**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
+> 🐾 **Votre chien secoue la tête, éternue ou lèche une patte après la promenade ?** Un vétérinaire évalue la situation avec vous en vidéo et vous dit s'il faut consulter tout de suite. Si un examen est nécessaire, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chiens](/fr/fr/veterinaire-chiens)
 
 *Cet article est une information générale. Il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*
