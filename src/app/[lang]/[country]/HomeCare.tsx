@@ -1,4 +1,4 @@
-import { CareSymbol, HeartLine, HeroPair, PetMark, PetTrail } from "@/components/CareArt";
+import { CareSymbol, HeroPair, PetMark, PetTrail } from "@/components/CareArt";
 import { ArrowRight, CircleCheck, Hospital, House, Video } from "lucide-react";
 import { CONSULT_CATEGORIES, consultName, consultCategoryName } from "@/lib/consult-catalog";
 import { pick } from "@/lib/pick";
@@ -65,9 +65,8 @@ export function HomeCare({ lang, country, copy, heroAlt }: {
           </ul>
           <picture>
             <source media="(max-width: 760px)" srcSet="/brand/home/mobile-hero-chien-chat.webp" width={852} height={297} />
-            <img src="/brand/home/hero-chien-chat.webp" alt={heroAlt} width={317} height={258} fetchPriority="high" />
+            <img src="/brand/home/hero-chien-chat.webp" alt={heroAlt} width={317} height={282} fetchPriority="high" />
           </picture>
-          <HeartLine />
         </div>
       </section>
 
