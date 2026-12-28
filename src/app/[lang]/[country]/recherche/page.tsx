@@ -20,6 +20,8 @@ import { HOME } from "../home-copy";
 import { sr } from "./copy";
 import ResultsMap, { type MapPoint } from "@/components/ResultsMap";
 import { speciesName, treats } from "@/lib/species";
+import { builtDirectory, type DirListing } from "@/lib/directory-built";
+import { slugify } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 type P = { params: Promise<{ lang: string; country: string }>; searchParams: Promise<{ q?: string; type?: string; when?: string; lang?: string; sp?: string }> };
@@ -135,6 +137,24 @@ export default async function Results({ params, searchParams }: P) {
     .map((c, i) => ({ id: `r-${c.p.slug}`, n: i + 1, name: c.p.name, lat: c.p.lat!, lng: c.p.lng!, href: `${base}/veterinaire/${c.p.slug}`, sub: [c.p.postal_code, c.p.city].filter(Boolean).join(" ") }));
   const pinOf = new Map(pins.map((x) => [x.id, x.n]));
   const city = raw.replace(/\d+/g, "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+  // Clinics of the directory for the place searched (Adriana, 28/12/2026: a search in a town with no Televet vet must not look
+  // empty). Read from the files written at build time, never from the database. Not shown for a video search.
+  const dnorm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const TOWN_ALIASES: Record<string, string[]> = { AR: ["caba=ciudad autonoma de buenos aires", "capital federal=ciudad autonoma de buenos aires", "buenos aires=ciudad autonoma de buenos aires"] };
+  let dirHits: DirListing[] = [], dirTown = "";
+  if (raw.trim() && type !== "video") {
+    const dir = await builtDirectory(cc).catch(() => null);
+    if (dir) {
+      const qn = dnorm(raw.replace(/\d+/g, ""));
+      const wanted = [qn, ...(TOWN_ALIASES[cc] ?? []).filter((x) => x.startsWith(`${qn}=`)).map((x) => x.split("=")[1])].filter(Boolean);
+      const towns = [...dir.byTown.entries()].filter(([, ls]) => wanted.includes(dnorm(ls[0].city ?? "")));
+      const loose = towns.length ? towns : qn.length >= 3 ? [...dir.byTown.entries()].filter(([, ls]) => dnorm(ls[0].city ?? "").includes(qn)) : [];
+      const taken = new Set(groups.flatMap((g) => g.cards.map((c) => c.p.slug)));
+      const all = loose.flatMap(([, ls]) => ls).filter((l) => !taken.has(l.slug));
+      dirHits = all.slice(0, 12);
+      dirTown = loose.length ? [...loose].sort((x, y) => y[1].length - x[1].length)[0][0] : "";
+    }
+  }
   const SEC: Record<string, [string, string]> = { video: [s.secV, s.secVd], home: [s.secH, s.secHd], clinic: [s.secC, ""] };
 
   // monogram when there is no logo: the meaningful words of the name ("Dr Léa Moreau" → LM, "Clinique des Deux Rives" → DR), in one of four brand tints
@@ -292,6 +312,14 @@ export default async function Results({ params, searchParams }: P) {
                 : <p className="rs-none">{g.k === "video" ? s.noVideo : s.noHome}</p>}
             </section>;
           })}
+          {dirHits.length > 0 && <section className="rs-group" id="rs-directory">
+            <header><h2>{s.dirTitle}</h2><p>{s.dirText}</p></header>
+            <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: 10 }}>
+              {dirHits.map((l) => <li key={l.slug} className="rs-note" style={{ margin: 0 }}><h3 style={{ margin: 0 }}><a href={`${base}/annuaire/${slugify(l.city ?? "")}/${l.slug}`}>{l.name}</a></h3>
+                <p style={{ margin: "4px 0 0" }}><MapPin size={16} aria-hidden /> {[l.address, l.postal_code, l.city].filter(Boolean).join(", ")}</p></li>)}
+            </ul>
+            {dirTown && <p><a className="rs-book" href={`${base}/annuaire/${dirTown}`}>{s.dirBtn}</a></p>}
+          </section>}
           <p className="rs-urgent"><Cross size={20} aria-hidden />{s.urgent}</p>
         </div>
         <aside className="rs-aside">
