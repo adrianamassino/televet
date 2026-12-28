@@ -79,7 +79,7 @@ Ce sont elles qui posent problème :
 - une **hospitalisation** de plusieurs jours ;
 - une **maladie chronique** qui demande un traitement à vie : allergie, diabète, maladie cardiaque, insuffisance rénale, arthrose.
 
-Une consultation coûte quelques dizaines d'euros, mais une chirurgie avec hospitalisation, ou une maladie chronique soignée pendant des années, peut représenter **plusieurs centaines, voire plusieurs milliers d'euros**. C'est contre ce type de dépense que l'assurance est conçue.
+Une consultation reste une dépense modeste, mais une chirurgie avec hospitalisation, ou une maladie chronique soignée pendant des années, peut représenter **une somme sans commune mesure**. C'est contre ce type de dépense que l'assurance est conçue.
 
 ### Le facteur âge
 
@@ -119,14 +119,14 @@ Prenons un exemple simple pour comprendre le mécanisme.
 Imaginons, à titre d'exemple fictif, un contrat avec :
 
 - un taux de remboursement de 80 % ;
-- une franchise de 50 € par an ;
-- un plafond annuel de 2 000 €.
+- une franchise annuelle, c'est-à-dire une petite somme fixe retirée une fois par an ;
+- un plafond annuel, c'est-à-dire un montant maximal remboursé par an.
 
-Votre chien a une facture de 600 € pour une maladie. Le calcul est :
+Votre chien a une facture de taille moyenne pour une maladie. Le calcul se fait en trois temps :
 
-- 600 € moins la franchise de 50 € = 550 € ;
-- 80 % de 550 € = **440 € remboursés** ;
-- il vous reste **160 €** à payer, en plus de vos cotisations.
+- la franchise est d'abord retirée de la facture ;
+- le contrat rembourse **80 % du reste**, soit près des trois quarts de la facture de départ ;
+- il vous reste **un peu plus du quart** de la facture à payer, en plus de vos cotisations.
 
 Les règles exactes varient d'un contrat à l'autre : certains appliquent la franchise par acte, d'autres par an, et l'ordre de calcul peut différer. Lisez toujours les exemples donnés dans les conditions générales.
 
@@ -169,34 +169,34 @@ Si vous pouvez faire face sereinement à une grosse dépense, l'assurance est un
 
 ## 7. Exemple 1 : un jeune chien en bonne santé
 
-Prenons un exemple fictif, avec des chiffres arrondis pour faciliter le calcul.
+Prenons un exemple fictif, raisonné en **proportions** plutôt qu'en montants : les tarifs changent d'un contrat et d'une année à l'autre, pas la logique du calcul.
 
-- Cotisation : **25 € par mois**, soit 300 € par an.
-- Taux de remboursement : 80 %, plafond annuel : 2 000 €, franchise : 50 € par an.
+- Cotisation : une **mensualité fixe**, payée toute l'année.
+- Taux de remboursement : 80 %, avec un plafond annuel et une franchise annuelle.
 - Le chien ne tombe pas malade pendant trois ans, et n'a que ses soins de routine, non couverts.
 
-Sur trois ans, vous avez payé **900 € de cotisations** et reçu **0 € de remboursement**. Si vous aviez mis 25 € par mois de côté, vous auriez 900 € disponibles.
+Sur trois ans, vous avez payé **trente-six mensualités** et n'avez reçu **aucun remboursement**. Si vous aviez mis la même somme de côté chaque mois, elle serait entièrement disponible.
 
 Ce scénario est fréquent chez les jeunes chiens en bonne santé. Il ne signifie pas que l'assurance était « inutile » : pendant ces trois ans, vous étiez protégé contre un risque qui ne s'est pas réalisé.
 
 ## 8. Exemple 2 : une chirurgie imprévue
 
-Même contrat fictif. La deuxième année, votre chien se rompt un ligament du genou et doit être opéré. La facture totale, examens, chirurgie et suivi compris, s'élève, dans cet exemple, à **2 000 €**.
+Même contrat fictif. La deuxième année, votre chien se rompt un ligament du genou et doit être opéré. La facture totale, examens, chirurgie et suivi compris, est **lourde** : dans cet exemple, elle équivaut à plus de six années de cotisations.
 
-- Remboursement : 2 000 € moins 50 € de franchise = 1 950 €, × 80 % = **1 560 €** remboursés.
-- Reste à charge : **440 €**.
-- Cotisations payées sur deux ans : 600 €.
+- Remboursement : la franchise est retirée, puis 80 % du reste sont remboursés, soit **près des quatre cinquièmes** de la facture.
+- Reste à charge : **un peu plus d'un cinquième** de la facture.
+- Cotisations payées sur deux ans : vingt-quatre mensualités, soit moins d'un tiers de la facture.
 
-Bilan : vous avez dépensé 600 € + 440 € = **1 040 €**, au lieu de 2 000 € sans assurance. Ici, l'assurance a joué pleinement son rôle.
+Bilan : cotisations et reste à charge réunis, vous avez dépensé **environ la moitié** de ce que la chirurgie aurait coûté sans assurance. Ici, l'assurance a joué pleinement son rôle.
 
 **Mais attention** : si ce problème était survenu pendant le délai de carence, ou si le contrat excluait cette chirurgie la première année, ou si le plafond était plus bas, le résultat aurait été très différent. D'où l'importance de lire les conditions.
 
 ## 9. Exemple 3 : une maladie chronique
 
-Toujours avec le même contrat fictif, votre chien développe à 6 ans une maladie chronique, comme une allergie ou une maladie cardiaque, qui coûte dans cet exemple **1 200 € par an** en consultations, examens et traitements.
+Toujours avec le même contrat fictif, votre chien développe à 6 ans une maladie chronique, comme une allergie ou une maladie cardiaque, qui entraîne **chaque année** une dépense importante en consultations, examens et traitements : dans cet exemple, l'équivalent de quatre années de cotisations.
 
-- Chaque année : 1 200 € moins 50 € = 1 150 €, × 80 % = **920 €** remboursés.
-- Reste à charge annuel : **280 €**, plus la cotisation.
+- Chaque année : la franchise est retirée, puis 80 % du reste sont remboursés, soit **plus des trois quarts** des frais.
+- Reste à charge annuel : **moins d'un quart** des frais, plus la cotisation.
 
 Sur plusieurs années, l'assurance peut représenter une aide importante. **Mais trois points doivent être vérifiés** :
 
@@ -206,11 +206,11 @@ Sur plusieurs années, l'assurance peut représenter une aide importante. **Mais
 
 ## 10. Exemple 4 : des petits soucis à répétition
 
-Reprenons notre contrat fictif, mais avec une **franchise de 30 € par acte** au lieu d'une franchise annuelle. Votre chien, sujet aux otites, consulte quatre fois dans l'année, pour une facture de 70 € à chaque fois.
+Reprenons notre contrat fictif, mais avec une **franchise par acte** au lieu d'une franchise annuelle. Votre chien, sujet aux otites, consulte quatre fois dans l'année, pour de petites factures ; la franchise par acte représente ici un peu moins de la moitié de chacune.
 
-- Pour chaque consultation : 70 € moins 30 € = 40 €, × 80 % = **32 € remboursés**.
-- Sur l'année : 4 × 32 € = **128 € remboursés**, pour 280 € de frais.
-- Avec une franchise annuelle de 50 €, le remboursement aurait été de (280 € − 50 €) × 80 % = **184 €**.
+- Pour chaque consultation : la franchise est retirée, puis 80 % du reste sont remboursés, soit **moins de la moitié** de la facture.
+- Sur l'année : la franchise a été retirée **quatre fois**, et moins de la moitié des frais vous est remboursée.
+- Avec la franchise annuelle du contrat de départ, retirée **une seule fois**, le remboursement aurait atteint **environ les deux tiers** des frais.
 
 Pour un chien qui consulte souvent pour de petits problèmes, le **type de franchise** compte donc beaucoup. À l'inverse, pour un chien rarement malade, c'est surtout le **plafond** qui fera la différence le jour d'un gros problème.
 
@@ -292,11 +292,11 @@ Un problème détecté tôt coûte souvent beaucoup moins cher qu'une maladie d�
 
 Toujours à titre d'exemple fictif, vous souhaitez assurer votre chien de 9 ans, qui a déjà eu des problèmes de peau.
 
-- La cotisation proposée est nettement plus élevée que pour un jeune chien, par exemple **50 € par mois**, soit 600 € par an.
+- La cotisation proposée est nettement plus élevée que pour un jeune chien : dans cet exemple, **le double**.
 - Les **problèmes de peau** déjà connus sont **exclus**.
 - Le contrat prévoit une **augmentation** de la cotisation avec l'âge.
 
-Si votre chien développe une nouvelle maladie, par exemple une maladie cardiaque, l'assurance pourra aider. Mais si les problèmes à venir sont surtout liés à sa peau, elle ne remboursera rien sur ce point. Dans ce cas, comparez sérieusement avec une **épargne dédiée** de 50 € par mois, qui reste à votre disposition quelle que soit la cause des soins.
+Si votre chien développe une nouvelle maladie, par exemple une maladie cardiaque, l'assurance pourra aider. Mais si les problèmes à venir sont surtout liés à sa peau, elle ne remboursera rien sur ce point. Dans ce cas, comparez sérieusement avec une **épargne dédiée** du même montant mensuel, qui reste à votre disposition quelle que soit la cause des soins.
 
 ## 18. Piège n° 1 : le délai de carence
 
@@ -549,7 +549,7 @@ L'épargne demande de la régularité, mais elle a l'avantage de la souplesse : 
 
 De plus en plus de contrats d'assurance santé animale prennent en charge, totalement ou en partie, la **téléconsultation vétérinaire**. Vérifiez ce point dans votre contrat.
 
-Un [téléconseil vétérinaire](/fr/fr/teleconsultation-veterinaire), à partir de 20 €, peut aussi vous aider à savoir si un problème nécessite une consultation rapide ou peut attendre, à préparer vos questions, ou à faire le point sur la prévention adaptée à votre chien. Ce n'est pas une alternative à l'assurance, mais un outil complémentaire pour mieux maîtriser vos dépenses de santé, sans jamais retarder un examen nécessaire.
+Un [téléconseil vétérinaire](/fr/fr/teleconsultation-veterinaire){?, à partir de {video},?} peut aussi vous aider à savoir si un problème nécessite une consultation rapide ou peut attendre, à préparer vos questions, ou à faire le point sur la prévention adaptée à votre chien. Ce n'est pas une alternative à l'assurance, mais un outil complémentaire pour mieux maîtriser vos dépenses de santé, sans jamais retarder un examen nécessaire.
 
 Pour certains chiens âgés, anxieux ou difficiles à transporter, la [visite vétérinaire à domicile](/fr/fr/veterinaire-a-domicile) est aussi une option : renseignez-vous auprès de votre assureur pour savoir si les frais de déplacement sont pris en charge.
 
@@ -621,7 +621,7 @@ Ce point vous permettra de choisir la solution la plus adaptée, et d'éviter d'
 
 ### Combien coûte une mutuelle pour chien ?
 
-Le prix varie beaucoup selon la race, l'âge, la formule et l'assureur. Selon les comparateurs, les formules les plus simples démarrent autour d'une dizaine à une vingtaine d'euros par mois, et les formules complètes, ou pour des races exposées, coûtent nettement plus.
+Le prix varie beaucoup selon la race, l'âge, la formule et l'assureur. Les formules les plus simples restent une petite mensualité ; les formules complètes, ou celles proposées pour des races exposées, coûtent nettement plus. Demandez plusieurs devis pour votre chien.
 
 ### Une mutuelle chien est-elle obligatoire ?
 

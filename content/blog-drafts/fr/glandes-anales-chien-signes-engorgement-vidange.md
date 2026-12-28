@@ -500,16 +500,16 @@ Ces gestes ne remplacent pas une consultation en cas de signe anormal, mais ils 
 
 ## 39. Combien coûte une vidange des glandes anales ?
 
-Le prix varie selon la région, le vétérinaire, le gabarit du chien et la complexité de la situation. À titre indicatif, les fourchettes publiées en France en 2025 se situent autour de :
+Le prix varie selon la région, le vétérinaire, le gabarit du chien et la complexité de la situation. Les tarifs vétérinaires étant libres en France, voici ce qui compose le plus souvent la facture :
 
-| Acte | Fourchette indicative |
+| Acte | Ce qu'il faut savoir |
 | --- | --- |
-| Consultation vétérinaire | 35 à 60 € |
-| Vidange des glandes anales | 20 à 50 € |
-| Soins locaux | 10 à 30 € |
-| Chirurgie d'ablation des sacs anaux | 300 à 600 € |
+| Consultation vétérinaire | Le poste de base : elle permet d'examiner le chien et de confirmer l'origine de la gêne |
+| Vidange des glandes anales | Un geste court, souvent réalisé pendant la consultation |
+| Soins locaux | Ils s'ajoutent en cas d'irritation ou d'infection |
+| Chirurgie d'ablation des sacs anaux | De loin le poste le plus élevé : anesthésie, intervention et suivi |
 
-Une vidange réalisée au cours d'une consultation déjà prévue, par exemple pour un rappel de vaccin, évite souvent un rendez-vous supplémentaire. En cas d'infection, d'abcès ou de récidives, les soins et les contrôles s'ajoutent. Ces montants sont **indicatifs** : demandez un devis à votre vétérinaire. *Ces informations ne constituent pas un conseil financier.*
+Une vidange réalisée au cours d'une consultation déjà prévue, par exemple pour un rappel de vaccin, évite souvent un rendez-vous supplémentaire. En cas d'infection, d'abcès ou de récidives, les soins et les contrôles s'ajoutent. Pour connaître le montant, demandez un **devis** à votre vétérinaire. *Ces informations ne constituent pas un conseil financier.*
 
 ## 40. Aider un chien anxieux à mieux vivre les soins
 

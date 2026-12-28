@@ -31,8 +31,10 @@ a `content/blog/<lingua>/` con la data del giorno e `reviewed_by` / `reviewed_at
 commit su `main` (che pubblica). Resta bozza, con il motivo scritto nel log del job:
 
 - una bozza il cui testo è cambiato dopo l'approvazione;
-- una bozza che cita un importo scritto a mano (oggi otto bozze francesi su assicurazioni, vaccini, sterilizzazione…):
-  sul sito non ha il pulsante «approvo», solo la richiesta di correzione;
+- una bozza che cita un importo scritto a mano: sul sito non ha il pulsante «approvo», solo la richiesta di
+  correzione. Dal 28 dicembre 2026 nessuna bozza ne contiene (tolti, su richiesta di Adriana, dalle otto bozze
+  francesi su assicurazioni, vaccini, sterilizzazione…) e un test lo fa rispettare: un prezzo Televet si scrive
+  con il segnaposto, un prezzo di mercato non si cita;
 - una bozza il cui indirizzo è già quello di un articolo.
 
 Una bozza mai approvata non viene mai spostata: niente si pubblica in blocco. Dopo la pubblicazione, nel foglio

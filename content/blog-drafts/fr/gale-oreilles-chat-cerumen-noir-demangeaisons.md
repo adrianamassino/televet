@@ -421,7 +421,7 @@ Les chats dont l'**immunité est affaiblie**, par exemple par le FIV ou le FeLV,
 
 ## 18. Combien coûte la prise en charge d'une gale des oreilles ?
 
-Les tarifs vétérinaires sont **libres** en France et varient selon la région, la clinique et la situation. À titre indicatif, une consultation de médecine générale coûte souvent entre **30 et 60 €**, auxquels peuvent s'ajouter l'examen du cérumen au microscope et le prix des traitements. Le coût total dépend surtout :
+Les tarifs vétérinaires sont **libres** en France et varient selon la région, la clinique et la situation. À la consultation peuvent s'ajouter l'examen du cérumen au microscope et le prix des traitements. Le coût total dépend surtout :
 
 - du **nombre d'animaux** à traiter dans le foyer ;
 - du **type de produit** choisi et du nombre d'applications ;

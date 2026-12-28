@@ -1,6 +1,6 @@
 ---
 title: "Prix d'un vaccin pour chat : ce qui fait varier la facture"
-description: "Combien coûte un vaccin pour chat ? Typhus, coryza, leucose, rage, passeport : fourchettes de prix 2026, rappels et ce qui fait varier la facture."
+description: "Combien coûte un vaccin pour chat ? Typhus, coryza, leucose, rage, passeport : ce qui compose la facture, les rappels et ce qui la fait varier."
 lang: fr
 slug: "prix-vaccin-chat-ce-qui-fait-varier-la-facture"
 published: 2026-12-05T18:30:00.000Z
@@ -9,23 +9,23 @@ author: "Adriana de Televet"
 category: "Santé chat"
 cover: "https://images.unsplash.com/photo-1774279922369-755504a8b495?ixlib=rb-4.1.0#ar=3130x2075"
 ---
-Le prix d'un **vaccin pour chat** se situe le plus souvent entre **40 et 90 € par séance**, consultation comprise, d'après les fourchettes observées en France en 2025 et 2026. Ce chiffre ne raconte pourtant qu'une partie de l'histoire. La facture dépend des **maladies couvertes** (les « valences »), de l'**âge** du chat, de son **mode de vie**, de la **ville** où vous habitez, du **type de structure** et des actes réalisés le même jour, comme l'identification ou le passeport. La **première année d'un chaton** coûte nettement plus cher que les rappels d'un adulte, et un **rappel oublié** peut obliger à tout recommencer.
+Le prix d'un **vaccin pour chat** n'est pas le même d'une clinique à l'autre : en France, les honoraires vétérinaires sont libres, et une séance comprend presque toujours la consultation et l'examen clinique en plus du vaccin. Un seul chiffre ne raconterait de toute façon qu'une partie de l'histoire. La facture dépend des **maladies couvertes** (les « valences »), de l'**âge** du chat, de son **mode de vie**, de la **ville** où vous habitez, du **type de structure** et des actes réalisés le même jour, comme l'identification ou le passeport. La **première année d'un chaton** coûte nettement plus cher que les rappels d'un adulte, et un **rappel oublié** peut obliger à tout recommencer.
 
-Ce guide vous donne des **fourchettes de prix réalistes**, explique ce que vous payez vraiment pendant une consultation vaccinale et détaille les situations où la facture grimpe : chaton, chat qui sort, voyage, retard de rappel. Vous y trouverez aussi des pistes concrètes pour **maîtriser le budget sans rogner sur la protection** de votre chat. Les montants cités sont indicatifs : en France, chaque vétérinaire fixe librement ses tarifs.
+Ce guide explique ce que vous payez vraiment pendant une consultation vaccinale et détaille les situations où la facture grimpe : chaton, chat qui sort, voyage, retard de rappel. Vous y trouverez aussi des pistes concrètes pour **maîtriser le budget sans rogner sur la protection** de votre chat. Vous n'y trouverez pas de grille chiffrée : en France, chaque vétérinaire fixe librement ses tarifs, et seul le devis de votre clinique fait foi.
 
 ![Femme tenant contre elle un chat à poil long à la maison : le prix d'un vaccin pour chat fait partie du budget santé de chaque année](https://images.unsplash.com/photo-1774279922369-755504a8b495?ixlib=rb-4.1.0#ar=3130x2075 "unsplash:blackbird_ii:Lei Hwang")
 
-> **L'essentiel.** Une séance de vaccination coûte en général **40 à 90 €**, examen clinique compris. Un rappel **typhus + coryza** se situe souvent entre **50 et 70 €**, un rappel qui inclut la **leucose** entre **70 et 90 €**, et le vaccin contre la **rage** entre **50 et 70 €**. La **primo-vaccination** d'un chaton, faite de plusieurs injections, revient souvent à **110 à 225 €** la première année. Pour voyager, il faut ajouter l'**identification** (souvent 60 à 80 €) et le **passeport** (15 à 30 €). Aucun vaccin n'est obligatoire pour un chat qui reste en France, sauf la rage pour passer une frontière. Le **typhus** et le **coryza** restent pourtant recommandés pour **tous les chats**, même ceux qui ne sortent jamais. Le prix varie surtout selon les **valences**, la **région**, la **structure** et le **rythme des rappels**, à adapter avec votre vétérinaire au mode de vie de votre chat.
+> **L'essentiel.** Il n'existe **pas de tarif officiel** : chaque clinique fixe ses prix, et une séance de vaccination comprend en général la **consultation**, l'**examen clinique** et le **vaccin**. Un rappel **typhus + coryza** est la formule la moins chère ; ajouter la **leucose** ou la **rage** augmente la facture. La **primo-vaccination** d'un chaton, faite de plusieurs injections, rend la **première année** nettement plus coûteuse que les suivantes. Pour voyager, il faut ajouter l'**identification** et le **passeport**. Aucun vaccin n'est obligatoire pour un chat qui reste en France, sauf la rage pour passer une frontière. Le **typhus** et le **coryza** restent pourtant recommandés pour **tous les chats**, même ceux qui ne sortent jamais. Le prix varie surtout selon les **valences**, la **région**, la **structure** et le **rythme des rappels**, à adapter avec votre vétérinaire au mode de vie de votre chat.
 
 | Le prix d'un vaccin pour chat en bref | Repères |
 | --- | --- |
-| Séance de vaccination | 40 à 90 €, consultation comprise |
-| Rappel typhus + coryza (TC) | 50 à 70 € environ |
-| Rappel avec leucose (TCL) | 70 à 90 € environ |
-| Vaccin contre la rage | 50 à 70 € environ |
-| Primo-vaccination du chaton | 110 à 225 € la première année |
-| Passeport européen | 15 à 30 € |
-| Identification par puce | 60 à 80 € en moyenne |
+| Séance de vaccination | Consultation et examen clinique compris ; tarif libre, à demander à votre clinique |
+| Rappel typhus + coryza (TC) | La formule de base, la moins chère |
+| Rappel avec leucose (TCL) | Plus cher que le rappel de base |
+| Vaccin contre la rage | Une séance à part, ou une valence ajoutée au rappel |
+| Primo-vaccination du chaton | Plusieurs séances : l'année la plus coûteuse |
+| Passeport européen | Un petit poste, payé une seule fois |
+| Identification par puce | Un acte à part, payé une seule fois |
 | Vaccins obligatoires en France | Aucun, sauf la rage pour voyager |
 | Vaccins essentiels | Typhus et coryza, pour tous les chats |
 | Selon le mode de vie | Leucose, chlamydiose, rage |
@@ -34,34 +34,34 @@ Ce guide vous donne des **fourchettes de prix réalistes**, explique ce que vous
 
 ## 1. Combien coûte un vaccin pour chat en 2026 ?
 
-Il n'existe **pas de tarif officiel**. En France, les honoraires vétérinaires sont libres : chaque clinique fixe ses prix selon ses charges, son emplacement, son équipement et le temps qu'elle consacre à chaque rendez-vous. En croisant les grilles publiées par des cliniques, des comparateurs et des assureurs, on obtient néanmoins des fourchettes assez cohérentes d'une source à l'autre.
+Il n'existe **pas de tarif officiel**. En France, les honoraires vétérinaires sont libres : chaque clinique fixe ses prix selon ses charges, son emplacement, son équipement et le temps qu'elle consacre à chaque rendez-vous. Les grilles publiées par des cliniques, des comparateurs et des assureurs changent d'une année à l'autre : plutôt que de retenir un chiffre, mieux vaut comprendre comment les actes se classent entre eux.
 
-### Les fourchettes de prix observées
+### Du moins cher au plus cher
 
-| Acte | Fourchette indicative |
+| Acte | Où il se situe |
 | --- | --- |
-| Séance de vaccination, consultation comprise | 40 à 90 € |
-| Rappel typhus + coryza (TC) | 50 à 70 € |
-| Rappel typhus + coryza + rage (TCR) | 55 à 70 € |
-| Rappel typhus + coryza + leucose (TCL) | 70 à 90 € |
-| Protocole complet avec leucose et rage (TCLR) | 80 à 90 €, parfois plus |
-| Vaccin contre la rage seul | 50 à 70 € |
-| Valence chlamydiose ajoutée | environ 15 € de plus |
-| Primo-vaccination du chaton | 110 à 225 € la première année |
-| Passeport européen | 15 à 30 € |
-| Identification par puce électronique | 60 à 80 € en moyenne |
+| Séance de vaccination, consultation comprise | Le prix de départ de toute la grille |
+| Rappel typhus + coryza (TC) | La formule de base |
+| Rappel typhus + coryza + rage (TCR) | Un peu au-dessus de la formule de base |
+| Rappel typhus + coryza + leucose (TCL) | Nettement au-dessus de la formule de base |
+| Protocole complet avec leucose et rage (TCLR) | Le rappel le plus cher |
+| Vaccin contre la rage seul | Proche d'un rappel de base, consultation comprise |
+| Valence chlamydiose ajoutée | Un petit supplément |
+| Primo-vaccination du chaton | Le plus souvent deux à trois séances la première année |
+| Passeport européen | Un petit poste, payé une seule fois |
+| Identification par puce électronique | Un acte à part, payé une seule fois |
 
-Ces montants comprennent en général la **consultation**, l'**examen clinique** et le **vaccin**. Ils ne comprennent pas les actes ajoutés le même jour, comme un test de dépistage, un traitement antiparasitaire ou la pose d'une puce, qui sont facturés à part. Ils ne tiennent pas compte non plus d'éventuels frais de déplacement pour une visite à domicile.
+Le prix annoncé pour une séance comprend en général la **consultation**, l'**examen clinique** et le **vaccin**. Il ne comprend pas les actes ajoutés le même jour, comme un test de dépistage, un traitement antiparasitaire ou la pose d'une puce, qui sont facturés à part. Il ne tient pas compte non plus d'éventuels frais de déplacement pour une visite à domicile.
 
 ### Une seule injection, plusieurs maladies
 
 Un détail surprend souvent : ajouter une maladie au vaccin ne fait pas doubler la facture. Les vaccins du chat sont le plus souvent **combinés**, c'est-à-dire qu'une seule injection protège contre plusieurs maladies à la fois. Le typhus et le coryza sont presque toujours associés. La leucose, la chlamydiose ou la rage peuvent être ajoutées selon les besoins du chat.
 
-Comme la consultation représente une grande partie du prix, une valence supplémentaire coûte généralement **de quelques euros à une vingtaine d'euros** de plus, alors qu'une visite séparée se paie entièrement. C'est l'une des raisons pour lesquelles il vaut mieux **réfléchir au protocole complet** avec votre vétérinaire plutôt que d'ajouter les vaccins au coup par coup.
+Comme la consultation représente une grande partie du prix, une valence supplémentaire ne représente généralement qu'un **petit supplément**, alors qu'une visite séparée se paie entièrement. C'est l'une des raisons pour lesquelles il vaut mieux **réfléchir au protocole complet** avec votre vétérinaire plutôt que d'ajouter les vaccins au coup par coup.
 
 ### Pourquoi deux factures peuvent tant différer
 
-Pour le même vaccin, l'écart entre deux cliniques peut atteindre plusieurs dizaines d'euros. Plusieurs raisons l'expliquent :
+Pour le même vaccin, l'écart entre deux cliniques peut être sensible. Plusieurs raisons l'expliquent :
 
 - les **loyers et les charges**, nettement plus élevés en Île-de-France et dans les grandes villes ;
 - la **durée de la consultation**, qui va d'un rendez-vous rapide à un vrai bilan de vingt ou trente minutes ;
@@ -118,7 +118,7 @@ Le coryza regroupe des infections du nez, de la gorge et des yeux, dues surtout 
 
 ### La chlamydiose
 
-La chlamydiose est due à une bactérie qui touche surtout les **yeux**, avec des conjonctivites tenaces. Sa valence est souvent proposée aux chats qui vivent en **collectivité** : élevages, refuges, foyers avec de nombreux chats. Elle ajoute en général une quinzaine d'euros à la facture et n'est pas utile à tous les chats.
+La chlamydiose est due à une bactérie qui touche surtout les **yeux**, avec des conjonctivites tenaces. Sa valence est souvent proposée aux chats qui vivent en **collectivité** : élevages, refuges, foyers avec de nombreux chats. Elle ajoute un petit supplément à la facture et n'est pas utile à tous les chats.
 
 ### La leucose féline (FeLV)
 
@@ -162,7 +162,7 @@ Le calendrier exact est fixé par votre vétérinaire selon l'âge du chaton au 
 
 ### Combien prévoir pour la première année ?
 
-Selon le nombre de séances et les maladies couvertes, la primo-vaccination d'un chaton revient le plus souvent à **110 à 225 €**, d'après les fourchettes publiées en 2026. Le premier rappel, prévu entre 6 mois et 1 an, s'y ajoute s'il tombe dans la même année. La facture monte si l'on ajoute la **leucose** et son test de dépistage, la **chlamydiose** ou la **rage**.
+Selon le nombre de séances et les maladies couvertes, la primo-vaccination d'un chaton représente le plus souvent **deux à trois séances** facturées la première année, là où un adulte n'en a en général qu'une. Le premier rappel, prévu entre 6 mois et 1 an, s'y ajoute s'il tombe dans la même année. La facture monte si l'on ajoute la **leucose** et son test de dépistage, la **chlamydiose** ou la **rage**.
 
 Cette dépense se concentre sur quelques mois. Pour l'anticiper, le plus simple est de demander à la clinique, dès la première visite, le **calendrier complet** et le **prix de chaque étape**. Vous saurez exactement combien prévoir et à quel moment.
 
@@ -172,7 +172,7 @@ Cette dépense se concentre sur quelques mois. Pour l'anticiper, le plus simple 
 
 D'autres actes tombent souvent la même année que la primo-vaccination. Mieux vaut les intégrer au budget dès le départ :
 
-- l'**identification**, obligatoire en France pour les chats nés après le 1er janvier 2012 dès l'âge de 7 mois, et avant tout don ou vente : comptez **60 à 80 €** en moyenne pour une puce électronique, un peu moins quand elle est posée lors d'une autre visite ;
+- l'**identification**, obligatoire en France pour les chats nés après le 1er janvier 2012 dès l'âge de 7 mois, et avant tout don ou vente : la pose d'une puce électronique est un acte à part, souvent un peu moins cher quand elle est faite lors d'une autre visite ;
 - le **test de dépistage** de la leucose, souvent associé à celui du FIV, avant la vaccination contre la leucose ;
 - la **protection contre les vers et les parasites externes**, à adapter au poids et au mode de vie du chaton avec votre vétérinaire ;
 - la **stérilisation**, souvent programmée dans les premiers mois de vie, qui fait l'objet d'un devis à part.
@@ -197,13 +197,13 @@ En France, les pratiques varient d'une clinique à l'autre. La bonne approche co
 
 ### Ce que cela change pour le budget
 
-| Rythme des rappels | Coût indicatif |
+| Rythme des rappels | Ce que cela change |
 | --- | --- |
-| Typhus + coryza chaque année | 50 à 70 € par an |
-| Typhus + coryza tous les trois ans | environ 17 à 23 € par an en moyenne |
-| Typhus + coryza + leucose chaque année | 70 à 90 € par an |
+| Typhus + coryza chaque année | Une séance de base par an |
+| Typhus + coryza tous les trois ans | La même séance, trois fois moins souvent |
+| Typhus + coryza + leucose chaque année | Une séance plus chère chaque année |
 
-Ces calculs ne portent que sur la vaccination. **Espacer les rappels ne signifie pas espacer les visites** : la plupart des vétérinaires recommandent un bilan de santé chaque année, et souvent plus fréquent chez le chat âgé. Un chat qui ne vient plus que tous les trois ans perd le bénéfice du dépistage précoce, et c'est souvent là que les vraies dépenses commencent.
+Ces comparaisons ne portent que sur la vaccination. **Espacer les rappels ne signifie pas espacer les visites** : la plupart des vétérinaires recommandent un bilan de santé chaque année, et souvent plus fréquent chez le chat âgé. Un chat qui ne vient plus que tous les trois ans perd le bénéfice du dépistage précoce, et c'est souvent là que les vraies dépenses commencent.
 
 ### Le rappel, une occasion de faire le point
 
@@ -221,7 +221,7 @@ En revanche, un chat strictement d'intérieur, qui vit seul ou avec des chats te
 
 ### Le budget d'un chat d'intérieur
 
-Pour un chat d'intérieur adulte en bonne santé, le budget vaccinal se situe le plus souvent entre **une vingtaine et soixante-dix euros par an**, selon que le vétérinaire propose un rappel annuel ou plus espacé. C'est l'un des postes de santé les plus faciles à prévoir, à condition de ne pas laisser passer les dates.
+Pour un chat d'intérieur adulte en bonne santé, le budget vaccinal se résume le plus souvent à **une séance de base**, chaque année ou moins souvent selon que le vétérinaire propose un rappel annuel ou plus espacé. C'est l'un des postes de santé les plus faciles à prévoir, à condition de ne pas laisser passer les dates.
 
 ## 7. Chat qui sort : la leucose change la facture
 
@@ -235,7 +235,7 @@ Un chat qui sort croise d'autres chats, se bat parfois, partage des gamelles che
 - La **première vaccination** contre la leucose comprend en général **deux injections** à quelques semaines d'intervalle, souvent combinées avec le typhus et le coryza.
 - Les **rappels** suivent ensuite un rythme fixé selon le vaccin utilisé et le niveau d'exposition du chat.
 
-Côté budget, un rappel qui inclut la leucose se situe le plus souvent entre **70 et 90 €**. C'est une vingtaine d'euros de plus qu'un rappel typhus + coryza seul, pour une protection contre une maladie grave et incurable.
+Côté budget, un rappel qui inclut la leucose coûte **plus cher** qu'un rappel typhus + coryza seul. L'écart reste modeste au regard de la protection apportée contre une maladie grave et incurable.
 
 ### Les autres dépenses d'un chat qui sort
 
@@ -258,12 +258,12 @@ Lorsque le rappel de rage est fait **avant la date d'expiration** inscrite dans 
 
 ### Le budget d'un premier départ
 
-| Étape | Prix indicatif |
+| Étape | À savoir |
 | --- | --- |
-| Identification par puce électronique | 60 à 80 € |
-| Vaccin contre la rage | 50 à 70 € |
-| Passeport européen | 15 à 30 € |
-| Total pour un premier départ | environ 125 à 180 € |
+| Identification par puce électronique | À faire avant le vaccin contre la rage, ou le même jour ; payée une seule fois |
+| Vaccin contre la rage | Une séance, consultation comprise |
+| Passeport européen | Délivré par le vétérinaire, payé une seule fois |
+| Total pour un premier départ | Les trois postes s'additionnent : demandez un devis global |
 
 Pour un chat déjà identifié et vacciné, le budget se réduit au prix du passeport et des rappels de rage, dont la durée de validité dépend du vaccin utilisé et figure dans le passeport.
 
@@ -411,7 +411,7 @@ On évite en général de vacciner une **chatte gestante**, car certains vaccins
 Maîtriser le budget des vaccins ne veut pas dire faire l'impasse sur la protection. Voici les leviers les plus efficaces.
 
 1. **Demandez le prix au moment de réserver**, en précisant les maladies contre lesquelles votre chat doit être vacciné. Une clinique peut vous répondre en quelques secondes.
-2. **Regroupez les actes** quand c'est possible. Poser la puce lors d'une visite déjà prévue coûte en général un peu moins cher que de prendre un rendez-vous rien que pour elle : une estimation publiée en 2026 évoque environ 67 € dans le premier cas contre 74 € dans le second.
+2. **Regroupez les actes** quand c'est possible. Poser la puce lors d'une visite déjà prévue coûte en général un peu moins cher que de prendre un rendez-vous rien que pour elle.
 3. **Faites le tri dans les valences** avec votre vétérinaire. Un chat d'appartement seul n'a en général pas besoin du vaccin contre la leucose, ni de la rage s'il ne voyage pas.
 4. **Discutez du rythme des rappels**. Pour un chat adulte à faible risque, certains vaccins peuvent être espacés, selon le produit utilisé et l'avis du vétérinaire.
 5. **Ne laissez pas passer les rappels**. Un retard important peut obliger à recommencer avec deux injections au lieu d'une.
@@ -433,18 +433,18 @@ Avant de compter sur un remboursement, vérifiez dans votre contrat :
 - les éventuelles **limites d'âge** à la souscription ;
 - la **franchise** et le **taux de remboursement** appliqués.
 
-Comparez aussi le **montant annuel de la cotisation** avec ce que le forfait rembourse réellement. Pour un chat d'intérieur dont les vaccins coûtent quelques dizaines d'euros par an, le forfait prévention seul ne justifie pas forcément une assurance : son intérêt se mesure surtout à la couverture des maladies et des accidents. Ces informations sont générales : elles ne constituent pas un conseil en assurance ni un conseil financier.
+Comparez aussi le **montant annuel de la cotisation** avec ce que le forfait rembourse réellement. Pour un chat d'intérieur dont les vaccins se limitent à une séance de base, le forfait prévention seul ne justifie pas forcément une assurance : son intérêt se mesure surtout à la couverture des maladies et des accidents. Ces informations sont générales : elles ne constituent pas un conseil en assurance ni un conseil financier.
 
 ## 16. Exemples de budgets vaccinaux selon le profil du chat
 
-Pour vous aider à vous projeter, voici des ordres de grandeur pour des profils courants. Ils reposent sur les fourchettes citées plus haut et restent **indicatifs** : votre vétérinaire adaptera le protocole à votre chat.
+Pour vous aider à vous projeter, voici ce qui pèse sur le budget pour des profils courants. Ces repères restent **indicatifs** : votre vétérinaire adaptera le protocole à votre chat.
 
-| Profil | Vaccins habituels | Budget indicatif |
+| Profil | Vaccins habituels | Ce qui pèse sur le budget |
 | --- | --- | --- |
-| Chaton, première année | Primo-vaccination typhus + coryza, parfois leucose | 110 à 225 €, hors identification |
-| Chat d'intérieur adulte, faible risque | Typhus + coryza | environ 17 à 70 € par an selon le rythme |
-| Chat qui sort | Typhus + coryza + leucose | 70 à 90 € par an |
-| Chat qui voyage | Son protocole habituel + rage | 50 à 70 € par rappel de rage, passeport 15 à 30 € une fois |
+| Chaton, première année | Primo-vaccination typhus + coryza, parfois leucose | Le plus souvent deux à trois séances, plus l'identification |
+| Chat d'intérieur adulte, faible risque | Typhus + coryza | Une séance de base, chaque année ou moins souvent selon le protocole |
+| Chat qui sort | Typhus + coryza + leucose | Une séance plus chère chaque année |
+| Chat qui voyage | Son protocole habituel + rage | Les rappels de rage, et le passeport une seule fois |
 
 ### Le chaton qui arrive à la maison
 
@@ -506,7 +506,7 @@ Ce conseil ne remplace pas l'examen clinique et ne permet pas de poser un diagno
 
 ### Quel est le prix moyen d'un vaccin pour chat ?
 
-Comptez le plus souvent **40 à 90 € par séance**, consultation comprise. Un rappel typhus + coryza se situe souvent entre 50 et 70 €, un rappel avec leucose entre 70 et 90 €. Les prix varient selon la région, la structure et les valences choisies.
+Il n'existe pas de tarif officiel : les honoraires sont libres et varient selon la région, la structure et les valences choisies. Une séance comprend en général la consultation, l'examen clinique et le vaccin ; un rappel typhus + coryza coûte moins cher qu'un rappel qui inclut la leucose. Demandez le tarif à votre clinique.
 
 ### Le vaccin du chat est-il obligatoire en France ?
 
@@ -518,15 +518,15 @@ En général vers **8 semaines**, parfois dès 6 semaines selon les situations. 
 
 ### Combien coûte la primo-vaccination d'un chaton ?
 
-Le plus souvent **110 à 225 €** pour la série d'injections de la première année, selon le nombre de séances et les maladies couvertes. L'identification, un test de dépistage ou la rage s'ajoutent si nécessaire.
+Elle représente le plus souvent **deux à trois séances** la première année, selon le protocole et les maladies couvertes : c'est l'année la plus coûteuse. L'identification, un test de dépistage ou la rage s'ajoutent si nécessaire.
 
 ### Combien coûte le vaccin contre la rage pour un chat ?
 
-En général **50 à 70 €**, consultation comprise. Pour voyager, il faut aussi que le chat soit identifié par puce, avant ou le jour même du vaccin, et qu'il ait un passeport européen.
+Son prix est proche de celui d'un rappel de base, consultation comprise, et varie selon la clinique. Pour voyager, il faut aussi que le chat soit identifié par puce, avant ou le jour même du vaccin, et qu'il ait un passeport européen.
 
 ### Combien coûte un passeport pour chat ?
 
-Le passeport européen coûte le plus souvent **15 à 30 €**. Pour un premier départ avec puce, vaccin contre la rage et passeport, comptez environ **125 à 180 €** au total.
+Le passeport européen est un petit poste, payé une seule fois. Pour un premier départ, trois postes s'additionnent : la puce, le vaccin contre la rage et le passeport. Demandez un devis global à votre clinique.
 
 ### Faut-il vraiment faire un rappel tous les ans ?
 
@@ -558,10 +558,10 @@ Oui, pour préparer la vaccination : lire le carnet, planifier les rappels, choi
 
 ## À retenir
 
-- Une séance de vaccination coûte en général **40 à 90 €**, examen clinique compris.
-- Un rappel **typhus + coryza** coûte souvent **50 à 70 €**, un rappel avec **leucose** **70 à 90 €**, le vaccin contre la **rage** **50 à 70 €**.
-- La **première année** d'un chaton est la plus chère : **110 à 225 €** pour la primo-vaccination.
-- Pour voyager : puce, vaccin contre la rage et passeport, soit environ **125 à 180 €** pour un premier départ.
+- Une séance de vaccination comprend en général la **consultation**, l'**examen clinique** et le **vaccin** : il n'existe pas de tarif officiel.
+- Un rappel **typhus + coryza** est la formule la moins chère ; la **leucose** et la **rage** font monter la facture.
+- La **première année** d'un chaton est la plus chère : la primo-vaccination demande plusieurs séances.
+- Pour voyager : puce, vaccin contre la rage et passeport s'additionnent pour un premier départ.
 - **Typhus** et **coryza** sont recommandés pour tous les chats, même d'intérieur ; leucose et rage dépendent du mode de vie.
 - Les prix varient selon les **valences**, la **région**, la **structure** et le **rythme des rappels**.
 - Un **rappel oublié** trop longtemps peut faire doubler la facture.
@@ -569,4 +569,4 @@ Oui, pour préparer la vaccination : lire le carnet, planifier les rappels, choi
 
 > 🐾 **Un chaton à vacciner, un rappel à prévoir ou un voyage en vue ?** Un vétérinaire vous aide en vidéo à faire le point sur le carnet de votre chat, à planifier ses vaccins et à préparer les démarches. Pour la vaccination elle-même, une visite à domicile peut être organisée selon les disponibilités. → [**Prendre rendez-vous — téléconseil{? à partir de {video}?}**](/fr/fr/teleconsultation-veterinaire) · [Visite à domicile](/fr/fr/veterinaire-a-domicile) · [Nos vétérinaires pour chats](/fr/fr/veterinaire-chats)
 
-*Cet article est une information générale. Les prix indiqués sont des fourchettes observées en France en 2025 et 2026, données à titre indicatif : ils varient selon les structures et les régions. Cet article ne constitue pas un conseil en assurance ni un conseil financier, et il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*
+*Cet article est une information générale. Les tarifs vétérinaires sont libres en France : ils varient selon les structures et les régions, et seul le devis de votre clinique fait foi. Cet article ne constitue pas un conseil en assurance ni un conseil financier, et il ne remplace pas l'examen de votre animal par un vétérinaire. En cas de signe d'urgence, contactez immédiatement un vétérinaire ou un service de garde.*
