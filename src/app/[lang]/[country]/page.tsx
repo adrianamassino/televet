@@ -171,11 +171,8 @@ export default async function OwnerHome({ params }: P) {
           </div>
         </section>
 
-        <section className="more-wrap more-duo more-faq" aria-labelledby="faq-h">
-          <div>
-            <h2 id="faq-h">{A.faqH}</h2>
-            <img src="/brand/companions.webp" alt="" width={590} height={302} loading="lazy" />
-          </div>
+        <section className="more-wrap more-faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">{A.faqH}</h2>
           <div>
             {faqItems.slice(0, 6).map(question)}
             {faqItems.length > 6 && <details className="more-fold more-questions">

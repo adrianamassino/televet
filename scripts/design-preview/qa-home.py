@@ -11,6 +11,8 @@ def check_layout(page, locale):
     page.goto(f"{BASE}/{locale}")
     expect(page.locator(".care-pets")).to_be_visible()
     page.evaluate("document.fonts.ready")
+    expect(page.locator(".more-faq img, .more-faq picture")).to_have_count(0)
+    expect(page.locator(".care-hero picture")).to_have_count(1)
     expect(page.locator(".care-symbol")).to_have_count(13)
     expect(page.locator(".care-species svg.pet-mark")).to_have_count(6)
     expect(page.locator(".home-more section")).to_have_count(8 if page.locator(".more-guides").count() else 7)
@@ -28,6 +30,12 @@ def check_layout(page, locale):
           if (innerWidth <= 760) {
             const [trust, photo, animals] = rects('.care-trust, .care-stage picture, .care-pets');
             if (trust.bottom > photo.y + 1 || photo.bottom > animals.y + 1) problems.push('mobile order');
+          }
+          if (innerWidth <= 700) {
+            const [cat] = rects('.foot-walk');
+            const groups = rects('.foot-group');
+            if (cat.top < groups.at(-1).bottom || cat.bottom > rects('.foot-end')[0].top)
+              problems.push('footer illustration overlaps navigation');
           }
           if (document.documentElement.scrollWidth > innerWidth) problems.push('horizontal overflow');
           for (const el of document.querySelectorAll('.site-header .in,.care a,.care-topic,.care-trust li,.foot-group')) {

@@ -1921,7 +1921,7 @@ main.wrap.profile .anchor-nav a{min-height:44px}
  .foot-brand img{width:140px}
  .foot-brand p{font-size:13px;margin:6px 0;max-width:73%}
  .foot-groups{display:block;padding:0 20px}
- .foot-top{padding-bottom:50px}
+ .foot-top{padding-bottom:clamp(70px,18vw,80px)}
  .foot-group{padding:0;border-left:0;border-bottom:1px solid var(--foot-line)}
  .foot-group:last-child{border:0}
  .tv-footer .foot-group h2{margin:0!important;font-size:16px!important}
@@ -1951,7 +1951,7 @@ main.wrap.profile .anchor-nav a{min-height:44px}
 }
 .foot-sleep .heart-line{position:absolute;width:24%;right:5%;top:-9%;color:var(--care-stroke);transform:rotate(12deg)}
 .foot-paw{position:absolute;bottom:4%;right:2%;width:9%;max-width:125px}
-.foot-walk,.foot-companions,.foot-bird{display:none}
+.foot-walk,.foot-wave,.foot-companions,.foot-bird{display:none}
 @media(max-width:1110px){
  .foot-group:first-child::before,.foot-sleep{display:none}
  .foot-companions{display:block}
@@ -1965,8 +1965,8 @@ main.wrap.profile .anchor-nav a{min-height:44px}
  .foot-pair,.foot-paw{display:none}
  .foot-bird{display:block;position:absolute;right:0;bottom:0;height:96%;max-width:33%}
  .foot-hill{width:42%;height:39%}
- .foot-walk{display:block;position:absolute;bottom:15px;left:50%;width:160px;transform:translateX(-50%)}
- .foot-trail::before{content:"";position:absolute;inset:auto -12% -30px;width:124%;height:52px;background:var(--foot-light);border-radius:52% 62% 0 0}
+ .foot-wave{display:block;position:absolute;inset:auto 0 0;width:100%;height:39px}
+ .foot-walk{display:block;position:absolute;bottom:clamp(15px,calc(45px - 7vw),22px);left:53%;width:clamp(155px,42vw,184px);transform:translateX(-50%)}
 }
 .foot-short{display:none}
 .foot-group:first-child h2 svg:last-child{fill:none}
@@ -1990,7 +1990,6 @@ main.wrap.profile .anchor-nav a{min-height:44px}
 @media(max-width:700px){
  .foot-brand{min-height:clamp(90px,21vw,104px)}
  .foot-brand p{max-width:67%;font-size:clamp(12px,3.3vw,15px)}
- .foot-top{padding-bottom:62px}
  .foot-group:nth-child(4) li:not(:last-child) a{white-space:normal;display:flex;margin:0;padding:8px 0 8px 29px}
  .foot-group:first-child:not(:last-child){border-bottom:1px solid var(--foot-line)}
  .foot-end nav a{min-height:44px;display:grid;align-items:center}
@@ -2499,8 +2498,8 @@ body:has(.rs .find-tools) .sticky-cta,body:has(.find-tools details[open]) #chat-
 #about-h{margin-top:calc(var(--more-space) * .68)}
 #about-h div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--more-gap);margin-top:1.65em;text-align:left}
 #about-h p{padding:1.55em;border-radius:var(--care-radius);background:white;box-shadow:var(--care-shadow)}
-.more-faq{align-items:start;grid-template-columns:36% minmax(0,1fr)}
-.more-faq img{margin-top:2em;border-radius:var(--care-radius);max-width:420px}
+.more-faq{max-width:920px}
+.more-faq h2{margin-bottom:clamp(22px,3vw,40px)}
 .more-faq details:first-child{margin:0}
 .more-faq summary{font-size:1em}
 .more-dir{background:var(--care-mint)}
@@ -2549,8 +2548,6 @@ body:has(.home-more) .sticky-cta{display:none}
  .more-story .more-checks{text-align:left;width:fit-content;margin:1em auto 0}
  .more-story figcaption{padding:.5em 1em}
  .more-story figure img{max-width:320px}
- .more-faq img{margin-top:1em;width:60%}
- .more-faq summary{font-size:1em}
  .more-towns a{padding:.5em .9em}
  .more-guides>ul a{display:grid;grid-template-columns:25% 1fr auto;align-items:center}
  .more-guides>ul img{height:100%;aspect-ratio:auto;min-height:116px;border-radius:18px 0 0 18px}
