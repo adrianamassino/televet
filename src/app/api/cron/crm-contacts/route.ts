@@ -1,7 +1,7 @@
 import { isCronRequest } from "@/lib/cron-auth";
 import { adminClient } from "@/lib/supabase";
 import { importContacts } from "@/lib/crm";
-import { CRM_COLLECT, cleanCollected } from "@/lib/crm-collect";
+import { CRM_COLLECT, cleanCollected, townsFromDirectory } from "@/lib/crm-collect";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +9,8 @@ export const dynamic = "force-dynamic";
  * POST /api/cron/crm-contacts { country, source, rows } — clinic contacts found by the repository's collecting job
  * (scripts/collect-contacts.ts) enter the CRM. Only that job can call it (its short-lived GitHub token), only for the
  * countries open to collection, and every row is checked again here. A contact already known keeps its status and
- * history: the import only adds the new labels.
+ * history: the import only adds the new labels and fills what was empty (town, phone). When the map gives no town for
+ * a clinic, the one of our directory is used.
  */
 export async function POST(req: Request) {
   if (!(await isCronRequest(req))) return new Response("unauthorized", { status: 401 });
@@ -20,7 +21,9 @@ export async function POST(req: Request) {
   const rows = cleanCollected(b.rows, country);
   if (!rows.length) return Response.json({ received: 0, added: 0, updated: 0, known: 0 });
   try {
-    const r = await importContacts(adminClient(), rows, { country, source: String(b.source ?? "").replace(/[<>]/g, "").trim().slice(0, 80) || "Raccolta automatica" });
+    const db = adminClient();
+    await townsFromDirectory(db, country, rows).catch(() => 0);   // a contact without its town is still a contact
+    const r = await importContacts(db, rows, { country, source: String(b.source ?? "").replace(/[<>]/g, "").trim().slice(0, 80) || "Raccolta automatica" });
     return Response.json({ received: rows.length, ...r });
   } catch (e) { return Response.json({ error: (e as Error).message.slice(0, 200) }, { status: 500 }); }
 }

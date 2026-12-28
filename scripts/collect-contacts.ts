@@ -40,7 +40,8 @@ async function token(): Promise<string> {
   return ((await r.json()) as { value: string }).value;
 }
 
-type Row = { email: string; organization: string; city?: string; phone?: string; tags: string[] };
+/** ref: the clinic on the map ("node/123"), so that the site can take the town from the directory when the map gives none. */
+type Row = { email: string; organization: string; city?: string; phone?: string; ref?: string; tags: string[] };
 async function send(country: string, source: string, rows: Row[]) {
   const sum = { received: 0, added: 0, updated: 0, known: 0 };
   for (let i = 0; i < rows.length; i += 300) {
@@ -56,14 +57,14 @@ async function country(cc: string) {
   const rule = CRM_COLLECT[cc];
   if (!rule) { console.log(`${cc}: not open to collection (a first e-mail needs consent there, or the country was not decided yet): skipped`); return; }
   const vets = (await byArea(cc, `nwr["amenity"="veterinary"]`)).filter((e: El) => e.tags?.name);
-  const fromMap: Row[] = [], toRead: { name: string; city?: string; phone?: string; site: string; mail?: string }[] = [];
+  const fromMap: Row[] = [], toRead: { name: string; city?: string; phone?: string; ref: string; site: string; mail?: string }[] = [];
   for (const e of vets) {
     const t = e.tags!, name = t.name.trim().slice(0, 160), city = t["addr:city"]?.trim() || undefined, phone = (t.phone ?? t["contact:phone"])?.trim() || undefined;
-    const site = (t.website ?? t["contact:website"])?.trim().split(/[;\s]/)[0];
+    const site = (t.website ?? t["contact:website"])?.trim().split(/[;\s]/)[0], ref = `${e.type}/${e.id}`;
     const mail = emailsIn(`${t.email ?? ""} ${t["contact:email"] ?? ""}`).find((m) => !rule.genericOnly || (isGeneric(m) && !WEBMAIL.test(m.split("@")[1])));
     // a clinic with an address on the map and a site: the site is still read, for the two service labels
-    if (site && hostOf(site)) toRead.push({ name, city, phone, site, mail });
-    else if (mail) fromMap.push({ email: mail, organization: name, city, phone, tags: ["clinica", "osm", ...serviceTags(name)] });
+    if (site && hostOf(site)) toRead.push({ name, city, phone, ref, site, mail });
+    else if (mail) fromMap.push({ email: mail, organization: name, city, phone, ref, tags: ["clinica", "osm", ...serviceTags(name)] });
   }
   console.log(`${cc}: ${vets.length} clinics on the map, ${fromMap.length + toRead.filter((c) => c.mail).length} with an e-mail there, ${toRead.length} with a website to read`);
 
@@ -71,15 +72,15 @@ async function country(cc: string) {
   const byHost = new Map<string, typeof toRead>();
   for (const c of toRead) { const h = hostOf(c.site)!; (byHost.get(h) ?? byHost.set(h, []).get(h)!).push(c); }
   const hosts = [...byHost.values()], robots = new Map<string, string | null>(), fromSites: Row[] = [];
-  let read = 0, blocked = 0, pages = 0, next = 0;
+  let read = 0, closed = 0, unreachable = 0, pages = 0, next = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {
     while (next < hosts.length) {
       const list = hosts[next++];
       for (const [i, c] of list.entries()) {
-        const r = i < 40 ? await readSite(c.site, c.name, get, { genericOnly: rule.genericOnly, pause: () => wait(1200), robots }) : { email: null, tags: serviceTags(c.name), pages: 0, blocked: false };
-        pages += r.pages; if (r.blocked) blocked++;
-        if (c.mail) fromMap.push({ email: c.mail, organization: c.name, city: c.city, phone: c.phone, tags: ["clinica", "osm", ...r.tags] });
-        else if (r.email) fromSites.push({ email: r.email, organization: c.name, city: c.city, phone: c.phone, tags: ["clinica", "sito", ...r.tags] });
+        const r = i < 40 ? await readSite(c.site, c.name, get, { genericOnly: rule.genericOnly, pause: () => wait(1200), robots }) : { email: null, tags: serviceTags(c.name), pages: 0, blocked: false, unreachable: false };
+        pages += r.pages; if (r.unreachable) unreachable++; else if (r.blocked) closed++;
+        if (c.mail) fromMap.push({ email: c.mail, organization: c.name, city: c.city, phone: c.phone, ref: c.ref, tags: ["clinica", "osm", ...r.tags] });
+        else if (r.email) fromSites.push({ email: r.email, organization: c.name, city: c.city, phone: c.phone, ref: c.ref, tags: ["clinica", "sito", ...r.tags] });
         if (++read % 250 === 0) console.log(`${cc}: ${read}/${toRead.length} sites read`);
         if (i < 40) await wait(1200);
       }
@@ -87,7 +88,7 @@ async function country(cc: string) {
   }));
   const seen = new Set<string>(), once = (rows: Row[]) => rows.filter((r) => !seen.has(r.email) && seen.add(r.email));
   const mapRows = once(fromMap), siteRows = once(fromSites), all = [...mapRows, ...siteRows], count = (tag: string) => all.filter((r) => r.tags.includes(tag)).length;
-  console.log(`${cc}: ${read} sites read (${pages} pages, ${blocked} closed to robots); ${mapRows.length} addresses from the map, ${siteRows.length} more from the sites; home visits ${count("domicilio")}, telemedicine ${count("telemedicina")}`);
+  console.log(`${cc}: ${read} sites read (${pages} pages; ${closed} closed to robots, ${unreachable} not answering); ${mapRows.length} addresses from the map, ${siteRows.length} more from the sites; home visits ${count("domicilio")}, telemedicine ${count("telemedicina")}`);
   if (DRY) { console.log(`${cc}: dry run, nothing sent (${all.length} contacts)`); return; }
   const a = await send(cc, "OpenStreetMap (contatto pubblicato dalla clinica)", mapRows), b = await send(cc, "Sito web della clinica", siteRows);
   console.log(`${cc}: CRM — ${a.added + b.added} new contacts, ${a.known + b.known} already there (${a.updated + b.updated} with new labels)`);

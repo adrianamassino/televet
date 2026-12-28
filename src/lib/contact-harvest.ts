@@ -97,14 +97,15 @@ export function serviceTags(name: string, pageText = ""): string[] {
 }
 
 export type Page = { ok: boolean; status: number; text: string; url: string };
-export type SiteRead = { email: string | null; tags: string[]; pages: number; blocked: boolean };
+/** blocked: the site was left alone (its robots.txt says no, or could not be read). unreachable: the server did not answer (robots.txt or home page). */
+export type SiteRead = { email: string | null; tags: string[]; pages: number; blocked: boolean; unreachable: boolean };
 /**
  * Reads one clinic's site: robots.txt first, then the home page, then at most two contact pages when the home page
  * shows no address. `get` fetches a page (the script gives the real one, the tests a fake one); `pause` waits between
  * two requests to the same site. A site whose robots.txt cannot be read because the server fails is left alone.
  */
 export async function readSite(site: string, name: string, get: (url: string) => Promise<Page>, o: { genericOnly?: boolean; pause?: () => Promise<void>; robots?: Map<string, string | null> } = {}): Promise<SiteRead> {
-  const out: SiteRead = { email: null, tags: serviceTags(name), pages: 0, blocked: false };
+  const out: SiteRead = { email: null, tags: serviceTags(name), pages: 0, blocked: false, unreachable: false };
   let home: URL; try { home = new URL(/^https?:\/\//i.test(site) ? site : `https://${site}`); } catch { return out; }
   if (!/^https?:$/.test(home.protocol) || !/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(home.hostname)) return out; // a public host name, never an address or a local name
   const cache = o.robots ?? new Map<string, string | null>();
@@ -115,9 +116,9 @@ export async function readSite(site: string, name: string, get: (url: string) =>
   }
   const robots = cache.get(home.host);
   const may = (u: URL) => robots != null && robotsAllows(robots, u.pathname + u.search);
-  if (!may(home)) { out.blocked = true; return out; }
+  if (!may(home)) { out.blocked = true; out.unreachable = robots == null; return out; }
   const first = await get(home.href); out.pages++;
-  if (!first.ok) return out;
+  if (!first.ok) { out.unreachable = first.status === 0 || first.status >= 500; return out; }
   out.tags = serviceTags(name, first.text);
   const found = emailsIn(first.text);
   out.email = pickEmail(found, home.href, o);
