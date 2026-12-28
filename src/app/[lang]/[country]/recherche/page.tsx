@@ -40,7 +40,7 @@ export default async function Results({ params, searchParams }: P) {
   const { lang, country } = await params; const sp = await searchParams;
   const cc = country.toUpperCase(), t = pick(HOME, lang, country), s = sr(lang, country), base = `/${lang}/${country}`;
   if (!COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang)) notFound();
-  const raw = (sp.q ?? "").trim().slice(0, 80), type = (TYPES as readonly string[]).includes(sp.type ?? "") ? sp.type! : "";
+  const raw = sp.type === "video" ? "" : (sp.q ?? "").trim().slice(0, 80), type = (TYPES as readonly string[]).includes(sp.type ?? "") ? sp.type! : "";
   const db = adminClient();
   let list: Row[] = [];
   try {
