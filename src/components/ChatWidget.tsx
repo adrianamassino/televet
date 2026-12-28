@@ -65,10 +65,10 @@ export default function ChatWidget() {
         const fab = document.querySelector(".tvc-fab");
         if (!fab) return;
         const rect = fab.getBoundingClientRect();
-        const targets = ".book-card .btn, .profile-book, .rs-book, .rs-time, .sticky-cta, .claim-dock, .fab";
+        const targets = ".book-card .btn, .profile-book, .rs-book, .rs-time, .sticky-cta, .claim-dock, .fab, .care a, .care button";
         // Hit testing keeps the cost independent of the number of provider cards.
-        setObstructsAction([rect.top, rect.top + rect.height / 2, rect.bottom - 1].some(y =>
-          [rect.left, rect.right - 1].some(x =>
+        setObstructsAction([rect.top - 6, rect.top + rect.height / 2, rect.bottom - 1].some(y =>
+          [rect.left, rect.left + rect.width / 2, rect.right - 1].some(x =>
             document.elementsFromPoint(x, y).some(el => el.closest(targets)))));
       });
     };
@@ -97,7 +97,7 @@ export default function ChatWidget() {
       setCovered(visible.size > 0);
     });
     setCovered(false);
-    document.querySelectorAll(".care, .tv-footer").forEach(el => observer.observe(el));
+    document.querySelectorAll(".care-hero, .care-pets, .tv-footer").forEach(el => observer.observe(el));
     return () => { observer.disconnect(); clearTimeout(timeout); window.removeEventListener("scroll",collapse); };
   }, [path]);
   const [msgs, setMsgs] = useState<Msg[]>([]);
