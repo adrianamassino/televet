@@ -4,17 +4,17 @@ import { BookingDialog } from "./BookingDialog";
 import { Video, House, Hospital, Stethoscope, ChevronRight } from "lucide-react";
 import { SpeciesSelect } from "@/components/SpeciesPicker";
 import { useEffect, useMemo, useState } from "react";
-import { loadStripe } from "@stripe/stripe-js";
+import { type Stripe, type StripeElements, loadStripe } from "@stripe/stripe-js";
 import { VI } from "@/components/VI";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { errText, signInWithEmail, signInWithProvider, signUpWithEmail, supabaseBrowser } from "@/lib/auth-client";
-import { ZERO_DECIMAL } from "@/lib/countries";
+import { getCountry, ZERO_DECIMAL } from "@/lib/countries";
 import { track } from "@/lib/track";
 import { brazilian } from "@/lib/brazilian";
 import { clearDraft, loadDraft, petChoice, saveDraft, tabStore } from "@/lib/booking-draft";
 
 /**
- * Choose a service and slot, authenticate, then collect animal and eligibility details.
+ * Collect visit details before sign-in. Validate payment before creating a pet or booking.
  * Authentication never submits a booking. The API requires a pet ID before payment.
  */
 export interface SvcIn { id: string; type: "video" | "home" | "clinic" | "expertise"; name: string | null; duration: number; price: number; currency: string; onlinePayment: boolean }
@@ -25,6 +25,22 @@ type Pet = { id: string; name: string; species: string };
 type Filled = { svc: SvcIn; slot: Slot; petId: string; petName: string; species: string; motive: string; address: string; access: string; consent: boolean };
 
 const T_BR = brazilian(T.pt), X_BR = brazilian(X.pt);
+function DeferredCheckout({ t, busy, valid, submit, children, back }: {
+  t: typeof T.en; busy: boolean; valid: boolean; children: React.ReactNode; back: React.ReactNode;
+  submit: (payment: { stripe: Stripe; elements: StripeElements }) => Promise<void>;
+}) {
+  const stripe = useStripe(), elements = useElements();
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState("");
+  return <>
+    <PaymentElement onReady={() => setReady(true)} onLoadError={e => setError(e.error.message ?? t.err)} />
+    {error && <p role="alert">{error}</p>}
+    {children}
+    <p>{back} <button className="btn" disabled={busy || !valid || !ready || !stripe || !elements}
+      onClick={() => stripe && elements && submit({ stripe, elements })}>{busy ? t.paying : t.pay}</button></p>
+  </>;
+}
+
 function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void; onErr: (m: string) => void }) {
   const stripe = useStripe(), elements = useElements(); const [busy, setBusy] = useState(false);
   return <form onSubmit={async (e) => { e.preventDefault(); if (!stripe || !elements) return; setBusy(true);
@@ -48,7 +64,7 @@ export default function BookingFlow({ lang, country, slug, practiceName, practit
   const slot0: Slot | null = svc0 && preslot && !Number.isNaN(Date.parse(preslot)) && Date.parse(preslot) > Date.now()
     ? { start: new Date(preslot).toISOString(), end: new Date(Date.parse(preslot) + svc0.duration * 60000).toISOString(), day: new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(preslot)) } : null;
   useEffect(() => { track("booking_start", { service: svc0?.type }); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once per booking page
-  const [step, setStep] = useState<"svc" | "slot" | "details" | "auth" | "pay" | "done">(slot0 ? "auth" : svc0 ? "slot" : "svc");
+  const [step, setStep] = useState<"svc" | "slot" | "visit" | "details" | "auth" | "pay" | "done">(slot0 ? "visit" : svc0 ? "slot" : "svc");
   const [svc, setSvc] = useState<SvcIn | undefined>(svc0);
   const [slots, setSlots] = useState<Slot[] | null>(null), [slot, setSlot] = useState<Slot | null>(slot0), [offset, setOffset] = useState(0), [allTimes, setAllTimes] = useState(false);
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [signedIn, setSignedIn] = useState(false);
@@ -151,19 +167,23 @@ export default function BookingFlow({ lang, country, slug, practiceName, practit
     setBusy(false);
   }
   /** Sends the request for a signed-in owner (creating the animal if it is new), then payment or the final screen. */
-  async function send(v: Filled, known: Pet[] = pets) {
+  async function send(v: Filled, payment?: { stripe: Stripe; elements: StripeElements }) {
     setBusy(true); setMsg("");
     try {
       const sb = supabaseBrowser();
       const { data: s } = await sb.auth.getSession();
       if (!s.session) { setBusy(false); setStep("auth"); return; }
-      const pet = petChoice(known, v.petId, v.petName);
+      if (payment) {
+        const { error } = await payment.elements.submit();
+        if (error) throw error;
+      }
+      const pet = petChoice(pets, v.petId, v.petName);
       if (!pet) { setBusy(false); setStep("details"); return; }
       let pid: string;
       if ("id" in pet) pid = pet.id;
       else {
         const { data: p, error } = await sb.from("pets").insert({ owner_id: s.session.user.id, name: pet.create, species: v.species }).select("id").single(); if (error) throw error;
-        pid = p.id; setPets([...known, { id: pid, name: pet.create, species: v.species }]); setPetId(pid); // a second try reuses it
+        pid = p.id; setPets([...pets, { id: pid, name: pet.create, species: v.species }]); setPetId(pid); // a second try reuses it
       }
       const r = await fetch("/api/bookings", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${s.session.access_token}` },
         body: JSON.stringify({ serviceId: v.svc.id, practitionerId, start: v.slot.start, petId: pid, motive: v.motive || undefined, address: v.svc.type === "home" ? v.address : undefined, accessNotes: v.access || undefined, transcriptConsent: v.svc.type === "video" ? v.consent : undefined }) });
@@ -172,25 +192,48 @@ export default function BookingFlow({ lang, country, slug, practiceName, practit
       track("booking_sent", { service: v.svc.type }); // request created (the payment, if any, comes next)
       if (!j.bookingId) setMsg(t.retry);
       else if (!j.payment) setStep("done");
-      else if (j.payment.provider === "stripe") { setSecret(j.payment.clientSecret); setPrice(typeof j.total === "number" ? j.total : v.svc.price); setStep("pay"); }
+      else if (j.payment.provider === "stripe") {
+        const total = typeof j.total === "number" ? j.total : v.svc.price;
+        setSecret(j.payment.clientSecret);
+        setPrice(total);
+        // Reuse the server intent for retries and show any revised quote before authorisation.
+        if (!payment || total !== v.svc.price) setStep("pay");
+        else {
+          try {
+            const result = await payment.stripe.confirmPayment({
+              elements: payment.elements, clientSecret: j.payment.clientSecret,
+              redirect: "if_required", confirmParams: { return_url: window.location.href },
+            });
+            if (result.error) throw result.error;
+            if (["succeeded", "requires_capture"].includes(result.paymentIntent.status)) {
+              track("booking_paid", { service: v.svc.type });
+              setStep("done");
+            } else { setStep("pay"); setMsg(t.retry); }
+          } catch (e) { setStep("pay"); err(errText(e)); }
+        }
+      }
       else window.location.href = j.payment.redirectUrl;
     } catch (e) { err(errText(e)); setStep("details"); }
     setBusy(false);
   }
-  /** Re-authenticate if the session expired. */
-  function next() {
-    const v = filled(); if (!v) return;
-    if (signedIn) send(v); else { setMsg(""); setStep("auth"); }
-  }
-
   const needsPay = !!svc?.onlinePayment;
-  const detailsOk = !!svc && (petId && petId !== "new" ? true : petName.trim().length > 0) && (svc.type !== "home" || address.trim().length > 5);
+  const card = needsPay && getCountry(country).provider === "stripe";
+  const visitOk = !!svc && (svc.type !== "home" || address.trim().length > 5);
+  const detailsOk = visitOk && !!petChoice(pets, petId, petName);
+  const selection = filled();
+  const back = <button className="btn btn-ghost" disabled={busy} onClick={() => { setMsg(""); setStep("visit"); }}>{t.back}</button>;
+  const animal = <>
+<h2>{t.pet}</h2>
+        {pets.length > 0 && <select aria-label={t.pet} className="field" value={petId || "new"} onChange={(e) => setPetId(e.target.value)}>{pets.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}<option value="new">{t.newPet}</option></select>}
+        {(petId === "new" || pets.length === 0) && <div className="row" style={{ marginTop: 8 }}><input className="field" aria-label={t.petName} placeholder={t.petName} value={petName} onChange={(e) => setPetName(e.target.value)} />
+          <SpeciesSelect lang={lang} value={species} onChange={setSpecies} /></div>}
+  </>;
   const priority = { video: 0, home: 1, clinic: 2, expertise: 3 };
   return (
     <BookingDialog name={practiceName} back={t.back} profile={`/${lang}/${country.toLowerCase()}/veterinaire/${slug}`}>
     <div className="bk">
       <div className="bk-main">
-      {step !== "done" && <ol className="bk-steps" aria-label={x.sum}>{x.steps.map((label, i) => { const at = ({ svc: 0, slot: 0, details: 2, auth: 1, pay: 3, done: 4 } as const)[step]; return <li key={label} className={i < at ? "done" : i === at ? "on" : ""} aria-current={i === at ? "step" : undefined}><i aria-hidden>{i < at ? "✓" : i + 1}</i><span>{label}</span></li>; })}</ol>}
+      {step !== "done" && <ol className="bk-steps" aria-label={x.sum}>{x.steps.map((label, i) => { const at = ({ svc: 0, slot: 0, visit: 1, auth: 2, details: 3, pay: 3, done: 4 } as const)[step]; return <li key={label} className={i < at ? "done" : i === at ? "on" : ""} aria-current={i === at ? "step" : undefined}><i aria-hidden>{i < at ? "✓" : i + 1}</i><span>{label}</span></li>; })}</ol>}
       {step === "svc" && <section>
         <h2>{t.svc}</h2>
         {choices.length < services.length && <button className="btn btn-quiet" onClick={() => setAllModes(true)}>{t.change}</button>}
@@ -213,7 +256,7 @@ export default function BookingFlow({ lang, country, slug, practiceName, practit
           : grouped.length === 0 ? <p className="bk-none">{t.none}</p>
           : <div className="bk-week">{grouped.map(([day, list]) => { const [wd, dm] = dayShort(list[0].start); return <div key={day} className="bk-col">
             <span className="bk-dayh"><b>{wd}</b><small>{dm}</small></span>
-            {(allTimes ? list : list.slice(0, 5)).map((s) => <button key={s.start} className="bk-t" aria-label={`${dayLabel(s.start)} ${hour(s.start)}`} onClick={() => { setSlot(s); setStep(signedIn ? "details" : "auth"); }}>{hour(s.start)}</button>)}</div>; })}</div>}
+            {(allTimes ? list : list.slice(0, 5)).map((s) => <button key={s.start} className="bk-t" aria-label={`${dayLabel(s.start)} ${hour(s.start)}`} onClick={() => { setSlot(s); setStep("visit"); }}>{hour(s.start)}</button>)}</div>; })}</div>}
         {!allTimes && grouped.some(([, l]) => l.length > 5) && <button className="bk-all" onClick={() => setAllTimes(true)}>{x.all} ↓</button>}
         <p className="bk-nav">{offset > 0 && <button className="btn btn-ghost" onClick={() => setOffset(offset - 1)}>← {x.week}</button>} <button className="btn btn-ghost" onClick={() => setOffset(offset + 1)}>{t.more} →</button>
           {services.length > 1 && <> <button className="btn btn-quiet" onClick={() => { setSvc(undefined); setStep("svc"); }}>{t.svc}</button></>}</p></section>}
@@ -238,16 +281,29 @@ export default function BookingFlow({ lang, country, slug, practiceName, practit
         <label className="label" htmlFor="booking-pass">{t.pass}</label><input id="booking-pass" className="field" type="password" value={pass} onChange={(e) => setPass(e.target.value)} />
         <p><button className="btn" disabled={busy || !email || !pass || (!login && !name)} onClick={auth}>{busy ? t.paying : login ? t.login : t.create}</button> <button className="btn btn-quiet" onClick={() => setLogin(!login)}>{login ? t.create : t.have}</button></p>
         </>}
-        <p><button className="btn btn-ghost" onClick={() => { setMsg(""); setStep("slot"); }}>{t.back}</button></p></section>}
-      {step === "details" && svc && <section><h2>{t.pet}</h2>
-        {pets.length > 0 && <select aria-label={t.pet} className="field" value={petId || "new"} onChange={(e) => setPetId(e.target.value)}>{pets.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}<option value="new">{t.newPet}</option></select>}
-        {(petId === "new" || pets.length === 0) && <div className="row" style={{ marginTop: 8 }}><input className="field" aria-label={t.petName} placeholder={t.petName} value={petName} onChange={(e) => setPetName(e.target.value)} />
-          <SpeciesSelect lang={lang} value={species} onChange={setSpecies} /></div>}
+        <p>{back}</p></section>}
+      {step === "visit" && svc && <section><h2>{x.steps[1]}</h2>
         <label className="label" htmlFor="booking-message">{t.motive}</label><textarea id="booking-message" placeholder={t.hint} className="field" style={{ minHeight: 80 }} maxLength={1000} value={motive} onChange={(e) => setMotive(e.target.value)} />
         {svc.type === "home" && <><label className="label" htmlFor="booking-address">{t.address}</label><input id="booking-address" className="field" value={address} onChange={(e) => setAddress(e.target.value)} /><label className="label" htmlFor="booking-access">{t.access}</label><input id="booking-access" className="field" maxLength={300} value={access} onChange={(e) => setAccess(e.target.value)} /></>}
         {svc.type === "video" && <label style={{ display: "block", margin: "14px 0" }}><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> {t.consent}</label>}
 
-        <p><button className="btn btn-ghost" onClick={() => setStep("slot")}>{t.back}</button> <button className="btn" disabled={busy || !detailsOk} onClick={next}>{busy ? t.paying : needsPay || !signedIn ? t.go : t.send}</button></p></section>}
+        <p><button className="btn btn-ghost" onClick={() => setStep("slot")}>{t.back}</button> <button className="btn" disabled={busy || !visitOk} onClick={() => setStep(signedIn ? "details" : "auth")}>{t.go}</button></p></section>}
+      {step === "details" && svc && selection && <section>
+        <h2>{t.total} · {money(svc.price, svc.currency)}</h2>
+        {motive && <p>{motive}</p>}
+        {svc.type === "home" && <p>{address} {access}</p>}
+        {card && stripePromise ? (
+          <Elements stripe={stripePromise} options={{ mode: "payment", captureMethod: "manual", amount: svc.price, currency: svc.currency.toLowerCase(), locale: lang as "fr" }}>
+            <DeferredCheckout t={t} busy={busy} valid={detailsOk} submit={payment => send(selection, payment)} back={back}>
+              {animal}
+            </DeferredCheckout>
+          </Elements>
+        ) : <>
+          {card && <p role="alert">{t.retry}</p>}
+          {animal}
+          <p>{back} <button className="btn" disabled={busy || !detailsOk || card} onClick={() => send(selection)}>{busy ? t.paying : needsPay ? t.go : t.send}</button></p>
+        </>}
+      </section>}
       {step === "pay" && stripePromise && secret && <section><h2>{t.total}: {money(price, svc!.currency)}</h2>
         <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={() => { track("booking_paid", { service: svc?.type }); setStep("done"); }} onErr={err} /></Elements></section>}
       {step === "pay" && !stripePromise && <p role="alert">{t.retry}</p>}

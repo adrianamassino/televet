@@ -63,7 +63,7 @@ export default async function ClinicPage({ params, searchParams }: P) {
     <main className="wrap profile">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <nav className="crumbs"><a href={`${rel}/`}>{t.home}</a></nav>
-      <header className="profile-head" style={p.cover_url ? { "--profile-cover": `linear-gradient(180deg, rgba(16,29,68,.58), rgba(8,60,120,.8)), url(${p.cover_url})` } as React.CSSProperties : undefined}>
+      <header className="profile-head clinic">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {p.logo_url ? <img className="p-logo" src={p.logo_url} alt="" /> : <span className="p-logo ph" aria-hidden><VI n="clinic" size={54} tone="white" /></span>}
         <div>
@@ -72,9 +72,12 @@ export default async function ClinicPage({ params, searchParams }: P) {
           {p.headline && <p className="lead">{p.headline}</p>}
           {addr && <p className="addr"><VI n="pin" size={20} tone="white" /> {addr}</p>}
         </div>
+        {p.cover_url && <img className="practice-scene" src={p.cover_url} alt="" width={400} height={260} />}
       </header>
       {canBook && <a className="btn profile-book" href={book}>{t.book}</a>}
       {nav.length > 0 && <nav className="anchor-nav" aria-label="Sections">{nav.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>}
+          {p.species?.length > 0 && <Section id="animals" title={t.animals}><Animals lang={lang} items={p.species} />
+            {p.languages?.length > 0 && <p><strong>{t.langs}:</strong> {names(p.languages)}</p>}</Section>}
       <div className="profile-cols">
         <div className="profile-main">
           {p.about && <Section id="about" title={t.about}><p style={{ whiteSpace: "pre-line" }}>{p.about}</p>
@@ -94,8 +97,6 @@ export default async function ClinicPage({ params, searchParams }: P) {
             {p.access_info && <p style={{ whiteSpace: "pre-line" }}>{p.access_info}</p>}
             {p.facilities?.length > 0 && <><h3>{t.facilities}</h3><Chips items={p.facilities} map={t.fac} icon="check" /></>}
             {p.payment_methods?.length > 0 && <><h3>{t.payments}</h3><Chips items={p.payment_methods} map={t.pay} /></>}</Section>}
-          {p.species?.length > 0 && <Section id="animals" title={t.animals}><Animals lang={lang} items={p.species} />
-            {p.languages?.length > 0 && <p><strong>{t.langs}:</strong> {names(p.languages)}</p>}</Section>}
           <p className="muted"><a href="mailto:contact@televet.co">{t.contact}</a></p>
         </div>
         <aside id="booking" className="book-card" aria-label={t.book}>

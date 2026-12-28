@@ -75,10 +75,11 @@ test("booking flow: authentication precedes animal details and never submits a r
   const account: Record<string, string> = { fr: "Compte", en: "Account", it: "Account", es: "Cuenta", de: "Konto", nl: "Account", pl: "Konto", pt: "Conta" };
   assert.deepEqual(Object.keys(bookingCopy).sort(), Object.keys(account).sort());
   for (const [locale, label] of Object.entries(account)) {
-    assert.equal(bookingFrame[locale].steps[1], label);
+    assert.equal(bookingFrame[locale].steps[2], label);
   }
-  assert.match(src, /details: 2, auth: 1, pay: 3/);
+  assert.match(src, /visit: 1, auth: 2, details: 3, pay: 3/);
   assert.match(src, /setStep\(signedIn \? "details" : "auth"\)/);
+  assert.ok(src.indexOf("<PaymentElement") < src.indexOf("{children}"));
   assert.match(src, /saveDraft\(tabStore\(\), .*send: false/);
   assert.doesNotMatch(src, /if \(user && d.send\)/);
 });
