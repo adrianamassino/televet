@@ -1,5 +1,5 @@
 import { PawPrint } from "lucide-react";
-import { HeartLine, PetMark, Stride } from "./CareArt";
+import { HeartLine, PetMark } from "./CareArt";
 
 export function FooterCompanions() {
   return <div className="foot-companions" aria-hidden>
@@ -41,10 +41,23 @@ export function FooterTrail() {
       <path d="M5 59Q27 21 86 31T107 29" stroke="white" strokeWidth="2.1" strokeLinecap="round" strokeDasharray="6 7" />
       <PawPrint x="108" y="2" width="36" height="36" strokeWidth="1.3" fill="white" color="white" transform="rotate(18 126 22)" />
     </svg>
-    <svg className="foot-walk" viewBox="0 0 208 66" fill="white" color="white">
-      <Stride cat />
-      <path d="M105 41q5 1 12-2m6-1 6-2" stroke="white" strokeDasharray="5 6" fill="none"/>
-      <path d="M130 36c13-8 4 12 21 9 26-4 45-30 30-30-5 0-9 5-9 5-9-24-25-3-7 12q14 11 34 0" fill="none" stroke="var(--care-stroke)" strokeWidth="3.3" strokeLinecap="round" />
+    <svg className="foot-wave" viewBox="0 0 430 44" preserveAspectRatio="none" fill="var(--foot-light)">
+      <path d="M0 16C78-10 110 12 156 28S235 36 266 31C316 23 347-9 430 8V44H0Z" />
+    </svg>
+    <svg className="foot-walk" viewBox="0 0 180 56" fill="white">
+      {/* The far paws sit just behind the near pair in the walking silhouette. */}
+      <path fill="var(--foot-light)" d="M32 29C36 34 38 37 31 41Q32 44 38 45C42 45 42 49 39 49Q32 49 26 42C25 40 30 39 29 32ZM58 30Q64 32 65 39L67 42C71 42 72 46 69 47Q64 47 62 44L56 33Z"/>
+      <path d="M30 20C21 18 11 19 8 8C7 4 3 5 3 9C4 19 13 22 26 22Z"/>
+      <path d="M14 50C11 50 10 48 12 45L15 38C17 35 23 35 23 29C23 20 30 15 39 15C52 15 60 19 68 11L71 4C72 2 73 2 74 5L76 8L80 3Q83 0 82 9Q85 11 86 14L90 17Q90 22 84 22L79 22Q76 24 76 29C78 34 82 38 87 40C92 39 94 46 89 47C83 47 79 42 72 40Q67 38 63 34C57 36 49 35 42 33Q35 37 23 40Q18 41 16 46C20 47 18 50 14 50Z"/>
+      <path d="M71.8 11 72.7 5.7 74.4 9.3Z" fill="var(--care-stroke)"/>
+      <path d="M33 36Q39 34 40 30M64 34Q61 32 61 29" stroke="var(--foot-ink)" strokeWidth="1.1" strokeLinecap="round" fill="none"/>
+      <circle cx="82.1" cy="14.8" r="1.35" fill="var(--foot-ink)"/>
+      <path d="m87.5 17 2.7-.5-.8 2.6Z" fill="var(--foot-ink)"/>
+      <g fill="none" strokeLinecap="round">
+        <path d="M100 34Q110 34 119 30" stroke="white" strokeWidth="1.6" strokeDasharray="3 5"/>
+        <path d="M120 30Q130 25 131 33C131 40 144 37 159 31" stroke="var(--care-stroke)" strokeWidth="2.4"/>
+        <path d="M158 31C146 20 143 7 151 6Q157 5 159 15C167 5 176 11 171 20C168 26 162 28 158 31" stroke="var(--care-stroke)" strokeWidth="3.6"/>
+      </g>
     </svg>
   </div>;
 }
