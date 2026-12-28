@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { clampTravel, directionsUrl, tooClose, withTravel } from "../src/lib/travel";
-import { cleanZoneForm, coarsePlace, matchZones, parsePostalList, postalMatches, zoneFormFromRows, zoneRows, zoneSummary } from "../src/lib/zones";
+import { cleanZoneForm, coarsePlace, matchZones, parsePostalList, placeCodes, postalMatches, zoneFormFromRows, zoneRows, zoneSummary } from "../src/lib/zones";
 import { computeSlots } from "../src/lib/availability";
 
 const d = (h: number, m = 0) => new Date(Date.UTC(2026, 11, 7, h, m));
@@ -65,4 +65,17 @@ test("zone form: refuses unusable input", () => {
   assert.equal(p.extended, null); // no fee → no wider area
   const q = cleanZoneForm({ mode: "postal", codes: "20121", extended: { codes: "20121, 20900", feeCents: 1000 } })!;
   assert.deepEqual(q.mode === "postal" && q.extended?.codes, ["20900"]);
+});
+
+test("search: the postal codes of a place typed by name", () => {
+  assert.deepEqual(placeCodes("75011", "75004"), ["75011"]);                         // the code typed wins
+  assert.deepEqual(placeCodes(null, "75004"), ["75004"]);
+  assert.deepEqual(placeCodes(null, "75001;75002; 75116;75001"), ["75001", "75002", "75116"]);
+  assert.deepEqual(placeCodes(null, "1012 AB"), ["1012 AB"]);                        // a code written with a space stays whole
+  assert.deepEqual(placeCodes(null, null), []);
+  const zones = [{ mode: "postal" as const, postal_codes: ["75011"], center_lat: null, center_lng: null, radius_km: null, polygon: null, extra_fee_cents: 0, weekdays: [] }];
+  const at = (pc: string | null) => matchZones(zones, { postalCode: pc, lat: null, lng: null, weekday: 1 }).covered;
+  assert.ok(!at("75001;75011"), "a list of codes is not a code");
+  assert.ok(placeCodes(null, "75001;75011").some(at));
+  assert.ok(!placeCodes(null, "75001;75002").some(at));
 });
