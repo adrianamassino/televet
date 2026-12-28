@@ -33,7 +33,43 @@ def check_modes(page, url, mode, count):
     print("PASS", mode, url)
 
 
+def check_claim(page):
+    page.goto(DIRECTORY)
+    expect(page.locator("#claim-profile a.btn").first).to_be_visible()
+    page.locator(".claim-interest input").fill("qa@example.test")
+    page.route("**/api/directory/*/interest", lambda route: route.fulfill(status=500, json={"error": "internal_error"}))
+    page.locator(".claim-interest button").click()
+    expect(page.locator(".claim-interest [role=alert]")).to_be_visible()
+    expect(page.locator(".claim-interest input")).to_have_value("qa@example.test")
+    page.route("**/api/directory/*/interest", lambda route: route.fulfill(json={"ok": True}))
+    page.locator(".claim-interest button").click()
+    expect(page.locator(".claim-interest [role=status]")).to_be_visible()
+    page.set_viewport_size({"width": 360, "height": 640})
+    page.evaluate("window.scrollTo(0,0)")
+    page.locator(".claim-dock button").click()
+    expect(page.locator(".claim-dock")).to_have_count(0)
+    # The design-preview account is confined to the local fixture and all writes are intercepted.
+    page.evaluate("""() => localStorage.setItem('sb-127-auth-token', JSON.stringify({
+        access_token:'vet', token_type:'bearer', expires_at:4102444800, refresh_token:'r',
+        user:{id:'22222222-2222-4222-8222-222222222222',aud:'authenticated',role:'authenticated',
+              email:'qa@example.test',app_metadata:{},user_metadata:{}}
+    }))""")
+    page.reload()
+    form = page.locator("#claim-profile")
+    form.locator("input").fill("QA")
+    page.route("**/api/directory/*/claim", lambda route: route.fulfill(status=409, json={"error": "a claim is already open"}))
+    form.locator("button").click()
+    expect(form.locator("[role=alert]")).to_be_visible()
+    expect(form.locator("input")).to_have_value("QA")
+    expect(form.locator("[role=status]")).to_have_count(0)
+    page.route("**/api/directory/*/claim", lambda route: route.fulfill(json={"claimId": "test", "next": "wait_review"}))
+    form.locator("button").click()
+    expect(form.locator("[role=status]")).to_be_visible()
+    print("PASS directory, notifications, duplicate claim and pending review")
+
+
 if __name__ == "__main__":
+    assert urlparse(BASE).hostname in ("localhost", "127.0.0.1")
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
         page = browser.new_page(reduced_motion="reduce")
@@ -42,5 +78,6 @@ if __name__ == "__main__":
         page.on("pageerror", lambda e: errors.append(str(e)))
         check_modes(page, VET, "video", 2)
         check_modes(page, CLINIC, "home", 3)
+        check_claim(page)
         assert not errors, errors
         browser.close()

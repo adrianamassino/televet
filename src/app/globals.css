@@ -1798,7 +1798,6 @@ body:has(.bk-page) #chat-entry{display:none}
 
 /* v87 — Directory and care pages */
 #claim-profile{scroll-margin:100px;background:var(--care-lilac);display:flow-root;padding:clamp(16px,3vw,32px);border-radius:24px}
-#claim-profile img{float:right;max-width:32%;border-radius:24px;margin:0 0 12px 12px}
 .claim-dock{position:sticky;top:80px;z-index:4;margin:12px auto;width:fit-content;display:flex;align-items:center;background:var(--care-blue);border-radius:32px;box-shadow:var(--tp-shadow)}
 .claim-dock a,.claim-dock button{padding:12px;color:white;background:none;border:0;min-height:44px;font-weight:700;cursor:pointer}
 .claim-dock button{font-size:20px;min-width:44px}
@@ -1822,7 +1821,6 @@ body:has(.bk-page) #chat-entry{display:none}
 .tl .home-specialties li{text-align:center}
 main .claim-dock a{color:white}
 main .claim-dock{position:fixed;top:auto;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;margin:0}
-main #claim-profile{background:var(--care-lilac)}
 body:has(#claim-profile) #chat-entry .tvc-fab span{display:none}
 .rs .rs-top .rs-bar summary{font-size:.875rem}
 .rs .rs-sec{margin-top:8px}
@@ -2634,4 +2632,39 @@ main.wrap.profile{color:var(--care-ink);overflow-wrap:anywhere}
  .profile-head:not(:has(.profile-cover,img.p-avatar))::after{grid-column:3}
  .profile-head:not(:has(.profile-cover,img.p-avatar)) .chip{grid-area:1/2;white-space:normal;justify-self:start}
  .profile .profile-head .p-logo:only-child,.profile .profile-head.vet>.p-avatar.ph{height:68px!important;width:68px!important}
+}
+
+/* v98 — Directory and claim requests */
+.directory-profile{overflow-wrap:anywhere}
+.directory-profile .directory-heading{margin-top:16px;border-radius:22px;padding:clamp(16px,3vw,30px);background:var(--care-ice)}
+main.directory-profile .directory-heading h1{font:800 clamp(1.5rem,4vw,2.25rem)/1.14 var(--display)!important;letter-spacing:-.03em;margin:0!important;padding:0!important}
+main.directory-profile .directory-heading h1::after{display:none!important}
+.directory-profile .directory-heading .chip{display:table;background:white;color:var(--care-berry);margin-bottom:6px}
+.directory-profile .directory-heading p{margin-block:12px}
+.directory-profile .btn{white-space:normal;min-height:44px;max-width:100%;height:auto}
+.directory-map{margin-top:12px;border:1px solid var(--tp-line);border-radius:16px;overflow:hidden}
+.directory-map summary{padding:14px 18px;font-weight:700;color:var(--care-blue);cursor:pointer}
+.directory-profile .link-row{display:flex;flex-wrap:wrap;gap:4px 20px;margin-block:16px}
+.directory-profile .link-row a{display:flex;align-items:center;min-height:44px;font-size:.92rem}
+main.directory-profile #claim-profile{background:linear-gradient(125deg,#f3f6ff,#f7f1ff 65%,#fff0f6);border:1px solid var(--tp-line)}
+.claim-heading{display:grid;grid-template-columns:1fr minmax(94px,30%);align-items:center;gap:12px}
+.claim-heading img{width:100%;height:auto;border-radius:20px;mix-blend-mode:multiply}
+main.directory-profile #claim-title{color:var(--care-ink);font:800 clamp(1.3rem,3vw,1.9rem)/1.16 var(--display);margin:0 0 12px;letter-spacing:-.03em}
+.claim-heading strong{color:var(--care-blue)}
+.directory-profile .claim-benefits{background:white;border-radius:18px;padding:14px 16px;display:grid;gap:12px;list-style:none}
+.claim-benefits li{display:flex;align-items:center;gap:12px;font-weight:600;line-height:1.45}
+.claim-benefits svg{flex:none;padding:9px;width:42px;height:42px;color:var(--care-blue);background:var(--care-ice);border-radius:50%}
+.claim-benefits li+li svg{color:var(--care-berry);background:var(--care-blush)}
+.claim-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:8px}
+.claim-actions .field{flex:1 1 200px;min-width:0;background:white;min-height:46px}
+.claim-actions .btn{flex:auto}
+.claim-interest{margin-top:16px}
+.directory-profile :focus-visible{outline:3px solid var(--care-blue);outline-offset:3px}
+.directory-profile .claim-dock :focus-visible{outline-color:white;outline-offset:-5px}
+main.directory-profile .claim-dock{bottom:calc(12px + env(safe-area-inset-bottom))}
+@media(max-width:540px){
+ .claim-actions>*{width:100%}
+ .directory-profile #claim-profile{padding:16px}
+ .directory-profile .claim-heading{grid-template-columns:minmax(0,1fr) 32%;gap:8px}
+ .directory-profile .claim-benefits{padding:12px;font-size:.94rem}
 }

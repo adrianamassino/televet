@@ -100,21 +100,23 @@ export default async function Listing({ params }: P) {
       ...(x.lat != null && x.lng != null ? { geo: { "@type": "GeoCoordinates", latitude: x.lat, longitude: x.lng } } : {}) }];
   const svc = (k: "home" | "clinic") => SERVICE_SLUGS[k][lang];
   return (
-    <main className="wrap narrow">
+    <main className="wrap narrow directory-profile">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
       <nav aria-label="breadcrumb"><a href={`${rel}/`}>Televet</a> › <a href={`${rel}/annuaire`}>{dir.back}</a> › <a href={`${rel}/annuaire/${citySlug}`}>{x.city}</a> › {x.name}</nav>
-      <h1>{x.name}</h1>
-      <p className="lead-p">{addr}</p>
-      <p><span className="chip wait">{t.unclaimed}</span> <span className="muted-p">{dir.offline}</span></p>
-      {x.lat != null && x.lng != null && <iframe title={`${t.map} · ${x.name}`} loading="lazy" style={{ width: "100%", height: 280, border: "1px solid var(--line)", borderRadius: 12 }}
-        src={`https://www.openstreetmap.org/export/embed.html?bbox=${x.lng - 0.008},${x.lat - 0.005},${x.lng + 0.008},${x.lat + 0.005}&layer=mapnik&marker=${x.lat},${x.lng}`} />}
+      <header className="directory-heading">
+        <h1>{x.name}</h1>
+        {addr && <p className="lead-p">{addr}</p>}
+        <p><span className="chip wait">{t.unclaimed}</span> <span className="muted-p">{dir.offline}</span></p>
+        <a className="btn" href={`${rel}/recherche?type=clinic&q=${encodeURIComponent(x.city ?? "")}`}>{t.nearby} {x.city}</a>
+      </header>
+      {x.lat != null && x.lng != null && <details className="directory-map"><summary>{t.map}</summary><iframe title={`${t.map} · ${x.name}`} loading="lazy" style={{ width: "100%", height: 280, border: "1px solid var(--line)", borderRadius: 12 }}
+        src={`https://www.openstreetmap.org/export/embed.html?bbox=${x.lng - 0.008},${x.lat - 0.005},${x.lng + 0.008},${x.lat + 0.005}&layer=mapnik&marker=${x.lat},${x.lng}`} /></details>}
       {d.bookable.length > 0 && <section style={{ marginTop: 24 }}><h2 style={{ fontSize: 20 }}>{t.nearby} {x.city}</h2>
         <ul>{d.bookable.map((b) => <li key={b.slug}><a href={`${rel}/veterinaire/${b.slug}`}>{b.name}</a></li>)}</ul></section>}
       <p style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
         {svc("home") && citySlug && d.townPages.home && <a href={`${rel}/${svc("home")}/${citySlug}`}>{t.home} {x.city}</a>}
         {svc("clinic") && citySlug && d.townPages.clinic && <a href={`${rel}/${svc("clinic")}/${citySlug}`}>{t.clinic} {x.city}</a>}
       </p>
-      <p><a className="btn" href={`${rel}/recherche?type=clinic&q=${encodeURIComponent(x.city ?? "")}`}>{t.nearby} {x.city}</a></p>
       <ClaimListing name={x.name} lang={lang} country={country} listingId={x.id} />
       {d.others.length > 0 && <section style={{ marginTop: 24 }}><h2 style={{ fontSize: 20 }}>{t.others} {x.city}</h2>
         <ul>{d.others.map((o) => <li key={o.slug}><a href={`${rel}/annuaire/${citySlug}/${o.slug}`}>{o.name}</a></li>)}</ul></section>}
