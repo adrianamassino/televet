@@ -104,7 +104,10 @@ class H(BaseHTTPRequestHandler):
         if u.path.startswith("/rest/v1/"):
             t = u.path.split("/")[3]
             rows = pick(TABLES.get(t, []), q)
-            if t == "bookings" and "vet" in self.headers.get("authorization", ""): pass
+            # Match the practice join read by /api/availability without copying its nested services.
+            if t == "services" and "practices(" in q.get("select", [""])[0]:
+                clinics = {c["id"]: {k: c[k] for k in ("timezone", "published", "booking_enabled")} for c in TABLES["practices"]}
+                rows = [dict(s, practices=clinics.get(s["practice_id"])) for s in rows]
             single = "object" in self.headers.get("accept", "")
             if single: return self.send(200, rows[0]) if rows else self.send(406, {"message": "no rows"})
             return self.send(200, rows)

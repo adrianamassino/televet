@@ -28,6 +28,10 @@ def check_modes(page, url, mode, count):
     expect(page.locator("dialog.reservation[open]")).to_be_visible()
     expect(page.locator(".bk-options [data-service]").first).to_be_visible()
     assert set(page.locator(".bk-options [data-service]").evaluate_all("els => els.map(el => el.dataset.service)")) == {mode}
+    page.locator(".bk-options [data-service]").first.click()
+    expect(page.locator("button.bk-t").first).to_be_visible(timeout=15000)
+    page.locator("button.bk-t").first.click()
+    expect(page.locator("#booking-email")).to_be_visible()
     page.keyboard.press("Escape")
     page.wait_for_url(f"{url}?type={mode}")
     print("PASS", mode, url)
