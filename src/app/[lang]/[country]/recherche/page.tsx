@@ -23,7 +23,7 @@ import { speciesName, treats } from "@/lib/species";
 import { builtDirectory, type DirListing } from "@/lib/directory-built";
 import { slugify } from "@/lib/seo";
 import PlaceInput from "@/components/PlaceInput";
-import TOP_TOWNS from "@/generated/top-towns.json";
+import { searchTowns } from "@/lib/search-towns";
 
 export const dynamic = "force-dynamic";
 type P = { params: Promise<{ lang: string; country: string }>; searchParams: Promise<{ q?: string; type?: string; when?: string; lang?: string; sp?: string }> };
@@ -157,7 +157,7 @@ export default async function Results({ params, searchParams }: P) {
       dirTown = loose.length ? [...loose].sort((x, y) => y[1].length - x[1].length)[0][0] : "";
     }
   }
-  const townNames = ((TOP_TOWNS as Record<string, { name: string }[]>)[cc] ?? []).slice(0, 80).map((x) => x.name);
+  const townNames = searchTowns(cc);
   const SEC: Record<string, [string, string]> = { video: [s.secV, s.secVd], home: [s.secH, s.secHd], clinic: [s.secC, ""] };
 
   // monogram when there is no logo: the meaningful words of the name ("Dr Léa Moreau" → LM, "Clinique des Deux Rives" → DR), in one of four brand tints

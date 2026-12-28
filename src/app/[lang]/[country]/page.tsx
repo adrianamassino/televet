@@ -27,7 +27,7 @@ import { SPECIES_PAGES, pageName } from "@/lib/species";
 import { speciesSlug } from "@/lib/species";
 import { SERVICE_SLUGS } from "@/lib/seo";
 import PlaceInput from "@/components/PlaceInput";
-import TOP_TOWNS from "@/generated/top-towns.json";
+import { searchTowns } from "@/lib/search-towns";
 
 /** Home: rendered on request, so a vet who joins or is taken offline shows at once. It costs two short reads
  *  (six vets; the towns list is kept in memory, see cityCounts). On Cloudflare a page built ahead could only change
@@ -133,7 +133,7 @@ export default async function OwnerHome({ params }: P) {
             </div>
             <div className="care-location">
               <label><MapPin aria-hidden />
-                <PlaceInput placeholder={t.ph} country={country} lang={lang} towns={((TOP_TOWNS as Record<string, { name: string }[]>)[country.toUpperCase()] ?? []).slice(0, 80).map((x) => x.name)} />
+                <PlaceInput placeholder={t.ph} country={country} lang={lang} towns={searchTowns(country)} />
               </label>
               <button type="submit"><Search aria-hidden />{t.go}</button>
             </div>
