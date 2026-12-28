@@ -20,6 +20,18 @@ const T = {
 } as const;
 type L = keyof typeof T;
 const BR = brazilian(T.pt); // Brazil reads the Portuguese texts in its own Portuguese
+// Cancelling an appointment (pending or confirmed, until it starts). Changing the time = cancel, then book again.
+const CX: Record<string, { cancel: string; ask: string; note: string; yes: string; keep: string; done: string; fail: string }> = {
+  fr: { cancel: "Annuler", ask: "Annuler ce rendez-vous ?", note: "Le vétérinaire est prévenu. Si vous avez payé en ligne, vous êtes remboursé automatiquement. Pour changer d'horaire, annulez puis réservez un nouveau créneau.", yes: "Oui, annuler", keep: "Garder le rendez-vous", done: "Rendez-vous annulé.", fail: "L'annulation n'a pas abouti. Réessayez ou écrivez-nous." },
+  it: { cancel: "Annulla", ask: "Annullare questo appuntamento?", note: "Il veterinario viene avvisato. Se hai pagato online, vieni rimborsato automaticamente. Per cambiare orario, annulla e prenota un nuovo orario.", yes: "Sì, annulla", keep: "Tieni l'appuntamento", done: "Appuntamento annullato.", fail: "L'annullamento non è riuscito. Riprova o scrivici." },
+  en: { cancel: "Cancel", ask: "Cancel this appointment?", note: "The vet is told. If you paid online, you are refunded automatically. To change the time, cancel and book a new slot.", yes: "Yes, cancel", keep: "Keep the appointment", done: "Appointment cancelled.", fail: "The cancellation didn't go through. Try again or write to us." },
+  es: { cancel: "Cancelar", ask: "¿Cancelar esta cita?", note: "Se avisa al veterinario. Si pagaste online, se te reembolsa automáticamente. Para cambiar la hora, cancela y reserva otro horario.", yes: "Sí, cancelar", keep: "Mantener la cita", done: "Cita cancelada.", fail: "No se pudo cancelar. Inténtalo de nuevo o escríbenos." },
+  pl: { cancel: "Odwołaj", ask: "Odwołać tę wizytę?", note: "Weterynarz dostanie informację. Jeśli płatność była online, wróci automatycznie. Aby zmienić godzinę, odwołaj wizytę i zarezerwuj nowy termin.", yes: "Tak, odwołaj", keep: "Zostaw wizytę", done: "Wizyta odwołana.", fail: "Nie udało się odwołać wizyty. Spróbuj ponownie lub napisz do nas." },
+  pt: { cancel: "Anular", ask: "Anular esta consulta?", note: "O veterinário é avisado. Se pagou online, é reembolsado automaticamente. Para mudar a hora, anule e marque um novo horário.", yes: "Sim, anular", keep: "Manter a consulta", done: "Consulta anulada.", fail: "Não foi possível anular. Tente de novo ou escreva-nos." },
+  de: { cancel: "Absagen", ask: "Diesen Termin absagen?", note: "Der Tierarzt wird informiert. Eine Online-Zahlung wird automatisch erstattet. Für eine andere Uhrzeit sagen Sie ab und buchen einen neuen Termin.", yes: "Ja, absagen", keep: "Termin behalten", done: "Termin abgesagt.", fail: "Die Absage hat nicht geklappt. Versuchen Sie es erneut oder schreiben Sie uns." },
+  nl: { cancel: "Annuleren", ask: "Deze afspraak annuleren?", note: "De dierenarts wordt verwittigd. Een onlinebetaling wordt automatisch terugbetaald. Voor een ander tijdstip annuleert u en boekt u een nieuw moment.", yes: "Ja, annuleren", keep: "Afspraak behouden", done: "Afspraak geannuleerd.", fail: "Het annuleren is niet gelukt. Probeer het opnieuw of schrijf ons." },
+};
+
 interface B { id: string; starts_at: string; ends_at: string; type: string; status: keyof typeof T["fr"]["st"]; practices: { name: string } | null; pets: { name: string } | null }
 interface P { id: string; name: string; species: string }
 const CARNET: Record<string, string> = { fr: "Carnet de santé", it: "Libretto sanitario", en: "Health record", es: "Cartilla sanitaria", pl: "Książeczka zdrowia", pt: "Histórico de saúde", de: "Gesundheitsakte", nl: "Gezondheidsdossier" };
@@ -30,6 +42,19 @@ export default function OwnerAccount({ lang, country }: { lang: string; country?
   const t = lang === "pt" && country?.toUpperCase() === "BR" ? BR : T[(lang in T ? lang : "en") as L];
   const [user, setUser] = useState<boolean | null>(null);
   const [bookings, setBookings] = useState<B[]>([]);
+  const cx0 = CX[lang] ?? CX.en, cx = lang === "pt" && country?.toUpperCase() === "BR" ? (Object.fromEntries(Object.entries(cx0).map(([k, v]) => [k, brazilian(v)])) as typeof cx0) : cx0;
+  const [asking, setAsking] = useState(""), [cxBusy, setCxBusy] = useState(false), [cxMsg, setCxMsg] = useState("");
+  async function cancelBooking(id: string) {
+    setCxBusy(true); setCxMsg("");
+    try {
+      const { data } = await supabaseBrowser().auth.getSession();
+      const r = await fetch(`/api/bookings/${id}/cancel`, { method: "POST", headers: { authorization: `Bearer ${data.session?.access_token ?? ""}` } });
+      if (!r.ok) throw new Error(String(r.status));
+      setBookings((list) => list.map((b) => (b.id === id ? { ...b, status: "cancelled" as B["status"] } : b)));
+      setCxMsg(cx.done);
+    } catch { setCxMsg(cx.fail); }
+    setCxBusy(false); setAsking("");
+  }
   const [pets, setPets] = useState<P[]>([]);
   const [name, setName] = useState(""); const [species, setSpecies] = useState("dog");
   async function load() {
@@ -59,7 +84,12 @@ export default function OwnerAccount({ lang, country }: { lang: string; country?
       {bookings.length === 0 ? <p>{t.none}</p> : <ul className="acct-list">{bookings.map((b) => <li key={b.id}>
         <span className="ico sm"><VI n={ICON[b.type] ?? "calendar"} size={30} /></span>
         <span><strong>{b.practices?.name}</strong><br /><small>{fmt(b.starts_at)}{b.pets?.name ? ` · ${b.pets.name}` : ""}</small></span>
-        <span className={`pill st-${b.status}`}>{t.st[b.status]}</span>{b.status === "confirmed" && (b.type === "video" || b.type === "expertise") && new Date(b.ends_at).getTime() + 3600000 > Date.now() && <JoinVideo bookingId={b.id} lang={lang} />}</li>)}</ul>}
+        <span className={`pill st-${b.status}`}>{t.st[b.status]}</span>{b.status === "confirmed" && (b.type === "video" || b.type === "expertise") && new Date(b.ends_at).getTime() + 3600000 > Date.now() && <JoinVideo bookingId={b.id} lang={lang} />}
+        {(b.status === "pending" || b.status === "confirmed") && new Date(b.starts_at).getTime() > Date.now() && (asking === b.id
+          ? <span role="group" aria-label={cx.ask} style={{ flexBasis: "100%", display: "grid", gap: 8 }}><strong>{cx.ask}</strong><small>{cx.note}</small>
+              <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><button className="btn" disabled={cxBusy} onClick={() => cancelBooking(b.id)}>{cx.yes}</button><button className="btn btn-ghost" disabled={cxBusy} onClick={() => setAsking("")}>{cx.keep}</button></span></span>
+          : <button className="btn btn-ghost" onClick={() => { setCxMsg(""); setAsking(b.id); }}>{cx.cancel}</button>)}</li>)}</ul>}
+      {cxMsg && <p role="status">{cxMsg}</p>}
     </section>
     <section><h2>{t.pets}</h2>
       {pets.length === 0 ? <p className="pet-empty"><PetPortrait species="dog" />{t.noPets}</p> : <ul className="acct-list">{pets.map((p) => <li key={p.id}><span className="ico sm">{portraitCode(p.species) ? <PetPortrait species={p.species} /> : <VI n={PET[p.species] ?? PET[categoryOf(p.species) ?? ""] ?? (p.species === "rodent" ? "hamster" : "paw")} size={30} />}</span><span><strong>{p.name}</strong><br /><small>{speciesName(p.species, lang)}</small></span><a className="btn btn-ghost" style={{ marginLeft: "auto" }} href={`/${lang}/${typeof window !== "undefined" ? window.location.pathname.split("/")[2] || lang : lang}/compte/animal/${p.id}`}>{CARNET[lang] ?? CARNET.en}</a></li>)}</ul>}

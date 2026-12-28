@@ -2,7 +2,7 @@ import { adminClient } from "./supabase";
 import { sendEmail } from "./notify";
 import { pushBooking } from "./push";
 import { COUNTRIES, ZERO_DECIMAL } from "./countries";
-import { serviceLabel, vetBookingEmail } from "./email/templates";
+import { serviceLabel, vetBookingEmail, vetCancelledEmail } from "./email/templates";
 import { directionsUrl } from "./travel";
 
 type Row = {
@@ -47,4 +47,27 @@ export async function notifyVetNewBooking(bookingId: string): Promise<void> {
     });
     await sendEmail(to, m.subject, m.html);
   } catch (e) { console.error("vet notify", e); }
+}
+
+/** Tells the vet by e-mail that the owner cancelled a confirmed appointment (the app notification is sent by the caller). Never throws. */
+export async function notifyVetCancelled(bookingId: string): Promise<void> {
+  try {
+    const db = adminClient();
+    const { data } = await db.from("bookings").select(`${COLS}, payment_status`).eq("id", bookingId).maybeSingle();
+    const b = data as unknown as (Row & { payment_status: string }) | null;
+    if (!b || !b.practices || b.status !== "cancelled") return;
+    const p = b.practices, c = COUNTRIES[p.country];
+    let to = p.email;
+    if (!to) to = (await db.auth.admin.getUserById(p.owner_user_id)).data.user?.email ?? null;
+    if (!to) return;
+    const lang = p.email_language || c?.languages[0] || "en", pathLang = c?.languages[0] ?? "en";
+    const fmt = (l: string) => new Intl.DateTimeFormat(`${l}-${p.country}`, { dateStyle: "full", timeStyle: "short", timeZone: p.timezone }).format(new Date(b.starts_at));
+    let when: string; try { when = fmt(lang); } catch { when = fmt("en"); }
+    const m = vetCancelledEmail({
+      lang, vetName: b.practitioners?.display_name ?? p.name, when, client: b.owners?.full_name || "—", pet: b.pets ? `${b.pets.name} (${b.pets.species})` : null,
+      service: serviceLabel(b.services?.custom_name, b.type, lang, b.services?.catalog_code), refunded: b.payment_status === "refunded",
+      dashboardUrl: `${process.env.APP_URL}/${pathLang}/${p.country.toLowerCase()}/pro/dashboard`,
+    });
+    await sendEmail(to, m.subject, m.html);
+  } catch (e) { console.error("vet cancel notify", e); }
 }
