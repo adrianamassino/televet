@@ -111,3 +111,19 @@ export function PetTrail({ cat = false }: { cat?: boolean }) {
     </svg>
   </div>;
 }
+
+export function HeroPair() {
+  return <svg className="hero-pair" viewBox="0 0 118 140" aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <ellipse cx="70" cy="93" rx="68" ry="48" fill="var(--care-ice)"/>
+    <path d="M118 131Q92 117 44 140h74" fill="var(--care-blush)"/>
+    <path d="M74 47C123 7 96-3 86 13 78-7 58-2 69 17Q85 43 118 49" stroke="var(--care-stroke)" strokeWidth="2.1"/>
+    <g stroke="var(--care-video)" strokeWidth="1.85" fill="white">
+      <path d="M29 130Q13 129 12 116Q8 124 17 130T37 134M25 134c-4-24 19-38 17-57Q31 54 54 55q7 0 13 8l12 3q1 10-16 11l-2 26 3 26q6 0 4 6H29Z"/>
+      <path d="M45 60q-12 1-13 12 4 10 11 3l3-12M33 124q2-9 10-5t0 12q8-1 6 4m5-24 2 18q6 0 5 6" />
+      <path d="M60 63h.1m17 4h.3" strokeWidth="3.3"/>
+      <path d="M78 132q-15-3-7-25l-4-4q-5-5-4-17l9 5q6-3 12 0l8-5q1 11-2 14l-3 4q12 18 2 28ZM74 114l2 15m7-16-1 15m4 5c20-2 14-13 10-9q0 7-14 6Q66 130 69 135h13Z"/>
+      <path d="M72 97h.1m11 0h.1m-6 3h1m-3 2 2-1 2 1" strokeWidth="2.5"/>
+      <path d="M68 100l-8-1m8 4-7 1m26-4 8-1m-8 4 7 1" strokeWidth="1.25"/>
+    </g>
+  </svg>;
+}

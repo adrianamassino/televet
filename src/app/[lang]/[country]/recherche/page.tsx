@@ -1,3 +1,4 @@
+import { PetMark } from "@/components/CareArt";
 import { welcome } from "@/lib/welcome-copy";
 import { AnimalPortrait, PORTRAITS } from "@/components/AnimalPortrait";
 import { pick } from "@/lib/pick";
@@ -229,7 +230,7 @@ export default async function Results({ params, searchParams }: P) {
               <nav className="find-panel find-filters" aria-label={s.filters}>
                 <strong>{s.fAnimal}</strong>
                 <div>{SP.map(c => <a key={c} aria-current={fSp === c || undefined} href={withF({ sp: c === fSp ? "" : c })}>
-                  <AnimalPortrait code={c} />{speciesName(c, lang, true)}</a>)}</div>
+                  {c === "rodent" ? <AnimalPortrait code={c} /> : <PetMark code={c} />}{speciesName(c, lang, true)}</a>)}</div>
                 {spoken.length > 1 && <>
                   <strong>{s.fLang}</strong>
                   <div>{spoken.map(c => <a key={c} aria-current={fLang === c || undefined} href={withF({ lang: c === fLang ? "" : c })}>{langName(c)}</a>)}</div>

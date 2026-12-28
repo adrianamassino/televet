@@ -1,4 +1,4 @@
-import { CareSymbol, HeartLine, PetMark, PetTrail } from "@/components/CareArt";
+import { CareSymbol, HeartLine, HeroPair, PetMark, PetTrail } from "@/components/CareArt";
 import { ArrowRight, CircleCheck, Hospital, House, Video } from "lucide-react";
 import { CONSULT_CATEGORIES, consultName, consultCategoryName } from "@/lib/consult-catalog";
 import { pick } from "@/lib/pick";
@@ -40,6 +40,7 @@ export function HomeCare({ lang, country, copy, heroAlt }: {
       <section className="care-hero" aria-labelledby="tv-h1">
         <div className="care-stage">
           <div className="care-copy">
+            <HeroPair />
             <h1 id="tv-h1">{w.title[0]} <span>{w.title[1]}</span></h1>
             <p>{w.mobile.intro}</p>
             <div className="care-actions">
