@@ -65,9 +65,25 @@ export async function notifyVetCancelled(bookingId: string): Promise<void> {
     let when: string; try { when = fmt(lang); } catch { when = fmt("en"); }
     const m = vetCancelledEmail({
       lang, vetName: b.practitioners?.display_name ?? p.name, when, client: b.owners?.full_name || "—", pet: b.pets ? `${b.pets.name} (${b.pets.species})` : null,
-      service: serviceLabel(b.services?.custom_name, b.type, lang, b.services?.catalog_code), refunded: b.payment_status === "refunded",
+      service: serviceLabel(b.services?.custom_name, b.type, lang, b.services?.catalog_code), paidOnline: b.payment_status === "captured" || b.payment_status === "authorized",
       dashboardUrl: `${process.env.APP_URL}/${pathLang}/${p.country.toLowerCase()}/pro/dashboard`,
     });
     await sendEmail(to, m.subject, m.html);
   } catch (e) { console.error("vet cancel notify", e); }
+}
+
+/** Tells Televet staff that a cancelled appointment paid online is waiting for a refund decision. Never throws. */
+export async function notifyStaffRefundWaiting(bookingId: string): Promise<void> {
+  try {
+    const { data } = await adminClient().from("bookings").select(COLS).eq("id", bookingId).maybeSingle();
+    const b = data as unknown as Row | null;
+    if (!b || !b.practices) return;
+    const amount = new Intl.NumberFormat("it", { style: "currency", currency: b.currency }).format(ZERO_DECIMAL.has(b.currency) ? b.price_cents : b.price_cents / 100);
+    const when = new Intl.DateTimeFormat("it-IT", { dateStyle: "full", timeStyle: "short", timeZone: b.practices.timezone }).format(new Date(b.starts_at));
+    const esc = (x: string) => x.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]!));
+    await sendEmail(process.env.CONTACT_TO || "contact@televet.co", `[Televet] Rimborso da approvare · ${amount}`,
+      `<p>Un cliente ha annullato un appuntamento confermato e pagato online. Il rimborso non parte da solo: va approvato.</p>
+<p><b>${esc(b.practices.name)}</b> · ${esc(b.practitioners?.display_name ?? "")}<br>${esc(when)}<br>Cliente: ${esc(b.owners?.full_name || "—")}<br>Importo: ${esc(amount)}</p>
+<p><a href="${process.env.APP_URL}/admin/bookings">Apri gli appuntamenti nell'admin</a> e premi «Approva rimborso».</p>`);
+  } catch (e) { console.error("refund notice", e); }
 }
