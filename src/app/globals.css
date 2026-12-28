@@ -1902,8 +1902,8 @@ main.wrap.profile .anchor-nav a{min-height:44px}
 .foot-top{overflow:hidden}
 @media(max-width:1110px){
  .foot-top{display:block;padding:0 0 38px}
- .foot-brand{padding:20px 6% 30px;min-height:130px;overflow:hidden}
- .foot-brand p{max-width:55%}
+ .foot-brand{padding:20px 6% 30px;min-height:max(130px,13.4vw);overflow:hidden}
+ .foot-brand p{max-width:54%}
  .foot-groups{padding:20px 2% 0;grid-template-columns:1.18fr 1fr 1fr 1.17fr 1fr}
  .foot-group{padding:0 10px}
  .foot-group:first-child{border:0}
@@ -1943,30 +1943,24 @@ main.wrap.profile .anchor-nav a{min-height:44px}
 
 /* v91 — Responsive footer art, independent of the navigation */
 .foot-trail,.foot-companions{pointer-events:none;position:absolute;inset:0;z-index:-1}
-.foot-sleep{position:absolute;bottom:0;left:0;width:22%;height:min(53%,15vw,214px)}
-.foot-sleep::before{
- content:"";position:absolute;inset:0;
- background:url(/brand/sleeping-pets.jpg) 55% 40%/cover;
- clip-path:ellipse(76% 88% at 33% 93%)
+.foot-trail span,.foot-companions span{display:none;position:absolute;bottom:0;background:no-repeat center bottom/contain}
+.foot-wave{display:none}
+@media(min-width:1111px){
+ .foot-trail .foot-sleep{display:block;left:0;width:30%;aspect-ratio:462/209;background-image:url(/brand/footer/sleep.webp)}
 }
-.foot-sleep .heart-line{position:absolute;width:24%;right:5%;top:-9%;color:var(--care-stroke);transform:rotate(12deg)}
-.foot-paw{position:absolute;bottom:4%;right:2%;width:9%;max-width:125px}
-.foot-walk,.foot-wave,.foot-companions,.foot-bird{display:none}
+@media(min-width:701px){
+ .foot-trail .foot-paw{display:block;right:0;width:23%;aspect-ratio:344/103;background-image:url(/brand/footer/paw.webp)}
+}
 @media(max-width:1110px){
- .foot-group:first-child::before,.foot-sleep{display:none}
- .foot-companions{display:block}
- .foot-hill{position:absolute;right:0;bottom:0;width:68%;height:52%}
- .foot-pair{position:absolute;right:4%;bottom:3%;width:40%;display:flex;align-items:flex-end}
- .foot-pair .pet-mark{width:41%;max-height:118px}
- .foot-pair .heart-line{width:17%;align-self:center;color:var(--care-stroke)}
- .foot-paw{bottom:4px;right:2%;width:72px}
+ .foot-group:first-child::before{display:none}
+ .foot-companions .foot-pair{display:block;right:0;width:61%;aspect-ratio:640/140;background-image:url(/brand/footer/companions.webp)}
+ .foot-trail .foot-paw{width:20%;max-width:198px}
 }
 @media(max-width:700px){
- .foot-pair,.foot-paw{display:none}
- .foot-bird{display:block;position:absolute;right:0;bottom:0;height:96%;max-width:33%}
- .foot-hill{width:42%;height:39%}
+ .foot-companions .foot-pair{display:none}
+ .foot-companions .foot-bird{display:block;right:0;width:36%;max-width:165px;aspect-ratio:159/95;background-image:url(/brand/footer/bird.webp)}
  .foot-wave{display:block;position:absolute;inset:auto 0 0;width:100%;height:39px}
- .foot-walk{display:block;position:absolute;bottom:clamp(15px,calc(45px - 7vw),22px);left:53%;width:clamp(155px,42vw,184px);transform:translateX(-50%)}
+ .foot-trail .foot-walk{display:block;bottom:clamp(15px,calc(45px - 7vw),22px);left:53%;width:clamp(155px,42vw,178px);aspect-ratio:178/54;transform:translateX(-50%);background-image:url(/brand/footer/cat.webp)}
 }
 .foot-short{display:none}
 .foot-group:first-child h2 svg:last-child{fill:none}
@@ -1975,7 +1969,8 @@ main.wrap.profile .anchor-nav a{min-height:44px}
 .foot-group:first-child{border:0}
 .foot-group:first-child::before{content:"";position:absolute;top:8%;left:22%;height:55%;border-left:1px solid var(--foot-line)}
 @media(min-width:1111px){
- .foot-top{min-height:clamp(345px,27vw,420px);padding-bottom:28px}
+ .foot-top{min-height:clamp(345px,27vw,420px);padding-bottom:38px}
+ .foot-brand{padding-bottom:min(13.6vw,210px)}
  .foot-group{padding-inline:clamp(12px,1.22vw,22px)}
  .foot-group:last-child{padding-right:0}
  .foot-groups{grid-template-columns:1.16fr 1fr 1.05fr 1.2fr .84fr}

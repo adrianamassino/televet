@@ -75,12 +75,6 @@ export function PetMark({ code }: { code: keyof typeof pets }) {
   return <svg className="pet-mark" viewBox="0 0 80 64" aria-hidden strokeWidth="2.35" strokeLinecap="round" strokeLinejoin="round">{pets[code]}</svg>;
 }
 
-export function HeartLine() {
-  return <svg className="heart-line" viewBox="0 0 100 62" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" aria-hidden>
-    <path d="M9 59c23-2 57-36 43-49-7-7-18-1-21 7C26 1 9 0 6 13-1 39 61 65 96 30"/>
-  </svg>;
-}
-
 export function Stride({ cat = false }: { cat?: boolean }) {
   return <g stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     <path d="M27 38 22 51l7 7h6q1-3-5-4l-2-5 10-9m18-3-2 14 4 7h7q1-3-5-5l1-15"/>
