@@ -95,7 +95,7 @@ test("Cloudflare config: nothing billed by use is bound to the site", () => {
   assert.equal(j.main, ".open-next/worker.js");
   assert.ok((j.compatibility_flags as string[]).includes("nodejs_compat"));
   assert.equal(j.keep_vars, true, "a publication must not erase the settings entered in the dashboard");
-  assert.equal(j.vars, undefined, "no setting is written in the public repository");
+  assert.deepEqual(j.vars, { APP_URL: "https://televet.co" }, "the only setting written in the public repository is the public address of the site: keys and every other setting go in the dashboard");
   for (const k of ["r2_buckets", "kv_namespaces", "d1_databases", "durable_objects", "images", "queues", "ai"]) assert.equal(j[k], undefined, `${k} would add a usage-based service`);
   assert.match(readFileSync("next.config.mjs", "utf8"), /images: \{ unoptimized: true \}/);
   const logs = (j.observability as { logs?: { invocation_logs?: boolean } }).logs;
