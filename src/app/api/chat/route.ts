@@ -5,6 +5,10 @@ import {
   askClaude, buildSystemPrompt, clientIp, pickLocale, ctaLabel, ctaUrl, fallbackTurn, finalizeTurn, ipHash, LIMITS,
   maxUrgency, normalizeHistory, parseTurn, stripLinks, type Audience, type BotTurn, type Urgency,
 } from "@/lib/chat";
+import { scriptedTurn, type ArticleRef } from "@/lib/chat-script";
+import { listPosts } from "@/lib/blog";
+import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 
 export const maxDuration = 60;
 
@@ -60,18 +64,31 @@ export const POST = handle(async (req) => {
   const history = normalizeHistory((rows ?? []).reverse() as { role: "user" | "assistant"; content: string }[]);
   const cov = await getCoverage();
   const live = cov && Object.keys(cov).length > 0 ? cov : null;   // nothing published yet (pre-launch) = no filtering
-  let turn: BotTurn, model = process.env.CHAT_MODEL || "claude-sonnet-5-5", failed = false;
-  try {
-    const text = await askClaude(buildSystemPrompt({ lang, country, page, coverage: cov }), history);
-    const parsed = parseTurn(text);
-    // the model forgot the JSON: keep its text (links removed) rather than lose the answer
-    turn = parsed ?? { ...fallbackTurn(lang, conv.audience), reply: stripLinks(text).slice(0, 1800) || fallbackTurn(lang, conv.audience).reply, needs_human: false };
-  } catch (e) {
-    console.error("chat model error", e);
-    turn = fallbackTurn(lang, conv.audience); failed = true; model = "fallback";
+  // Adriana, 28/12: the site assistant answers with prepared texts (no AI call, no cost per message). The AI version
+  // stays in the code and only runs when CHAT_MODE=ai is set on purpose.
+  let turn: BotTurn, model = "script", failed = false, articles: ArticleRef[] = [];
+  if (process.env.CHAT_MODE === "ai") {
+    model = process.env.CHAT_MODEL || "claude-sonnet-5-5";
+    try {
+      const text = await askClaude(buildSystemPrompt({ lang, country, page, coverage: cov }), history);
+      const parsed = parseTurn(text);
+      // the model forgot the JSON: keep its text (links removed) rather than lose the answer
+      turn = parsed ?? { ...fallbackTurn(lang, conv.audience), reply: stripLinks(text).slice(0, 1800) || fallbackTurn(lang, conv.audience).reply, needs_human: false };
+    } catch (e) {
+      console.error("chat model error", e);
+      turn = fallbackTurn(lang, conv.audience); failed = true; model = "fallback";
+    }
+  } else {
+    const s = scriptedTurn(body.message, lang, conv.audience, listPosts(lang).map((p) => ({ slug: p.slug, title: p.title })));
+    turn = s.turn; articles = s.articles;
+    if (lang === "pt" && country === "BR") turn.reply = brazilian(turn.reply);
+    if (lang === "es" && country === "AR") turn.reply = voseo(turn.reply);
   }
   turn = finalizeTurn(turn, body.message, conv.audience, live ? (live[country] ?? { video: 0, home: 0, clinic: 0 }) : null);
-  const ctas = turn.cta.map((key) => ({ key, label: ctaLabel(key, lang), url: ctaUrl(key, lang, country) }));
+  const ctas: { key: string; label: string; url: string }[] = [
+    ...articles.map((a) => ({ key: "article", label: a.title, url: `/${lang}/${country.toLowerCase()}/blog/${a.slug}` })),
+    ...turn.cta.map((key) => ({ key, label: ctaLabel(key, lang), url: ctaUrl(key, lang, country) })),
+  ];
 
   await db.from("chat_messages").insert({ conversation_id: conv.id, role: "assistant", content: turn.reply, meta: { cta: turn.cta, urgency: turn.urgency, model, failed } });
   await db.from("chat_conversations").update({
