@@ -10,7 +10,7 @@ import { notifyVetNewBooking } from "@/lib/vet-notify";
  */
 export async function markAuthorized(paymentIntentId: string): Promise<void> {
   const db = adminClient();
-  const { data: rows } = await db.from("bookings").select("id, status").eq("payment_ref", paymentIntentId);
+  const { data: rows } = await db.from("bookings").select("id, status, details_pending").eq("payment_ref", paymentIntentId);
   for (const r of rows ?? []) {
     if (r.status !== "pending") {
       // The time was given back before the payment went through (finished too late, or the request was withdrawn): nothing is kept on the card.
@@ -19,6 +19,8 @@ export async function markAuthorized(paymentIntentId: string): Promise<void> {
     }
     // only the first call finds the payment still "pending": the vet is told once
     const { data: first } = await db.from("bookings").update({ payment_status: "authorized" }).eq("id", r.id).in("payment_status", ["pending", "failed"]).select("id");
+    // the animal and the reason are still being filled in: the vet is told, and the appointment confirmed, when they arrive
+    if ((r as { details_pending?: boolean }).details_pending) continue;
     await autoConfirmIfEnabled(r.id);   // confirmed at once when the vet's calendar is synced or automatic confirmation is on
     if (first?.length) await notifyVetNewBooking(r.id);
   }

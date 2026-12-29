@@ -21,6 +21,7 @@ const Body = z.object({
   address: z.string().max(300).optional(),
   accessNotes: z.string().max(300).optional(),
   transcriptConsent: z.boolean().optional(),
+  detailsLater: z.boolean().optional(), // new web flow: the animal and the reason come after the payment (POST /api/bookings/:id/details)
   source: z.enum(["web", "app"]).optional(), // "app": after an online payment the return page sends the client back into the mobile app
 });
 
@@ -87,6 +88,7 @@ export const POST = handle(async (req) => {
     access_notes: body.accessNotes ?? null, motive: body.motive ?? null, transcript_consent: !!body.transcriptConsent, price_cents: price, currency: svc.currency,
     commission_cents: fee, provider: svc.online_payment ? provider : null, payment_status: svc.online_payment ? "pending" : "none",
   };
+  if (body.detailsLater) row.details_pending = true;
   const keepTravel = home && travel > 0; // the visit keeps the travel time it was booked with, even if the vet changes the setting later
   let ins = await db.from("bookings").insert(keepTravel ? { ...row, travel_min: travel } : row).select("id, created_at").single();
   if (ins.error && keepTravel && /travel_min/.test(ins.error.message)) ins = await db.from("bookings").insert(row).select("id, created_at").single(); // database not updated yet (migration 0016)
@@ -103,7 +105,8 @@ export const POST = handle(async (req) => {
   if (tooClose({ start, end }, home, travel, earlier)) { await db.from("bookings").delete().eq("id", booking.id); throw new HttpError(409, "slot_unavailable"); }
 
   if (!svc.online_payment) {
-    await autoConfirmIfEnabled(booking.id); await notifyVetNewBooking(booking.id);
+    // details still to come: the vet is told once they are in (or after a short wait), see src/lib/booking-details.ts
+    if (!body.detailsLater) { await autoConfirmIfEnabled(booking.id); await notifyVetNewBooking(booking.id); }
     const { data: now } = await db.from("bookings").select("status").eq("id", booking.id).single();
     return json({ bookingId: booking.id, payment: null, status: now?.status ?? "pending", total: price });
   }

@@ -75,6 +75,8 @@ export async function expireUnpaid(practitionerId?: string): Promise<number> {
       // so that a card entered much later can no longer be charged for a slot that is gone
       if (b.provider === "stripe" && b.payment_ref) await cancelPayment(b.payment_ref).catch(() => undefined);
     }
+    const { finishStaleDetails } = await import("./booking-details");
+    await finishStaleDetails(practitionerId);   // paid, but the animal was never filled in: the vet is told anyway
     return released;
   } catch (e) { console.error("expire unpaid", e); return 0; }
 }

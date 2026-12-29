@@ -69,14 +69,17 @@ test("booking: the animal typed before signing in is not created twice", () => {
   assert.equal(petChoice(pets, "new", "   "), null, "nothing picked, nothing typed");
 });
 
-test("booking flow: signing in is the last step before confirmation, in every language of the form", () => {
+test("booking flow: account, then payment, then the animal, in every language of the form (order set by Adriana, 29/12/2026)", () => {
   const src = readFileSync("src/components/BookingFlow.tsx", "utf8");
-  const rows = [...src.matchAll(/steps: \[("[^\]]+")\]/g)].map((m) => JSON.parse(`[${m[1]}]`) as string[]);
-  assert.ok(rows.length >= 8, "step labels found in the eight languages");
+  const line = src.split("\n").find((l) => l.startsWith("const PF_STEPS")) ?? "";
+  const rows = [...line.matchAll(/(\w\w): \[("[^\]]+")\]/g)].map((m) => JSON.parse(`[${m[2]}]`) as string[]);
+  assert.equal(rows.length, 8, "step labels found in the eight languages");
   const account = new Set(["Compte", "Account", "Cuenta", "Konto", "Conta"]);
   for (const r of rows) {
     assert.equal(r.length, 4);
-    assert.ok(account.has(r[2]), `account is the third step: ${r.join(" → ")}`);
+    assert.ok(account.has(r[1]), `account is the second step: ${r.join(" → ")}`);
   }
-  assert.match(src, /details: 1, auth: 2, pay: 3/, "the progress bar follows the same order");
+  assert.match(src, /auth: 1, pay: 2, details: 3/, "the progress bar follows the same order");
+  assert.match(src, /detailsLater: true/, "the time is reserved before the animal is asked");
+  for (const lang of ["fr", "it", "en", "es", "pl", "pt", "de", "nl"]) assert.match(src, new RegExp(`\\n  ${lang}: \\{ where: `), `pay-first texts in ${lang}`);
 });
