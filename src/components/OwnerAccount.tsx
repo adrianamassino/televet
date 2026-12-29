@@ -8,6 +8,7 @@ import { voseo } from "@/lib/voseo";
 import { useEffect, useState } from "react";
 import { signInWithProvider, signOut, supabaseBrowser } from "@/lib/auth-client";
 import { VI } from "@/components/VI";
+import PickSlot from "@/components/PickSlot";
 
 const T = {
   fr: { title: "Mon compte", login: "Connectez-vous pour voir vos rendez-vous", google: "Continuer avec Google", apple: "Continuer avec Apple", bookings: "Mes rendez-vous", none: "Aucun rendez-vous pour le moment.", pets: "Mes animaux", noPets: "Aucun animal enregistré.", add: "Ajouter", name: "Nom", out: "Se déconnecter", st: { pending: "En attente", confirmed: "Confirmé", declined: "Refusé", cancelled: "Annulé" }, sp: { dog: "Chien", cat: "Chat", rabbit: "Lapin", ferret: "Furet", bird: "Oiseau", horse: "Cheval", other: "Autre" } },
@@ -25,16 +26,16 @@ const BR = brazilian(T.pt); // Brazil reads the Portuguese texts in its own Port
 // Cancelling an appointment (pending or confirmed, until it starts). Rule set by Adriana (28/12/2026): a refund can be asked
 // up to 24 hours before the start; later the client can only ask to reschedule (or cancel without a refund, so the vet knows).
 // The vet proposed another time for an appointment: the client accepts it or keeps the current one.
-type PXT = { title: string; now: string; msg: string; yes: string; no: string; moved: string; kept: string; taken: string; fail: string };
+type PXT = { title: string; now: string; msg: string; yes: string; other: string; pickT: string; pickGo: string; back: string; day: string; none: string; more: string; wait: string; moved: string; taken: string; fail: string };
 const PX: Record<string, PXT> = {
-  fr: { title: "{who} vous propose un autre horaire", now: "Horaire actuel", msg: "Message", yes: "Accepter le nouvel horaire", no: "Garder l'horaire actuel", moved: "Rendez-vous déplacé au nouvel horaire.", kept: "Votre rendez-vous reste à l'horaire actuel. Le vétérinaire est prévenu.", taken: "Cet horaire vient d'être pris : le vétérinaire vous en proposera un autre.", fail: "La réponse n'a pas pu être enregistrée." },
-  it: { title: "{who} ti propone un altro orario", now: "Orario attuale", msg: "Messaggio", yes: "Accetta il nuovo orario", no: "Mantieni l'orario attuale", moved: "Appuntamento spostato al nuovo orario.", kept: "Il tuo appuntamento resta all'orario attuale. Il veterinario è stato avvisato.", taken: "Questo orario è appena stato preso: il veterinario te ne proporrà un altro.", fail: "Non è stato possibile registrare la risposta." },
-  en: { title: "{who} proposes another time", now: "Current time", msg: "Message", yes: "Accept the new time", no: "Keep the current time", moved: "Appointment moved to the new time.", kept: "Your appointment stays at its current time. The vet has been told.", taken: "This time has just been taken: the vet will propose another one.", fail: "Your answer could not be saved." },
-  es: { title: "{who} te propone otro horario", now: "Horario actual", msg: "Mensaje", yes: "Aceptar el nuevo horario", no: "Mantener el horario actual", moved: "Cita movida al nuevo horario.", kept: "Tu cita sigue en el horario actual. El veterinario ha sido avisado.", taken: "Este horario acaba de ocuparse: el veterinario te propondrá otro.", fail: "No se pudo guardar la respuesta." },
-  pl: { title: "{who} proponuje inny termin", now: "Obecny termin", msg: "Wiadomość", yes: "Zaakceptuj nowy termin", no: "Zostaw obecny termin", moved: "Wizyta przeniesiona na nowy termin.", kept: "Twoja wizyta pozostaje w obecnym terminie. Weterynarz został powiadomiony.", taken: "Ten termin został właśnie zajęty: weterynarz zaproponuje inny.", fail: "Nie udało się zapisać odpowiedzi." },
-  pt: { title: "{who} propõe-lhe outro horário", now: "Horário atual", msg: "Mensagem", yes: "Aceitar o novo horário", no: "Manter o horário atual", moved: "Consulta movida para o novo horário.", kept: "A sua consulta mantém-se no horário atual. O veterinário foi avisado.", taken: "Este horário acabou de ser ocupado: o veterinário vai propor-lhe outro.", fail: "Não foi possível guardar a resposta." },
-  de: { title: "{who} schlägt Ihnen eine andere Uhrzeit vor", now: "Bisherige Zeit", msg: "Nachricht", yes: "Neue Uhrzeit annehmen", no: "Bisherige Zeit behalten", moved: "Der Termin wurde auf die neue Uhrzeit verlegt.", kept: "Ihr Termin bleibt zur bisherigen Zeit bestehen. Der Tierarzt wurde informiert.", taken: "Diese Uhrzeit wurde soeben vergeben: Der Tierarzt schlägt Ihnen eine andere vor.", fail: "Ihre Antwort konnte nicht gespeichert werden." },
-  nl: { title: "{who} stelt u een ander tijdstip voor", now: "Huidig tijdstip", msg: "Bericht", yes: "Nieuw tijdstip accepteren", no: "Huidig tijdstip houden", moved: "De afspraak is verplaatst naar het nieuwe tijdstip.", kept: "Uw afspraak blijft op het huidige tijdstip staan. De dierenarts is op de hoogte.", taken: "Dit tijdstip is zojuist bezet: de dierenarts stelt u een ander voor.", fail: "Uw antwoord kon niet worden opgeslagen." },
+  fr: { title: "{who} n'est pas disponible à l'horaire prévu et vous propose", now: "Horaire prévu", msg: "Message", yes: "Accepter cet horaire", other: "Choisir un autre horaire", pickT: "Choisissez un horaire parmi les disponibilités du vétérinaire", pickGo: "Confirmer cet horaire", back: "Retour", day: "Jour", none: "Aucun autre créneau libre sur cette période.", more: "Jours suivants", wait: "Un instant…", moved: "Rendez-vous déplacé. Le vétérinaire est prévenu.", taken: "Cet horaire vient d'être pris : choisissez-en un autre.", fail: "La réponse n'a pas pu être enregistrée." },
+  it: { title: "{who} non è disponibile all'orario previsto e ti propone", now: "Orario previsto", msg: "Messaggio", yes: "Accetta questo orario", other: "Scegli un altro orario", pickT: "Scegli un orario tra le disponibilità del veterinario", pickGo: "Conferma questo orario", back: "Indietro", day: "Giorno", none: "Nessun altro orario libero in questo periodo.", more: "Giorni successivi", wait: "Un momento…", moved: "Appuntamento spostato. Il veterinario è stato avvisato.", taken: "Questo orario è appena stato preso: scegline un altro.", fail: "Non è stato possibile registrare la risposta." },
+  en: { title: "{who} is not available at the planned time and proposes", now: "Planned time", msg: "Message", yes: "Accept this time", other: "Choose another time", pickT: "Choose a time among the vet's free times", pickGo: "Confirm this time", back: "Back", day: "Day", none: "No other free time in this period.", more: "Following days", wait: "One moment…", moved: "Appointment moved. The vet has been told.", taken: "This time has just been taken: choose another one.", fail: "Your answer could not be saved." },
+  es: { title: "{who} no está disponible en el horario previsto y te propone", now: "Horario previsto", msg: "Mensaje", yes: "Aceptar este horario", other: "Elegir otro horario", pickT: "Elige un horario entre las disponibilidades del veterinario", pickGo: "Confirmar este horario", back: "Atrás", day: "Día", none: "No hay otros horarios libres en este periodo.", more: "Días siguientes", wait: "Un momento…", moved: "Cita movida. El veterinario ha sido avisado.", taken: "Este horario acaba de ocuparse: elige otro.", fail: "No se pudo guardar la respuesta." },
+  pl: { title: "{who} nie jest dostępny w zaplanowanym terminie i proponuje", now: "Zaplanowany termin", msg: "Wiadomość", yes: "Zaakceptuj ten termin", other: "Wybierz inny termin", pickT: "Wybierz termin spośród wolnych terminów weterynarza", pickGo: "Potwierdź ten termin", back: "Wstecz", day: "Dzień", none: "Brak innych wolnych terminów w tym okresie.", more: "Kolejne dni", wait: "Chwileczkę…", moved: "Wizyta przeniesiona. Weterynarz został powiadomiony.", taken: "Ten termin został właśnie zajęty: wybierz inny.", fail: "Nie udało się zapisać odpowiedzi." },
+  pt: { title: "{who} não está disponível no horário previsto e propõe-lhe", now: "Horário previsto", msg: "Mensagem", yes: "Aceitar este horário", other: "Escolher outro horário", pickT: "Escolha um horário entre as disponibilidades do veterinário", pickGo: "Confirmar este horário", back: "Voltar", day: "Dia", none: "Não há outros horários livres neste período.", more: "Dias seguintes", wait: "Um momento…", moved: "Consulta movida. O veterinário foi avisado.", taken: "Este horário acabou de ser ocupado: escolha outro.", fail: "Não foi possível guardar a resposta." },
+  de: { title: "{who} ist zur geplanten Zeit nicht verfügbar und schlägt Ihnen vor", now: "Geplante Zeit", msg: "Nachricht", yes: "Diese Uhrzeit annehmen", other: "Andere Uhrzeit wählen", pickT: "Wählen Sie eine der freien Zeiten des Tierarztes", pickGo: "Diese Uhrzeit bestätigen", back: "Zurück", day: "Tag", none: "In diesem Zeitraum ist keine andere Zeit frei.", more: "Folgende Tage", wait: "Einen Moment…", moved: "Der Termin wurde verlegt. Der Tierarzt wurde informiert.", taken: "Diese Uhrzeit wurde soeben vergeben: Bitte wählen Sie eine andere.", fail: "Ihre Antwort konnte nicht gespeichert werden." },
+  nl: { title: "{who} is op het geplande tijdstip niet beschikbaar en stelt u voor", now: "Gepland tijdstip", msg: "Bericht", yes: "Dit tijdstip accepteren", other: "Ander tijdstip kiezen", pickT: "Kies een van de vrije tijdstippen van de dierenarts", pickGo: "Dit tijdstip bevestigen", back: "Terug", day: "Dag", none: "Geen ander vrij tijdstip in deze periode.", more: "Volgende dagen", wait: "Een ogenblik…", moved: "De afspraak is verplaatst. De dierenarts is op de hoogte.", taken: "Dit tijdstip is zojuist bezet: kies een ander.", fail: "Uw antwoord kon niet worden opgeslagen." },
 };
 const CX: Record<string, { cancel: string; ask: string; note: string; late: string; resched: string; reschedDone: string; yes: string; keep: string; done: string; fail: string }> = {
   fr: { cancel: "Annuler", ask: "Annuler ce rendez-vous ?", note: "Jusqu'à 24 h avant le rendez-vous, vous pouvez demander le remboursement d'un paiement en ligne : l'équipe Televet traite la demande.", late: "À moins de 24 h du rendez-vous, un paiement en ligne n'est plus remboursable. Vous pouvez demander au vétérinaire de reprogrammer, ou annuler pour le prévenir.", resched: "Demander à reprogrammer", reschedDone: "Demande envoyée : le vétérinaire vous recontacte pour convenir d'un nouvel horaire.", yes: "Oui, annuler", keep: "Garder le rendez-vous", done: "Rendez-vous annulé.", fail: "L'opération n'a pas abouti. Réessayez ou écrivez-nous." },
@@ -48,7 +49,7 @@ const CX: Record<string, { cancel: string; ask: string; note: string; late: stri
 };
 const DAY_MS = 24 * 3600 * 1000;
 
-interface B { proposed_start?: string | null; proposed_note?: string | null; id: string; starts_at: string; ends_at: string; type: string; status: keyof typeof T["fr"]["st"]; practices: { name: string } | null; pets: { name: string } | null }
+interface B { proposed_start?: string | null; proposed_note?: string | null; service_id?: string | null; practitioner_id?: string | null; id: string; starts_at: string; ends_at: string; type: string; status: keyof typeof T["fr"]["st"]; practices: { name: string; timezone?: string } | null; pets: { name: string } | null }
 interface P { id: string; name: string; species: string }
 const CARNET: Record<string, string> = { fr: "Carnet de santé", it: "Libretto sanitario", en: "Health record", es: "Cartilla sanitaria", pl: "Książeczka zdrowia", pt: "Histórico de saúde", de: "Gesundheitsakte", nl: "Gezondheidsdossier" };
 const ICON: Record<string, string> = { video: "monitor", home: "housePaw", clinic: "clinic", expertise: "stethoscope" };
@@ -62,15 +63,16 @@ export default function OwnerAccount({ lang, country }: { lang: string; country?
   const cx0 = CX[lang] ?? CX.en, cx = lang === "pt" && country?.toUpperCase() === "BR" ? (Object.fromEntries(Object.entries(cx0).map(([k, v]) => [k, brazilian(v)])) as typeof cx0) : ar ? voseo(cx0) : cx0;
   const [asking, setAsking] = useState(""), [cxBusy, setCxBusy] = useState(false), [cxMsg, setCxMsg] = useState("");
   const px0 = PX[lang] ?? PX.en, px = (lang === "pt" && country?.toUpperCase() === "BR" ? (Object.fromEntries(Object.entries(px0).map(([k, v]) => [k, brazilian(v)])) as PXT) : ar ? voseo(px0) : px0) as PXT;
-  /** Answers the time proposed by the vet: the appointment moves, or stays where it is. */
-  async function answerProposal(id: string, accept: boolean) {
+  const [picking, setPicking] = useState(""), [picked, setPicked] = useState("");
+  /** Answers the time proposed by the vet: that time is accepted, or another of the vet's free times is taken. The appointment moves. */
+  async function answerProposal(id: string, start?: string) {
     setCxBusy(true); setCxMsg("");
     try {
       const { data } = await supabaseBrowser().auth.getSession();
-      const r = await fetch(`/api/bookings/${id}/proposal`, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${data.session?.access_token ?? ""}` }, body: JSON.stringify({ accept }) });
+      const r = await fetch(`/api/bookings/${id}/proposal`, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${data.session?.access_token ?? ""}` }, body: JSON.stringify(start ? { start } : { accept: true }) });
       const j = await r.json();
-      if (!r.ok) { setCxMsg(j.error === "slot_unavailable" || j.error === "proposal_expired" ? px.taken : px.fail); if (j.error === "proposal_expired") setBookings((list) => list.map((b) => (b.id === id ? { ...b, proposed_start: null } : b))); }
-      else { setBookings((list) => list.map((b) => (b.id === id ? { ...b, proposed_start: null, proposed_note: null, ...(j.moved ? { starts_at: j.starts_at, ends_at: j.ends_at } : {}) } : b))); setCxMsg(j.moved ? px.moved : px.kept); }
+      if (!r.ok) { setCxMsg(j.error === "slot_unavailable" || j.error === "proposal_expired" ? px.taken : px.fail); if (j.error === "slot_unavailable" || j.error === "proposal_expired") { setPicking(id); setPicked(""); } }
+      else { setBookings((list) => list.map((b) => (b.id === id ? { ...b, proposed_start: null, proposed_note: null, starts_at: j.starts_at, ends_at: j.ends_at } : b))); setPicking(""); setPicked(""); setCxMsg(px.moved); }
     } catch { setCxMsg(px.fail); }
     setCxBusy(false);
   }
@@ -103,7 +105,7 @@ export default function OwnerAccount({ lang, country }: { lang: string; country?
     if (!u.user) return setUser(false);
     setUser(true);
     const [b, p] = await Promise.all([
-      sb.from("bookings").select("id, starts_at, ends_at, type, status, proposed_start, proposed_note, practices(name), pets(name)").order("starts_at", { ascending: false }).limit(50),
+      sb.from("bookings").select("id, starts_at, ends_at, type, status, proposed_start, proposed_note, service_id, practitioner_id, practices(name, timezone), pets(name)").order("starts_at", { ascending: false }).limit(50),
       sb.from("pets").select("id, name, species").order("created_at"),
     ]);
     setBookings((b.data as unknown as B[]) ?? []); setPets(p.data ?? []);
@@ -129,7 +131,11 @@ export default function OwnerAccount({ lang, country }: { lang: string; country?
           <strong>{px.title.replace("{who}", b.practices?.name ?? "")}</strong>
           <span style={{ fontSize: "1.1rem", fontWeight: 800 }}>{fmt(b.proposed_start)}</span>
           <small>{px.now}: {fmt(b.starts_at)}{b.proposed_note ? ` · ${px.msg}: ${b.proposed_note}` : ""}</small>
-          <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><button className="btn" disabled={cxBusy} onClick={() => answerProposal(b.id, true)}>{px.yes}</button><button className="btn btn-ghost" disabled={cxBusy} onClick={() => answerProposal(b.id, false)}>{px.no}</button></span></span>}
+          {picking === b.id && b.service_id && b.practitioner_id
+            ? <span style={{ display: "grid", gap: 6 }}><strong>{px.pickT}</strong>
+                <PickSlot serviceId={b.service_id} practitionerId={b.practitioner_id} lang={lang} timezone={b.practices?.timezone} skip={[b.starts_at]} value={picked} onPick={setPicked} labels={{ day: px.day, none: px.none, more: px.more, wait: px.wait }} />
+                <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><button className="btn" disabled={cxBusy || !picked} onClick={() => answerProposal(b.id, picked)}>{cxBusy ? px.wait : px.pickGo}</button><button className="btn btn-ghost" disabled={cxBusy} onClick={() => { setPicking(""); setPicked(""); }}>{px.back}</button></span></span>
+            : <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><button className="btn" disabled={cxBusy} onClick={() => answerProposal(b.id)}>{px.yes}</button><button className="btn btn-ghost" disabled={cxBusy} onClick={() => { setCxMsg(""); setPicked(""); setPicking(b.id); }}>{px.other}</button></span>}</span>}
         {(b.status === "pending" || b.status === "confirmed") && new Date(b.starts_at).getTime() > Date.now() && (() => {
           const late = b.status === "confirmed" && new Date(b.starts_at).getTime() - Date.now() < DAY_MS;
           return asking === b.id

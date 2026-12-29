@@ -130,7 +130,7 @@ export async function notifyOwnerProposal(bookingId: string): Promise<void> {
   } catch (e) { console.error("proposal notify", e); }
 }
 
-/** The owner answered the vet's proposal: the vet is told whether the appointment moved or stays. Never throws. */
+/** The owner answered the vet's proposal: the vet is told the appointment moved, to the proposed time (accepted) or to another free time the owner chose. Never throws. */
 export async function notifyVetProposalAnswer(bookingId: string, accepted: boolean): Promise<void> {
   try {
     const db = adminClient();
