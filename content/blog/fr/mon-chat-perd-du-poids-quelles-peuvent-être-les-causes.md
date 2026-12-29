@@ -92,7 +92,7 @@ Les maladies bucco-dentaires sont l’une des causes les plus courantes de l’a
 -   inflammations chroniques.
     
 
-Ces affections provoquent une douleur intense, parfois décrite par les vétérinaires comme « équivalente à un abcès dentaire permanent ». Le chat, pour éviter cette douleur, se détourne naturellement de la [nourriture.Il](http://nourriture.Il) peut approcher sa gamelle, renifler, puis reculer. Certains miaulent devant la gamelle, d’autres tentent de manger puis s’interrompent brusquement. Le propriétaire croit souvent à un « caprice » alimentaire, mais il s’agit en réalité d’un signe d’appel important.
+Ces affections provoquent une douleur intense, parfois décrite par les vétérinaires comme « équivalente à un abcès dentaire permanent ». Le chat, pour éviter cette douleur, se détourne naturellement de la nourriture. Il peut approcher sa gamelle, renifler, puis reculer. Certains miaulent devant la gamelle, d’autres tentent de manger puis s’interrompent brusquement. Le propriétaire croit souvent à un « caprice » alimentaire, mais il s’agit en réalité d’un signe d’appel important.
 
 Un **téléconseil vétérinaire** via [**Televet.co**](http://Televet.co) permet souvent de reconnaître rapidement ces situations, car les comportements alimentaires associés (mastication d’un seul côté, bave, refus des croquettes, haleine fétide) orientent immédiatement le diagnostic.
 

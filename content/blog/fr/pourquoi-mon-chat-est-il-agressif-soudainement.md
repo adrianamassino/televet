@@ -60,7 +60,7 @@ Avant d’explorer les causes, il est essentiel d’identifier la **typologie** 
 
 ## **2.1. Agressivité par peur**
 
-C’est l’une des formes les plus fréquentes. Elle se manifeste lorsque le chat se sent acculé ou [menacé.Il](http://menacé.Il) montre souvent des signes discrets avant l’attaque : oreilles plaquées, posture basse, dilatation des pupilles.
+C’est l’une des formes les plus fréquentes. Elle se manifeste lorsque le chat se sent acculé ou menacé. Il montre souvent des signes discrets avant l’attaque : oreilles plaquées, posture basse, dilatation des pupilles.
 
 Cette agressivité est **défensive**, non offensive. Le chat cherche à se protéger, non à blesser.
 
@@ -782,7 +782,7 @@ De nombreux propriétaires remarquent que leur chat devient particulièrement é
         
     -   perchoirs près des fenêtres,
         
-    -   [cachettes.Plus](http://cachettes.Plus) le chat sera occupé en journée, moins il aura de “trop-plein” le soir.
+    -   cachettes. Plus le chat sera occupé en journée, moins il aura de “trop-plein” le soir.
         
 4.  **Vérifier qu’il ne s’agit pas de douleur ou d’irritabilité**Si l’agressivité est très violente ou accompagne d’autres signes (miaulements, changements d’appétit, de litière, etc.), discutez-en avec un vétérinaire (y compris en **téléconsultation vétérinaire**).
     

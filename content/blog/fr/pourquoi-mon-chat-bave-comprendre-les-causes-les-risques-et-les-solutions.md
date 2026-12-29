@@ -417,7 +417,7 @@ La bave constante est un signal d’alarme. Contrairement à la salivation ponct
 
 Mais il existe des causes plus systémiques : insuffisance rénale entraînant des ulcères douloureux, maladies hépatiques, intoxication chronique (par exemple aux plantes toxiques), ou troubles neurologiques affectant le contrôle de la déglutition.
 
-Un chat qui bave en permanence peut également souffrir de nausées persistantes. Ce symptôme est fréquemment associé à des maladies gastriques ou [pancréatiques.La](http://pancréatiques.La) persistance de la bave doit toujours être prise au sérieux, car elle révèle généralement une douleur ou un dysfonctionnement important.
+Un chat qui bave en permanence peut également souffrir de nausées persistantes. Ce symptôme est fréquemment associé à des maladies gastriques ou pancréatiques. La persistance de la bave doit toujours être prise au sérieux, car elle révèle généralement une douleur ou un dysfonctionnement important.
 
 Pour une première orientation, **une téléconsultation vétérinaire est très utile**, mais un examen physique est souvent nécessaire par la suite.
 

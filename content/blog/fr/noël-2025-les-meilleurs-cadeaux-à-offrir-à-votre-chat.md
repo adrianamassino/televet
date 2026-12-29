@@ -362,7 +362,7 @@ Ces produits facilitent l’entretien du pelage, surtout en hiver où l’air se
 
 ## 7.3. Les accessoires de sécurité
 
-Un collier GPS ou un tracker d’activité peut être un cadeau technologique particulièrement [utile.Il](http://utile.Il) permet :
+Un collier GPS ou un tracker d’activité peut être un cadeau technologique particulièrement utile. Il permet :
 
 -   de surveiller l’activité,
     

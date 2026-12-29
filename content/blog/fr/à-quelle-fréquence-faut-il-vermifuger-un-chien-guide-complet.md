@@ -280,35 +280,12 @@ Les larves peuvent pénétrer la peau humaine, provoquant prurit et irritations 
 
 ## **12\. Les standards internationaux de vermifugation du chien**
 
-Organisme
-
-Fréquence adulte
-
-Fréquence chiot
-
-ESCCAP (Europe)
-
-4 à 12 fois/an
-
-1 à 2 fois/mois
-
-WSAVA
-
-4 à 12 fois/an
-
-toutes les 2 semaines
-
-CAPC (USA)
-
-mensuelle
-
-mensuelle
-
-FECAVA
-
-4 fois/an min.
-
-intensif les 3 premiers mois
+| Organisme | Fréquence adulte | Fréquence chiot |
+| --- | --- | --- |
+| ESCCAP (Europe) | 4 à 12 fois/an | 1 à 2 fois/mois |
+| WSAVA | 4 à 12 fois/an | toutes les 2 semaines |
+| CAPC (USA) | mensuelle | mensuelle |
+| FECAVA | 4 fois/an min. | intensif les 3 premiers mois |
 
 Les services de **télémédecine vétérinaire** comme Televet se basent largement sur ces protocoles internationaux.
 

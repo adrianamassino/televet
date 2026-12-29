@@ -156,7 +156,7 @@ Rares mais graves, elles peuvent gêner la miction selon leur localisation.
 
 ## **2.6 Les problèmes comportementaux et le stress**
 
-Le stress joue un rôle [majeur.Il](http://majeur.Il) peut suffire à déclencher une inflammation urinaire chez certains chats sensibles.
+Le stress joue un rôle majeur. Il peut suffire à déclencher une inflammation urinaire chez certains chats sensibles.
 
 Sources de stress :
 
@@ -476,6 +476,6 @@ Televet offre également un accompagnement pour :
 
 # **Agir vite, agir bien, agir accompagné**
 
-Un chat qui a du mal à uriner n’est jamais un problème [banal.Il](http://banal.Il) peut s'agir d'une simple inflammation comme d’une urgence vitale.L’essentiel est d’agir rapidement, d’éviter les erreurs, et de s’appuyer sur les outils modernes comme la **téléconsultation vétérinaire** et le **téléconseil vétérinaire** disponibles sur [**Televet.co**](http://Televet.co), qui permettent de gagner du temps, d’obtenir un avis fiable et d’améliorer les chances de guérison.
+Un chat qui a du mal à uriner n’est jamais un problème banal. Il peut s'agir d'une simple inflammation comme d’une urgence vitale.L’essentiel est d’agir rapidement, d’éviter les erreurs, et de s’appuyer sur les outils modernes comme la **téléconsultation vétérinaire** et le **téléconseil vétérinaire** disponibles sur [**Televet.co**](http://Televet.co), qui permettent de gagner du temps, d’obtenir un avis fiable et d’améliorer les chances de guérison.
 
 Téléconeil vétérinaire

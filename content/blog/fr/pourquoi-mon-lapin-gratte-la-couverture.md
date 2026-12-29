@@ -274,7 +274,7 @@ Maintenant que nous avons exploré les causes possibles, il est important d’ap
 
 ### **A) Observer le contexte global**
 
-Il ne suffit pas juste de voir le lapin gratte une [couverture.Il](http://couverture.Il) faut se demander :
+Il ne suffit pas juste de voir le lapin gratte une couverture. Il faut se demander :
 
 -   À quel moment le fait-il ?
     
@@ -500,33 +500,15 @@ Souvent, les lapins associent **grattage et mastication** lorsqu’ils explorent
 
 ## **VIII. Résumé : Comment comprendre mon lapin**
 
-Cause possible
-
-Signes associés
-
-Actions recommandées
-
-Comportement normal
-
-Occasional, sans autres signes
-
-Stimuler, enrichir
-
-Stress
-
-Grattage répétitif, changements d’habitudes
-
-Environnement enrichi, vétérinaire si persistant
-
-Problème médical
-
-Douleur, léthargie, changement d’appétit
-
-Téléconsultation ou visite vétérinaire
+| Cause possible | Signes associés | Actions recommandées |
+| --- | --- | --- |
+| Comportement normal | Occasional, sans autres signes | Stimuler, enrichir |
+| Stress | Grattage répétitif, changements d’habitudes | Environnement enrichi, vétérinaire si persistant |
+| Problème médical | Douleur, léthargie, changement d’appétit | Téléconsultation ou visite vétérinaire |
 
 ## **IX. Conclusion**
 
-Le grattage de la couverture par votre lapin n’est pas un comportement isolé ou [anodin.Il](http://anodin.Il) peut refléter :
+Le grattage de la couverture par votre lapin n’est pas un comportement isolé ou anodin. Il peut refléter :
 
 -   Un **instinct naturel**,
     

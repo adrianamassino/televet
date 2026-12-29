@@ -672,7 +672,7 @@ Idéalement avec de la nourriture humide, ou même avec des “soupes” rénale
 
 ## **11.3. Introduire progressivement**
 
-Changer l’alimentation d’un chat, surtout malade, peut être [délicat.Il](http://délicat.Il) faut :
+Changer l’alimentation d’un chat, surtout malade, peut être délicat. Il faut :
 
 -   mélanger progressivement,
     

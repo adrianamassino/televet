@@ -2518,3 +2518,5 @@ a.post-link-btn{display:inline-block;margin:6px 0 2px;padding:9px 16px;border-ra
 a.post-link-btn:hover{background:#18308f}
 a.post-link-btn strong,a.post-link-btn em{font-style:normal;color:inherit}
 @media (max-width:560px){.post-cta .post-cta-a .btn-2,.post-cta-line .btn-2{margin:10px 0 0}}
+/* v76 — articoli: le tabelle ricostruite stanno nello schermo del telefono (Claude, 29/12/2026) */
+@media (max-width:560px){.prose table{font-size:14px}.prose th,.prose td{min-width:0;padding:8px 8px;overflow-wrap:break-word;hyphens:auto}}

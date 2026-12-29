@@ -295,7 +295,7 @@ Grâce à **la télémédecine vétérinaire**, ces contrôles peuvent aujourd�
 
 Il serait impossible de parler de l’halitose sans évoquer les solutions modernes qui facilitent la prise en charge.
 
-La **téléconsultation vétérinaire** permet d’obtenir un avis professionnel sans transport, immédiatement, avec des explications détaillées.Le **téléconseil vétérinaire** oriente les propriétaires, répond aux questions et aide à prendre les bonnes [décisions.La](http://décisions.La) **télémédecine vétérinaire**, de manière plus globale, modernise la relation vétérinaire-propriétaire et améliore l’accès aux soins, surtout dans les situations où les cliniques sont éloignées ou saturées.
+La **téléconsultation vétérinaire** permet d’obtenir un avis professionnel sans transport, immédiatement, avec des explications détaillées.Le **téléconseil vétérinaire** oriente les propriétaires, répond aux questions et aide à prendre les bonnes décisions. La **télémédecine vétérinaire**, de manière plus globale, modernise la relation vétérinaire-propriétaire et améliore l’accès aux soins, surtout dans les situations où les cliniques sont éloignées ou saturées.
 
 Les services de [**Televet.co**](http://Televet.co) allient ces trois dimensions :
 

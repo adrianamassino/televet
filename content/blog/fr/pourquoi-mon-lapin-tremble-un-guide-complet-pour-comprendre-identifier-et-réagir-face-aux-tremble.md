@@ -245,7 +245,7 @@ _Un vétérinaire spécialisé NAC se déplace chez vous. Examen complet dans l'
 
 ## **1\. Pourquoi mon lapin tremble et respire vite ?**
 
-Quand un lapin tremble **et** respire vite, cela indique un stress aigu, une douleur importante, ou un problème physiologique sérieux comme un trouble digestif (gaz, stase), une infection, une fièvre ou un coup de chaleur. La respiration rapide est un signe d’urgence chez le lapin, car c’est un animal fragile qui masque longtemps ses [symptômes.Si](http://symptômes.Si) ce duo de signes apparaît soudainement ou dure plus de quelques minutes, il est recommandé de demander rapidement un avis vétérinaire — une **téléconsultation vétérinaire** peut être un bon premier réflexe pour déterminer l’urgence.
+Quand un lapin tremble **et** respire vite, cela indique un stress aigu, une douleur importante, ou un problème physiologique sérieux comme un trouble digestif (gaz, stase), une infection, une fièvre ou un coup de chaleur. La respiration rapide est un signe d’urgence chez le lapin, car c’est un animal fragile qui masque longtemps ses symptômes. Si ce duo de signes apparaît soudainement ou dure plus de quelques minutes, il est recommandé de demander rapidement un avis vétérinaire — une **téléconsultation vétérinaire** peut être un bon premier réflexe pour déterminer l’urgence.
 
 **_⚠️ Tremblements + autre symptôme = consultez sans attendre_**
 
@@ -321,7 +321,7 @@ Pour distinguer un mouvement normal d’un signe de douleur, il faut observer le
 
 ## **8\. Pourquoi mon lapin tremble quand je le porte ?**
 
-La majorité des lapins **détestent être portés**, car cette position évoque pour eux une capture par un prédateur. Les tremblements sont donc une réaction de **peur intense** ou d’adrénaline.Cela ne veut pas dire que votre lapin ne vous aime [pas.Il](http://pas.Il) vaut mieux éviter de le porter sauf nécessité et privilégier les manipulations au sol.
+La majorité des lapins **détestent être portés**, car cette position évoque pour eux une capture par un prédateur. Les tremblements sont donc une réaction de **peur intense** ou d’adrénaline.Cela ne veut pas dire que votre lapin ne vous aime pas. Il vaut mieux éviter de le porter sauf nécessité et privilégier les manipulations au sol.
 
   
 

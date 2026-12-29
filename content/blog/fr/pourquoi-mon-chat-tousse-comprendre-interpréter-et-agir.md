@@ -50,7 +50,7 @@ _Découvrez les causes de la toux chez le chat, comment réagir et quand consult
 
 # **1\. Comprendre la toux : un mécanisme de défense essentiel**
 
-Avant d’examiner les causes, il est important de comprendre ce qu’est la [toux.La](http://toux.La) toux n’est pas une maladie en soi. C’est un **réflexe**, un mécanisme de défense du corps visant à expulser :
+Avant d’examiner les causes, il est important de comprendre ce qu’est la toux. La toux n’est pas une maladie en soi. C’est un **réflexe**, un mécanisme de défense du corps visant à expulser :
 
 -   des poussières,
     
@@ -105,7 +105,7 @@ Une toux sèche peut être liée à :
 -   un parasite.
     
 
-Elle peut apparaître par **crises**, notamment la [nuit.La](http://nuit.La) toux sèche est à surveiller, car elle peut se transformer en toux grasse si une inflammation se développe.
+Elle peut apparaître par **crises**, notamment la nuit. La toux sèche est à surveiller, car elle peut se transformer en toux grasse si une inflammation se développe.
 
   
 
@@ -277,7 +277,7 @@ La pneumonie est grave.Un chat atteint peut :
 -   être apathique.
     
 
-Si ces signes apparaissent, une consultation vétérinaire urgente est [indispensable.La](http://indispensable.La) **télémédecine vétérinaire** peut offrir une première évaluation et aider à déterminer le niveau d’urgence.
+Si ces signes apparaissent, une consultation vétérinaire urgente est indispensable. La **télémédecine vétérinaire** peut offrir une première évaluation et aider à déterminer le niveau d’urgence.
 
   
 
@@ -363,7 +363,7 @@ Les signes associés peuvent être :
 -   perte d’appétit.
     
 
-Les maladies cardiaques félines sont sérieuses et nécessitent une [échographie.La](http://échographie.La) **téléconsultation vétérinaire** peut être un moyen rapide de repérer les signes d’alerte et d’orienter vers les examens urgents.
+Les maladies cardiaques félines sont sérieuses et nécessitent une échographie. La **téléconsultation vétérinaire** peut être un moyen rapide de repérer les signes d’alerte et d’orienter vers les examens urgents.
 
 ## **3.6 Les corps étrangers : une urgence parfois discrète**
 
@@ -800,7 +800,7 @@ Cela peut vouloir dire :
 
 ### Que faire ?
 
-La **respiration difficile** est **toujours** un motif de consultation [rapide.La](http://rapide.La) télémédecine vétérinaire (par exemple via Televet) est très utile pour :
+La **respiration difficile** est **toujours** un motif de consultation rapide. La télémédecine vétérinaire (par exemple via Televet) est très utile pour :
 
 -   vous aider à évaluer l’urgence,
     

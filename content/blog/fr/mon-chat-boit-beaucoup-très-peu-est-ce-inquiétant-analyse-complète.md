@@ -653,7 +653,7 @@ C’est une situation **potentiellement préoccupante**, car elle peut indiquer 
 
 ### Ce qu’il faut faire
 
-🚨 **Si le chat n’urine plus du tout : urgence vétérinaire absolue.**Une obstruction peut tuer un chat en 24–48 [h.Contact](http://h.Contact) immédiat avec un vétérinaire à domicile ou en [clinique.La](http://clinique.La) **téléconsultation vétérinaire** peut servir à vérifier les symptômes et accélérer la prise en charge.
+🚨 **Si le chat n’urine plus du tout : urgence vétérinaire absolue.**Une obstruction peut tuer un chat en 24–48 h. Contact immédiat avec un vétérinaire à domicile ou en clinique. La **téléconsultation vétérinaire** peut servir à vérifier les symptômes et accélérer la prise en charge.
 
   
 

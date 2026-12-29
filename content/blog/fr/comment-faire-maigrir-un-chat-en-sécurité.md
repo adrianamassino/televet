@@ -237,7 +237,7 @@ Un chat d’intérieur bouge peu par nature.L’idée n’est pas de “faire fa
 
 ## **5.1. Le jeu interactif : un pilier**
 
-Les chats aiment la [chasse.Il](http://chasse.Il) faut donc reproduire ce comportement naturel :
+Les chats aiment la chasse. Il faut donc reproduire ce comportement naturel :
 
 -   Canne à pêche
     
@@ -342,7 +342,7 @@ Les mélanges brouillent les apports nutritionnels et rendent le suivi difficile
 
 ### **7.3. Céder aux miaulements**
 
-Le chat apprend vite : si un miaulement entraîne une récompense, il répétera ce [comportement.Il](http://comportement.Il) faut adopter une attitude calme et constante.
+Le chat apprend vite : si un miaulement entraîne une récompense, il répétera ce comportement. Il faut adopter une attitude calme et constante.
 
 ### **7.4. Peser le chat irrégulièrement**
 

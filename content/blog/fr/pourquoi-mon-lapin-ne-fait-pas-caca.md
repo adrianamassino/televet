@@ -160,7 +160,7 @@ C’est exactement ce que les vétérinaires NAC de Televet expliquent aux propr
 
 ## **1.3 – Un transit qui doit fonctionner jour… et nuit**
 
-Le système digestif du lapin ne fonctionne pas par [phases.Il](http://phases.Il) fonctionne **en continu**.
+Le système digestif du lapin ne fonctionne pas par phases. Il fonctionne **en continu**.
 
 Cela signifie que :
 
@@ -213,7 +213,7 @@ Ce travail d’analyse comportementale n’est pas toujours possible en clinique
 
 ## **1.5 – Le lapin : un animal proie, donc un animal silencieux**
 
-Dans la nature, un lapin malade est une proie [facile.Il](http://facile.Il) a donc appris à **cacher ses symptômes**.
+Dans la nature, un lapin malade est une proie facile. Il a donc appris à **cacher ses symptômes**.
 
 Cela signifie que lorsqu’un propriétaire remarque enfin :
 
@@ -260,7 +260,7 @@ C’est pourquoi Televet a choisi de placer au cœur de sa plateforme des profes
 
 # **CHAPITRE 2 – LES CAUSES ALIMENTAIRES : LE FACTEUR NUMÉRO 1**
 
-Si l’on devait classer, d’après l’expérience clinique des vétérinaires spécialisés lapins, les causes principales d’arrêt du transit, l’alimentation serait au [sommet.Et](http://sommet.Et) pas parce que les propriétaires ne veulent pas bien faire, mais parce que **le lapin demande une alimentation contre-intuitive**.
+Si l’on devait classer, d’après l’expérience clinique des vétérinaires spécialisés lapins, les causes principales d’arrêt du transit, l’alimentation serait au sommet. Et pas parce que les propriétaires ne veulent pas bien faire, mais parce que **le lapin demande une alimentation contre-intuitive**.
 
   
 
@@ -426,7 +426,7 @@ Un lapin peut déclencher une stase digestive après :
 -   ou même… une journée trop chaude.
     
 
-Le stress bloque la motilité intestinale.Le lapin mange moins.Le transit [ralentit.La](http://ralentit.La) flore se dérègle.
+Le stress bloque la motilité intestinale.Le lapin mange moins.Le transit ralentit. La flore se dérègle.
 
 Et la boucle est lancée.
 
@@ -466,7 +466,7 @@ Les vétérinaires spécialisés lapins de Televet sont formés pour analyser l�
 
 # **CHAPITRE 4 – LA DOULEUR : UNE CAUSE MAJEURE SOUS-RECONNUE**
 
-Un lapin douloureux = un lapin qui arrête de [manger.Et](http://manger.Et) un lapin qui ne mange pas… arrête de faire caca.
+Un lapin douloureux = un lapin qui arrête de manger. Et un lapin qui ne mange pas… arrête de faire caca.
 
 Là encore, c’est une réalité que les vétérinaires NAC maîtrisent parfaitement.
 
@@ -474,7 +474,7 @@ Là encore, c’est une réalité que les vétérinaires NAC maîtrisent parfait
 
 ## **4.1 – Les douleurs dentaires (malocclusion, pointes, racines)**
 
-C’est la cause douloureuse numéro [1.Et](http://1.Et) pourtant invisible à l’œil nu.
+C’est la cause douloureuse numéro 1. Et pourtant invisible à l’œil nu.
 
 Les dents du lapin poussent **en continu**.S’il manque de fibres longues ou s’il a une prédisposition génétique :
 
@@ -544,7 +544,7 @@ C’est là que les vétérinaires NAC font la différence : ils savent dans que
 
 Beaucoup de propriétaires croient que la “boule de poils” est la cause principale d’arrêt du transit. En réalité, elle est plus souvent la _conséquence_ d’un transit déjà ralenti.
 
-Mais elle [existe.Et](http://existe.Et) elle peut être dramatique.
+Mais elle existe. Et elle peut être dramatique.
 
 Lorsque le lapin se lèche :
 
@@ -742,7 +742,7 @@ Les vétérinaires lapins savent que :
 
 Ce signe est **crucial**.
 
-Exemple :Il mange les granulés mais pas le foin → problème dentaire [probable.Il](http://probable.Il) mange un légume humide mais pas le foin → début de [douleur.Il](http://douleur.Il) renifle la nourriture mais n’en prend pas → nausée, gaz ou douleur.
+Exemple :Il mange les granulés mais pas le foin → problème dentaire probable. Il mange un légume humide mais pas le foin → début de douleur. Il renifle la nourriture mais n’en prend pas → nausée, gaz ou douleur.
 
 Les vétérinaires spécialisés NAC posent toujours ces questions via Televet :**Que mange-t-il encore ? Comment ? À quelle vitesse ? Avec quel bruit ?**
 
@@ -1165,7 +1165,7 @@ Ces produits **n’humidifient pas le bol alimentaire**.Ils provoquent :
 
 ## ❌ **14.3 – Forcer l’alimentation sans avis vétérinaire**
 
-Si le transit est bloqué → risque d'aggraver la pression [intestinale.Si](http://intestinale.Si) le lapin est douloureux → stress qui augmente la stase.
+Si le transit est bloqué → risque d'aggraver la pression intestinale. Si le lapin est douloureux → stress qui augmente la stase.
 
 ## ❌ **14.4 – Faire des massages profonds ou appuyer sur le ventre**
 
@@ -1380,7 +1380,7 @@ Televet examine souvent visuellement le foin via la caméra pour vérifier sa qu
 
 ## **16.4 – L’erreur la plus fréquente : un seul “tas de foin”**
 
-Le lapin est un [explorateur.Il](http://explorateur.Il) aime varier.S’il n’y a qu’un seul point d’accès, il mange **moins**.
+Le lapin est un explorateur. Il aime varier.S’il n’y a qu’un seul point d’accès, il mange **moins**.
 
 Les vétérinaires NAC recommandent au minimum :
 
@@ -1399,7 +1399,7 @@ C’est un détail… mais un détail qui sauve des vies.
 
 _Une très grande partie des stases commencent dans la bouche._
 
-Le lapin a des dents à croissance **continue**.Elles poussent sans [arrêt.Et](http://arrêt.Et) pour les user, il doit mâcher énormément.
+Le lapin a des dents à croissance **continue**.Elles poussent sans arrêt. Et pour les user, il doit mâcher énormément.
 
   
 
@@ -1447,7 +1447,7 @@ Résultat :le lapin cesse de manger → le transit ralentit → stase → urgenc
 
 Moins il mâche son foin, plus sa flore cæcale se dérègle.
 
-C’est un cercle [vicieux.Et](http://vicieux.Et) beaucoup de propriétaires l’ignorent totalement.
+C’est un cercle vicieux. Et beaucoup de propriétaires l’ignorent totalement.
 
   
 

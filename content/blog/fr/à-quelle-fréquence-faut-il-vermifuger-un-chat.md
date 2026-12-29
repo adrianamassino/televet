@@ -419,7 +419,7 @@ Dans la pratique de la **télémédecine vétérinaire**, certaines croyances re
 
 ## **Mythe 2 : “Je ne vois pas de vers dans les selles, donc mon chat n’en a pas.”**
 
-**Faux.**Les vers visibles représentent moins de 5 % des [cas.La](http://cas.La) majorité du temps :
+**Faux.**Les vers visibles représentent moins de 5 % des cas. La majorité du temps :
 
 -   les vers restent dans l’intestin,
     
@@ -734,7 +734,7 @@ Oui, à condition d’être correctement administrées.
 
 ### **Q3. Pourquoi mon chat vomit-il après un vermifuge ?**
 
-Parfois, les vers mourant irritent l’intestin. Ce n’est pas [anormal.Si](http://anormal.Si) les symptômes persistent, la **téléconsultation vétérinaire** est recommandée.
+Parfois, les vers mourant irritent l’intestin. Ce n’est pas anormal. Si les symptômes persistent, la **téléconsultation vétérinaire** est recommandée.
 
 > _🟡 Si les vomissements persistent plus de 24h →_ [_Téléconseil{? — dès {video}?}_](/fr/fr/teleconsultation-veterinaire) _· Si votre chat est très affaibli →_ [_Vétérinaire à domicile{? — dès {home}?}_](/fr/fr/veterinaire-a-domicile)
 

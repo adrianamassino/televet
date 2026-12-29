@@ -230,41 +230,13 @@ So :
 
   
 
-Type of chocolate
-
-Approximate theobromine
-
-Hazard
-
-Cocoa powder
-
-450–800 mg/100 g
-
-Very high
-
-Dark chocolate 70–90%
-
-450–700 mg/100 g
-
-Very high
-
-Dark baking chocolate
-
-400–600 mg/100 g
-
-Pupil
-
-Milk chocolate
-
-60–100 mg/100 g
-
-Moderate
-
-White chocolate
-
-0–5 mg/100 g
-
-Weak (but dangerous for the pancreas)
+| Type of chocolate | Approximate theobromine | Hazard |
+| --- | --- | --- |
+| Cocoa powder | 450–800 mg/100 g | Very high |
+| Dark chocolate 70–90% | 450–700 mg/100 g | Very high |
+| Dark baking chocolate | 400–600 mg/100 g | Pupil |
+| Milk chocolate | 60–100 mg/100 g | Moderate |
+| White chocolate | 0–5 mg/100 g | Weak (but dangerous for the pancreas) |
 
   
 
