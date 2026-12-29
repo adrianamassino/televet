@@ -78,11 +78,11 @@ const X: Record<string, { steps: [string, string, string, string]; sum: string; 
 const T_BR = brazilian(T.pt), X_BR = brazilian(X.pt);
 const T_AR = voseo(T.es), X_AR = voseo(X.es); // Argentina: rioplatense Spanish
 
-function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void; onErr: (m: string) => void }) {
+function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void | Promise<void>; onErr: (m: string) => void }) {
   const stripe = useStripe(), elements = useElements(); const [busy, setBusy] = useState(false);
   return <form onSubmit={async (e) => { e.preventDefault(); if (!stripe || !elements) return; setBusy(true);
     const { error } = await stripe.confirmPayment({ elements, redirect: "if_required", confirmParams: { return_url: window.location.href } });
-    setBusy(false); if (error) onErr(error.message ?? "payment"); else onDone(); }}>
+    if (error) { setBusy(false); onErr(error.message ?? "payment"); } else { await onDone(); setBusy(false); } }}>
     <PaymentElement /><p style={{ fontSize: 14 }}>{t.notCharged}</p>
     <button className="btn" disabled={busy || !stripe}>{busy ? t.paying : t.pay}</button></form>;
 }
@@ -101,6 +101,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
   const [step, setStep] = useState<"svc" | "slot" | "details" | "auth" | "pay" | "done">(slot0 ? "details" : svc0 ? "slot" : "svc");
   const [svc, setSvc] = useState<SvcIn | undefined>(svc0);
   const [confirmedNow, setConfirmedNow] = useState(false);
+  const [bookingId, setBookingId] = useState("");
   const [slots, setSlots] = useState<Slot[] | null>(null), [slot, setSlot] = useState<Slot | null>(slot0), [offset, setOffset] = useState(0), [allTimes, setAllTimes] = useState(false);
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [signedIn, setSignedIn] = useState(false);
   const [login, setLogin] = useState(false), [name, setName] = useState(""), [email, setEmail] = useState(""), [pass, setPass] = useState("");
@@ -191,6 +192,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
       if (!r.ok) { setBusy(false); setStep("details"); return setMsg(j.error === "slot_unavailable" ? t.taken : j.error === "out_of_zone" ? t.zone : j.error === "payments_not_enabled" ? t.nopay : t.err + (j.error ?? r.status)); }
       track("booking_sent", { service: v.svc.type }); // request created (the payment, if any, comes next)
       setConfirmedNow(j.status === "confirmed" || j.autoConfirm === true);
+      setBookingId(typeof j.bookingId === "string" ? j.bookingId : "");
       if (!j.payment) setStep("done");
       else if (j.payment.provider === "stripe") { setSecret(j.payment.clientSecret); setPrice(typeof j.total === "number" ? j.total : v.svc.price); setStep("pay"); }
       else window.location.href = j.payment.redirectUrl;
@@ -254,7 +256,15 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
         {needsPay && <p style={{ fontSize: 14 }}>{t.notCharged}</p>}
         <p><button className="btn btn-ghost" onClick={() => setStep("slot")}>{t.back}</button> <button className="btn" disabled={busy || !detailsOk} onClick={next}>{busy ? t.paying : needsPay || !signedIn ? t.go : t.send}</button></p></section>}
       {step === "pay" && stripePromise && secret && <section><h2>{t.total}: {money(price, svc!.currency)}</h2>
-        <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={() => { track("booking_paid", { service: svc?.type }); setStep("done"); }} onErr={err} /></Elements></section>}
+        <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={async () => {
+          track("booking_paid", { service: svc?.type });
+          // the site asks Stripe itself that the card went through (it does not wait for Stripe's notification), then shows the end
+          try {
+            const { data: s2 } = await supabaseBrowser().auth.getSession();
+            const r2 = await fetch(`/api/bookings/${bookingId}/paid`, { method: "POST", signal: AbortSignal.timeout(20000), headers: { authorization: `Bearer ${s2.session?.access_token ?? ""}` } });
+            const j2 = await r2.json(); if (j2.status === "confirmed") setConfirmedNow(true);
+          } catch { /* the regular check will do it */ }
+          setStep("done"); }} onErr={err} /></Elements></section>}
       {step === "pay" && !stripePromise && <p role="alert">{t.err}NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</p>}
       {step === "done" && <section><h2>{confirmedNow ? conf.t : t.doneT}</h2><p>{confirmedNow ? conf.d : t.done}</p><p><a className="btn" href={`/${lang}/${country.toLowerCase()}/compte`}>{conf.see}</a></p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
       {msg && <p role="alert" className="alert">{msg}</p>}

@@ -53,17 +53,28 @@ export const UNPAID_HOLD_MIN = 30;
 export async function expireUnpaid(practitionerId?: string): Promise<number> {
   try {
     const db = adminClient();
-    let q = db.from("bookings").update({ status: "cancelled", payment_status: "failed" })
+    let q = db.from("bookings").select("id, provider, payment_ref")
       .eq("status", "pending").not("provider", "is", null)
       // a payment that failed, or one never finished. A Mercado Pago payment still being processed (it has a reference) is left alone.
       .or("payment_status.eq.failed,and(payment_status.eq.pending,or(provider.eq.stripe,payment_ref.is.null))")
       .lt("created_at", new Date(Date.now() - UNPAID_HOLD_MIN * 60000).toISOString());
     if (practitionerId) q = q.eq("practitioner_id", practitionerId);
-    const { data } = await q.select("id, provider, payment_ref");
+    const { data } = await q.limit(20);
+    let released = 0;
     for (const b of data ?? []) {
+      if (b.provider === "stripe" && b.payment_ref) {
+        // Stripe is asked first (29/12/2026): a card that WAS authorized, while the notification never reached the site,
+        // must not lose its appointment. If Stripe does not answer, nothing is cancelled this time.
+        const { syncStripeBooking } = await import("./payments/sync");
+        const state = await syncStripeBooking(b.id).catch(() => "unknown" as const);
+        if (state !== "unpaid") continue;
+      }
+      const { data: gone } = await db.from("bookings").update({ status: "cancelled", payment_status: "failed" }).eq("id", b.id).eq("status", "pending").select("id");
+      if (!gone?.length) continue;
+      released++;
       // so that a card entered much later can no longer be charged for a slot that is gone
       if (b.provider === "stripe" && b.payment_ref) await cancelPayment(b.payment_ref).catch(() => undefined);
     }
-    return data?.length ?? 0;
+    return released;
   } catch (e) { console.error("expire unpaid", e); return 0; }
 }
