@@ -20,11 +20,13 @@ const COLS = "id, status, type, starts_at, ends_at, price_cents, commission_cent
 /** The vets an appointment can go to: approved, in a published clinic of the same country, with the same kind of consultation in the same currency. */
 async function candidates(b: Bk): Promise<Cand[]> {
   const { data } = await adminClient().from("services")
-    .select("id, duration_min, currency, practitioner_id, practitioners!inner(id, display_name, active, approved), practices!inner(id, name, country, published, booking_enabled, stripe_account_id, stripe_status)")
+    .select("id, catalog_code, duration_min, currency, practitioner_id, practitioners!inner(id, display_name, active, approved), practices!inner(id, name, country, published, booking_enabled, stripe_account_id, stripe_status)")
     .eq("type", b.type).eq("active", true).eq("currency", b.currency).not("practitioner_id", "is", null);
-  type R = { id: string; duration_min: number; currency: string; practitioner_id: string; practitioners: { id: string; display_name: string; active: boolean; approved: boolean }; practices: { id: string; name: string; country: string; published: boolean; booking_enabled: boolean; stripe_account_id: string | null; stripe_status: string } };
+  type R = { id: string; catalog_code: string; duration_min: number; currency: string; practitioner_id: string; practitioners: { id: string; display_name: string; active: boolean; approved: boolean }; practices: { id: string; name: string; country: string; published: boolean; booking_enabled: boolean; stripe_account_id: string | null; stripe_status: string } };
   const seen = new Set<string>(), out: Cand[] = [];
-  for (const r of (data ?? []) as unknown as R[]) {
+  // the same consultation as the one booked comes first, so the client keeps what they chose
+  const rows = ((data ?? []) as unknown as R[]).sort((x, y) => Number(y.catalog_code === b.services?.catalog_code) - Number(x.catalog_code === b.services?.catalog_code));
+  for (const r of rows) {
     if (r.practitioner_id === b.practitioner_id || seen.has(r.practitioner_id)) continue;
     if (!r.practitioners.active || !r.practitioners.approved || !r.practices.published || !r.practices.booking_enabled || r.practices.country !== b.practices.country) continue;
     seen.add(r.practitioner_id);
