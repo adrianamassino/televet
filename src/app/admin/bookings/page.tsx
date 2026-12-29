@@ -18,7 +18,7 @@ function Move({ b, onClose, onDone }: { b: B; onClose: () => void; onDone: (note
     if (!c) return;
     setBusy(true); setFail("");
     try {
-      const r = await api<{ vet: string; payment: string; paymentError: string }>(`/api/admin/bookings/${b.id}/reassign`, { method: "POST", body: JSON.stringify({ practitionerId: to, start: same ? undefined : picked, reason: reason.trim() || undefined }) });
+      const r = await api<{ vet: string; payment: string; paymentError: string }>(`/api/admin/bookings/${b.id}/reassign`, { method: "POST", body: { practitionerId: to, start: same ? undefined : picked, reason: reason.trim() || undefined } });
       onDone(`Appuntamento di ${b.client} spostato a ${r.vet}. ${r.payment === "moved" ? "Il pagamento è stato trasferito al nuovo veterinario." : r.payment === "failed" ? `ATTENZIONE: il pagamento NON è stato trasferito (${r.paymentError}). Va sistemato su Stripe.` : "Nessun pagamento online da trasferire."} Cliente e veterinari sono stati avvisati.`);
     } catch (e) { setFail((e as Error).message); }
     setBusy(false);
