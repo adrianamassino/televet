@@ -12,7 +12,7 @@ export type SlotPreview = { serviceId: string; first: string; days: { day: strin
 export async function slotPreview(practiceId: string, tz: string, type?: string, days = 5): Promise<SlotPreview | null> {
   // Computed at most once a minute per practice (some seven database reads each time): a results page asked a hundred
   // times in a minute costs one computation, and the last known times are shown if the database does not answer.
-  try { return await kept(`slot-preview:${practiceId}:${type ?? ""}:${days}:${tz}`, 60_000, () => computeSlotPreview(practiceId, tz, type, days), { staleMs: 10 * 60_000 }); }
+  try { return await kept(`slot-preview:${practiceId}:${type ?? ""}:${days}:${tz}`, 60_000, () => computeSlotPreview(practiceId, tz, type, days), { staleMs: 10 * 60_000, shared: true }); }
   catch { return null; }
 }
 

@@ -51,7 +51,7 @@ export default async function OwnerHome({ params }: P) {
       const { data, error } = await adminClient().from("practices").select("id, name, slug, kind, headline, address").eq("country", cc).eq("published", true).order("featured_rank", { ascending: true, nullsFirst: false }).order("created_at", { ascending: false }).limit(6);
       if (error) throw new Error(error.message);
       return data ?? [];
-    }, { staleMs: 15 * 60_000 });
+    }, { staleMs: 15 * 60_000, shared: true });
   } catch { /* no data yet */ }
   let cities: { slug: string; name: string; n: number }[] = [];
   try { cities = (await cityCounts(cc)).slice(0, 12); } catch { /* none */ }

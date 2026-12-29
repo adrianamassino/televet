@@ -94,7 +94,7 @@ async function readFloors(): Promise<FloorsByCountry> {
 }
 
 /** Every country's lowest prices, read from the agendas (kept ten minutes). Throws when the agendas cannot be read. */
-export const liveFloors = (): Promise<FloorsByCountry> => kept("price-floors", 10 * 60_000, readFloors);
+export const liveFloors = (): Promise<FloorsByCountry> => kept("price-floors", 10 * 60_000, readFloors, { staleMs: 60 * 60_000, shared: true });
 
 /**
  * The lowest prices of one country, for a page. When the agendas cannot be read, the last prices published with the

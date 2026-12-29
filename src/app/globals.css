@@ -2487,3 +2487,15 @@ body:has(.home-more) .sticky-cta{display:none}
 .pl-list{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:40;list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--rs-line,#dfe6f5);border-radius:16px;box-shadow:0 14px 40px rgba(16,43,70,.18);max-height:320px;overflow:auto;text-align:left}
 .pl-list li{padding:12px 14px;border-radius:10px;cursor:pointer;font-size:16px;color:var(--care-navy,#102b46);overflow-wrap:anywhere}
 .pl-list li.on,.pl-list li:hover{background:var(--care-tint,#eef3ff)}
+
+/* v74 — ricerca: sagoma mostrata subito mentre arrivano i risultati (Claude, su richiesta di Adriana, 29/12/2026) */
+.rs-wait{min-height:70vh;padding:24px 18px;max-width:1100px;margin:0 auto;display:block}
+.rs-sk{display:block;border-radius:10px;background:linear-gradient(90deg,#e6ecfa 25%,#f2f5fd 37%,#e6ecfa 63%);background-size:400% 100%;animation:rssk 1.2s ease infinite}
+.rs-sk-h1{height:34px;width:min(80%,420px);margin:6px 0 12px}.rs-sk-p{height:16px;width:min(60%,300px);margin:0 0 18px}
+.rs-sk-bar{height:56px;border-radius:30px;margin:0 0 22px}
+.rs-sk-card{display:flex;gap:14px;padding:18px;margin:0 0 14px;background:#fff;border:1px solid #dfe6f5;border-radius:22px}
+.rs-sk-card>div{flex:1;display:grid;gap:10px}
+.rs-sk-av{flex:none;width:64px;height:64px;border-radius:50%}
+.rs-sk-l1{height:18px;width:55%}.rs-sk-l2{height:14px;width:80%}.rs-sk-l3{height:40px;width:100%;border-radius:14px}
+@keyframes rssk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@media (prefers-reduced-motion:reduce){.rs-sk{animation:none}}

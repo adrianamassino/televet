@@ -18,13 +18,54 @@ const FAILED = new Map<string, { at: number; error: unknown }>();
 const REFRESHING = new Map<string, number>();
 const MAX_KEYS = 3000, REFRESH_GIVES_UP_MS = 20_000;
 
-export type KeepOptions = { now?: () => number; failMs?: number; staleMs?: number };
+export type KeepOptions = { now?: () => number; failMs?: number; staleMs?: number; shared?: boolean };
+
+/**
+ * `shared`: the result is also kept in the data centre's cache (Cloudflare Cache API: free, no usage billing), so a server
+ * instance that has just started does not read the database again: it takes what another instance read less than
+ * `ttlMs + staleMs` ago. The value must survive JSON (no Date, no Map). Outside Cloudflare this does nothing.
+ *
+ * And an expired result is now served AT ONCE while the new one is read after the answer has left (waitUntil): nobody
+ * waits for the database behind a click any more (Adriana, 29/12/2026: the buttons of the home page took seconds).
+ * Without a Cloudflare request around (tests, local server) the read is awaited as before.
+ */
+type EdgeCache = { match(r: Request): Promise<Response | undefined>; put(r: Request, x: Response): Promise<void> };
+const edge = (): EdgeCache | null => (globalThis as unknown as { caches?: { default?: EdgeCache } }).caches?.default ?? null;
+const edgeUrl = (key: string) => new Request(`https://kept.televet.internal/v1/${encodeURIComponent(key)}`);
+async function edgeGet(key: string): Promise<{ at: number; value: unknown } | null> {
+  try {
+    const c = edge(); if (!c) return null;
+    const r = await Promise.race([c.match(edgeUrl(key)), new Promise<undefined>((ok) => setTimeout(() => ok(undefined), 400))]);
+    if (!r) return null;
+    const j = (await r.json()) as { at?: number; value?: unknown };
+    return typeof j.at === "number" ? { at: j.at, value: j.value } : null;
+  } catch { return null; }
+}
+async function edgePut(key: string, at: number, value: unknown, lifeMs: number): Promise<void> {
+  try {
+    const c = edge(); if (!c) return;
+    await c.put(edgeUrl(key), new Response(JSON.stringify({ at, value }), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${Math.max(60, Math.ceil(lifeMs / 1000))}` } }));
+  } catch { /* the cache is a comfort, never a need */ }
+}
+/** Lets a promise finish after the answer has left. Null when there is no Cloudflare request around. */
+async function afterAnswer(): Promise<((p: Promise<unknown>) => void) | null> {
+  if (!edge()) return null;
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const ctx = getCloudflareContext().ctx as { waitUntil?: (p: Promise<unknown>) => void } | undefined;
+    return ctx?.waitUntil ? (p) => ctx.waitUntil!(p) : null;
+  } catch { return null; }
+}
 
 export async function kept<T>(key: string, ttlMs: number, read: () => Promise<T>, nowOrOptions: (() => number) | KeepOptions = Date.now, failMsArg = 30_000): Promise<T> {
   const o: KeepOptions = typeof nowOrOptions === "function" ? { now: nowOrOptions, failMs: failMsArg } : nowOrOptions;
   const now = o.now ?? Date.now, failMs = o.failMs ?? failMsArg, staleMs = o.staleMs ?? 0;
-  const hit = KEPT.get(key), t = now();
+  let hit = KEPT.get(key); const t = now();
   if (hit && t - hit.at < ttlMs) return hit.value as T;
+  if (o.shared) {                                       // another instance may have read it a moment ago
+    const far = await edgeGet(key);
+    if (far && (!hit || far.at > hit.at) && t - far.at < ttlMs + staleMs) { KEPT.set(key, far); hit = far; if (t - far.at < ttlMs) return far.value as T; }
+  }
   const stale = hit && t - hit.at < ttlMs + staleMs ? hit : null;
   const bad = FAILED.get(key);
   if (bad && t - bad.at < failMs) { if (stale) return stale.value as T; throw bad.error; }
@@ -33,16 +74,25 @@ export async function kept<T>(key: string, ttlMs: number, read: () => Promise<T>
     if (started !== undefined && t - started < REFRESH_GIVES_UP_MS) return stale.value as T;
   }
   REFRESHING.set(key, t);
-  try {
-    const value = await read();
-    if (KEPT.size >= MAX_KEYS && !KEPT.has(key)) for (const k of [...KEPT.keys()].slice(0, MAX_KEYS / 2)) KEPT.delete(k);   // never grows without bound
-    KEPT.set(key, { at: now(), value }); FAILED.delete(key);
-    return value;
-  } catch (error) {
-    FAILED.set(key, { at: now(), error });
-    if (stale) return stale.value as T;
-    throw error;
-  } finally { REFRESHING.delete(key); }
+  const refresh = async (): Promise<T> => {
+    try {
+      const value = await read();
+      if (KEPT.size >= MAX_KEYS && !KEPT.has(key)) for (const k of [...KEPT.keys()].slice(0, MAX_KEYS / 2)) KEPT.delete(k);   // never grows without bound
+      const at = now();
+      KEPT.set(key, { at, value }); FAILED.delete(key);
+      if (o.shared) await edgePut(key, at, value, ttlMs + staleMs);
+      return value;
+    } catch (error) {
+      FAILED.set(key, { at: now(), error });
+      throw error;
+    } finally { REFRESHING.delete(key); }
+  };
+  if (stale) {
+    const later = await afterAnswer();
+    if (later) { later(refresh().catch(() => undefined)); return stale.value as T; }   // served at once, renewed behind
+  }
+  try { return await refresh(); }
+  catch (error) { if (stale) return stale.value as T; throw error; }
 }
 
 /** For tests. */

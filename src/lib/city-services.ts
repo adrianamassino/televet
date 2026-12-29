@@ -15,7 +15,7 @@ export const practicesOffering = (cc: string, svc: Svc) => kept(`city-services:$
     .eq("country", cc).eq("published", true).eq("services.type", svc).eq("services.active", true);
   if (error) throw new Error(error.message);
   return data ?? [];
-}, { staleMs: 15 * 60_000 });
+}, { staleMs: 15 * 60_000, shared: true });
 
 type Placed = { city: string | null; address: string | null; postal_code: string | null; service_zones?: { postal_codes: string[] | null }[] | null };
 /** Does this practice serve the town (its own town, its address, or a postal code it travels to)? A video consultation works from anywhere. */

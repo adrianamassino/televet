@@ -270,3 +270,18 @@ test("pages built ahead as files: wrangler runs the script before each upload, a
     if (/page\.tsx$/.test(path)) assert.doesNotMatch(src, /\bsearchParams\b|\bcookies\(\)|\bheaders\(\)/, `${path}: built ahead means the same page for everyone`);
   }
 });
+
+test("kept, shared: a new server instance takes the result another one left in the data centre's cache, and an expired result is served at once", async () => {
+  forgetKept();
+  const store = new Map<string, string>(), g = globalThis as unknown as { caches?: unknown };
+  g.caches = { default: { match: async (r: Request) => (store.has(r.url) ? new Response(store.get(r.url)) : undefined), put: async (r: Request, x: Response) => { store.set(r.url, await x.text()); } } };
+  try {
+    let clock = 0, n = 0; const read = async () => ++n, o = { now: () => clock, staleMs: 10_000, shared: true };
+    assert.equal(await kept("s", 1000, read, o), 1);
+    forgetKept();                                         // a second instance: nothing in memory
+    assert.equal(await kept("s", 1000, read, o), 1);
+    assert.equal(n, 1, "the database was not read again");
+    clock = 5000; forgetKept();                           // expired but still usable: served, never an error
+    assert.equal(await kept("s", 1000, async () => { throw new Error("database down"); }, o), 1);
+  } finally { delete g.caches; forgetKept(); }
+});

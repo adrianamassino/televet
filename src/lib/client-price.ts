@@ -9,7 +9,7 @@ export async function clientPricer(db: Db, practice: { country: string; commissi
     const { data, error } = await db.from("countries").select("default_commission_pct, default_commission_fixed_cents").eq("code", practice.country).maybeSingle();
     if (error) throw new Error(error.message);
     return data as { default_commission_pct: number | string | null; default_commission_fixed_cents: number | null } | null;
-  }, { staleMs: 30 * 60_000 }).catch(() => null);
+  }, { staleMs: 30 * 60_000, shared: true }).catch(() => null);
   return (priceCents: number, vet: { commission_pct?: number | null; commission_fixed_cents?: number | null } | null | undefined, currency: string) =>
     amounts(priceCents, resolveRule({ practitioner: vet ? { pct: vet.commission_pct, fixed: vet.commission_fixed_cents } : null, practice: { pct: practice.commission_pct, fixed: practice.commission_fixed_cents }, country: { pct: c?.default_commission_pct, fixed: c?.default_commission_fixed_cents } }), currency).total;
 }
