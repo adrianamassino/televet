@@ -87,6 +87,6 @@ export async function moveBookingPayout(p: { paymentIntentId: string; bookingId:
     if (t.destination === p.toAccount && t.amount_reversed === 0) return;   // already with the new vet
     if (t.amount_reversed < t.amount) await st.transfers.createReversal(id, { refund_application_fee: id === first }, { idempotencyKey: `move-rev-${id}` });
   }
-  await st.transfers.create({ amount: p.amount - p.fee, currency: p.currency.toLowerCase(), destination: p.toAccount, source_transaction: charge.id, transfer_group: group, metadata: { booking_id: p.bookingId } },
-    { idempotencyKey: `move-to-${p.bookingId}-${p.toAccount}` });
+  await st.transfers.create({ amount: p.amount - p.fee, currency: p.currency.toLowerCase(), destination: p.toAccount, transfer_group: group, metadata: { booking_id: p.bookingId } },
+    { idempotencyKey: `move-to-v2-${p.bookingId}-${p.toAccount}` });
 }
