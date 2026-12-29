@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { linkButtons, withCtas } from "./blog-cta";
 import INDEX from "@/generated/blog-index.json";
 import { fillPrices, type Floors } from "@/lib/real-prices";
 
@@ -79,8 +80,10 @@ export type PostPrices = { floors: Floors | null; locale: string };
  *  Prices are put in first: an article never carries an amount typed by hand, only {video} / {home}. */
 export function renderPost(content: string, lang: string, prices?: PostPrices): string {
   let n = 0;
-  const md = fillPrices(content, prices?.floors, prices?.locale ?? lang).replace(/^[ \t]*!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)[ \t]*$/gm, (_m, alt: string, src: string, cap?: string) => `\n${figure(src, alt, cap ?? null, n++, lang)}\n`);
-  return marked.parse(md, { async: false }) as string;
+  // the site of the country the article is shown in (fr-BE → /fr/be); without a country, the language's own
+  const cc = /^[a-z]{2}-([A-Z]{2})$/.exec(prices?.locale ?? "")?.[1]?.toLowerCase() ?? (lang === "en" ? "gb" : lang === "pt" ? "pt" : lang === "de" ? "de" : lang === "nl" ? "nl" : lang === "pl" ? "pl" : lang === "it" ? "it" : lang === "es" ? "es" : "fr");
+  const md = withCtas(fillPrices(content, prices?.floors, prices?.locale ?? lang), lang, `/${lang}/${cc}`).replace(/^[ \t]*!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)[ \t]*$/gm, (_m, alt: string, src: string, cap?: string) => `\n${figure(src, alt, cap ?? null, n++, lang)}\n`);
+  return linkButtons(marked.parse(md, { async: false }) as string);
 }
 
 const asDate = (v: unknown) => (v instanceof Date ? v.toISOString() : String(v ?? ""));
