@@ -24,6 +24,18 @@ const AR = voseo(T.es);
 const BR = brazilian(T.pt); // Brazil reads the Portuguese texts in its own Portuguese
 // Cancelling an appointment (pending or confirmed, until it starts). Rule set by Adriana (28/12/2026): a refund can be asked
 // up to 24 hours before the start; later the client can only ask to reschedule (or cancel without a refund, so the vet knows).
+// The vet proposed another time for an appointment: the client accepts it or keeps the current one.
+type PXT = { title: string; now: string; msg: string; yes: string; no: string; moved: string; kept: string; taken: string; fail: string };
+const PX: Record<string, PXT> = {
+  fr: { title: "{who} vous propose un autre horaire", now: "Horaire actuel", msg: "Message", yes: "Accepter le nouvel horaire", no: "Garder l'horaire actuel", moved: "Rendez-vous déplacé au nouvel horaire.", kept: "Votre rendez-vous reste à l'horaire actuel. Le vétérinaire est prévenu.", taken: "Cet horaire vient d'être pris : le vétérinaire vous en proposera un autre.", fail: "La réponse n'a pas pu être enregistrée." },
+  it: { title: "{who} ti propone un altro orario", now: "Orario attuale", msg: "Messaggio", yes: "Accetta il nuovo orario", no: "Mantieni l'orario attuale", moved: "Appuntamento spostato al nuovo orario.", kept: "Il tuo appuntamento resta all'orario attuale. Il veterinario è stato avvisato.", taken: "Questo orario è appena stato preso: il veterinario te ne proporrà un altro.", fail: "Non è stato possibile registrare la risposta." },
+  en: { title: "{who} proposes another time", now: "Current time", msg: "Message", yes: "Accept the new time", no: "Keep the current time", moved: "Appointment moved to the new time.", kept: "Your appointment stays at its current time. The vet has been told.", taken: "This time has just been taken: the vet will propose another one.", fail: "Your answer could not be saved." },
+  es: { title: "{who} te propone otro horario", now: "Horario actual", msg: "Mensaje", yes: "Aceptar el nuevo horario", no: "Mantener el horario actual", moved: "Cita movida al nuevo horario.", kept: "Tu cita sigue en el horario actual. El veterinario ha sido avisado.", taken: "Este horario acaba de ocuparse: el veterinario te propondrá otro.", fail: "No se pudo guardar la respuesta." },
+  pl: { title: "{who} proponuje inny termin", now: "Obecny termin", msg: "Wiadomość", yes: "Zaakceptuj nowy termin", no: "Zostaw obecny termin", moved: "Wizyta przeniesiona na nowy termin.", kept: "Twoja wizyta pozostaje w obecnym terminie. Weterynarz został powiadomiony.", taken: "Ten termin został właśnie zajęty: weterynarz zaproponuje inny.", fail: "Nie udało się zapisać odpowiedzi." },
+  pt: { title: "{who} propõe-lhe outro horário", now: "Horário atual", msg: "Mensagem", yes: "Aceitar o novo horário", no: "Manter o horário atual", moved: "Consulta movida para o novo horário.", kept: "A sua consulta mantém-se no horário atual. O veterinário foi avisado.", taken: "Este horário acabou de ser ocupado: o veterinário vai propor-lhe outro.", fail: "Não foi possível guardar a resposta." },
+  de: { title: "{who} schlägt Ihnen eine andere Uhrzeit vor", now: "Bisherige Zeit", msg: "Nachricht", yes: "Neue Uhrzeit annehmen", no: "Bisherige Zeit behalten", moved: "Der Termin wurde auf die neue Uhrzeit verlegt.", kept: "Ihr Termin bleibt zur bisherigen Zeit bestehen. Der Tierarzt wurde informiert.", taken: "Diese Uhrzeit wurde soeben vergeben: Der Tierarzt schlägt Ihnen eine andere vor.", fail: "Ihre Antwort konnte nicht gespeichert werden." },
+  nl: { title: "{who} stelt u een ander tijdstip voor", now: "Huidig tijdstip", msg: "Bericht", yes: "Nieuw tijdstip accepteren", no: "Huidig tijdstip houden", moved: "De afspraak is verplaatst naar het nieuwe tijdstip.", kept: "Uw afspraak blijft op het huidige tijdstip staan. De dierenarts is op de hoogte.", taken: "Dit tijdstip is zojuist bezet: de dierenarts stelt u een ander voor.", fail: "Uw antwoord kon niet worden opgeslagen." },
+};
 const CX: Record<string, { cancel: string; ask: string; note: string; late: string; resched: string; reschedDone: string; yes: string; keep: string; done: string; fail: string }> = {
   fr: { cancel: "Annuler", ask: "Annuler ce rendez-vous ?", note: "Jusqu'à 24 h avant le rendez-vous, vous pouvez demander le remboursement d'un paiement en ligne : l'équipe Televet traite la demande.", late: "À moins de 24 h du rendez-vous, un paiement en ligne n'est plus remboursable. Vous pouvez demander au vétérinaire de reprogrammer, ou annuler pour le prévenir.", resched: "Demander à reprogrammer", reschedDone: "Demande envoyée : le vétérinaire vous recontacte pour convenir d'un nouvel horaire.", yes: "Oui, annuler", keep: "Garder le rendez-vous", done: "Rendez-vous annulé.", fail: "L'opération n'a pas abouti. Réessayez ou écrivez-nous." },
   it: { cancel: "Annulla", ask: "Annullare questo appuntamento?", note: "Fino a 24 ore prima dell'appuntamento puoi chiedere il rimborso di un pagamento online: il team Televet gestisce la richiesta.", late: "A meno di 24 ore dall'appuntamento un pagamento online non è più rimborsabile. Puoi chiedere al veterinario di riprogrammare, oppure annullare per avvisarlo.", resched: "Chiedi di riprogrammare", reschedDone: "Richiesta inviata: il veterinario ti ricontatta per concordare un nuovo orario.", yes: "Sì, annulla", keep: "Tieni l'appuntamento", done: "Appuntamento annullato.", fail: "L'operazione non è riuscita. Riprova o scrivici." },
@@ -36,7 +48,7 @@ const CX: Record<string, { cancel: string; ask: string; note: string; late: stri
 };
 const DAY_MS = 24 * 3600 * 1000;
 
-interface B { id: string; starts_at: string; ends_at: string; type: string; status: keyof typeof T["fr"]["st"]; practices: { name: string } | null; pets: { name: string } | null }
+interface B { proposed_start?: string | null; proposed_note?: string | null; id: string; starts_at: string; ends_at: string; type: string; status: keyof typeof T["fr"]["st"]; practices: { name: string } | null; pets: { name: string } | null }
 interface P { id: string; name: string; species: string }
 const CARNET: Record<string, string> = { fr: "Carnet de santé", it: "Libretto sanitario", en: "Health record", es: "Cartilla sanitaria", pl: "Książeczka zdrowia", pt: "Histórico de saúde", de: "Gesundheitsakte", nl: "Gezondheidsdossier" };
 const ICON: Record<string, string> = { video: "monitor", home: "housePaw", clinic: "clinic", expertise: "stethoscope" };
@@ -49,6 +61,19 @@ export default function OwnerAccount({ lang, country }: { lang: string; country?
   const [bookings, setBookings] = useState<B[]>([]);
   const cx0 = CX[lang] ?? CX.en, cx = lang === "pt" && country?.toUpperCase() === "BR" ? (Object.fromEntries(Object.entries(cx0).map(([k, v]) => [k, brazilian(v)])) as typeof cx0) : ar ? voseo(cx0) : cx0;
   const [asking, setAsking] = useState(""), [cxBusy, setCxBusy] = useState(false), [cxMsg, setCxMsg] = useState("");
+  const px0 = PX[lang] ?? PX.en, px = (lang === "pt" && country?.toUpperCase() === "BR" ? (Object.fromEntries(Object.entries(px0).map(([k, v]) => [k, brazilian(v)])) as PXT) : ar ? voseo(px0) : px0) as PXT;
+  /** Answers the time proposed by the vet: the appointment moves, or stays where it is. */
+  async function answerProposal(id: string, accept: boolean) {
+    setCxBusy(true); setCxMsg("");
+    try {
+      const { data } = await supabaseBrowser().auth.getSession();
+      const r = await fetch(`/api/bookings/${id}/proposal`, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${data.session?.access_token ?? ""}` }, body: JSON.stringify({ accept }) });
+      const j = await r.json();
+      if (!r.ok) { setCxMsg(j.error === "slot_unavailable" || j.error === "proposal_expired" ? px.taken : px.fail); if (j.error === "proposal_expired") setBookings((list) => list.map((b) => (b.id === id ? { ...b, proposed_start: null } : b))); }
+      else { setBookings((list) => list.map((b) => (b.id === id ? { ...b, proposed_start: null, proposed_note: null, ...(j.moved ? { starts_at: j.starts_at, ends_at: j.ends_at } : {}) } : b))); setCxMsg(j.moved ? px.moved : px.kept); }
+    } catch { setCxMsg(px.fail); }
+    setCxBusy(false);
+  }
   async function askReschedule(id: string) {
     setCxBusy(true); setCxMsg("");
     try {
@@ -78,7 +103,7 @@ export default function OwnerAccount({ lang, country }: { lang: string; country?
     if (!u.user) return setUser(false);
     setUser(true);
     const [b, p] = await Promise.all([
-      sb.from("bookings").select("id, starts_at, ends_at, type, status, practices(name), pets(name)").order("starts_at", { ascending: false }).limit(50),
+      sb.from("bookings").select("id, starts_at, ends_at, type, status, proposed_start, proposed_note, practices(name), pets(name)").order("starts_at", { ascending: false }).limit(50),
       sb.from("pets").select("id, name, species").order("created_at"),
     ]);
     setBookings((b.data as unknown as B[]) ?? []); setPets(p.data ?? []);
@@ -100,6 +125,11 @@ export default function OwnerAccount({ lang, country }: { lang: string; country?
         <span className="ico sm"><VI n={ICON[b.type] ?? "calendar"} size={30} /></span>
         <span><strong>{b.practices?.name}</strong><br /><small>{fmt(b.starts_at)}{b.pets?.name ? ` · ${b.pets.name}` : ""}</small></span>
         <span className={`pill st-${b.status}`}>{t.st[b.status]}</span>{b.status === "confirmed" && (b.type === "video" || b.type === "expertise") && new Date(b.ends_at).getTime() + 3600000 > Date.now() && <JoinVideo bookingId={b.id} lang={lang} />}
+        {b.proposed_start && (b.status === "pending" || b.status === "confirmed") && <span role="group" className="acct-proposal" style={{ flexBasis: "100%", display: "grid", gap: 8, padding: "14px 16px", borderRadius: 16, background: "#eef3ff", border: "1px solid #d5defa" }}>
+          <strong>{px.title.replace("{who}", b.practices?.name ?? "")}</strong>
+          <span style={{ fontSize: "1.1rem", fontWeight: 800 }}>{fmt(b.proposed_start)}</span>
+          <small>{px.now}: {fmt(b.starts_at)}{b.proposed_note ? ` · ${px.msg}: ${b.proposed_note}` : ""}</small>
+          <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><button className="btn" disabled={cxBusy} onClick={() => answerProposal(b.id, true)}>{px.yes}</button><button className="btn btn-ghost" disabled={cxBusy} onClick={() => answerProposal(b.id, false)}>{px.no}</button></span></span>}
         {(b.status === "pending" || b.status === "confirmed") && new Date(b.starts_at).getTime() > Date.now() && (() => {
           const late = b.status === "confirmed" && new Date(b.starts_at).getTime() - Date.now() < DAY_MS;
           return asking === b.id

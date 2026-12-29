@@ -2,7 +2,7 @@ import { adminClient } from "./supabase";
 import { sendEmail } from "./notify";
 import { pushBooking } from "./push";
 import { COUNTRIES, ZERO_DECIMAL } from "./countries";
-import { serviceLabel, vetBookingEmail, vetCancelledEmail, vetRescheduleEmail } from "./email/templates";
+import { serviceLabel, vetBookingEmail, vetCancelledEmail, vetRescheduleEmail, ownerProposalEmail, vetProposalAnswerEmail } from "./email/templates";
 import { directionsUrl } from "./travel";
 
 type Row = {
@@ -109,4 +109,43 @@ export async function notifyRescheduleRequest(bookingId: string, ownerEmail: str
     if (to) await sendEmail(to, m.subject, m.html);
     await sendEmail(process.env.CONTACT_TO || "contact@televet.co", `[Televet] ${m.subject} · ${p.name}`, m.html);
   } catch (e) { console.error("reschedule notify", e); }
+}
+
+/** The vet proposed another time: the owner is told by e-mail, with both times and a button to answer in their account. Never throws. */
+export async function notifyOwnerProposal(bookingId: string): Promise<void> {
+  try {
+    const db = adminClient();
+    const { data } = await db.from("bookings").select(`${COLS}, owner_id, proposed_start, proposed_note`).eq("id", bookingId).maybeSingle();
+    const b = data as unknown as (Row & { owner_id: string; proposed_start: string | null; proposed_note: string | null }) | null;
+    if (!b || !b.practices || !b.proposed_start) return;
+    const p = b.practices, c = COUNTRIES[p.country];
+    const { data: u } = await db.auth.admin.getUserById(b.owner_id);
+    const to = u.user?.email; if (!to) return;
+    const { data: o } = await db.from("owners").select("language, full_name").eq("id", b.owner_id).maybeSingle();
+    const lang = o?.language || c?.languages[0] || "en", pathLang = c?.languages.includes(lang) ? lang : c?.languages[0] ?? "en";
+    const fmt = (iso: string) => { const f = (l: string) => new Intl.DateTimeFormat(`${l}-${p.country}`, { dateStyle: "full", timeStyle: "short", timeZone: p.timezone }).format(new Date(iso)); try { return f(lang); } catch { return f("en"); } };
+    const m = ownerProposalEmail({ lang, name: o?.full_name || (u.user?.user_metadata as { full_name?: string } | null)?.full_name || "", practice: b.practitioners?.display_name ?? p.name, now: fmt(b.starts_at), next: fmt(b.proposed_start),
+      note: b.proposed_note, service: serviceLabel(b.services?.custom_name, b.type, lang, b.services?.catalog_code), url: `${process.env.APP_URL}/${pathLang}/${p.country.toLowerCase()}/compte` });
+    await sendEmail(to, m.subject, m.html);
+  } catch (e) { console.error("proposal notify", e); }
+}
+
+/** The owner answered the vet's proposal: the vet is told whether the appointment moved or stays. Never throws. */
+export async function notifyVetProposalAnswer(bookingId: string, accepted: boolean): Promise<void> {
+  try {
+    const db = adminClient();
+    const { data } = await db.from("bookings").select(COLS).eq("id", bookingId).maybeSingle();
+    const b = data as unknown as Row | null;
+    if (!b || !b.practices) return;
+    const p = b.practices, c = COUNTRIES[p.country];
+    let to = p.email;
+    if (!to) to = (await db.auth.admin.getUserById(p.owner_user_id)).data.user?.email ?? null;
+    if (!to) return;
+    const lang = p.email_language || c?.languages[0] || "en", pathLang = c?.languages[0] ?? "en";
+    const fmt = (l: string) => new Intl.DateTimeFormat(`${l}-${p.country}`, { dateStyle: "full", timeStyle: "short", timeZone: p.timezone }).format(new Date(b.starts_at));
+    let when: string; try { when = fmt(lang); } catch { when = fmt("en"); }
+    const m = vetProposalAnswerEmail({ lang, vetName: b.practitioners?.display_name ?? p.name, accepted, when, client: b.owners?.full_name || "—",
+      service: serviceLabel(b.services?.custom_name, b.type, lang, b.services?.catalog_code), dashboardUrl: `${process.env.APP_URL}/${pathLang}/${p.country.toLowerCase()}/pro/dashboard` });
+    await sendEmail(to, m.subject, m.html);
+  } catch (e) { console.error("proposal answer notify", e); }
 }

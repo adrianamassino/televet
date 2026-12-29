@@ -18,6 +18,7 @@ import { consultOf, serviceTitle } from "@/lib/consult-catalog";
 import ClientsList from "@/components/vet/ClientsList";
 import OnboardingBanner from "@/components/vet/OnboardingBanner";
 import type { Missing } from "@/lib/onboarding-copy";
+import ProposeTime from "@/components/vet/ProposeTime";
 
 /**
  * Vet space — same features as the old app.televet.co: clinic profile, vets (photo, public info, hours, consultations,
@@ -75,7 +76,7 @@ const S: Record<string, [string, string, string, string, string]> = {
 
 type Tab = "agenda" | "clients" | "clinic" | "vets" | "settings" | "reminders";
 type Sub = "menu" | "info" | "hours" | "services" | "holidays" | "video" | "cal" | "home";
-type Booking = { id: string; starts_at: string; ends_at: string; type: string; status: string; address: string | null; motive: string | null; access_notes: string | null; travel_min?: number | null; price_cents: number; currency: string; video_room: string | null; owners: { full_name: string; phone: string | null } | null; pets: { name: string; species: string } | null };
+type Booking = { service_id?: string | null; practitioner_id?: string | null; proposed_start?: string | null; id: string; starts_at: string; ends_at: string; type: string; status: string; address: string | null; motive: string | null; access_notes: string | null; travel_min?: number | null; price_cents: number; currency: string; video_room: string | null; owners: { full_name: string; phone: string | null } | null; pets: { name: string; species: string } | null };
 type Practice = { id: string; slug: string; name: string; headline: string | null; about: string | null; address: string | null; postal_code: string | null; phone: string | null; email: string | null; languages: string[]; auto_confirm: boolean; published: boolean; stripe_status: string; mp_status: string; timezone: string; logo_url: string | null; booking_enabled: boolean; widget_title: string | null; email_language: string | null; reminders: { e24: boolean; e2: boolean }; city: string | null; website: string | null; founded_year: number | null; facilities: string[]; payment_methods: string[]; access_info: string | null; species: string[] };
 type Vet = { id: string; display_name: string; photo_url: string | null; lead_time_min: number; video_link: string | null; active: boolean; slug: string | null; title: string | null; specialties: string[]; bio: string | null; languages: string[]; species: string[]; school: string | null; experience_years: number | null };
 type Svc = { id: string; practitioner_id: string | null; type: string; custom_name: string | null; description: string | null; duration_min: number; price_cents: number; currency: string; active: boolean; online_payment: boolean; weekdays: number[]; confirmation_note: string | null; reminder_note: string | null; catalog_code: string };
@@ -199,6 +200,9 @@ export default function VetDashboard({ lang, country, currency, languages, provi
     {b.status === "confirmed" && b.video_room && b.type === "video" && <div style={{ marginTop: 6 }}><JoinVideo bookingId={b.id} lang={lang} /></div>}
     {actions && <div style={{ marginTop: 10 }}>{replyFor === b.id && <input className="field" style={{ marginBottom: 8 }} placeholder={t("reason")} value={reply} onChange={(e) => setReply(e.target.value)} />}
       <button className="btn" onClick={() => act(b.id, "confirm")}>{t("accept")}</button>{" "}<button className="btn btn-ghost" onClick={() => (replyFor === b.id ? act(b.id, "decline") : setReplyFor(b.id))}>{t("decline")}</button></div>}
+    {/* the time does not suit the vet: they propose another one, the client answers in their account (Adriana, 29/12/2026) */}
+    {(b.status === "pending" || b.status === "confirmed") && new Date(b.starts_at).getTime() > Date.now() && <ProposeTime booking={b} lang={lang} timezone={p.timezone}
+      onChange={(v) => setBookings((list) => list.map((x) => (x.id === b.id ? { ...x, proposed_start: v } : x)))} />}
   </div>;
   const Pill = ({ k, label, I }: { k: Tab; label: string; I: typeof Clock }) => <button className="nav" aria-current={tab === k ? "page" : undefined} onClick={() => { setTab(k); setSub("menu"); setVetId(k === "vets" ? "" : vetId); }}><I aria-hidden />{label}{k === "agenda" && pending.length ? ` (${pending.length})` : ""}</button>;
   const vetSvcs = svcs.filter((s) => s.practitioner_id === vetId);

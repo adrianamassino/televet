@@ -72,3 +72,11 @@ export function insertEvent(accessToken: string, calendarId: string, e: {
     }),
   });
 }
+
+/** Moves the event written for a booking (same deterministic id as insertEvent) to another time. */
+export function moveEvent(accessToken: string, calendarId: string, e: { id: string; start: Date; end: Date }) {
+  const eventId = ("tv" + e.id.replace(/[^a-v0-9]/g, "")).slice(0, 64);
+  return gcal<{ id: string }>(accessToken, `/calendars/${encodeURIComponent(calendarId)}/events/${eventId}`, {
+    method: "PATCH", body: JSON.stringify({ start: { dateTime: e.start.toISOString() }, end: { dateTime: e.end.toISOString() } }),
+  });
+}
