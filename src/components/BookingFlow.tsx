@@ -292,7 +292,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
               {(allTimes ? list : list.slice(0, 5)).map((s) => <button key={s.start} className="bk-t" aria-label={`${dayLabel(s.start)} ${hour(s.start)}`} onClick={() => { setSlot(s); setMsg(""); setStep(svc?.type === "home" ? "where" : "auth"); }}>{hour(s.start)}</button>)}</div>; })}</div>
             {!allTimes && grouped.some(([, l]) => l.length > 5) && <button className="bk-all bk-all-wide" onClick={() => setAllTimes(true)}>{x.all} ↓</button>}
           </>}
-        <p className="bk-nav">{shown > today() && <button className="bk-step" onClick={() => setWin(plusDays(shown, -7) < today() ? today() : plusDays(shown, -7))}>← {x.week}</button>}<button className="bk-step" onClick={() => setWin(plusDays(shown, 7))}>{t.more} →</button></p>
+        <p className="bk-nav">{shown > today() && <button className="bk-step" onClick={() => setWin(plusDays(shown, -7) <= (firstWin.current || today()) ? "" : plusDays(shown, -7))}>← {x.week}</button>}<button className="bk-step" onClick={() => setWin(plusDays(shown, 7))}>{t.more} →</button></p>
         {services.length > 1 && <p className="bk-other"><button onClick={() => { setSvc(undefined); setStep("svc"); }}>{t.svc}</button></p>}</section>}
       {step === "where" && svc && <section><h2>{pf.where}</h2>
         <label className="label">{t.address}</label><input className="field" autoComplete="street-address" value={address} onChange={(e) => setAddress(e.target.value)} />

@@ -15,7 +15,7 @@ export const faqFor = (lang: string) => ({ items: FAQ[lang] ?? FAQ.fr, translate
 /** The FAQ as a page shows it: the prices are those vets really offer in the country (never typed in content/faq, see real-prices.ts). */
 export async function faqWithPrices(lang: string, country: string) {
   const f = faqFor(lang), cc = country.toUpperCase();
-  let own = lang === "pt" && cc === "BR" ? brazilian(f.items) : f.items; // Brazil reads it in its own Portuguese
+  let own = lang === "pt" && country.toUpperCase() === "BR" ? brazilian(f.items) : f.items; // Brazil reads it in its own Portuguese
   // The French text was written for France ("En France, aucune ordonnance…"): on the French pages of Switzerland, Belgium
   // and the other countries the sentence stays as cautious, without naming France (Adriana, 29/12/2026: Swiss site).
   if (lang === "fr" && cc !== "FR") own = own.map((x) => ({ q: x.q.replace(/\bEn France, (\p{L})/gu, (_m, c: string) => c.toUpperCase()), a: x.a.replace(/\bEn France, (\p{L})/gu, (_m, c: string) => c.toUpperCase()) }));
