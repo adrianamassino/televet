@@ -106,7 +106,7 @@ export const POST = handle(async (req) => {
 
   if (!svc.online_payment) {
     // details still to come: the vet is told once they are in (or after a short wait), see src/lib/booking-details.ts
-    if (!body.detailsLater) { await autoConfirmIfEnabled(booking.id); await notifyVetNewBooking(booking.id); }
+    await autoConfirmIfEnabled(booking.id); if (!body.detailsLater) await notifyVetNewBooking(booking.id);
     const { data: now } = await db.from("bookings").select("status").eq("id", booking.id).single();
     return json({ bookingId: booking.id, payment: null, status: now?.status ?? "pending", total: price });
   }

@@ -3,7 +3,6 @@ import { capturePayment } from "@/lib/payments/stripe";
 import { pushBookingToGoogle } from "@/lib/calendar/push";
 import { ensureRoom, loadBooking, sendConfirmation } from "@/lib/booking-mail";
 import { pushBooking } from "@/lib/push";
-import { calendarSynced } from "@/lib/calendar/sync";
 
 /**
  * Confirms a pending booking: captures a Stripe authorization, marks it confirmed, creates the video room and e-mails the owner.
@@ -28,12 +27,14 @@ export async function confirmBooking(id: string): Promise<boolean> {
 }
 
 /**
- * Will a booking with this vet be confirmed without asking the vet?
- * Yes when the vet's calendar is connected and up to date (Google Calendar…): Televet then knows the time is really free.
- * Yes also when the clinic switched "automatic confirmation" on. Otherwise the vet receives a request to accept or decline.
+ * Will a booking with this vet be confirmed without asking the vet? Always (Adriana, 29/12/2026: "there is no confirmation,
+ * it is automatic; the payment must be taken at once"). The time was free when it was booked, the server checked it again,
+ * and a paid appointment is captured as soon as the card goes through. Before that date it depended on a connected
+ * calendar or on the clinic's "automatic confirmation" switch; the arguments are kept for the callers.
  */
-export async function confirmsAutomatically(practice: { auto_confirm?: boolean | null } | null | undefined, practitionerId: string): Promise<boolean> {
-  return !!practice?.auto_confirm || await calendarSynced(practitionerId);
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function confirmsAutomatically(_practice?: { auto_confirm?: boolean | null } | null, _practitionerId?: string): Promise<boolean> {
+  return true;
 }
 
 /** Confirms the booking when the rule above says so and any online payment is secured. */

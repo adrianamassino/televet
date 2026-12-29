@@ -19,9 +19,9 @@ export async function markAuthorized(paymentIntentId: string): Promise<void> {
     }
     // only the first call finds the payment still "pending": the vet is told once
     const { data: first } = await db.from("bookings").update({ payment_status: "authorized" }).eq("id", r.id).in("payment_status", ["pending", "failed"]).select("id");
-    // the animal and the reason are still being filled in: the vet is told, and the appointment confirmed, when they arrive
+    await autoConfirmIfEnabled(r.id);   // confirmed and captured at once
+    // the animal and the reason are still being filled in: the vet is told when they arrive (booking-details.ts)
     if ((r as { details_pending?: boolean }).details_pending) continue;
-    await autoConfirmIfEnabled(r.id);   // confirmed at once when the vet's calendar is synced or automatic confirmation is on
     if (first?.length) await notifyVetNewBooking(r.id);
   }
 }
