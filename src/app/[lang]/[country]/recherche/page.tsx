@@ -56,7 +56,7 @@ export default async function Results({ params, searchParams }: P) {
       const { data, error } = await db.from("practices").select("id, name, slug, kind, headline, address, postal_code, city, timezone, country, logo_url, cover_url, languages, species, lat, lng, booking_enabled, commission_pct, commission_fixed_cents, featured_rank, practitioners(display_name,photo_url,title,active,approved), services(type, active, price_cents, currency, online_payment), service_zones(*)").eq("country", cc).eq("published", true).limit(500);
       if (error) throw new Error(error.message);
       return (data ?? []) as unknown as Row[];
-    }, { staleMs: 15 * 60_000 });
+    }, { staleMs: 15 * 60_000, shared: true });
   } catch { /* none */ }
   // filters: language spoken and animal treated narrow the list; "available today / within 3 days" is applied once the free times are known
   const SP = PORTRAITS;

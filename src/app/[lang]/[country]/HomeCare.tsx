@@ -43,6 +43,8 @@ export function HomeCare({ lang, country, copy, heroAlt }: {
             <HeroPair />
             <h1 id="tv-h1">{w.title[0]} <span>{w.title[1]}</span></h1>
             <p>{w.mobile.intro}</p>
+            {/* Chrome and Android fetch the three result pages as soon as a finger or the pointer lands on a button: the page is there when the click ends */}
+            <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prefetch: [{ urls: ["video", "home", "clinic"].map((m) => `${search}?type=${m}`), eagerness: "moderate" }] }) }} />
             <div className="care-actions">
               {(["video", "home"] as const).map(mode => {
                 const Icon = mode === "video" ? Video : House;

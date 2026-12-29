@@ -57,7 +57,7 @@ async function load(lang: string, country: string, service: string) {
       .eq("country", cc).eq("published", true).eq("services.type", svc).eq("services.active", true).order("name").limit(60);
     if (error) throw new Error(error.message);
     return data ?? [];
-  }, { staleMs: 15 * 60_000 }).catch(() => []);
+  }, { staleMs: 15 * 60_000, shared: true }).catch(() => []);
   return { cc, svc, list, countryName: new Intl.DisplayNames([lang], { type: "region" }).of(cc) ?? cc };
 }
 
