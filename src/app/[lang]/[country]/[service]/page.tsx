@@ -1,5 +1,6 @@
 import { pick } from "@/lib/pick";
 import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase";
@@ -36,6 +37,7 @@ const TXT: Record<string, { h1: Record<Svc, string>; intro: Record<Svc, string>;
   nl: { h1: { video: "Online dierenarts", home: "Dierenarts aan huis", clinic: "Dierenartspraktijken" }, intro: { video: "Praat via video met een dierenarts, waar u ook bent in {c}: geen stad kiezen, niet reizen.", home: "Een dierenarts die bij u thuis komt – minder stress voor uw dier.", clinic: "Vind een dierenartspraktijk en maak een afspraak." }, empty: "Televet heeft hier ({c}) nog geen dierenartsen. Laat het ons weten als u interesse hebt, dan melden we ons.", list: "Dierenartsen", ask: "Schrijf het team" },
 };
 TXT["pt-BR"] = brazilian(TXT.pt);
+TXT["es-AR"] = voseo(TXT.es); // Argentina reads the Spanish texts in rioplatense Spanish
 
 
 /** Guide content exists for French pages in France (video and home visits first). */
@@ -55,7 +57,7 @@ async function load(lang: string, country: string, service: string) {
       .eq("country", cc).eq("published", true).eq("services.type", svc).eq("services.active", true).order("name").limit(60);
     if (error) throw new Error(error.message);
     return data ?? [];
-  }, { staleMs: 15 * 60_000 }).catch(() => []);
+  }, { staleMs: 15 * 60_000, shared: true }).catch(() => []);
   return { cc, svc, list, countryName: new Intl.DisplayNames([lang], { type: "region" }).of(cc) ?? cc };
 }
 

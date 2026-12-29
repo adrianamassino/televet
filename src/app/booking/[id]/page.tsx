@@ -4,6 +4,7 @@ import { adminClient } from "@/lib/supabase";
 import { COUNTRIES } from "@/lib/countries";
 import ReturnToApp from "@/components/ReturnToApp";
 import { brazilian } from "@/lib/brazilian";
+import { voseo } from "@/lib/voseo";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Televet", robots: { index: false, follow: false } };
@@ -19,6 +20,7 @@ const T: Record<string, Record<string, string>> = {
   nl: { ok: "Betaling ontvangen", okP: "Uw afspraakverzoek is opgeslagen. U ontvangt een bevestiging per e-mail.", wait: "Betaling wordt gecontroleerd", waitP: "We wachten op de bevestiging van de betaling. U krijgt een e-mail zodra die er is.", ko: "De betaling is niet gelukt", koP: "Er is niets afgeschreven. U kunt het opnieuw proberen vanuit uw account.", account: "Mijn afspraken bekijken", app: "Terug naar de app" },
 };
 T["pt-BR"] = brazilian(T.pt); // Brazil reads the Portuguese texts in its own Portuguese
+T["es-AR"] = voseo(T.es); // Argentina reads the Spanish texts in rioplatense Spanish
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type P = { params: Promise<{ id: string }>; searchParams: Promise<{ paid?: string; app?: string }> };
 

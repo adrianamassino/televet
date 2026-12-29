@@ -1,4 +1,5 @@
 "use client";
+import { voseo } from "@/lib/voseo";
 import { MessageCircle, PawPrint } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -23,7 +24,14 @@ const CSS = `
 .tvc-fab{position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--care-blue);color:#fff;font:600 15px system-ui,sans-serif;padding:13px 18px;cursor:pointer;box-shadow:0 6px 24px rgba(58,47,168,.4)}
 .tvc-fab:focus-visible,.tvc-send:focus-visible,.tvc-x:focus-visible,.tvc-chip:focus-visible,.tvc-cta:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 .tvc-panel{position:fixed;right:16px;bottom:16px;z-index:2147483001;width:380px;max-width:calc(100vw - 32px);height:min(640px,calc(100dvh - 32px));display:flex;flex-direction:column;background:#fff;color:#14213d;border-radius:16px;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,.28);font:15px/1.45 var(--body)}
-@media(max-width:520px){.tvc-panel{right:0;bottom:0;width:100vw;max-width:100vw;height:100dvh;border-radius:0}}
+/* phones: a sheet that slides up from the bottom and leaves the top of the page visible; when the keyboard opens it follows the visible area (--tvc-h / --tvc-top, set from visualViewport) */
+@media(max-width:520px){.tvc-panel{left:0;right:0;bottom:0;top:var(--tvc-top,auto);width:100%;max-width:100%;height:var(--tvc-h,min(78dvh,640px));border-radius:18px 18px 0 0;box-shadow:0 -8px 40px rgba(16,43,70,.28)}
+.tvc-panel[data-kb="1"]{bottom:auto;border-radius:0}
+.tvc-form input{font-size:16px}/* under 16px iOS zooms the whole page when the field is focused */
+.tvc-back{position:fixed;inset:0;z-index:2147483000;background:rgba(16,43,70,.32);border:0;padding:0;margin:0}}
+@media(min-width:521px){.tvc-back{display:none}}
+@media(prefers-reduced-motion:no-preference){.tvc-panel{animation:tvcin .26s cubic-bezier(.2,.8,.2,1)}.tvc-back{animation:tvcfade .2s ease-out}
+@keyframes tvcin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes tvcfade{from{opacity:0}to{opacity:1}}}
 .tvc-head{display:flex;align-items:center;gap:8px;background:var(--care-blue);color:#fff;padding:12px 14px}
 .tvc-head b{font-size:16px}.tvc-badge{background:rgba(255,255,255,.2);border-radius:6px;font-size:11px;padding:2px 6px;font-weight:700}
 .tvc-x{margin-left:auto;background:transparent;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
@@ -50,7 +58,7 @@ export default function ChatWidget() {
   const [nav, setNav] = useState("");
   useEffect(() => { setNav((navigator.language || "").slice(0, 2).toLowerCase()); }, []);
   const lang = m ? m[1].toLowerCase() : T[nav] ? nav : "en", country = m ? m[2].toUpperCase() : "";
-  const t = T[lang] ?? T.en;
+  const t = lang === "es" && country === "AR" ? voseo(T.es) : T[lang] ?? T.en; // Argentina: rioplatense Spanish
 
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -110,7 +118,23 @@ export default function ChatWidget() {
 
   useEffect(() => { try { convId.current = localStorage.getItem(KEY); } catch { /* storage unavailable */ } }, []);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, busy]);
-  useEffect(() => { if (open) input.current?.focus(); }, [open]);
+  // On a phone the field is not focused on opening: the keyboard would cover the sheet before the visitor has read anything.
+  useEffect(() => { if (open && !window.matchMedia("(pointer: coarse)").matches) input.current?.focus(); }, [open]);
+  // Keyboard open on a phone: the sheet takes exactly the visible area, so the header and the field stay on screen.
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const vv = window.visualViewport, el = panel.current;
+    if (!open || !vv || !el) return;
+    const fit = () => {
+      const kb = window.innerWidth <= 520 && window.innerHeight - vv.height > 120;
+      el.dataset.kb = kb ? "1" : "0";
+      if (kb) { el.style.setProperty("--tvc-h", `${Math.round(vv.height)}px`); el.style.setProperty("--tvc-top", `${Math.round(vv.offsetTop)}px`); }
+      else { el.style.removeProperty("--tvc-h"); el.style.removeProperty("--tvc-top"); }
+      end.current?.scrollIntoView({ block: "end" });
+    };
+    fit(); vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit);
+    return () => { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); };
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -147,7 +171,8 @@ export default function ChatWidget() {
       <style>{CSS}</style>
       {!open && !covered && <div id="chat-entry">{launcher}</div>}
       {open && (
-        <section className="tvc-panel" role="dialog" aria-label={String(t.title)}>
+        <><button className="tvc-back" aria-label={String(t.close)} tabIndex={-1} onClick={() => setOpen(false)} />
+        <section ref={panel} className="tvc-panel" role="dialog" aria-label={String(t.title)}>
           <div className="tvc-head"><b>{t.title}</b><span className="tvc-badge">{t.ai}</span><button className="tvc-x" aria-label={String(t.close)} onClick={() => setOpen(false)}>×</button></div>
           <div className="tvc-notice">{t.notice}</div>
           {sos && <div className="tvc-sos" role="alert">{t.emergency}</div>}
@@ -171,7 +196,7 @@ export default function ChatWidget() {
             <input ref={input} value={text} onChange={(e) => setText(e.target.value)} placeholder={String(t.ph)} maxLength={1000} aria-label={String(t.ph)} />
             <button className="tvc-send" disabled={busy || !text.trim()}>{t.send}</button>
           </form>
-        </section>
+        </section></>
       )}
     </>
   );

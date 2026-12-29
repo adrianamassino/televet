@@ -20,6 +20,10 @@ import { HOME } from "../home-copy";
 import { sr } from "./copy";
 import ResultsMap, { type MapPoint } from "@/components/ResultsMap";
 import { speciesName, treats } from "@/lib/species";
+import { builtDirectory, type DirListing } from "@/lib/directory-built";
+import { slugify } from "@/lib/seo";
+import PlaceInput from "@/components/PlaceInput";
+import { searchTowns } from "@/lib/search-towns";
 
 export const dynamic = "force-dynamic";
 type P = { params: Promise<{ lang: string; country: string }>; searchParams: Promise<{ q?: string; type?: string; when?: string; lang?: string; sp?: string }> };
@@ -52,7 +56,7 @@ export default async function Results({ params, searchParams }: P) {
       const { data, error } = await db.from("practices").select("id, name, slug, kind, headline, address, postal_code, city, timezone, country, logo_url, cover_url, languages, species, lat, lng, booking_enabled, commission_pct, commission_fixed_cents, featured_rank, practitioners(display_name,photo_url,title,active,approved), services(type, active, price_cents, currency, online_payment), service_zones(*)").eq("country", cc).eq("published", true).limit(500);
       if (error) throw new Error(error.message);
       return (data ?? []) as unknown as Row[];
-    }, { staleMs: 15 * 60_000 });
+    }, { staleMs: 15 * 60_000, shared: true });
   } catch { /* none */ }
   // filters: language spoken and animal treated narrow the list; "available today / within 3 days" is applied once the free times are known
   const SP = PORTRAITS;
@@ -89,7 +93,7 @@ export default async function Results({ params, searchParams }: P) {
     const out = await Promise.all(ps.map(async (p) => {
       const prc = await clientPricer(db, p).catch(() => pricer);
       const svcs = (p.services ?? []).filter((x) => x.active && (!k || x.type === k));
-      const prices = svcs.filter(isOffered).map((x) => ({ c: x.online_payment ? prc(x.price_cents) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
+      const prices = svcs.filter(isOffered).map((x) => ({ c: x.online_payment ? prc(x.price_cents, null, x.currency) : x.price_cents, cur: x.currency })).sort((a, b) => a.c - b.c);
       const next = p.booking_enabled !== false ? await slotPreview(p.id, p.timezone, k || undefined).catch(() => null) : null;
       return { p, from: prices[0], next, kinds: TYPES.filter((t2) => offers(p, t2)), goesHome: !!q && offers(p, "home") && covers(p),
         km: point && p.lat != null && p.lng != null ? haversineKm(point.lat, point.lng, p.lat, p.lng) : undefined };
@@ -135,6 +139,25 @@ export default async function Results({ params, searchParams }: P) {
     .map((c, i) => ({ id: `r-${c.p.slug}`, n: i + 1, name: c.p.name, lat: c.p.lat!, lng: c.p.lng!, href: `${base}/veterinaire/${c.p.slug}`, sub: [c.p.postal_code, c.p.city].filter(Boolean).join(" ") }));
   const pinOf = new Map(pins.map((x) => [x.id, x.n]));
   const city = raw.replace(/\d+/g, "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+  // Clinics of the directory for the place searched (Adriana, 28/12/2026: a search in a town with no Televet vet must not look
+  // empty). Read from the files written at build time, never from the database. Not shown for a video search.
+  const dnorm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const TOWN_ALIASES: Record<string, string[]> = { AR: ["caba=ciudad autonoma de buenos aires", "capital federal=ciudad autonoma de buenos aires", "buenos aires=ciudad autonoma de buenos aires"] };
+  let dirHits: DirListing[] = [], dirTown = "";
+  if (raw.trim() && type !== "video") {
+    const dir = await builtDirectory(cc).catch(() => null);
+    if (dir) {
+      const qn = dnorm(raw.replace(/\d+/g, ""));
+      const wanted = [qn, ...(TOWN_ALIASES[cc] ?? []).filter((x) => x.startsWith(`${qn}=`)).map((x) => x.split("=")[1])].filter(Boolean);
+      const towns = [...dir.byTown.entries()].filter(([, ls]) => wanted.includes(dnorm(ls[0].city ?? "")));
+      const loose = towns.length ? towns : qn.length >= 3 ? [...dir.byTown.entries()].filter(([, ls]) => dnorm(ls[0].city ?? "").includes(qn)) : [];
+      const taken = new Set(groups.flatMap((g) => g.cards.map((c) => c.p.slug)));
+      const all = loose.flatMap(([, ls]) => ls).filter((l) => !taken.has(l.slug));
+      dirHits = all.slice(0, 12);
+      dirTown = loose.length ? [...loose].sort((x, y) => y[1].length - x[1].length)[0][0] : "";
+    }
+  }
+  const townNames = searchTowns(cc);
   const SEC: Record<string, [string, string]> = { video: [s.secV, s.secVd], home: [s.secH, s.secHd], clinic: [s.secC, ""] };
 
   // monogram when there is no logo: the meaningful words of the name ("Dr Léa Moreau" → LM, "Clinique des Deux Rives" → DR), in one of four brand tints
@@ -263,7 +286,7 @@ export default async function Results({ params, searchParams }: P) {
             {Object.entries(cur).map(([name, value]) => name !== "q" && value
               ? <input key={name} type="hidden" name={name} value={value} /> : null)}
             <label><MapPin aria-hidden />
-              <input name="q" type="search" defaultValue={raw} maxLength={80} aria-label={t.ph} placeholder={t.ph} autoComplete="address-level2" />
+              <PlaceInput defaultValue={raw} placeholder={t.ph} country={cc} lang={lang} towns={townNames} />
             </label>
             <button type="submit"><Search aria-hidden />{t.go}</button>
           </form>}
@@ -279,7 +302,18 @@ export default async function Results({ params, searchParams }: P) {
 
       <div className="rs-in rs-body">
         <div className="rs-results">
-          {total === 0 && <div className="rs-empty"><Search size={56} aria-hidden /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="rs-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
+          {total === 0 && dirHits.length > 0 && <p className="rs-none rs-none-dir"><Search size={18} aria-hidden /> {s.emptyTitle}. <span className="rs-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}><ModeIcon mode={k} />{t.tabs[k]}</a>)}</span></p>}
+          {dirHits.length > 0 && <section className="rs-group" id="rs-directory">
+            <header><h2>{s.dirTitle}</h2><p>{s.dirText}</p></header>
+            <ul className="rs-dir">
+              {dirHits.map((l) => <li key={l.slug}><a href={`${base}/annuaire/${slugify(l.city ?? "")}/${l.slug}`}>
+                <span className="rs-dir-ico" aria-hidden><Hospital size={22} /></span>
+                <span className="rs-dir-txt"><strong>{l.name}</strong><small>{[l.address, l.postal_code, l.city].filter(Boolean).join(", ")}</small></span>
+                <ChevronRight size={20} aria-hidden /></a></li>)}
+            </ul>
+            {dirTown && <p className="rs-dir-all"><a className="rs-book" href={`${base}/annuaire/${dirTown}`}>{s.dirBtn}</a></p>}
+          </section>}
+          {total === 0 && dirHits.length === 0 && <div className="rs-empty"><Search size={56} aria-hidden /><h2>{s.emptyTitle}</h2><p>{filtered ? s.fNone : s.emptyText}</p>{filtered && <p><a className="rs-book" href={withF({ when: "", lang: "", sp: "" })}>{s.fClear}</a></p>}
             <p className="rs-empty-links">{TYPES.filter((k) => k !== type).map((k) => <a key={k} href={link(k)}><ModeIcon mode={k} />{t.tabs[k]}</a>)}</p></div>}
           {groups.map((g) => {
             if (!g.cards.length && (type || !total || g.k === "clinic")) return null;

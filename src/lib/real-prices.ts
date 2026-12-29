@@ -59,7 +59,7 @@ export function floorsFrom(practices: PricedPractice[], countries: CountryRule[]
     const payable = p.stripe_status === "active" || p.mp_status === "active";
     for (const s of p.services ?? []) {
       if (!isKind(s.type) || !isOffered(s) || (s.online_payment && !payable)) continue;
-      const cents = s.online_payment ? amounts(s.price_cents, rule).total : s.price_cents;
+      const cents = s.online_payment ? amounts(s.price_cents, rule, s.currency).total : s.price_cents;
       const key = `${p.country}/${s.type}`, byCur = seen.get(key) ?? new Map<string, { n: number; min: number }>();
       const cur = byCur.get(s.currency) ?? { n: 0, min: Infinity };
       byCur.set(s.currency, { n: cur.n + 1, min: Math.min(cur.min, cents) });
@@ -94,7 +94,7 @@ async function readFloors(): Promise<FloorsByCountry> {
 }
 
 /** Every country's lowest prices, read from the agendas (kept ten minutes). Throws when the agendas cannot be read. */
-export const liveFloors = (): Promise<FloorsByCountry> => kept("price-floors", 10 * 60_000, readFloors);
+export const liveFloors = (): Promise<FloorsByCountry> => kept("price-floors", 10 * 60_000, readFloors, { staleMs: 60 * 60_000, shared: true });
 
 /**
  * The lowest prices of one country, for a page. When the agendas cannot be read, the last prices published with the

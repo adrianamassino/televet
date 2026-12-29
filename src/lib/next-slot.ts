@@ -6,7 +6,7 @@ import { agendaReader, busyIn } from "./agenda-reads";
 /** First free slot (next 7 days) of a practice for a service type; null when none or booking disabled. Best-effort: errors → null. */
 export async function nextSlot(practiceId: string, tz: string, type?: string): Promise<{ start: string; serviceId: string } | null> {
   // at most one computation a minute per practice (see slot-preview.ts): lists of vets are asked far more often than agendas change
-  try { return await kept(`next-slot:${practiceId}:${type ?? ""}:${tz}`, 60_000, () => computeNextSlot(practiceId, tz, type), { staleMs: 10 * 60_000 }); }
+  try { return await kept(`next-slot:${practiceId}:${type ?? ""}:${tz}`, 60_000, () => computeNextSlot(practiceId, tz, type), { staleMs: 10 * 60_000, shared: true }); }
   catch { return null; }
 }
 

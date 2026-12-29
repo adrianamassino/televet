@@ -510,101 +510,23 @@ Comme chez le chien, l'hémorragie interne féline est invisible et peut faire b
 
 ## 3\. Le tableau de décision rapide — à imprimer et garder visible
 
-Signe observé
-
-Niveau d'urgence
-
-Action
-
-Chat mâle qui ne peut plus uriner
-
-🔴 ABSOLUE
-
-Vétérinaire immédiat
-
-Respiration bouche ouverte
-
-🔴 ABSOLUE
-
-Vétérinaire immédiat
-
-Paralysie soudaine pattes arrière + cris
-
-🔴 ABSOLUE
-
-Thromboembolie → urgence
-
-Gencives pâles ou bleutées
-
-🔴 ABSOLUE
-
-Choc → urgence immédiate
-
-Ingestion paracétamol / lys / perméthrine
-
-🔴 ABSOLUE
-
-Téléconseil + clinique
-
-Convulsions > 5 minutes
-
-🔴 ABSOLUE
-
-Clinique d'urgence
-
-Accident de voiture ou chute
-
-🔴 ABSOLUE
-
-Examen obligatoire
-
-Chat aveugle soudainement
-
-🔴 ABSOLUE
-
-Crise hypertensive
-
-Chat en surpoids n'ayant pas mangé 24h
-
-🔴 ABSOLUE
-
-Lipidose → urgence
-
-Mise bas bloquée > 30 min sans naissance
-
-🔴 ABSOLUE
-
-Dystocie → urgence
-
-Chat non stérilisé + ventre douloureux
-
-🔴 ABSOLUE
-
-Pyomètre → urgence
-
-Fil visible sous la langue ou à l'anus
-
-🔴 ABSOLUE
-
-Ne pas tirer → clinique
-
-Coup de chaleur avancé
-
-🔴 ABSOLUE
-
-Refroidissement + vet
-
-Vomissements > 5 fois / 24h
-
-🟠 URGENT
-
-Téléconseil
-
-Absence d'urine depuis > 8h (chat mâle)
-
-🟠 URGENT
-
-Téléconseil immédiat
+| Signe observé | Niveau d'urgence | Action |
+| --- | --- | --- |
+| Chat mâle qui ne peut plus uriner | 🔴 ABSOLUE | Vétérinaire immédiat |
+| Respiration bouche ouverte | 🔴 ABSOLUE | Vétérinaire immédiat |
+| Paralysie soudaine pattes arrière + cris | 🔴 ABSOLUE | Thromboembolie → urgence |
+| Gencives pâles ou bleutées | 🔴 ABSOLUE | Choc → urgence immédiate |
+| Ingestion paracétamol / lys / perméthrine | 🔴 ABSOLUE | Téléconseil + clinique |
+| Convulsions > 5 minutes | 🔴 ABSOLUE | Clinique d'urgence |
+| Accident de voiture ou chute | 🔴 ABSOLUE | Examen obligatoire |
+| Chat aveugle soudainement | 🔴 ABSOLUE | Crise hypertensive |
+| Chat en surpoids n'ayant pas mangé 24h | 🔴 ABSOLUE | Lipidose → urgence |
+| Mise bas bloquée > 30 min sans naissance | 🔴 ABSOLUE | Dystocie → urgence |
+| Chat non stérilisé + ventre douloureux | 🔴 ABSOLUE | Pyomètre → urgence |
+| Fil visible sous la langue ou à l'anus | 🔴 ABSOLUE | Ne pas tirer → clinique |
+| Coup de chaleur avancé | 🔴 ABSOLUE | Refroidissement + vet |
+| Vomissements > 5 fois / 24h | 🟠 URGENT | Téléconseil |
+| Absence d'urine depuis > 8h (chat mâle) | 🟠 URGENT | Téléconseil immédiat |
 
   
 

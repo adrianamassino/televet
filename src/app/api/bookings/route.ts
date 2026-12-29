@@ -5,7 +5,7 @@ import { busyFor, expireUnpaid, travelMinOf } from "@/lib/busy";
 import { checkAddress } from "@/lib/zone-check";
 import { refreshCalendars } from "@/lib/calendar/sync";
 import { tooClose, TRAVEL_MAX } from "@/lib/travel";
-import { amounts, resolveRule } from "@/lib/commission";
+import { amounts, feeKnown, resolveRule } from "@/lib/commission";
 import { notifyVetNewBooking } from "@/lib/vet-notify";
 import { createBookingPayment } from "@/lib/payments/stripe";
 import { createPreference } from "@/lib/payments/mercadopago";
@@ -21,6 +21,7 @@ const Body = z.object({
   address: z.string().max(300).optional(),
   accessNotes: z.string().max(300).optional(),
   transcriptConsent: z.boolean().optional(),
+  detailsLater: z.boolean().optional(), // new web flow: the animal and the reason come after the payment (POST /api/bookings/:id/details)
   source: z.enum(["web", "app"]).optional(), // "app": after an online payment the return page sends the client back into the mobile app
 });
 
@@ -70,7 +71,8 @@ export const POST = handle(async (req) => {
   const rule = resolveRule({ practitioner: { pct: pr.commission_pct, fixed: pr.commission_fixed_cents }, practice: { pct: practice.commission_pct, fixed: practice.commission_fixed_cents }, country: { pct: country?.default_commission_pct, fixed: country?.default_commission_fixed_cents } });
   // fixed fee: the client pays the vet's price + the fee; percentage: taken out of the vet's price
   const base = svc.price_cents + extraFee;
-  const { total: price, fee } = svc.online_payment || rule.mode === "pct" ? amounts(base, rule) : { total: base, fee: 0 }; // a fixed fee is only charged on online payments
+  if (svc.online_payment && !feeKnown(rule, svc.currency)) throw new HttpError(409, "payments_not_enabled"); // fixed fee in euros, no rate for this currency yet (src/lib/fx.ts)
+  const { total: price, fee } = svc.online_payment || rule.mode === "pct" ? amounts(base, rule, svc.currency) : { total: base, fee: 0 }; // a fixed fee is only charged on online payments
   const provider = providerFor(practice.country);
   // online payment must be possible before anything is reserved (otherwise a booking nobody can pay would hold the time)
   let mpToken: string | null = null;
@@ -86,6 +88,7 @@ export const POST = handle(async (req) => {
     access_notes: body.accessNotes ?? null, motive: body.motive ?? null, transcript_consent: !!body.transcriptConsent, price_cents: price, currency: svc.currency,
     commission_cents: fee, provider: svc.online_payment ? provider : null, payment_status: svc.online_payment ? "pending" : "none",
   };
+  if (body.detailsLater) row.details_pending = true;
   const keepTravel = home && travel > 0; // the visit keeps the travel time it was booked with, even if the vet changes the setting later
   let ins = await db.from("bookings").insert(keepTravel ? { ...row, travel_min: travel } : row).select("id, created_at").single();
   if (ins.error && keepTravel && /travel_min/.test(ins.error.message)) ins = await db.from("bookings").insert(row).select("id, created_at").single(); // database not updated yet (migration 0016)
@@ -102,7 +105,8 @@ export const POST = handle(async (req) => {
   if (tooClose({ start, end }, home, travel, earlier)) { await db.from("bookings").delete().eq("id", booking.id); throw new HttpError(409, "slot_unavailable"); }
 
   if (!svc.online_payment) {
-    await autoConfirmIfEnabled(booking.id); await notifyVetNewBooking(booking.id);
+    // details still to come: the vet is told once they are in (or after a short wait), see src/lib/booking-details.ts
+    await autoConfirmIfEnabled(booking.id); if (!body.detailsLater) await notifyVetNewBooking(booking.id);
     const { data: now } = await db.from("bookings").select("status").eq("id", booking.id).single();
     return json({ bookingId: booking.id, payment: null, status: now?.status ?? "pending", total: price });
   }

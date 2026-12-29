@@ -658,7 +658,7 @@ Il faut réagir **immédiatement**. Même en télémédecine vétérinaire, un p
 
 ## **5\. Mon chat se gratte mais n’a pas de puces : pourquoi ?**
 
-L’absence de puces visibles **ne signifie pas** que le chat n’en a [pas.La](http://pas.La) majorité des chats infestés ne montrent aucune puce à l’œil nu, car ces parasites sont :
+L’absence de puces visibles **ne signifie pas** que le chat n’en a pas. La majorité des chats infestés ne montrent aucune puce à l’œil nu, car ces parasites sont :
 
 -   rapides,
     

@@ -428,41 +428,13 @@ Pour les lapins qui grattent par frustration, ennui ou stress chronique, des app
 
 ## 🔟 **Résumé : ce que vous devez retenir**
 
-Cause possible
-
-Comportement attendu
-
-Solution recommandée
-
-Instinct naturel
-
-Grattage doux et exploratoire
-
-Enrichir l’environnement
-
-Besoin d’activité
-
-Grattage fréquent sans stress visible
-
-Jeux, tunnels, interactions
-
-Marquage territorial
-
-Grattage autour des zones marquables
-
-Offrir zones dédiées
-
-Stress/peur
-
-Grattage + signes de stress
-
-Routines, environnement calme, consultations
-
-Problèmes dermatologiques ou santé
-
-Grattage + symptômes visibles
-
-Téléconsultation ou vétérinaire à domicile
+| Cause possible | Comportement attendu | Solution recommandée |
+| --- | --- | --- |
+| Instinct naturel | Grattage doux et exploratoire | Enrichir l’environnement |
+| Besoin d’activité | Grattage fréquent sans stress visible | Jeux, tunnels, interactions |
+| Marquage territorial | Grattage autour des zones marquables | Offrir zones dédiées |
+| Stress/peur | Grattage + signes de stress | Routines, environnement calme, consultations |
+| Problèmes dermatologiques ou santé | Grattage + symptômes visibles | Téléconsultation ou vétérinaire à domicile |
 
 ## 🎯 **Conclusion**
 

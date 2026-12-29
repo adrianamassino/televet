@@ -1,7 +1,9 @@
+import { feeFromEur } from "./fx";
 /**
  * Televet commission. Each level (vet → clinic → country) can use EITHER
  *  - a percentage taken out of the price the vet set (pct), or
- *  - a fixed fee ADDED on top of the vet's price (fixed, in cents: 1000 = 10.00).
+ *  - a fixed fee ADDED on top of the vet's price (fixed, in EURO cents for every account: 1000 = ten euros; converted to the
+ *    currency of the consultation by `feeFromEur`, src/lib/fx.ts).
  * The first level that has a rule wins; a fixed fee beats a percentage at the same level.
  */
 export type Rule = { pct?: number | string | null; fixed?: number | null };
@@ -15,9 +17,16 @@ export function resolveRule(levels: { practitioner?: Rule | null; practice?: Rul
   return { mode: "pct", pct: Math.max(0, Number(r.pct ?? 0)), fixed: 0 };
 }
 
-/** What the client pays (total), what Televet keeps (fee) and what the vet receives (net). */
-export function amounts(priceCents: number, rule: Resolved): { total: number; fee: number; net: number } {
-  if (rule.mode === "fixed") return { total: priceCents + rule.fixed, fee: rule.fixed, net: priceCents };
+/** True when a fixed fee can be charged in this currency (a conversion rate from the euro is known). */
+export const feeKnown = (rule: Resolved, currency: string) => rule.mode !== "fixed" || feeFromEur(rule.fixed, currency) !== null;
+
+/**
+ * What the client pays (total), what Televet keeps (fee) and what the vet receives (net), in the currency of the consultation.
+ * A fixed fee is stored in euros and converted; without a known rate it counts as 0 here, and the booking API refuses the
+ * online payment (see `feeKnown`) so that nothing is under-charged.
+ */
+export function amounts(priceCents: number, rule: Resolved, currency: string): { total: number; fee: number; net: number } {
+  if (rule.mode === "fixed") { const fee = feeFromEur(rule.fixed, currency) ?? 0; return { total: priceCents + fee, fee, net: priceCents }; }
   const fee = Math.max(0, Math.round((priceCents * rule.pct) / 100));
   return { total: priceCents, fee, net: priceCents - fee };
 }

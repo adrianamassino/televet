@@ -376,7 +376,7 @@ Si tu perro tose de manera continua, casi sin interrupciones a lo largo del día
 
 ## ¿Por qué mi perro tose a menudo?
 
-Una tos que aparece varias veces al día, pero no de manera continua, suele estar relacionada con **factores ambientales**. El humo del tabaco, la contaminación, los aerosoles de limpieza, los perfumes fuertes o el polvo del hogar pueden irritar fácilmente las vías respiratorias. También es posible que se trate de **alergias crónicas**, que aparecen en determinadas épocas del año o que se mantienen activas todo el [tiempo.Si](http://tiempo.Si) tu perro tose con frecuencia y no logras identificar un desencadenante claro, lo mejor es pedir un **teleconsejo veterinario**. Gracias a la **telemedicina veterinaria**, podrás recibir recomendaciones personalizadas, como cambios en el entorno o incluso la prescripción de medicamentos para aliviar los síntomas.
+Una tos que aparece varias veces al día, pero no de manera continua, suele estar relacionada con **factores ambientales**. El humo del tabaco, la contaminación, los aerosoles de limpieza, los perfumes fuertes o el polvo del hogar pueden irritar fácilmente las vías respiratorias. También es posible que se trate de **alergias crónicas**, que aparecen en determinadas épocas del año o que se mantienen activas todo el tiempo. Si tu perro tose con frecuencia y no logras identificar un desencadenante claro, lo mejor es pedir un **teleconsejo veterinario**. Gracias a la **telemedicina veterinaria**, podrás recibir recomendaciones personalizadas, como cambios en el entorno o incluso la prescripción de medicamentos para aliviar los síntomas.
 
   
 
@@ -412,7 +412,7 @@ La combinación de tos con vómito de espuma blanca es un síntoma que preocupa 
 
 ## ¿Por qué mi perro tose y vomita?
 
-Cuando la tos va acompañada de vómitos, puede tratarse de un **problema gastrointestinal** o de una **infección respiratoria severa** que irrita de manera intensa. No es un signo que deba [ignorarse.La](http://ignorarse.La) ventaja de la **telemedicina veterinaria** es que puedes explicar cada episodio observado, recibir orientación inmediata y saber si hace falta trasladar al perro urgentemente a una clínica.
+Cuando la tos va acompañada de vómitos, puede tratarse de un **problema gastrointestinal** o de una **infección respiratoria severa** que irrita de manera intensa. No es un signo que deba ignorarse. La ventaja de la **telemedicina veterinaria** es que puedes explicar cada episodio observado, recibir orientación inmediata y saber si hace falta trasladar al perro urgentemente a una clínica.
 
   
 

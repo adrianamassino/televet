@@ -30,7 +30,7 @@ export const GET = handle(async (req, ctx) => {
     .filter((s) => s.active && (!s.practitioner_id || vets.some((v) => v.id === s.practitioner_id)) && (!vet || !s.practitioner_id || s.practitioner_id === vet.id))
     .map((s) => {
       const rule = s.practitioner_id ? vets.find((v) => v.id === s.practitioner_id) : vet; // whose commission rule applies
-      return { id: s.id, vetId: s.practitioner_id, type: s.type, name: s.custom_name, description: s.description, duration: s.duration_min, price: s.online_payment ? priceOf(s.price_cents, rule) : s.price_cents, currency: s.currency, onlinePayment: s.online_payment };
+      return { id: s.id, vetId: s.practitioner_id, type: s.type, name: s.custom_name, description: s.description, duration: s.duration_min, price: s.online_payment ? priceOf(s.price_cents, rule, s.currency) : s.price_cents, currency: s.currency, onlinePayment: s.online_payment };
     })
     .sort((a, b) => a.price - b.price);
   return json({

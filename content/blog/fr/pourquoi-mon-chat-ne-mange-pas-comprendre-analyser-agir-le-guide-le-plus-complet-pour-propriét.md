@@ -224,7 +224,7 @@ Le propriétaire n’observe parfois que deux choses :
 
 ## **2.1.2. Les stomatites lymphoplasmocytaires (stomatite chronique féline)**
 
-Il s’agit d’une maladie immunitaire extrêmement [douloureuse.La](http://douloureuse.La) bouche est enflammée, rouge, parfois purulente, et tout contact avec la nourriture devient insupportable.
+Il s’agit d’une maladie immunitaire extrêmement douloureuse. La bouche est enflammée, rouge, parfois purulente, et tout contact avec la nourriture devient insupportable.
 
 Le chat veut manger, tente, mais recule brusquement.
 
@@ -407,7 +407,7 @@ La perte d’appétit n’est pas toujours d’origine médicale.Parfois, le cha
 
 # **3.1. Le stress, l’ennemi silencieux**
 
-Le stress félin est omniprésent et [sous-estimé.Il](http://sous-estimé.Il) peut être causé par :
+Le stress félin est omniprésent et sous-estimé. Il peut être causé par :
 
 -   un nouvel animal,
     
@@ -477,7 +477,7 @@ Un chat peut empêcher un autre de s’approcher de la gamelle… sans que le pr
 
 # **3.4. Le vieillissement : un déclin sensoriel**
 
-Avec l’âge, l’odorat [diminue.La](http://diminue.La) nourriture devient moins attractive.Les douleurs augmentent.Les organes fatiguent.
+Avec l’âge, l’odorat diminue. La nourriture devient moins attractive.Les douleurs augmentent.Les organes fatiguent.
 
 L’appétit décroît.
 
@@ -837,7 +837,7 @@ Un diagnostic précoce est crucial pour éviter une déshydratation rapide.
 
 # ⭐ **Pourquoi mon chat ne mange pas après un déménagement ?**
 
-Le chat est un animal territorial. Le déménagement est l’une des principales sources de stress intense, car il perd tous ses repères olfactifs et [spatiaux.La](http://spatiaux.La) baisse d’appétit peut durer de quelques heures à plusieurs jours.
+Le chat est un animal territorial. Le déménagement est l’une des principales sources de stress intense, car il perd tous ses repères olfactifs et spatiaux. La baisse d’appétit peut durer de quelques heures à plusieurs jours.
 
 Pour aider votre chat :
 

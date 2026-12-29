@@ -629,7 +629,7 @@ Une téléconsultation peut orienter rapidement vers les examens nécessaires.
 
 ## **14\. Pourquoi mon chat fait pipi quand il a peur ?**
 
-La peur provoque parfois une fuite urinaire [involontaire.Il](http://involontaire.Il) s’agit d’un mécanisme physiologique classique en situation de panique.
+La peur provoque parfois une fuite urinaire involontaire. Il s’agit d’un mécanisme physiologique classique en situation de panique.
 
 Un chat peut uriner lorsqu’il :
 
@@ -648,7 +648,7 @@ Ce type d’élimination est involontaire et ne doit jamais être puni. Le stres
 
 ## **15\. Pourquoi mon chat fait pipi quand il est content ?**
 
-Bien que rare, certains chats urinent lorsqu’ils sont excités ou très stimulés émotionnellement, notamment lorsque le propriétaire rentre à la [maison.Il](http://maison.Il) s’agit d’un comportement proche de l’émission “d’émotions fortes”, comparable aux chiens qui urinent de joie.
+Bien que rare, certains chats urinent lorsqu’ils sont excités ou très stimulés émotionnellement, notamment lorsque le propriétaire rentre à la maison. Il s’agit d’un comportement proche de l’émission “d’émotions fortes”, comparable aux chiens qui urinent de joie.
 
 Ce n’est pas un trouble médical, mais cela peut révéler une excitation ou une anxiété excessive.
 

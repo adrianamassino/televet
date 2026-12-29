@@ -1,4 +1,3 @@
-import { bookingCopy, bookingFrame } from "../src/lib/booking-copy";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -70,15 +69,17 @@ test("booking: the animal typed before signing in is not created twice", () => {
   assert.equal(petChoice(pets, "new", "   "), null, "nothing picked, nothing typed");
 });
 
-test("booking flow: authentication precedes animal details and never submits a request", () => {
+test("booking flow: account, then payment, then the animal, in every language of the form (order set by Adriana, 29/12/2026)", () => {
   const src = readFileSync("src/components/BookingFlow.tsx", "utf8");
-  const account: Record<string, string> = { fr: "Compte", en: "Account", it: "Account", es: "Cuenta", de: "Konto", nl: "Account", pl: "Konto", pt: "Conta" };
-  assert.deepEqual(Object.keys(bookingCopy).sort(), Object.keys(account).sort());
-  for (const [locale, label] of Object.entries(account)) {
-    assert.equal(bookingFrame[locale].steps[1], label);
+  const line = src.split("\n").find((l) => l.startsWith("const PF_STEPS")) ?? "";
+  const rows = [...line.matchAll(/(\w\w): \[("[^\]]+")\]/g)].map((m) => JSON.parse(`[${m[2]}]`) as string[]);
+  assert.equal(rows.length, 8, "step labels found in the eight languages");
+  const account = new Set(["Compte", "Account", "Cuenta", "Konto", "Conta"]);
+  for (const r of rows) {
+    assert.equal(r.length, 4);
+    assert.ok(account.has(r[1]), `account is the second step: ${r.join(" → ")}`);
   }
-  assert.match(src, /details: 2, auth: 1, pay: 3/);
-  assert.match(src, /setStep\(signedIn \? "details" : "auth"\)/);
-  assert.match(src, /saveDraft\(tabStore\(\), .*send: false/);
-  assert.doesNotMatch(src, /if \(user && d.send\)/);
+  assert.match(src, /auth: 1, pay: 2, details: 3/, "the progress bar follows the same order");
+  assert.match(src, /detailsLater: true/, "the time is reserved before the animal is asked");
+  for (const lang of ["fr", "it", "en", "es", "pl", "pt", "de", "nl"]) assert.match(src, new RegExp(`\\n  ${lang}: \\{ where: `), `pay-first texts in ${lang}`);
 });

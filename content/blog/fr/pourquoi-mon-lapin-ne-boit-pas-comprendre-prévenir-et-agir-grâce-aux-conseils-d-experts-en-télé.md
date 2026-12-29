@@ -1117,7 +1117,7 @@ Un lapin froid au toucher, mou, léthargique est en **urgence vitale**.Même si 
 
 ## 🚨 2.6. Prostration, immobilité, refus de bouger
 
-Un lapin immobile est souvent un lapin en [souffrance.La](http://souffrance.La) déshydratation peut entraîner un état de faiblesse intense.
+Un lapin immobile est souvent un lapin en souffrance. La déshydratation peut entraîner un état de faiblesse intense.
 
   
 

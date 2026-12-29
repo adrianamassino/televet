@@ -566,101 +566,23 @@ Les morsures de chien sur chien paraissent souvent bénignes à l'extérieur —
 
 ## 3\. Le tableau de décision rapide — imprimez-le et gardez-le visible
 
-Signe observé
-
-Niveau d'urgence
-
-Action
-
-Ventre gonflé + vomissements non productifs
-
-🔴 ABSOLUE
-
-Clinique d'urgence + Televet domicile
-
-Gencives pâles ou bleutées
-
-🔴 ABSOLUE
-
-Clinique d'urgence immédiate
-
-Respiration bouche ouverte au repos
-
-🔴 ABSOLUE
-
-Clinique d'urgence + Téléconseil
-
-Convulsions > 5 minutes
-
-🔴 ABSOLUE
-
-Clinique d'urgence immédiate
-
-Accident de voiture
-
-🔴 ABSOLUE
-
-Vétérinaire + Domicile si possible
-
-Chien ne peut plus marcher
-
-🔴 ABSOLUE
-
-Domicile ou clinique
-
-Ingestion produit toxique confirmé
-
-🔴 ABSOLUE
-
-Téléconseil + clinique
-
-Coup de chaleur avancé
-
-🔴 ABSOLUE
-
-Refroidissement + vétérinaire
-
-Chienne : abdomen douloureux post-chaleurs
-
-🔴 ABSOLUE
-
-Téléconseil + clinique
-
-Morsure profonde thorax/abdomen
-
-🔴 ABSOLUE
-
-Domicile ou clinique
-
-Première crise convulsive < 2 min
-
-🟠 URGENT
-
-Téléconseil + consultation 24h
-
-Sang dans les selles ou urines
-
-🟠 URGENT
-
-Téléconseil + consultation 24h
-
-Vomissements > 5 fois en 24h
-
-🟠 URGENT
-
-Téléconseil
-
-Boiterie sévère soudaine
-
-🟠 URGENT
-
-Téléconseil
-
-Chiot ne mange plus depuis 12h
-
-🟠 URGENT
-
-Téléconseil
+| Signe observé | Niveau d'urgence | Action |
+| --- | --- | --- |
+| Ventre gonflé + vomissements non productifs | 🔴 ABSOLUE | Clinique d'urgence + Televet domicile |
+| Gencives pâles ou bleutées | 🔴 ABSOLUE | Clinique d'urgence immédiate |
+| Respiration bouche ouverte au repos | 🔴 ABSOLUE | Clinique d'urgence + Téléconseil |
+| Convulsions > 5 minutes | 🔴 ABSOLUE | Clinique d'urgence immédiate |
+| Accident de voiture | 🔴 ABSOLUE | Vétérinaire + Domicile si possible |
+| Chien ne peut plus marcher | 🔴 ABSOLUE | Domicile ou clinique |
+| Ingestion produit toxique confirmé | 🔴 ABSOLUE | Téléconseil + clinique |
+| Coup de chaleur avancé | 🔴 ABSOLUE | Refroidissement + vétérinaire |
+| Chienne : abdomen douloureux post-chaleurs | 🔴 ABSOLUE | Téléconseil + clinique |
+| Morsure profonde thorax/abdomen | 🔴 ABSOLUE | Domicile ou clinique |
+| Première crise convulsive < 2 min | 🟠 URGENT | Téléconseil + consultation 24h |
+| Sang dans les selles ou urines | 🟠 URGENT | Téléconseil + consultation 24h |
+| Vomissements > 5 fois en 24h | 🟠 URGENT | Téléconseil |
+| Boiterie sévère soudaine | 🟠 URGENT | Téléconseil |
+| Chiot ne mange plus depuis 12h | 🟠 URGENT | Téléconseil |
 
 ## 4\. Les gestes de premier secours — ce que vous pouvez faire avant le vétérinaire
 

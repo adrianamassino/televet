@@ -26,6 +26,8 @@ import { blogLanguages, listPosts } from "@/lib/blog";
 import { SPECIES_PAGES, pageName } from "@/lib/species";
 import { speciesSlug } from "@/lib/species";
 import { SERVICE_SLUGS } from "@/lib/seo";
+import PlaceInput from "@/components/PlaceInput";
+import { searchTowns } from "@/lib/search-towns";
 
 /** Home: rendered on request, so a vet who joins or is taken offline shows at once. It costs two short reads
  *  (six vets; the towns list is kept in memory, see cityCounts). On Cloudflare a page built ahead could only change
@@ -49,7 +51,7 @@ export default async function OwnerHome({ params }: P) {
       const { data, error } = await adminClient().from("practices").select("id, name, slug, kind, headline, address").eq("country", cc).eq("published", true).order("featured_rank", { ascending: true, nullsFirst: false }).order("created_at", { ascending: false }).limit(6);
       if (error) throw new Error(error.message);
       return data ?? [];
-    }, { staleMs: 15 * 60_000 });
+    }, { staleMs: 15 * 60_000, shared: true });
   } catch { /* no data yet */ }
   let cities: { slug: string; name: string; n: number }[] = [];
   try { cities = (await cityCounts(cc)).slice(0, 12); } catch { /* none */ }
@@ -131,7 +133,7 @@ export default async function OwnerHome({ params }: P) {
             </div>
             <div className="care-location">
               <label><MapPin aria-hidden />
-                <input name="q" type="search" maxLength={80} placeholder={t.ph} aria-label={t.ph} autoComplete="address-level2" />
+                <PlaceInput placeholder={t.ph} country={country} lang={lang} towns={searchTowns(country)} />
               </label>
               <button type="submit"><Search aria-hidden />{t.go}</button>
             </div>

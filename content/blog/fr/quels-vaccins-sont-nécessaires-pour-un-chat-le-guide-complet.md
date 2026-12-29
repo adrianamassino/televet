@@ -757,7 +757,7 @@ Un chat non vacciné peut contaminer :
 
 ## **7.4. Le risque de zoonose**
 
-Certaines maladies félines ne contaminent pas l’humain, mais la rage, [oui.Et](http://oui.Et) la rage est **mortelle dans 100 % des cas**.
+Certaines maladies félines ne contaminent pas l’humain, mais la rage, oui. Et la rage est **mortelle dans 100 % des cas**.
 
   
 

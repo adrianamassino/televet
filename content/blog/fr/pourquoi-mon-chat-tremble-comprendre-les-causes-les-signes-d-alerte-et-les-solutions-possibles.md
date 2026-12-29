@@ -248,7 +248,7 @@ Un chat fiévreux nécessite une consultation vétérinaire ou une **téléconsu
 
 ## **3.2. Douleur aiguë ou chronique**
 
-La douleur est une cause majeure de [tremblements.Et](http://tremblements.Et) ce qui la rend plus difficile à détecter, c’est que le chat dissimule intentionnellement ses souffrances.
+La douleur est une cause majeure de tremblements. Et ce qui la rend plus difficile à détecter, c’est que le chat dissimule intentionnellement ses souffrances.
 
 ### Types de douleurs pouvant provoquer des tremblements
 
@@ -549,7 +549,7 @@ L’observation est essentielle car elle aide le vétérinaire à poser un diagn
 
 ## **6.2. Vérifier la température**
 
-Touchez les oreilles, les coussinets, le [ventre.Si](http://ventre.Si) le chat semble froid, réchauffez-le progressivement :
+Touchez les oreilles, les coussinets, le ventre. Si le chat semble froid, réchauffez-le progressivement :
 
 -   couverture,
     
@@ -579,7 +579,7 @@ Ne jamais tenter de lui ouvrir la bouche ou de l’immobiliser, surtout s’il e
 
 ## **6.5. Contacter un vétérinaire**
 
-Si les tremblements persistent plus de quelques minutes ou s’ils sont accompagnés d’autres signes, contactez immédiatement un [vétérinaire.La](http://vétérinaire.La) **téléconsultation vétérinaire de Televet** est idéale lorsque :
+Si les tremblements persistent plus de quelques minutes ou s’ils sont accompagnés d’autres signes, contactez immédiatement un vétérinaire. La **téléconsultation vétérinaire de Televet** est idéale lorsque :
 
 -   vous ne pouvez pas vous déplacer,
     
@@ -929,7 +929,7 @@ On peut voir par exemple :
 
 ### Que faire ?
 
-Les tremblements de la tête justifient **toujours** au minimum un avis [vétérinaire.La](http://vétérinaire.La) vidéo est votre meilleure alliée : filmez un épisode, puis utilisez une **téléconsultation vétérinaire** pour montrer ce comportement. Le vétérinaire pourra ensuite décider si un examen en clinique (examen neurologique, otoscopie, analyses) est nécessaire.
+Les tremblements de la tête justifient **toujours** au minimum un avis vétérinaire. La vidéo est votre meilleure alliée : filmez un épisode, puis utilisez une **téléconsultation vétérinaire** pour montrer ce comportement. Le vétérinaire pourra ensuite décider si un examen en clinique (examen neurologique, otoscopie, analyses) est nécessaire.
 
   
 

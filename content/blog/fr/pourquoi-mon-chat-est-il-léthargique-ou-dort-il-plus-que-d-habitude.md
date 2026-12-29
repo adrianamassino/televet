@@ -934,7 +934,7 @@ C’est un comportement normal et positif.
 
 # **Besoin d’un avis vétérinaire rapide ?**
 
-Les comportements liés au sommeil sont souvent les premiers indices d’un problème de santé chez le [chat.Si](http://chat.Si) vous observez un changement soudain, ou si plusieurs symptômes se combinent, vous pouvez obtenir un **téléconseil vétérinaire** ou une **téléconsultation vétérinaire** via [**Televet.co**](http://Televet.co), sans stress pour votre chat — et avec une orientation claire vers les actions à entreprendre.
+Les comportements liés au sommeil sont souvent les premiers indices d’un problème de santé chez le chat. Si vous observez un changement soudain, ou si plusieurs symptômes se combinent, vous pouvez obtenir un **téléconseil vétérinaire** ou une **téléconsultation vétérinaire** via [**Televet.co**](http://Televet.co), sans stress pour votre chat — et avec une orientation claire vers les actions à entreprendre.
 
 [
 

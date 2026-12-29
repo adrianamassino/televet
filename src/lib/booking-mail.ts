@@ -30,7 +30,7 @@ export async function loadBooking(id: string): Promise<BookingCtx | null> {
     practice: r.practices as BookingCtx["practice"],
     practitioner: r.practitioners as BookingCtx["practitioner"],
     service: r.services as BookingCtx["service"],
-    owner: { name: owner?.full_name ?? "", email: u.user?.email ?? null, language: owner?.language ?? "fr" },
+    owner: { name: owner?.full_name || String(u.user?.user_metadata?.full_name ?? u.user?.user_metadata?.name ?? ""), email: u.user?.email ?? null, language: owner?.language ?? "fr" },
   };
 }
 
@@ -44,6 +44,12 @@ export async function ensureRoom(b: BookingCtx) {
   b.video_room = room.name; b.video_url = room.url;
 }
 
+/** The owner's appointments page, in a language that exists for that country. */
+function ownerAccountUrl(appUrl: string, lang: string, country: string): string {
+  const c = COUNTRIES[country], pathLang = c?.languages.includes(lang) ? lang : c?.languages[0] ?? "en";
+  return `${appUrl}/${pathLang}/${country.toLowerCase()}/compte`;
+}
+
 function mailData(b: BookingCtx, forVet: boolean, note: string | null): MailData {
   const appUrl = process.env.APP_URL!;
   const lang = forVet ? (b.practice.country === "FR" ? "fr" : b.owner.language) : b.owner.language;
@@ -55,6 +61,7 @@ function mailData(b: BookingCtx, forVet: boolean, note: string | null): MailData
     service: serviceLabel(b.service.custom_name, b.type, lang, b.service.catalog_code),
     address: isVideo(b) ? null : b.type === "home" ? b.address : b.practice.address,
     joinUrl: isVideo(b) ? signedVisioLink(appUrl, b.id, forVet ? "vet" : "owner") : null,
+    manageUrl: forVet ? null : ownerAccountUrl(appUrl, lang, b.practice.country),
   };
 }
 

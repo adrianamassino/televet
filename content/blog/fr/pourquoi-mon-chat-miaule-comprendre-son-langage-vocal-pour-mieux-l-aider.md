@@ -740,29 +740,13 @@ Punir un chat qui miaule est contre-productif : il ne fait pas le lien entre pun
 
 ### Adapter la réponse à la cause
 
-Cause
-
-Action recommandée
-
-Faim
-
-Repas fixes ou distributeur automatique
-
-Ennui
-
-Puzzle alimentaire, jeux interactifs
-
-Stress
-
-Zones refuges, stabilité de l'environnement
-
-Douleur ou maladie
-
-Consulter un vétérinaire rapidement
-
-Comportement
-
-Consultation spécialisée en comportement
+| Cause | Action recommandée |
+| --- | --- |
+| Faim | Repas fixes ou distributeur automatique |
+| Ennui | Puzzle alimentaire, jeux interactifs |
+| Stress | Zones refuges, stabilité de l'environnement |
+| Douleur ou maladie | Consulter un vétérinaire rapidement |
+| Comportement | Consultation spécialisée en comportement |
 
 > _🏠 Votre chat est stressé par les transports ? Un examen à domicile est souvent plus précis — votre chat reste dans son environnement, le stress est réduit, les comportements naturels sont observables. 👉_ [_Réserver un vétérinaire à domicile{? à partir de {home}?} →_](/fr/fr/veterinaire-a-domicile)
 
@@ -1283,7 +1267,7 @@ Miaulement + pipi hors litière = consultez sans attendre.
 
 ## **15\. Pourquoi mon chat miaule pendant ses besoins ?**
 
-Le chat ne doit jamais miauler lorsqu’il urine ou [défèque.Si](http://défèque.Si) c’est le cas :
+Le chat ne doit jamais miauler lorsqu’il urine ou défèque. Si c’est le cas :
 
 -   douleur → cystite, calculs, constipation ;
     

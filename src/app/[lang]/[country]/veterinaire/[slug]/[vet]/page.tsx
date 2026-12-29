@@ -80,7 +80,7 @@ export default async function VetPage({ params, searchParams }: P) {
           {services.length > 0 && <Section id="services" title={t.services}><ul className="svc-list">{services.map((s, i) => (
             <li key={i} className="svc"><span className="ico"><VI n={SI[s.type as keyof typeof SI] ?? "stethoscope"} size={38} /></span>
               <div><strong>{serviceTitle(s, lang, t.types[s.type])}</strong><small>{serviceTitle(s, lang, "") ? `${t.types[s.type]} · ` : ""}{s.duration_min} {t.min}</small>{s.description && <p>{s.description}</p>}</div>
-              <span className="price">{money(s.online_payment ? priceOf(s.price_cents, v) : s.price_cents, s.currency)}</span></li>))}</ul></Section>}
+              <span className="price">{money(s.online_payment ? priceOf(s.price_cents, v, s.currency) : s.price_cents, s.currency)}</span></li>))}</ul></Section>}
           {v.species?.length > 0 && <Section id="animals" title={t.animals}><Animals lang={lang} items={v.species} /></Section>}
           {rules.length > 0 && <Section id="hours" title={t.hours}><Hours t={t} rules={rules} /></Section>}
           {colleagues.length > 0 && <Section id="team" title={t.others}><ul className="team-grid">{colleagues.map((c) => (

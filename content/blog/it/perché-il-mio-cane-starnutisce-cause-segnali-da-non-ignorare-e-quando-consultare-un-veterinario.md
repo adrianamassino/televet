@@ -64,7 +64,7 @@ Nella maggior parte dei casi gli starnuti sono sporadici, passeggeri e non desta
 
 ### Irritanti ambientali
 
-I cani vivono a stretto contatto con il suolo, con il naso spesso a livello di tappeti, erba o terreno. È normale che polvere, spray detergenti, profumi, fumo o persino i vapori della cucina provochino qualche starnuto.Un esempio tipico: durante le pulizie con l’aspirapolvere si sollevano particelle di polvere che stimolano il riflesso dello starnuto. Anche il fumo di sigaretta o l’incenso possono irritare le mucose sensibili del [cane.La](http://cane.La) buona notizia è che questi starnuti sono **isolati e di breve durata**. Migliorare la qualità dell’aria domestica, arieggiare e ridurre l’esposizione a fumo o sostanze irritanti basta spesso a risolvere il problema.
+I cani vivono a stretto contatto con il suolo, con il naso spesso a livello di tappeti, erba o terreno. È normale che polvere, spray detergenti, profumi, fumo o persino i vapori della cucina provochino qualche starnuto.Un esempio tipico: durante le pulizie con l’aspirapolvere si sollevano particelle di polvere che stimolano il riflesso dello starnuto. Anche il fumo di sigaretta o l’incenso possono irritare le mucose sensibili del cane. La buona notizia è che questi starnuti sono **isolati e di breve durata**. Migliorare la qualità dell’aria domestica, arieggiare e ridurre l’esposizione a fumo o sostanze irritanti basta spesso a risolvere il problema.
 
   
 
@@ -89,7 +89,7 @@ In questo caso gli starnuti sono **ricorrenti** e tendono a peggiorare in deter
 
 ### Gioco ed eccitazione
 
-Molti amanti dei cani avranno notato che i loro animali starnutiscono mentre giocano. Questo fenomeno è chiamato **“starnuto da gioco”** ed è in realtà una forma di comunicazione canina.Quando i cani lottano o corrono insieme, starnutire significa: “Mi sto divertendo, non è aggressività”. È un modo per mantenere il gioco su un piano [positivo.Se](http://positivo.Se) il tuo cane starnutisce quando rotola con un giocattolo o quando torni a casa, probabilmente si tratta di uno **starnuto di felicità**, non di un problema medico.
+Molti amanti dei cani avranno notato che i loro animali starnutiscono mentre giocano. Questo fenomeno è chiamato **“starnuto da gioco”** ed è in realtà una forma di comunicazione canina.Quando i cani lottano o corrono insieme, starnutire significa: “Mi sto divertendo, non è aggressività”. È un modo per mantenere il gioco su un piano positivo. Se il tuo cane starnutisce quando rotola con un giocattolo o quando torni a casa, probabilmente si tratta di uno **starnuto di felicità**, non di un problema medico.
 
   
 
@@ -126,7 +126,7 @@ Poiché le infezioni possono peggiorare rapidamente, ricorrere alla **telemedici
 
 ### Corpi estranei nel naso
 
-I cani adorano annusare l’erba, ma talvolta semi o piccole spighe possono penetrare nelle narici. Questo provoca **starnuti violenti e improvvisi**, accompagnati da sfregamento del muso o da tracce di [sangue.Si](http://sangue.Si) tratta di una **vera emergenza**. Un corpo estraneo difficilmente esce da solo e può causare infezioni. In questi casi, un **teleconsulto veterinario** può fornire istruzioni immediate, ma sarà necessaria una visita fisica per rimuovere l’oggetto.
+I cani adorano annusare l’erba, ma talvolta semi o piccole spighe possono penetrare nelle narici. Questo provoca **starnuti violenti e improvvisi**, accompagnati da sfregamento del muso o da tracce di sangue. Si tratta di una **vera emergenza**. Un corpo estraneo difficilmente esce da solo e può causare infezioni. In questi casi, un **teleconsulto veterinario** può fornire istruzioni immediate, ma sarà necessaria una visita fisica per rimuovere l’oggetto.
 
   
 

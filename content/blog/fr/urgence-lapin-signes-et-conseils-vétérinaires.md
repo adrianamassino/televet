@@ -670,101 +670,23 @@ _→_ [_Vétérinaire NAC à domicile — réserver une visite_](/fr/fr/veterina
 
 ## 4\. Le tableau de décision rapide — à imprimer et coller sur votre frigo
 
-Signe observé
-
-Niveau
-
-Action
-
-Lapin n'a pas mangé depuis 8h
-
-🔴 ABSOLUE
-
-Téléconseil immédiat + siméthicone
-
-Absence totale de crottes depuis 6h
-
-🔴 ABSOLUE
-
-Téléconseil immédiat
-
-Ventre très gonflé et douloureux
-
-🔴 ABSOLUE
-
-Vétérinaire d'urgence
-
-Tête qui penche soudainement
-
-🔴 ABSOLUE
-
-Consultation dans les 2h
-
-Paralysie des pattes arrière
-
-🔴 ABSOLUE
-
-Ne pas déplacer · vétérinaire immédiat
-
-Respiration rapide au repos
-
-🔴 ABSOLUE
-
-Éviter le stress · vétérinaire immédiat
-
-Diarrhée profuse (surtout jeune lapin)
-
-🔴 ABSOLUE
-
-Urgence déshydratation
-
-Convulsions
-
-🔴 ABSOLUE
-
-Sécuriser + vétérinaire immédiat
-
-Coup de chaleur suspecté
-
-🔴 ABSOLUE
-
-Refroidir les oreilles + vet
-
-Intoxication suspecte
-
-🔴 ABSOLUE
-
-Téléconseil immédiat
-
-Prostration brutale inexpliquée
-
-🔴 ABSOLUE
-
-Chaleur + téléconseil immédiat
-
-Lapin non vacciné + yeux gonflés
-
-🔴 ABSOLUE
-
-Myxomatose → vétérinaire
-
-Sang dans les urines
-
-🟠 URGENT
-
-Téléconseil dans les 6h
-
-Gonflement mandibule
-
-🟠 URGENT
-
-Consultation dans les 24h
-
-Crottes plus petites, manque à peine
-
-🟡 VIGILANCE
-
-Surveiller + foin accru + eau fraîche
+| Signe observé | Niveau | Action |
+| --- | --- | --- |
+| Lapin n'a pas mangé depuis 8h | 🔴 ABSOLUE | Téléconseil immédiat + siméthicone |
+| Absence totale de crottes depuis 6h | 🔴 ABSOLUE | Téléconseil immédiat |
+| Ventre très gonflé et douloureux | 🔴 ABSOLUE | Vétérinaire d'urgence |
+| Tête qui penche soudainement | 🔴 ABSOLUE | Consultation dans les 2h |
+| Paralysie des pattes arrière | 🔴 ABSOLUE | Ne pas déplacer · vétérinaire immédiat |
+| Respiration rapide au repos | 🔴 ABSOLUE | Éviter le stress · vétérinaire immédiat |
+| Diarrhée profuse (surtout jeune lapin) | 🔴 ABSOLUE | Urgence déshydratation |
+| Convulsions | 🔴 ABSOLUE | Sécuriser + vétérinaire immédiat |
+| Coup de chaleur suspecté | 🔴 ABSOLUE | Refroidir les oreilles + vet |
+| Intoxication suspecte | 🔴 ABSOLUE | Téléconseil immédiat |
+| Prostration brutale inexpliquée | 🔴 ABSOLUE | Chaleur + téléconseil immédiat |
+| Lapin non vacciné + yeux gonflés | 🔴 ABSOLUE | Myxomatose → vétérinaire |
+| Sang dans les urines | 🟠 URGENT | Téléconseil dans les 6h |
+| Gonflement mandibule | 🟠 URGENT | Consultation dans les 24h |
+| Crottes plus petites, manque à peine | 🟡 VIGILANCE | Surveiller + foin accru + eau fraîche |
 
 ## 5\. Les particularités du lapin qui compliquent le diagnostic
 
@@ -784,33 +706,14 @@ Les antibiotiques à spectre large (pénicilline, amoxicilline, ampicilline) son
 
 ### 5.4 Les bons réflexes vs les erreurs communes
 
-Ce qu'il NE faut PAS faire
-
-Ce qu'il faut faire
-
-Attendre 24h "pour voir"
-
-Consulter dès 6-8h sans alimentation
-
-Forcer à boire à la seringue
-
-Siméthicone si stase + vétérinaire
-
-Donner des antibiotiques humains
-
-Consultation vétérinaire NAC uniquement
-
-Tirer sur un lapereau bloqué
-
-Appeler le vétérinaire
-
-Maintenir la tête droite de force
-
-Sécuriser l'environnement
-
-Laisser votre lapin au soleil en été
-
-Zone d'ombre permanente, eau fraîche
+| Ce qu'il NE faut PAS faire | Ce qu'il faut faire |
+| --- | --- |
+| Attendre 24h "pour voir" | Consulter dès 6-8h sans alimentation |
+| Forcer à boire à la seringue | Siméthicone si stase + vétérinaire |
+| Donner des antibiotiques humains | Consultation vétérinaire NAC uniquement |
+| Tirer sur un lapereau bloqué | Appeler le vétérinaire |
+| Maintenir la tête droite de force | Sécuriser l'environnement |
+| Laisser votre lapin au soleil en été | Zone d'ombre permanente, eau fraîche |
 
 ## 6\. Urgences spécifiques selon l'âge
 

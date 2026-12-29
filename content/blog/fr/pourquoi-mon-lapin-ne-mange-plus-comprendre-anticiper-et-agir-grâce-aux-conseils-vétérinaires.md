@@ -316,7 +316,7 @@ Exemples de signes subtils qu’un spécialiste repère :
 
 L’un des atouts majeurs :Tu peux obtenir en quelques minutes un **téléconseil vétérinaire NAC**, via un professionnel formé aux détails les plus subtils de la médecine du lapin.
 
-Ce type d’expertise serait difficile à obtenir dans certaines zones géographiques où les vétérinaires NAC sont [rares.La](http://rares.La) **télémédecine vétérinaire** rend cette expertise accessible à tous.
+Ce type d’expertise serait difficile à obtenir dans certaines zones géographiques où les vétérinaires NAC sont rares. La **télémédecine vétérinaire** rend cette expertise accessible à tous.
 
   
 

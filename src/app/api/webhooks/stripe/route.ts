@@ -1,8 +1,7 @@
 import type Stripe from "stripe";
 import { adminClient } from "@/lib/supabase";
-import { cancelPayment, statusFromAccount, stripe } from "@/lib/payments/stripe";
-import { autoConfirmIfEnabled } from "@/lib/booking-confirm";
-import { notifyVetNewBooking } from "@/lib/vet-notify";
+import { statusFromAccount, stripe } from "@/lib/payments/stripe";
+import { markAuthorized } from "@/lib/payments/sync";
 
 export async function POST(req: Request) {
   const sig = req.headers.get("stripe-signature") ?? "";
@@ -20,22 +19,9 @@ export async function POST(req: Request) {
       await db.from("practices").update({ stripe_status: statusFromAccount(a) }).eq("stripe_account_id", a.id);
       break;
     }
-    case "payment_intent.amount_capturable_updated": {
-      const pi = event.data.object.id;
-      const { data: rows } = await db.from("bookings").select("id, status").eq("payment_ref", pi);
-      for (const r of rows ?? []) {
-        if (r.status !== "pending") {
-          // The time was given back before the payment went through (finished too late, or the request was withdrawn): nothing is kept on the card.
-          if (r.status !== "confirmed") { await cancelPayment(pi).catch(() => undefined); await db.from("bookings").update({ payment_status: "refunded" }).eq("id", r.id); }
-          continue;
-        }
-        // only the first delivery of this event finds the payment still "pending": the vet is told once
-        const { data: first } = await db.from("bookings").update({ payment_status: "authorized" }).eq("id", r.id).in("payment_status", ["pending", "failed"]).select("id");
-        await autoConfirmIfEnabled(r.id);   // confirmed at once when the vet's calendar is synced or automatic confirmation is on
-        if (first?.length) await notifyVetNewBooking(r.id);
-      }
+    case "payment_intent.amount_capturable_updated":
+      await markAuthorized(event.data.object.id);   // shared with the direct check (src/lib/payments/sync.ts)
       break;
-    }
     case "payment_intent.succeeded":
       await db.from("bookings").update({ payment_status: "captured" }).eq("payment_ref", event.data.object.id); break;
     case "payment_intent.payment_failed":

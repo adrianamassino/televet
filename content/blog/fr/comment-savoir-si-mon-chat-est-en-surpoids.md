@@ -467,7 +467,7 @@ La perte de poids d’un chat doit être suivie par un professionnel. Cela peut 
 -   ou une **téléconsultation vétérinaire**.
     
 
-Chaque méthode a ses [avantages.La](http://avantages.La) télémédecine vétérinaire, en particulier, permet :
+Chaque méthode a ses avantages. La télémédecine vétérinaire, en particulier, permet :
 
 -   un suivi régulier sans déplacer le chat,
     
@@ -552,7 +552,7 @@ Le suivi via **téléconsultation vétérinaire**, notamment avec Televet, perme
 
 ## **4\. Le sac de peau qui pend sous le ventre est-il forcément un signe de surpoids ?**
 
-Non. Ce sac, appelé **poche abdominale primordiale**, existe chez tous les [chats.Il](http://chats.Il) s’agit d’un relâchement naturel de la peau et non d’un dépôt graisseux.
+Non. Ce sac, appelé **poche abdominale primordiale**, existe chez tous les chats. Il s’agit d’un relâchement naturel de la peau et non d’un dépôt graisseux.
 
 Cependant, lorsque ce sac devient volumineux, mobile ou « lourd », il peut s’agir d’un excès de graisse abdominale. La palpation permet de distinguer les deux.
 

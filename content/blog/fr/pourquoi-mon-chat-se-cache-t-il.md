@@ -373,7 +373,7 @@ Un chat peut se cacher pour des raisons bénignes… mais aussi pour des raisons
 -   Le chat présente une posture anormale (dos rond, tête abaissée)
     
 
-Dans ces cas, attendre n’est jamais une bonne [idée.La](http://idée.La) télémédecine vétérinaire permet de savoir immédiatement si une consultation en urgence est nécessaire.
+Dans ces cas, attendre n’est jamais une bonne idée. La télémédecine vétérinaire permet de savoir immédiatement si une consultation en urgence est nécessaire.
 
   
 
@@ -430,7 +430,7 @@ Les services Televet permettent :
 -   d’éviter un stress inutile au chat.
     
 
-La **téléconsultation vétérinaire** réduit le stress lié au transport.Le **téléconseil vétérinaire** permet de poser des questions [comportementales.Et](http://comportementales.Et) si nécessaire, **un vétérinaire à domicile** peut être dépêché.
+La **téléconsultation vétérinaire** réduit le stress lié au transport.Le **téléconseil vétérinaire** permet de poser des questions comportementales. Et si nécessaire, **un vétérinaire à domicile** peut être dépêché.
 
   
 

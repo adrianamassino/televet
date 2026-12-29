@@ -238,41 +238,13 @@ Ainsi :
 
   
 
-Type de chocolat
-
-Théobromine approximative
-
-Danger
-
-Cacao en poudre
-
-450–800 mg/100 g
-
-Très élevé
-
-Chocolat noir 70–90%
-
-450–700 mg/100 g
-
-Très élevé
-
-Chocolat noir pâtissier
-
-400–600 mg/100 g
-
-Élevé
-
-Chocolat au lait
-
-60–100 mg/100 g
-
-Modéré
-
-Chocolat blanc
-
-0–5 mg/100 g
-
-Faible (mais dangereux pour le pancréas)
+| Type de chocolat | Théobromine approximative | Danger |
+| --- | --- | --- |
+| Cacao en poudre | 450–800 mg/100 g | Très élevé |
+| Chocolat noir 70–90% | 450–700 mg/100 g | Très élevé |
+| Chocolat noir pâtissier | 400–600 mg/100 g | Élevé |
+| Chocolat au lait | 60–100 mg/100 g | Modéré |
+| Chocolat blanc | 0–5 mg/100 g | Faible (mais dangereux pour le pancréas) |
 
   
 
@@ -550,7 +522,7 @@ Le vétérinaire en téléconseil vétérinaire demande immédiatement un transf
 
 ### 📌 **Évolution**
 
-Goliath reste hospitalisé 36 heures, sous monitoring cardiaque [continu.Il](http://continu.Il) récupère entièrement — un cas favorable car le propriétaire a appelé **immédiatement**.
+Goliath reste hospitalisé 36 heures, sous monitoring cardiaque continu. Il récupère entièrement — un cas favorable car le propriétaire a appelé **immédiatement**.
 
   
 
