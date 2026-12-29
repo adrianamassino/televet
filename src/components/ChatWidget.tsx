@@ -1,21 +1,22 @@
 "use client";
 import { voseo } from "@/lib/voseo";
 import { MessageCircle, PawPrint } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 
 type Cta = { key: string; label: string; url: string };
 type Msg = { role: "user" | "assistant"; text: string; ctas?: Cta[] };
 
 const T: Record<string, Record<string, string | string[]>> = {
-  fr: { title: "Televet", ai: "IA", notice: "Je suis une IA, pas un vétérinaire. Televet garde la conversation pour mieux vous aider et améliorer le service : évitez de partager des données personnelles sensibles.", welcome: "Bonjour, moi c'est l'assistant de Televet 🐾 Dites-moi ce qui se passe : un souci avec votre animal, une question sur le site, ou vous êtes vétérinaire ? On regarde ça ensemble, tranquillement.", chips: ["Mon animal ne va pas bien", "Je voudrais parler à un vétérinaire", "Je suis vétérinaire"], emergency: "Urgence vitale ? Contactez immédiatement un vétérinaire d'urgence.", ph: "Écrivez votre message…", send: "Envoyer", open: "Ouvrir le chat", close: "Fermer", err: "Une erreur est survenue. Réessayez dans un instant.", rate: "Trop de messages, réessayez plus tard ou écrivez à contact@televet.co.", fab: "Besoin d’aide ? Comment puis-je vous aider ?" },
-  it: { title: "Televet", ai: "IA", notice: "Sono un'IA, non un veterinario. Televet conserva la conversazione per aiutarti meglio e migliorare il servizio: evita di condividere dati personali sensibili.", welcome: "Ciao, sono l'assistente di Televet 🐾 Raccontami cosa sta succedendo: un problema con il tuo animale, una domanda sul sito, oppure sei un veterinario? Vediamo insieme, con calma.", chips: ["Il mio animale non sta bene", "Vorrei parlare con un veterinario", "Sono un veterinario"], emergency: "Emergenza? Contatta subito un veterinario di pronto soccorso.", ph: "Scrivi il tuo messaggio…", send: "Invia", open: "Apri la chat", close: "Chiudi", err: "Si è verificato un errore. Riprova tra poco.", rate: "Troppi messaggi, riprova più tardi o scrivi a contact@televet.co.", fab: "Ti serve aiuto? Come ti posso aiutare?" },
-  en: { title: "Televet", ai: "AI", notice: "I'm an AI, not a vet. Televet keeps this chat to help you better and improve the service, so please avoid sharing sensitive personal details.", welcome: "Hi, I'm the Televet assistant 🐾 Tell me what's going on: something with your pet, a question about the site, or are you a vet? Let's figure it out together, no rush.", chips: ["My pet isn't doing well", "I'd like to talk to a vet", "I'm a vet"], emergency: "Life-threatening emergency? Contact an emergency vet immediately.", ph: "Type your message…", send: "Send", open: "Open chat", close: "Close", err: "Something went wrong. Please try again in a moment.", rate: "Too many messages, please try later or write to contact@televet.co.", fab: "Need help? How can I help you?" },
-  es: { title: "Televet", ai: "IA", notice: "Soy una IA, no un veterinario. Televet guarda la conversación para ayudarte mejor y mejorar el servicio: evita compartir datos personales sensibles.", welcome: "Hola, soy el asistente de Televet 🐾 Cuéntame qué pasa: algo con tu mascota, una duda sobre el sitio, o ¿eres veterinario? Lo vemos juntos, con calma.", chips: ["Mi mascota no está bien", "Quiero hablar con un veterinario", "Soy veterinario"], emergency: "¿Emergencia vital? Contacta de inmediato con un veterinario de urgencias.", ph: "Escribe tu mensaje…", send: "Enviar", open: "Abrir el chat", close: "Cerrar", err: "Ha ocurrido un error. Inténtalo de nuevo en un momento.", rate: "Demasiados mensajes, inténtalo más tarde o escribe a contact@televet.co.", fab: "¿Necesitas ayuda? ¿Cómo te puedo ayudar?" },
-  pt: { title: "Televet", ai: "IA", notice: "Sou uma IA, não um veterinário. A Televet guarda a conversa para o ajudar melhor e melhorar o serviço: evite partilhar dados pessoais sensíveis.", welcome: "Olá, sou o assistente da Televet 🐾 Conte-me o que se passa: um problema com o seu animal, uma dúvida sobre o site, ou é veterinário? Vemos isto juntos, com calma.", chips: ["O meu animal não está bem", "Gostava de falar com um veterinário", "Sou veterinário"], emergency: "Emergência com risco de vida? Contacte de imediato um veterinário de urgência.", ph: "Escreva a sua mensagem…", send: "Enviar", open: "Abrir o chat", close: "Fechar", err: "Ocorreu um erro. Tente novamente daqui a pouco.", rate: "Demasiadas mensagens, tente mais tarde ou escreva para contact@televet.co.", fab: "Precisa de ajuda? Como posso ajudar?" },
-  de: { title: "Televet", ai: "KI", notice: "Ich bin eine KI, kein Tierarzt. Televet speichert das Gespräch, um Ihnen besser zu helfen und den Service zu verbessern – bitte teilen Sie keine sensiblen persönlichen Daten.", welcome: "Hallo, ich bin der Assistent von Televet 🐾 Erzählen Sie mir, was los ist: ein Problem mit Ihrem Tier, eine Frage zur Website – oder sind Sie Tierarzt? Wir schauen uns das gemeinsam an, ganz in Ruhe.", chips: ["Meinem Tier geht es nicht gut", "Ich möchte mit einem Tierarzt sprechen", "Ich bin Tierarzt"], emergency: "Lebensgefahr? Wenden Sie sich sofort an einen tierärztlichen Notdienst.", ph: "Schreiben Sie Ihre Nachricht…", send: "Senden", open: "Chat öffnen", close: "Schließen", err: "Etwas ist schiefgelaufen. Versuchen Sie es gleich noch einmal.", rate: "Zu viele Nachrichten, versuchen Sie es später noch einmal oder schreiben Sie an contact@televet.co.", fab: "Brauchen Sie Hilfe? Wie kann ich helfen?" },
-  pl: { title: "Televet", ai: "AI", notice: "Jestem sztuczną inteligencją, nie weterynarzem. Televet zachowuje tę rozmowę, aby lepiej Ci pomagać i ulepszać usługę – nie podawaj wrażliwych danych osobowych.", welcome: "Cześć, jestem asystentem Televet 🐾 Opowiedz, co się dzieje: problem ze zwierzakiem, pytanie o stronę, a może jesteś weterynarzem? Spokojnie wszystko razem sprawdzimy.", chips: ["Mojemu zwierzakowi coś dolega", "Chcę porozmawiać z weterynarzem", "Jestem weterynarzem"], emergency: "Zagrożone życie? Natychmiast skontaktuj się z weterynarzem dyżurnym.", ph: "Napisz wiadomość…", send: "Wyślij", open: "Otwórz czat", close: "Zamknij", err: "Coś poszło nie tak. Spróbuj za chwilę.", rate: "Zbyt wiele wiadomości – spróbuj później lub napisz na contact@televet.co.", fab: "Potrzebujesz pomocy? Jak mogę pomóc?" },
-  nl: { title: "Televet", ai: "AI", notice: "Ik ben een AI, geen dierenarts. Televet bewaart dit gesprek om u beter te helpen en de dienst te verbeteren; deel liever geen gevoelige persoonsgegevens.", welcome: "Hallo, ik ben de assistent van Televet 🐾 Vertel me wat er aan de hand is: iets met uw dier, een vraag over de site, of bent u dierenarts? We kijken er samen rustig naar.", chips: ["Mijn dier voelt zich niet goed", "Ik wil met een dierenarts praten", "Ik ben dierenarts"], emergency: "Levensbedreigend? Neem meteen contact op met een spoeddierenarts.", ph: "Typ uw bericht…", send: "Verstuur", open: "Chat openen", close: "Sluiten", err: "Er ging iets mis. Probeer het zo nog eens.", rate: "Te veel berichten, probeer het later of mail contact@televet.co.", fab: "Hulp nodig? Hoe kan ik u helpen?" },
+  fr: { title: "Televet", notice: "Ce chat est automatisé et ne remplace pas un vétérinaire. Televet garde la conversation pour mieux vous aider et améliorer le service : évitez de partager des données personnelles sensibles.", welcome: "Bonjour, moi c'est l'assistant de Televet 🐾 Dites-moi ce qui se passe : un souci avec votre animal, une question sur le site, ou vous êtes vétérinaire ? On regarde ça ensemble, tranquillement.", chips: ["Mon animal ne va pas bien", "Je voudrais parler à un vétérinaire", "Je suis vétérinaire"], emergency: "Urgence vitale ? Contactez immédiatement un vétérinaire d'urgence.", ph: "Écrivez votre message…", send: "Envoyer", open: "Ouvrir le chat", close: "Fermer", err: "Une erreur est survenue. Réessayez dans un instant.", rate: "Trop de messages, réessayez plus tard ou écrivez à contact@televet.co.", fab: "Besoin d’aide ? Comment puis-je vous aider ?" },
+  it: { title: "Televet", notice: "Questa chat è automatizzata e non sostituisce un veterinario. Televet conserva la conversazione per aiutarti meglio e migliorare il servizio: evita di condividere dati personali sensibili.", welcome: "Ciao, sono l'assistente di Televet 🐾 Raccontami cosa sta succedendo: un problema con il tuo animale, una domanda sul sito, oppure sei un veterinario? Vediamo insieme, con calma.", chips: ["Il mio animale non sta bene", "Vorrei parlare con un veterinario", "Sono un veterinario"], emergency: "Emergenza? Contatta subito un veterinario di pronto soccorso.", ph: "Scrivi il tuo messaggio…", send: "Invia", open: "Apri la chat", close: "Chiudi", err: "Si è verificato un errore. Riprova tra poco.", rate: "Troppi messaggi, riprova più tardi o scrivi a contact@televet.co.", fab: "Ti serve aiuto? Come ti posso aiutare?" },
+  en: { title: "Televet", notice: "This automated chat cannot replace a veterinarian. Televet keeps this chat to help you better and improve the service, so please avoid sharing sensitive personal details.", welcome: "Hi, I'm the Televet assistant 🐾 Tell me what's going on: something with your pet, a question about the site, or are you a vet? Let's figure it out together, no rush.", chips: ["My pet isn't doing well", "I'd like to talk to a vet", "I'm a vet"], emergency: "Life-threatening emergency? Contact an emergency vet immediately.", ph: "Type your message…", send: "Send", open: "Open chat", close: "Close", err: "Something went wrong. Please try again in a moment.", rate: "Too many messages, please try later or write to contact@televet.co.", fab: "Need help? How can I help you?" },
+  es: { title: "Televet", notice: "Este chat automatizado no sustituye a un veterinario. Televet guarda la conversación para ayudarte mejor y mejorar el servicio: evita compartir datos personales sensibles.", welcome: "Hola, soy el asistente de Televet 🐾 Cuéntame qué pasa: algo con tu mascota, una duda sobre el sitio, o ¿eres veterinario? Lo vemos juntos, con calma.", chips: ["Mi mascota no está bien", "Quiero hablar con un veterinario", "Soy veterinario"], emergency: "¿Emergencia vital? Contacta de inmediato con un veterinario de urgencias.", ph: "Escribe tu mensaje…", send: "Enviar", open: "Abrir el chat", close: "Cerrar", err: "Ha ocurrido un error. Inténtalo de nuevo en un momento.", rate: "Demasiados mensajes, inténtalo más tarde o escribe a contact@televet.co.", fab: "¿Necesitas ayuda? ¿Cómo te puedo ayudar?" },
+  pt: { title: "Televet", notice: "Este chat automático não substitui um médico veterinário. A Televet guarda a conversa para o ajudar melhor e melhorar o serviço: evite partilhar dados pessoais sensíveis.", welcome: "Olá, sou o assistente da Televet 🐾 Conte-me o que se passa: um problema com o seu animal, uma dúvida sobre o site, ou é veterinário? Vemos isto juntos, com calma.", chips: ["O meu animal não está bem", "Gostava de falar com um veterinário", "Sou veterinário"], emergency: "Emergência com risco de vida? Contacte de imediato um veterinário de urgência.", ph: "Escreva a sua mensagem…", send: "Enviar", open: "Abrir o chat", close: "Fechar", err: "Ocorreu um erro. Tente novamente daqui a pouco.", rate: "Demasiadas mensagens, tente mais tarde ou escreva para contact@televet.co.", fab: "Precisa de ajuda? Como posso ajudar?" },
+  de: { title: "Televet", notice: "Dieser automatische Chat ersetzt keine tierärztliche Beratung. Televet speichert das Gespräch, um Ihnen besser zu helfen und den Service zu verbessern – bitte teilen Sie keine sensiblen persönlichen Daten.", welcome: "Hallo, ich bin der Assistent von Televet 🐾 Erzählen Sie mir, was los ist: ein Problem mit Ihrem Tier, eine Frage zur Website – oder sind Sie Tierarzt? Wir schauen uns das gemeinsam an, ganz in Ruhe.", chips: ["Meinem Tier geht es nicht gut", "Ich möchte mit einem Tierarzt sprechen", "Ich bin Tierarzt"], emergency: "Lebensgefahr? Wenden Sie sich sofort an einen tierärztlichen Notdienst.", ph: "Schreiben Sie Ihre Nachricht…", send: "Senden", open: "Chat öffnen", close: "Schließen", err: "Etwas ist schiefgelaufen. Versuchen Sie es gleich noch einmal.", rate: "Zu viele Nachrichten, versuchen Sie es später noch einmal oder schreiben Sie an contact@televet.co.", fab: "Brauchen Sie Hilfe? Wie kann ich helfen?" },
+  pl: { title: "Televet", notice: "Ten automatyczny czat nie zastępuje konsultacji z weterynarzem. Televet zachowuje tę rozmowę, aby lepiej Ci pomagać i ulepszać usługę – nie podawaj wrażliwych danych osobowych.", welcome: "Cześć, jestem asystentem Televet 🐾 Opowiedz, co się dzieje: problem ze zwierzakiem, pytanie o stronę, a może jesteś weterynarzem? Spokojnie wszystko razem sprawdzimy.", chips: ["Mojemu zwierzakowi coś dolega", "Chcę porozmawiać z weterynarzem", "Jestem weterynarzem"], emergency: "Zagrożone życie? Natychmiast skontaktuj się z weterynarzem dyżurnym.", ph: "Napisz wiadomość…", send: "Wyślij", open: "Otwórz czat", close: "Zamknij", err: "Coś poszło nie tak. Spróbuj za chwilę.", rate: "Zbyt wiele wiadomości – spróbuj później lub napisz na contact@televet.co.", fab: "Potrzebujesz pomocy? Jak mogę pomóc?" },
+  nl: { title: "Televet", notice: "Deze automatische chat vervangt geen dierenarts. Televet bewaart dit gesprek om u beter te helpen en de dienst te verbeteren; deel liever geen gevoelige persoonsgegevens.", welcome: "Hallo, ik ben de assistent van Televet 🐾 Vertel me wat er aan de hand is: iets met uw dier, een vraag over de site, of bent u dierenarts? We kijken er samen rustig naar.", chips: ["Mijn dier voelt zich niet goed", "Ik wil met een dierenarts praten", "Ik ben dierenarts"], emergency: "Levensbedreigend? Neem meteen contact op met een spoeddierenarts.", ph: "Typ uw bericht…", send: "Verstuur", open: "Chat openen", close: "Sluiten", err: "Er ging iets mis. Probeer het zo nog eens.", rate: "Te veel berichten, probeer het later of mail contact@televet.co.", fab: "Hulp nodig? Hoe kan ik u helpen?" },
 };
 const KEY = "televet_chat_v1";
 const HIDDEN = /^\/(admin|visio|auth|api|m|booking)(\/|$)/; // "m" and "booking": payment pages opened from the mobile apps
@@ -33,7 +34,7 @@ const CSS = `
 @media(prefers-reduced-motion:no-preference){.tvc-panel{animation:tvcin .26s cubic-bezier(.2,.8,.2,1)}.tvc-back{animation:tvcfade .2s ease-out}
 @keyframes tvcin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes tvcfade{from{opacity:0}to{opacity:1}}}
 .tvc-head{display:flex;align-items:center;gap:8px;background:var(--care-blue);color:#fff;padding:12px 14px}
-.tvc-head b{font-size:16px}.tvc-badge{background:rgba(255,255,255,.2);border-radius:6px;font-size:11px;padding:2px 6px;font-weight:700}
+.tvc-head b{font-size:16px}
 .tvc-x{margin-left:auto;background:transparent;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
 .tvc-notice{font-size:12px;color:#4a5568;background:#f1f4fb;padding:8px 14px;border-bottom:1px solid #e3e8f4}
 .tvc-sos{background:#b00020;color:#fff;font-weight:600;font-size:13px;padding:8px 14px}
@@ -51,6 +52,36 @@ const CSS = `
 @media(prefers-reduced-motion:no-preference){.tvc-dots{animation:tvcp 1s infinite}@keyframes tvcp{50%{opacity:.35}}}
 `;
 
+// The results stream in a separate Suspense boundary. Register its target only after
+// React has hydrated it, and release that exact target on filter changes/navigation.
+let helpSlot: HTMLLIElement | null = null;
+const listeners = new Set<() => void>();
+function subscribe(notify: () => void) {
+  listeners.add(notify);
+  return () => { listeners.delete(notify); };
+}
+function setSlot(node: HTMLLIElement | null) {
+  if (node === helpSlot) return;
+  helpSlot = node;
+  listeners.forEach(notify => notify());
+}
+
+export function ResultHelpSlot() {
+  const ref = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    const node = ref.current;
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const place = () => setSlot(mobile.matches ? node : null);
+    place();
+    mobile.addEventListener("change", place);
+    return () => {
+      mobile.removeEventListener("change", place);
+      if (helpSlot === node) setSlot(null);
+    };
+  }, []);
+  return <li id="result-help" ref={ref} role="presentation" />;
+}
+
 export default function ChatWidget() {
   const path = usePathname() || "/";
   const m = path.match(/^\/([a-z]{2})\/([a-z]{2})(\/|$)/i);
@@ -63,8 +94,15 @@ export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   const [obstructsAction, setObstructsAction] = useState(false);
+  // Narrow result cards leave no safe fixed corner. Keep one launcher in the list instead.
+  const resultHelp = useSyncExternalStore(subscribe, () => helpSlot, () => null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
   const [covered, setCovered] = useState(false);
   useEffect(() => {
+    if (resultHelp) {
+      setObstructsAction(false);
+      return;
+    }
     // Check nearby controls on scroll and resize, including fixed mobile navigation.
     let frame = 0;
     const avoidActions = () => {
@@ -73,7 +111,7 @@ export default function ChatWidget() {
         const fab = document.querySelector(".tvc-fab");
         if (!fab) return;
         const rect = fab.getBoundingClientRect();
-        const targets = ".profile a, #claim-profile a, #claim-profile button, #claim-profile input, .foot-group button, .rs a, .rs-who, .rs-info, .rs-urgent, .find-tools summary, .care-location button, .care-location input, .care summary, .sticky-cta, .claim-dock, .fab, .care a, .care button";
+        const targets = ".profile a, .directory-profile a, .directory-profile button, .directory-profile input, .directory-map summary, .foot-group button, .rs a, .rs-who, .rs-info, .find-tools summary, .care-location button, .care-location input, .care summary, .sticky-cta, .claim-dock, .fab, .care a, .care button";
         // Hit testing keeps the cost independent of the number of provider cards.
         setObstructsAction([rect.top - 6, rect.top + rect.height / 2, rect.bottom - 1].some(y =>
           [rect.left, rect.left + rect.width / 2, rect.right - 1].some(x =>
@@ -91,7 +129,7 @@ export default function ChatWidget() {
       window.removeEventListener("resize", avoidActions);
       cancelAnimationFrame(frame);
     };
-  }, [path, covered, open]);
+  }, [path, covered, open, resultHelp]);
   useEffect(() => {
     const timeout = window.setTimeout(() => setCompact(true), 5000);
     const collapse = () => setCompact(true);
@@ -115,13 +153,18 @@ export default function ChatWidget() {
   const convId = useRef<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const panel = useRef<HTMLElement>(null);
 
   useEffect(() => { try { convId.current = localStorage.getItem(KEY); } catch { /* storage unavailable */ } }, []);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, busy]);
   // On a phone the field is not focused on opening: the keyboard would cover the sheet before the visitor has read anything.
-  useEffect(() => { if (open && !window.matchMedia("(pointer: coarse)").matches) input.current?.focus(); }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    if (!window.matchMedia("(pointer: coarse)").matches) input.current?.focus();
+    else panel.current?.querySelector<HTMLButtonElement>(".tvc-x")?.focus({ preventScroll: true });
+    return () => launcherRef.current?.focus({ preventScroll: true });
+  }, [open]);
   // Keyboard open on a phone: the sheet takes exactly the visible area, so the header and the field stay on screen.
-  const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     const vv = window.visualViewport, el = panel.current;
     if (!open || !vv || !el) return;
@@ -164,16 +207,16 @@ export default function ChatWidget() {
     fetch("/api/chat/event", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ conversationId: convId.current, key }), keepalive: true }).catch(() => {});
   };
 
-  const launcher = <button className="tvc-fab" style={obstructsAction ? {visibility:"hidden"} : undefined} aria-label={String(t.open)} onClick={() => setOpen(true)}><MessageCircle aria-hidden size={29} fill="white" /><PawPrint className="chat-paw" aria-hidden size={22} fill="currentColor" />
-    {!compact && !path.includes("/veterinaire/") && !path.includes("/reserver/") && !msgs.length && <span>{t.fab}</span>}</button>;
+  const launcher = <button ref={launcherRef} type="button" className="tvc-fab" aria-haspopup="dialog" style={open || (!resultHelp && obstructsAction) ? {visibility:"hidden"} : undefined} aria-label={String(t.open)} onClick={() => setOpen(true)}><MessageCircle aria-hidden size={29} fill="white" /><PawPrint className="chat-paw" aria-hidden size={22} fill="currentColor" />
+    {(resultHelp || !compact) && !path.includes("/veterinaire/") && !path.includes("/reserver/") && !msgs.length && <span>{t.fab}</span>}</button>;
   return (
     <>
       <style>{CSS}</style>
-      {!open && !covered && <div id="chat-entry">{launcher}</div>}
+      {resultHelp ? createPortal(<div id="chat-entry">{launcher}</div>, resultHelp) : !covered && <div id="chat-entry">{launcher}</div>}
       {open && (
         <><button className="tvc-back" aria-label={String(t.close)} tabIndex={-1} onClick={() => setOpen(false)} />
         <section ref={panel} className="tvc-panel" role="dialog" aria-label={String(t.title)}>
-          <div className="tvc-head"><b>{t.title}</b><span className="tvc-badge">{t.ai}</span><button className="tvc-x" aria-label={String(t.close)} onClick={() => setOpen(false)}>×</button></div>
+          <div className="tvc-head"><b>{t.title}</b><button className="tvc-x" aria-label={String(t.close)} onClick={() => setOpen(false)}>×</button></div>
           <div className="tvc-notice">{t.notice}</div>
           {sos && <div className="tvc-sos" role="alert">{t.emergency}</div>}
           <div className="tvc-msgs" aria-live="polite">

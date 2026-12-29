@@ -1,3 +1,4 @@
+import { kept } from "@/lib/kept";
 import { serviceTitle } from "@/lib/consult-catalog";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -17,9 +18,13 @@ type P = { searchParams: Promise<{type?: string}>; params: Promise<{ lang: strin
 async function load(lang: string, country: string, slug: string) {
   const cc = country.toUpperCase();
   if (!COUNTRIES[cc] || !COUNTRIES[cc].languages.includes(lang)) return null;
-  const { data } = await adminClient().from("practices")
-    .select("id, name, slug, kind, headline, about, address, postal_code, city, phone, website, cover_url, logo_url, languages, species, facilities, payment_methods, access_info, founded_year, timezone, country, booking_enabled, commission_pct, commission_fixed_cents, services(type, practitioner_id, custom_name, catalog_code, description, duration_min, price_cents, currency, online_payment, active), practitioners(id, approved, commission_pct, commission_fixed_cents, slug, title, display_name, photo_url, specialties, active, opening_rules(weekday, start_time, end_time))")
-    .eq("slug", slug).eq("country", cc).eq("published", true).maybeSingle();
+  const data = await kept(`public-profile:clinic:${cc}:${slug}`, 60_000, async () => {
+    const { data, error } = await adminClient().from("practices")
+      .select("id, name, slug, kind, headline, about, address, postal_code, city, phone, website, cover_url, logo_url, languages, species, facilities, payment_methods, access_info, founded_year, timezone, country, booking_enabled, commission_pct, commission_fixed_cents, services(type, practitioner_id, custom_name, catalog_code, description, duration_min, price_cents, currency, online_payment, active), practitioners(id, approved, commission_pct, commission_fixed_cents, slug, title, display_name, photo_url, specialties, active, opening_rules(weekday, start_time, end_time))")
+      .eq("slug", slug).eq("country", cc).eq("published", true).maybeSingle();
+    if (error) throw error;
+    return data;
+  }, { staleMs: 120_000, shared: true });
   return data ? { cc, p: data } : null;
 }
 

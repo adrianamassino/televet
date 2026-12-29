@@ -1061,9 +1061,6 @@ p.rs-avail.rs-noslot { font-size: .9rem; color: var(--rs-soft); }
 .rs-note h3 { margin: 0 0 4px; font: 700 1.02rem/1.3 var(--display); color: var(--rs-navy); }
 .rs-note p { margin: 0 0 10px; font-size: .92rem; color: var(--rs-soft); }
 .rs-note a { font: 700 .92rem var(--body); color: var(--rs-blue); text-decoration: none; } .rs-note a:hover { text-decoration: underline; }
-.rs-urgent { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 12px 14px; border-radius: 14px; background: #fff5f3; border: 1px solid #ffd8d0; color: #8a2a1f; font-size: .88rem; line-height: 1.45; }
-.rs-urgent svg { flex: none; stroke: #c0392b; }
-.rs-urgent-top { display: none; }
 .rs-empty { display: grid; justify-items: center; gap: 4px; padding: 40px 22px; text-align: center; background: #fff; border: 1px dashed #c6d7f1; border-radius: 18px; }
 .rs-empty h2 { margin: 10px 0 2px; font-size: 1.3rem; color: var(--rs-navy); }
 .rs-empty p { margin: 0 0 10px; color: var(--rs-soft); }
@@ -1073,8 +1070,6 @@ p.rs-avail.rs-noslot { font-size: .9rem; color: var(--rs-soft); }
 @media (max-width: 1000px) {
   .rs-body, .rs-body:has(.rs-mapbox) { grid-template-columns: minmax(0, 1fr); }
   .rs-aside { position: static; }
-  .rs-urgent-side { display: none; }
-  .rs-urgent-top { display: flex; }
   .rs-filters > a.tomap { display: inline-flex; }
   .rs-mapbox .sr-map { height: 320px; }
 }
@@ -1086,7 +1081,6 @@ p.rs-avail.rs-noslot { font-size: .9rem; color: var(--rs-soft); }
 @media (max-width: 640px) {
   .rs-in { padding: 0 14px; }
   .rs-top { padding: 14px 0 16px; }
-  .rs-urgent { padding: 10px 12px; font-size: .84rem; }
   .rs-sub { margin-bottom: 12px; }
   .rs-modes a { min-height: 44px; padding: 0 8px; font-size: .88rem; }
   .rs-go { padding: 0 16px; }
@@ -2354,7 +2348,6 @@ html:has(.care-dialog[open]){overflow:hidden}
 .rs-day svg{display:none}
 .rs .rs-more{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;min-height:40px}
 .rs .rs-sec-ico{color:white}
-.rs .rs-urgent{border-radius:18px;font-size:.9rem}
 .rs .rs-empty{margin-top:10px;border:1px solid var(--rs-line);box-shadow:var(--care-shadow);border-radius:var(--care-radius)}
 @media(max-width:760px){
  .rs .rs-in{padding-inline:clamp(10px,3vw,18px)}
@@ -2717,3 +2710,81 @@ a.post-link-btn strong,a.post-link-btn em{font-style:normal;color:inherit}
 @media (max-width:560px){.post-cta .post-cta-a .btn-2,.post-cta-line .btn-2{margin:10px 0 0}}
 /* v76 — articoli: le tabelle ricostruite stanno nello schermo del telefono (Claude, 29/12/2026) */
 @media (max-width:560px){.prose table{font-size:14px}.prose th,.prose td{min-width:0;padding:8px 8px;overflow-wrap:break-word;hyphens:auto}}
+
+
+/* v99 — Between results, the mobile launcher stays clear of names, prices and time slots. */
+#result-help{display:none}
+@media(max-width:760px){
+ #result-help{display:flex;justify-content:flex-end;align-items:center;padding:0 6px;min-height:64px}
+ #result-help #chat-entry .tvc-fab{position:relative;inset:auto;z-index:auto}
+ #result-help #chat-entry .tvc-fab span{display:block;animation:none;max-width:calc(100vw - 164px)}
+ #result-help .tvc-fab:focus-visible{outline:3px solid var(--care-blue);outline-offset:3px}
+}
+
+/* v100 — Watercolour profile illustrations. Provider portraits and logos come from the practice. */
+.profile .profile-head::after{
+ background-image:url(/brand/profiles/clinic.webp);
+ width:clamp(124px,15vw,184px);height:clamp(128px,16vw,196px);align-self:center;
+ background-size:contain;background-position:center;mask-image:none;mix-blend-mode:normal
+}
+.profile .profile-head.vet::after{width:clamp(95px,10.5vw,135px);background-image:url(/brand/profiles/vet.webp)}
+.profile .profile-head .profile-identity{align-self:center}
+.profile .profile-head .profile-modes{margin-top:0}
+.profile .profile-section h2{color:var(--care-ink);font-weight:800}
+.profile .profile-section p{line-height:1.65}
+.profile .profile-section p:last-child{margin-bottom:0}
+.profile .team-grid a{display:flex;align-items:center;min-height:44px}
+.profile .book-card strong{line-height:1.4}
+.profile .book-card .btn:hover{background:var(--care-ink)}
+.profile .book-card .contact-list a{text-underline-offset:3px}
+.profile .profile-head .profile-modes a:hover{background:var(--care-ice)}
+.directory-heading{position:relative;isolation:isolate}
+.directory-heading::after{
+ content:"";position:absolute;inset:auto 3% 12px auto;width:22%;height:90%;
+ background:url(/brand/profiles/clinic.webp) center bottom/contain no-repeat;z-index:-1
+}
+main.directory-profile .directory-heading{padding-right:27%}
+.directory-profile .claim-heading{grid-template-columns:minmax(0,1fr) 40%}
+.directory-profile .claim-heading img{mix-blend-mode:normal;border-radius:0}
+@media(max-width:640px){
+ .profile .profile-head::after,.profile .profile-head.vet::after{width:100%;height:100px;align-self:end}
+ .profile .profile-head:not(:has(.profile-cover,img.p-avatar)){grid-template-columns:68px minmax(0,1fr) clamp(72px,21vw,108px)}
+ .profile .profile-head:not(:has(.profile-cover,img.p-avatar)) .chip{font-size:.84rem;padding:5px 7px;line-height:1.25}
+ .directory-profile .directory-heading::after{width:78px;height:85px;inset:12px 10px auto auto}
+ main.directory-profile .directory-heading{padding-right:16px}
+ main.directory-profile .directory-heading h1{min-height:85px;padding-right:84px!important;font-size:clamp(1.25rem,5.2vw,1.52rem)!important}
+ .directory-profile .claim-heading{grid-template-columns:minmax(0,1fr);gap:10px}
+ .directory-profile .claim-heading img{width:min(90%,262px);justify-self:center}
+}
+@media(max-width:360px){
+ .profile .profile-head:not(:has(.profile-cover,img.p-avatar)){grid-template-columns:60px minmax(0,1fr) 64px;column-gap:5px}
+ .profile .profile-head .p-logo:only-child,.profile .profile-head.vet>.p-avatar.ph{width:60px!important;height:60px!important}
+}
+
+/* v101 — Choose a professional before the appointment at a multi-vet practice. */
+.vet-choice{max-width:620px;margin:0 auto 18px;padding:clamp(16px,3vw,30px);border:1px solid var(--tp-line);border-radius:24px;background:white}
+.vet-choice h1{margin:0 0 20px;font:800 clamp(1.4rem,3vw,1.9rem)/1.2 var(--display);letter-spacing:-.03em;color:var(--care-ink)}
+.vet-choice ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.vet-choice li a{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;
+ font-weight:700;color:var(--care-ink);overflow-wrap:anywhere;text-decoration:none;padding:12px 16px;
+ background:var(--care-ice);border-radius:18px;border:1px solid transparent
+}
+.vet-choice li:nth-child(even) a{background:var(--care-lilac)}
+.vet-choice a svg{color:var(--care-blue)}
+.vet-choice li a:hover{border-color:var(--care-blue)}
+.reservation :focus-visible{outline:3px solid var(--care-blue);outline-offset:3px}
+.reservation .bk-main section p{overflow-wrap:anywhere}
+.reservation .bk-main section>.btn,.reservation .bk-main section>p>.btn{margin-bottom:6px}
+.reservation .bk button{min-height:44px}
+.reservation header strong{min-width:0;overflow-wrap:anywhere}
+.reservation header button{flex:none}
+.reservation .bk-options button>span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .reservation .bk-steps li{overflow-wrap:anywhere;line-height:1.15}
+ .reservation .bk-main :is(form,section)>p>.btn{height:auto;white-space:normal;max-width:100%;text-align:center}
+}
+.reservation .bk-finish{text-align:center}
+.reservation .bk-recap{display:grid;gap:6px;border-radius:18px;padding:18px;background:var(--care-ice);overflow-wrap:anywhere}
+.reservation .bk-recap time{font-weight:750;color:var(--care-blue)}
+.reservation .bk:has(.bk-finish){grid-template-columns:minmax(0,600px);justify-content:center}

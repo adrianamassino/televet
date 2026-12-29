@@ -1,3 +1,7 @@
+import { ChevronRight } from "lucide-react";
+import { BookingDialog } from "@/components/BookingDialog";
+import { Avatar } from "@/components/ProfileAvatar";
+import { bookingCopy } from "@/lib/booking-copy";
 import { serviceTitle } from "@/lib/consult-catalog";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -7,13 +11,16 @@ import { COUNTRIES } from "@/lib/countries";
 import { clientPricer } from "@/lib/client-price";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
-type P = { params: Promise<{ lang: string; country: string; slug: string }>; searchParams: Promise<{ service?: string; vet?: string; at?: string }> };
+type P = { params: Promise<{ lang: string; country: string; slug: string }>; searchParams: Promise<{ type?: string; service?: string; vet?: string; at?: string }> };
 
 const CHOOSE: Record<string, string> = { fr: "Choisissez votre vétérinaire", it: "Scegli il veterinario", en: "Choose your vet", es: "Elige tu veterinario", pt: "Escolha o veterinário", de: "Wählen Sie Ihren Tierarzt", nl: "Kies uw dierenarts", pl: "Wybierz weterynarza" };
 
 export default async function Page({ params, searchParams }: P) {
   const { lang, country, slug } = await params;
-  const { service, vet, at } = await searchParams;
+  const { service, vet, at, type } = await searchParams;
+  const mode = type && ["home", "video", "clinic", "expertise"].includes(type) ? type : undefined;
+  const back = (bookingCopy[lang as keyof typeof bookingCopy] ?? bookingCopy.en).back;
+  const profile = `/${lang}/${country.toLowerCase()}/veterinaire/${slug}${mode ? `?type=${mode}` : ""}`;
   const c = COUNTRIES[country.toUpperCase()];
   if (!c || !c.languages.includes(lang)) notFound();
   const db = adminClient();
@@ -23,20 +30,34 @@ export default async function Page({ params, searchParams }: P) {
   // A clinic with several vets: the client chooses the vet first (Adriana, 28/12/2026), unless the link already names the vet,
   // a consultation that belongs to one vet, or a time slot.
   type Vet = { id: string; display_name: string; photo_url: string | null; active: boolean; approved: boolean };
-  const allSvc = (p?.services ?? []) as { id: string; active: boolean; practitioner_id: string | null }[];
+  const allSvc = (p?.services ?? []) as { id: string; type: string; active: boolean; practitioner_id: string | null }[];
   const bookable = ((p?.practitioners ?? []) as Vet[]).filter((x) => x.active && x.approved && allSvc.some((sv) => sv.active && (!sv.practitioner_id || sv.practitioner_id === x.id)));
   const impliedVet = allSvc.find((sv) => sv.id === service)?.practitioner_id ?? null;
   if (p && !vet && !at && !impliedVet && bookable.length > 1) {
-    const t = CHOOSE[lang] ?? CHOOSE.en, qs = service ? `&service=${encodeURIComponent(service)}` : "";
+    const t = CHOOSE[lang] ?? CHOOSE.en;
+    const qs = new URLSearchParams();
+    if (mode) qs.set("type", mode);
+    if (service) qs.set("service", service);
+    const matching = bookable.filter(x => allSvc.some(sv => sv.active && sv.type === mode && (!sv.practitioner_id || sv.practitioner_id === x.id)));
+    const choices = matching.length ? matching : bookable;
     return (
       <main className="wrap bk-page">
-        <h1>{t}</h1>
-        <p>{p.name}</p>
-        <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: 12, maxWidth: 520 }}>
-          {[...bookable].sort((a, b) => a.display_name.localeCompare(b.display_name)).map((x) => (
-            <li key={x.id}><a className="btn btn-ghost" style={{ display: "flex", alignItems: "center", gap: 12, justifyContent: "flex-start", width: "100%" }} href={`/${lang}/${country.toLowerCase()}/reserver/${slug}?vet=${x.id}${qs}`}>
-              {x.photo_url ? <img src={x.photo_url} alt="" width={44} height={44} style={{ borderRadius: "50%", objectFit: "cover" }} /> : null}<span>{x.display_name}</span></a></li>))}
-        </ul>
+        <BookingDialog name={p.name} back={back} profile={profile}>
+          <div className="vet-choice">
+            <h1>{t}</h1>
+            <ul>
+              {[...choices].sort((a, b) => a.display_name.localeCompare(b.display_name)).map((x) => (
+                <li key={x.id}>
+                  <a href={`/${lang}/${country.toLowerCase()}/reserver/${slug}?${new URLSearchParams({ ...Object.fromEntries(qs), vet: x.id })}`}>
+                    <Avatar src={x.photo_url} name={x.display_name} size={56} />
+                    <span>{x.display_name}</span>
+                    <ChevronRight aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </BookingDialog>
       </main>
     );
   }
@@ -47,7 +68,9 @@ export default async function Page({ params, searchParams }: P) {
   return (
     <main className="wrap bk-page">
       <h1 className="sr-only">{p.name}</h1>
-      <BookingFlow lang={lang} country={c.code} slug={slug} practiceName={p.name} practitionerId={pr.id} timezone={p.timezone} services={services} preselect={service} preslot={at} logo={p.logo_url} place={[p.postal_code, p.city].filter(Boolean).join(" ") || null} stripeKey={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY} />
+      <BookingDialog name={p.name} back={back} profile={profile}>
+        <BookingFlow mode={mode} lang={lang} country={c.code} slug={slug} practiceName={p.name} practitionerId={pr.id} timezone={p.timezone} services={services} preselect={service} preslot={at} logo={p.logo_url} place={[p.postal_code, p.city].filter(Boolean).join(" ") || null} stripeKey={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY} />
+      </BookingDialog>
     </main>
   );
 }

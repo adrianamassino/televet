@@ -1,3 +1,4 @@
+import { ResultHelpSlot } from "@/components/ChatWidget";
 import { PetMark } from "@/components/CareArt";
 import { welcome } from "@/lib/welcome-copy";
 import { AnimalPortrait, PORTRAITS } from "@/components/AnimalPortrait";
@@ -7,7 +8,7 @@ import { notFound } from "next/navigation";
 import { byFeaturedThenSoonest } from "@/lib/featured";
 import { kept } from "@/lib/kept";
 import { isOffered } from "@/lib/real-prices";
-import { CalendarDays, ChevronDown, ChevronRight, CircleCheck, Cross, Hospital, House, MapPin, PawPrint, Search, SlidersHorizontal, Video, Stethoscope, X, type LucideIcon } from "lucide-react";
+import { CalendarDays, ChevronDown, ChevronRight, CircleCheck, Hospital, House, MapPin, PawPrint, Search, SlidersHorizontal, Video, Stethoscope, X, type LucideIcon } from "lucide-react";
 import { ResultsTools } from "./ResultsTools";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
@@ -111,6 +112,7 @@ export default async function Results({ params, searchParams }: P) {
         { k: "home", cards: q ? await build(list.filter((p) => offers(p, "home") && (covers(p) || textHit(p))), "home", 8) : [] },
         { k: "clinic", cards: q ? await build(list.filter((p) => offers(p, "clinic") && inPlace(p)), "clinic", 6) : [] },
       ];
+  const firstResults = groups.find(g => g.cards.length);
   const total = groups.reduce((n, g) => n + g.cards.length, 0);
 
   const loc = `${lang}-${cc}`;
@@ -322,11 +324,14 @@ export default async function Results({ params, searchParams }: P) {
               <header className={type ? "sr-only" : "rs-sec-head"}><span className="rs-sec-ico"><ModeIcon mode={g.k} /></span>
                 <div><h2 id={`rs-h-${g.k}`}>{title}{g.cards.length ? <small>{s.found(g.cards.length)}</small> : null}</h2>{desc && <p>{desc}</p>}</div>
                 {!type && g.cards.length > 0 && <a className="rs-all" href={link(g.k)}>{s.seeAll}</a>}</header>
-              {g.cards.length ? <ol className="rs-list">{g.cards.map((c) => card(c, g.k))}</ol>
+              {g.cards.length ? <ol className="rs-list">
+                {card(g.cards[0], g.k)}
+                {g === firstResults && <ResultHelpSlot />}
+                {g.cards.slice(1).map(c => card(c, g.k))}
+              </ol>
                 : <p className="rs-none">{g.k === "video" ? s.noVideo : s.noHome}</p>}
             </section>;
           })}
-          <p className="rs-urgent"><Cross size={20} aria-hidden />{s.urgent}</p>
         </div>
         <aside className="rs-aside">
           {pins.length > 0 && <div id="rs-map" className="rs-mapbox"><h3>{s.mapTitle}</h3><ResultsMap points={pins} label={s.mapTitle} /></div>}

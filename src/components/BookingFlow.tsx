@@ -1,4 +1,5 @@
 "use client";
+import { bookingCopy } from "@/lib/booking-copy";
 import { Video, House, Hospital, Stethoscope, ChevronRight } from "lucide-react";
 import { SpeciesSelect } from "@/components/SpeciesPicker";
 import { useEffect, useMemo, useState } from "react";
@@ -20,7 +21,7 @@ import { clearDraft, loadDraft, saveDraft, tabStore } from "@/lib/booking-draft"
  * The form survives the trip to Google or Apple (booking-draft.ts). Server re-checks availability, zone and payment.
  */
 export interface SvcIn { id: string; type: "video" | "home" | "clinic" | "expertise"; name: string | null; duration: number; price: number; currency: string; onlinePayment: boolean }
-interface Props { lang: string; country: string; slug: string; practiceName: string; practitionerId: string; timezone: string; services: SvcIn[]; preselect?: string; stripeKey?: string; preslot?: string; logo?: string | null; place?: string | null }
+interface Props { mode?: string; lang: string; country: string; slug: string; practiceName: string; practitionerId: string; timezone: string; services: SvcIn[]; preselect?: string; stripeKey?: string; preslot?: string; logo?: string | null; place?: string | null }
 type Slot = { start: string; end: string; day: string };
 type Pet = { id: string; name: string; species: string };
 /** Everything a request needs, as filled in by the owner. */
@@ -102,12 +103,18 @@ function PayForm({ t, onDone, onErr }: { t: (typeof T)["en"]; onDone: () => void
     <button className="btn" disabled={busy || !stripe}>{busy ? t.paying : t.pay}</button></form>;
 }
 
-export default function BookingFlow({ lang, country, practiceName, practitionerId, timezone, services, preselect, stripeKey, preslot, logo, place }: Props) {
+export default function BookingFlow({ mode, lang, country, practiceName, practitionerId, timezone, services, preselect, stripeKey, preslot, logo, place }: Props) {
   const br = lang === "pt" && country.toUpperCase() === "BR";
   const ar = lang === "es" && country.toUpperCase() === "AR";
   const t = (ar ? T_AR : br ? T_BR : T[lang as keyof typeof T] ?? T.en) as (typeof T)["en"];
   const conf0 = CONFIRMED[lang] ?? CONFIRMED.en, conf = br ? { t: brazilian(conf0.t), d: brazilian(conf0.d), see: brazilian(conf0.see) } : ar ? voseo(conf0) : conf0;
   const x = br ? X_BR : ar ? X_AR : X[lang] ?? X.en;
+  // Only the visible list is filtered. Keep the complete service list for drafts and preselected slots.
+  const [allModes, setAllModes] = useState(false);
+  const matching = services.filter(s => s.type === mode);
+  const choices = !allModes && matching.length ? matching : services;
+  const copy = bookingCopy[lang as keyof typeof bookingCopy] ?? bookingCopy.en;
+  const ui = br ? brazilian(copy) : ar ? voseo(copy) : copy;
   const svc0 = services.length === 1 ? services[0] : services.find((s) => s.id === preselect);
   // a time picked on the results page: the slot step is skipped (the server checks again that it is still free)
   const slot0: Slot | null = svc0 && preslot && !Number.isNaN(Date.parse(preslot)) && Date.parse(preslot) > Date.now()
@@ -256,8 +263,9 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
       {step !== "done" && <ol className="bk-steps" aria-label={x.sum}>{steps.map((label, i) => { const at = ({ svc: 0, slot: 0, where: 0, auth: 1, pay: 2, details: 3, done: 4 } as const)[step]; return <li key={label} className={i < at ? "done" : i === at ? "on" : ""} aria-current={i === at ? "step" : undefined}><i aria-hidden>{i < at ? "✓" : i + 1}</i><span>{label}</span></li>; })}</ol>}
       {step === "svc" && <section>
         <h2>{t.svc}</h2>
+        {choices.length < services.length && <button className="btn btn-quiet" onClick={() => setAllModes(true)}>{ui.change}</button>}
         <div className="bk-options">
-          {[...services].sort((a, b) => priority[a.type] - priority[b.type]).map(s => {
+          {[...choices].sort((a, b) => priority[a.type] - priority[b.type]).map(s => {
             const Icon = { video: Video, home: House, clinic: Hospital, expertise: Stethoscope }[s.type];
             return <button type="button" key={s.id} data-service={s.type} onClick={() => { setSvc(s); setStep("slot"); }}>
               <Icon aria-hidden />
@@ -280,8 +288,8 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
         <p className="bk-nav">{offset > 0 && <button className="btn btn-ghost" onClick={() => setOffset(offset - 1)}>← {x.week}</button>} <button className="btn btn-ghost" onClick={() => setOffset(offset + 1)}>{t.more} →</button>
           {services.length > 1 && <> <button className="btn btn-quiet" onClick={() => { setSvc(undefined); setStep("svc"); }}>{t.svc}</button></>}</p></section>}
       {step === "where" && svc && <section><h2>{pf.where}</h2>
-        <label className="label">{t.address}</label><input className="field" autoComplete="street-address" value={address} onChange={(e) => setAddress(e.target.value)} />
-        <label className="label">{t.access}</label><input className="field" maxLength={300} value={access} onChange={(e) => setAccess(e.target.value)} />
+        <label className="label" htmlFor="booking-address">{t.address}</label><input id="booking-address" className="field" autoComplete="street-address" value={address} onChange={(e) => setAddress(e.target.value)} />
+        <label className="label" htmlFor="booking-access">{t.access}</label><input id="booking-access" className="field" maxLength={300} value={access} onChange={(e) => setAccess(e.target.value)} />
         <p><button className="btn btn-ghost" onClick={() => setStep("slot")}>{t.back}</button> <button className="btn" disabled={!whereOk} onClick={next}>{t.go}</button></p></section>}
       {step === "auth" && !ready && <section aria-busy="true"><p>{t.paying}</p></section>}
       {step === "auth" && ready && signedIn && <section><h2>{needsPay ? pf.toPay : t.send}</h2>
@@ -293,9 +301,9 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
           <button className="btn btn-ghost oauth-btn" onClick={() => { park(); signInWithProvider("apple", here); }}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8c-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.200.8 2.100-1.200 2.900-2.400c.9-1.300 1.300-2.700 1.300-2.700s-2.500-1-2.400-3.700zM14 5.500c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.200 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg>{t.apple}</button></div>
         <p className="oauth-or"><span>{t.or}</span></p>
         <form onSubmit={(e) => { e.preventDefault(); if (!busy && email && (!login || pass)) auth(); }}>
-          <label className="label">{t.email}</label><input className="field" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); if (login) { setLogin(false); setMsg(""); } }} />
+          <label className="label" htmlFor="booking-email">{t.email}</label><input id="booking-email" className="field" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); if (login) { setLogin(false); setMsg(""); } }} />
           {!login && <p style={{ fontSize: 14 }}>{pf.mailOnly}</p>}
-          {login && <><label className="label">{t.pass}</label><input className="field" type="password" autoComplete="current-password" value={pass} onChange={(e) => setPass(e.target.value)} />
+          {login && <><label className="label" htmlFor="booking-password">{t.pass}</label><input id="booking-password" className="field" type="password" autoComplete="current-password" value={pass} onChange={(e) => setPass(e.target.value)} />
             <p><button type="button" className="btn btn-quiet" onClick={forgot}>{pf.forgot}</button></p></>}
           <p><button type="button" className="btn btn-ghost" onClick={() => { setMsg(""); setStep(svc?.type === "home" ? "where" : "slot"); }}>{t.back}</button> <button className="btn" disabled={busy || !email || (login && !pass)}>{busy ? t.paying : login ? t.login : needsPay ? pf.toPay : pf.cont}</button></p>
         </form></section>}
@@ -303,13 +311,13 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
         {pets.length > 0 && <select className="field" aria-label={t.pet} value={petId || "new"} onChange={(e) => setPetId(e.target.value)}>{pets.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}<option value="new">{t.newPet}</option></select>}
         {(petId === "new" || !petId || pets.length === 0) && <div className="row" style={{ marginTop: 8 }}><input className="field" placeholder={t.petName} aria-label={t.petName} value={petName} onChange={(e) => setPetName(e.target.value)} />
           <SpeciesSelect lang={lang} value={species} onChange={setSpecies} /></div>}
-        <label className="label">{t.motive}</label><textarea className="field" style={{ minHeight: 80 }} maxLength={1000} value={motive} onChange={(e) => setMotive(e.target.value)} />
+        <label className="label" htmlFor="booking-message">{ui.motive}</label><textarea id="booking-message" placeholder={ui.hint} className="field" style={{ minHeight: 80 }} maxLength={1000} value={motive} onChange={(e) => setMotive(e.target.value)} />
         {svc.type === "video" && <label style={{ display: "block", margin: "14px 0" }}><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> {t.consent}</label>}
         {quick && <><h3 style={{ marginTop: 22 }}>{pf.acct}</h3>
-          <label className="label">{t.name}</label><input className="field" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-          <label className="label">{t.email}</label><input className="field" type="email" inputMode="email" autoComplete="email" value={mail2} onChange={(e) => setMail2(e.target.value)} />
+          <label className="label" htmlFor="booking-name">{t.name}</label><input id="booking-name" className="field" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+          <label className="label" htmlFor="booking-confirm-email">{t.email}</label><input id="booking-confirm-email" className="field" type="email" inputMode="email" autoComplete="email" value={mail2} onChange={(e) => setMail2(e.target.value)} />
           <p style={{ fontSize: 14 }}>{pf.checkMail}</p>
-          <label className="label">{pf.choosePass}</label><input className="field" type="password" autoComplete="new-password" value={pass} onChange={(e) => setPass(e.target.value)} /></>}
+          <label className="label" htmlFor="booking-new-password">{pf.choosePass}</label><input id="booking-new-password" className="field" type="password" autoComplete="new-password" value={pass} onChange={(e) => setPass(e.target.value)} /></>}
         <p><button className="btn" disabled={busy} onClick={finish}>{busy ? t.paying : pf.finish}</button></p></section>}
       {step === "pay" && stripePromise && secret && <section><h2>{t.total}: {money(price, svc!.currency)}</h2>
         <Elements stripe={stripePromise} options={{ clientSecret: secret, locale: lang as "fr" }}><PayForm t={t} onDone={async () => {
@@ -322,10 +330,20 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
           } catch { /* the regular check will do it */ }
           setMsg(""); setPaid(true); setStep("details"); }} onErr={err} /></Elements></section>}
       {step === "pay" && !stripePromise && <p role="alert">{t.err}NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</p>}
-      {step === "done" && <section><h2>{confirmedNow ? conf.t : t.doneT}</h2><p>{confirmedNow ? conf.d : t.done}</p><p><a className="btn" href={`/${lang}/${country.toLowerCase()}/compte`}>{conf.see}</a></p><p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p></section>}
-      {msg && <p role="alert" className="alert">{msg}</p>}
+      {step === "done" && <section className="bk-finish" aria-live="polite">
+        <h2>{confirmedNow ? conf.t : t.doneT}</h2>
+        {confirmedNow && slot && svc && <div className="bk-recap">
+          <strong>{practiceName}</strong>
+          <span>{svc.name ?? t.types[svc.type]} · {pets.find(p => p.id === petId)?.name ?? petName}</span>
+          <time dateTime={slot.start}>{dayLabel(slot.start)} · {hour(slot.start)}</time>
+        </div>}
+        <p>{confirmedNow ? conf.d : t.done}</p>
+        <p><a className="btn" href={`/${lang}/${country.toLowerCase()}/compte`}>{conf.see}</a></p>
+        <p><a href={`/${lang}/${country.toLowerCase()}/`}>{t.home}</a></p>
+      </section>}
+      {msg && <p role="alert" className="alert">{msg.includes("internal_error") ? ui.internal : msg}</p>}
       </div>
-      {step !== "done" && <aside className="bk-sum" aria-label={x.sum}>
+      {step !== "done" && <aside className="bk-sum" data-step={step} aria-label={x.sum}>
         <div className="bk-who">{logo ? <img src={logo} alt="" /> : <span className="bk-mono" aria-hidden>{practiceName.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>}<div><b>{practiceName}</b>{place && <small>{place}</small>}</div></div>
         <h2>{x.sum}</h2>
         {svc ? <dl>

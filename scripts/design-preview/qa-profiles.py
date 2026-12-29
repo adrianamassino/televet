@@ -25,14 +25,44 @@ def check_modes(page, url, mode, count):
         assert page.evaluate("""() => [...document.querySelectorAll('.profile-modes a, .book-card .btn, .anchor-nav a')]
             .every(el => el.offsetHeight >= 44 && el.scrollWidth <= el.clientWidth + 1)"""), (url, width)
     page.locator('.book-card .btn').click()
-    expect(page.locator("dialog.reservation[open]")).to_be_visible()
+    expect(page.locator("dialog.reservation[open]")).to_be_visible(timeout=30000)
+    if url == CLINIC:
+        choice = page.locator(".vet-choice a")
+        expect(choice).to_have_count(1)
+        expect(choice).to_contain_text("Karim Benali")
+        choice.click()
     expect(page.locator(".bk-options [data-service]").first).to_be_visible()
     assert set(page.locator(".bk-options [data-service]").evaluate_all("els => els.map(el => el.dataset.service)")) == {mode}
     page.locator(".bk-options [data-service]").first.click()
     expect(page.locator("button.bk-t").first).to_be_visible(timeout=15000)
     page.locator("button.bk-t").first.click()
-    expect(page.locator("#booking-email")).to_be_visible()
+    if mode == "home":
+        page.locator("#booking-address").fill("12 rue des Archives, 75004 Paris")
+        page.locator(".bk-main section button.btn:not(.btn-ghost)").click()
+    email = page.locator("#booking-email")
+    expect(email).to_be_visible()
+    expect(page.locator("#booking-message, #booking-password, .bk-finish")).to_have_count(0)
+    if mode == "video":
+        expect(page.locator("#booking-address")).to_have_count(0)
+        # Existing email must require ownership. Correcting a typo returns to email entry.
+        page.route("**/api/auth/quick-signup", lambda r: r.fulfill(status=409, json={"error": "exists"}))
+        email.fill("existing@example.test")
+        page.locator(".bk-main form button.btn:not(.btn-ghost)").last.click()
+        expect(page.locator("#booking-password")).to_be_visible()
+        expect(email).to_have_value("existing@example.test")
+        email.fill("corrected@example.test")
+        expect(page.locator("#booking-password")).to_have_count(0)
+        expect(page.locator("#booking-message, .bk-finish")).to_have_count(0)
+        page.unroute("**/api/auth/quick-signup")
+        page.route("**/api/auth/quick-signup", lambda r: r.fulfill(status=500, json={"error": "internal_error"}))
+        page.locator(".bk-main form button.btn:not(.btn-ghost)").last.click()
+        expect(page.locator(".bk-main [role=alert]")).to_contain_text("Impossible de terminer")
+        expect(email).to_have_value("corrected@example.test")
+        page.unroute("**/api/auth/quick-signup")
     page.keyboard.press("Escape")
+    if url == CLINIC:
+        expect(page.locator(".vet-choice a")).to_be_visible()
+        page.keyboard.press("Escape")
     page.wait_for_url(f"{url}?type={mode}")
     print("PASS", mode, url)
 
