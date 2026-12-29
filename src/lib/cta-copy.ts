@@ -1,3 +1,4 @@
+import { voseo } from "./voseo";
 /** Texts of the conversion buttons (sticky phone button, "available now" box in articles), in the eight languages of the site. */
 export type CtaCopy = { sticky: string; title: string; next: string; at: (who: string, when: string) => string; from: string; book: string; none: string; noneBtn: string; today: string; tomorrow: string; note: string };
 export const CTA: Record<string, CtaCopy> = {
@@ -10,4 +11,5 @@ export const CTA: Record<string, CtaCopy> = {
   de: { sticky: "Jetzt mit einem Tierarzt sprechen", title: "Jetzt verfügbar", next: "Nächster freier Termin", at: (w, t) => `${w} ist per Video für Sie da: ${t}.`, from: "ab", book: "Diesen Termin buchen", none: "Ein Tierarzt kann Sie per Video beraten, ohne dass Sie das Haus verlassen.", noneBtn: "Verfügbare Tierärzte ansehen", today: "heute um", tomorrow: "morgen um", note: "Videoberatung: Information und Orientierung, ohne Diagnose und ohne Rezept. Im Notfall fahren Sie direkt in eine Praxis." },
   nl: { sticky: "Spreek nu een dierenarts", title: "Nu beschikbaar", next: "Eerstvolgende vrije moment", at: (w, t) => `${w} staat via video voor u klaar: ${t}.`, from: "vanaf", book: "Dit tijdstip boeken", none: "Een dierenarts kan u via video adviseren, zonder dat u de deur uit hoeft.", noneBtn: "Beschikbare dierenartsen bekijken", today: "vandaag om", tomorrow: "morgen om", note: "Videoadvies: informatie en begeleiding, zonder diagnose of recept. Ga bij spoed direct naar een kliniek." },
 };
-export const ctaCopy = (lang: string) => CTA[lang.split("-")[0]] ?? CTA.en;
+const CTA_AR = { ...voseo(CTA.es), at: CTA.es.at }; // Argentina: rioplatense Spanish (functions are kept as they are)
+export const ctaCopy = (lang: string, country?: string) => (lang.split("-")[0] === "es" && country?.toUpperCase() === "AR" ? CTA_AR : CTA[lang.split("-")[0]] ?? CTA.en);

@@ -2597,3 +2597,19 @@ body:has(.home-more) .sticky-cta{display:none}
 }
 .profile .profile-head{background:linear-gradient(125deg,var(--tp-ice),var(--tp-blush-2));color:var(--tp-navy)}
 .profile .profile-head :is(h1,.lead,.addr){color:var(--tp-navy)}
+/* v73 — ricerca: cliniche dell'annuario sotto i risultati (Claude, su richiesta di Adriana, 29/12/2026) */
+.rs .rs-dir{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rs .rs-dir a{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--rs-line);border-radius:18px;box-shadow:var(--care-shadow);text-decoration:none;color:inherit}
+.rs .rs-dir a:hover,.rs .rs-dir a:focus-visible{border-color:var(--care-blue)}
+.rs .rs-dir-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--care-tint,#eef3ff);color:var(--care-blue)}
+.rs .rs-dir-txt{flex:1;min-width:0;display:grid;gap:2px}
+.rs .rs-dir-txt strong{font-family:var(--head,inherit);font-size:17px;color:var(--care-navy,#102b46);overflow-wrap:anywhere}
+.rs .rs-dir-txt small{font-size:14px;color:#526077;overflow-wrap:anywhere}
+.rs .rs-dir-all{margin:14px 0 0}
+.rs .rs-none-dir{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 18px}
+.rs .rs-none-dir .rs-empty-links{display:inline-flex;flex-wrap:wrap;gap:8px;margin:0}
+.pl-wrap{position:relative;display:block;flex:1;min-width:0}
+.pl-wrap input{width:100%}
+.pl-list{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:40;list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--rs-line,#dfe6f5);border-radius:16px;box-shadow:0 14px 40px rgba(16,43,70,.18);max-height:320px;overflow:auto;text-align:left}
+.pl-list li{padding:12px 14px;border-radius:10px;cursor:pointer;font-size:16px;color:var(--care-navy,#102b46);overflow-wrap:anywhere}
+.pl-list li.on,.pl-list li:hover{background:var(--care-tint,#eef3ff)}

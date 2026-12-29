@@ -46,7 +46,7 @@ const TURNO: [RegExp, string][] = [
   [/\b([Uu])na turno\b/g, "$1n turno"], [/\b([Ee])sta turno\b/g, "$1ste turno"], [/\bLa turno\b/g, "El turno"], [/\bla turno\b/g, "el turno"], [/\b([Oo])tra turno\b/g, "$1tro turno"],
   [/\b([Nn])ueva turno\b/g, "$1uevo turno"], [/\b([Pp])róxima turno\b/g, "$1róximo turno"], [/\b([Pp])rimera turno\b/g, "$1rimer turno"], [/\b([Ll])as turnos\b/g, "$1os turnos"],
   [/\b([Uu])nas turnos\b/g, "$1nos turnos"], [/\b([Tt])urno confirmada\b/g, "$1urno confirmado"], [/\b([Tt])urno cancelada\b/g, "$1urno cancelado"], [/\b([Tt])urnos confirmadas\b/g, "$1urnos confirmados"],
-  [/\b([Tt])urno reservada\b/g, "$1urno reservado"], [/\bvídeo/g, "video"], [/\bVídeo/g, "Video"],
+  [/\b([Tt])urno reservada\b/g, "$1urno reservado"], [/\bvídeo/g, "video"], [/\bVídeo/g, "Video"], [/(?<![\p{L}])aquí(?![\p{L}])/gu, "acá"], [/(?<![\p{L}])Aquí(?![\p{L}])/gu, "Acá"],
 ];
 const ALL: [RegExp, string][] = [...R, ...IMP_RULES, ...MORE, ...CAPS, ...TURNO];
 

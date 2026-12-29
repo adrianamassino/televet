@@ -11,7 +11,7 @@ type Hit = { slug: string; name: string; start: string; serviceId: string; price
 export function StickyCta({ lang, country }: { lang: string; country: string }) {
   const path = usePathname() ?? "";
   if (/\/(reserver|pro|compte|bienvenue)(\/|$)/.test(path)) return null;
-  const t = ctaCopy(lang);
+  const t = ctaCopy(lang, country);
   return <a className="sticky-cta" href={`/${lang}/${country}/recherche?type=video&when=today`} onClick={() => track("cta_click", { placement: "sticky", service: "video" })}>{t.sticky}</a>;
 }
 
@@ -27,7 +27,7 @@ export function ArticleTracker({ slug }: { slug: string }) {
 
 /** "Available now": the earliest real free video time in this country, with the vet and the price; a link to book it. */
 export function AvailableNow({ lang, country }: { lang: string; country: string }) {
-  const t = ctaCopy(lang), [hit, setHit] = useState<Hit | undefined>(undefined);
+  const t = ctaCopy(lang, country), [hit, setHit] = useState<Hit | undefined>(undefined);
   useEffect(() => { fetch(`/api/available-now?country=${country.toUpperCase()}`).then((r) => r.json()).then((j) => setHit(j.hit ?? null)).catch(() => setHit(null)); }, [country]);
   const base = `/${lang}/${country}`, loc = `${lang}-${country.toUpperCase()}`;
   const when = (iso: string) => {
