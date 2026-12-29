@@ -23,7 +23,7 @@ export const welcome: Record<string, Welcome> = {
   },
   fr: {
     specialties: "Spécialités", vets: "Vétérinaires",
-    mobile: {"intro": "Des soins vétérinaires simples et rapides, où et quand vous en avez besoin.", "videoTitle": "Téléconsultation vétérinaire", "videoText": "Téléconseil en ligne avec un vétérinaire.", "videoAction": "Consulter en ligne", "homeText": "Un vétérinaire se déplace chez vous, en toute sérénité.", "homeAction": "Demander une visite", "clinic": "Ou consultation en clinique"},
+    mobile: {"intro": "Téléconsultation vétérinaire et vétérinaire à domicile : des soins simples et rapides, où et quand vous en avez besoin.", "videoTitle": "Téléconsultation vétérinaire", "videoText": "Téléconseil en ligne avec un vétérinaire.", "videoAction": "Consulter en ligne", "homeText": "Un vétérinaire se déplace chez vous, en toute sérénité.", "homeAction": "Demander une visite", "clinic": "Ou consultation en clinique"},
     title: ["La santé de votre animal,", "toujours à vos côtés."],
     intro: "Téléconseil vétérinaire et visites à domicile avec des professionnels qualifiés, où et quand vous en avez besoin.",
     video: ["Téléconseil", "Parlez à un vétérinaire en ligne"], home: ["Vétérinaire à domicile", "Demandez une visite chez vous"],
