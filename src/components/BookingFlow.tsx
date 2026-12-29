@@ -185,7 +185,7 @@ export default function BookingFlow({ lang, country, practiceName, practitionerI
         const { data: p, error } = await sb.from("pets").insert({ owner_id: s.session.user.id, name: pet.create, species: v.species }).select("id").single(); if (error) throw error;
         pid = p.id; setPets([...known, { id: pid, name: pet.create, species: v.species }]); setPetId(pid); // a second try reuses it
       }
-      const r = await fetch("/api/bookings", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${s.session.access_token}` },
+      const r = await fetch("/api/bookings", { method: "POST", signal: AbortSignal.timeout(45000) /* never wait for ever on the button */, headers: { "content-type": "application/json", authorization: `Bearer ${s.session.access_token}` },
         body: JSON.stringify({ serviceId: v.svc.id, practitionerId, start: v.slot.start, petId: pid, motive: v.motive || undefined, address: v.svc.type === "home" ? v.address : undefined, accessNotes: v.access || undefined, transcriptConsent: v.svc.type === "video" ? v.consent : undefined }) });
       const j = await r.json();
       if (!r.ok) { setBusy(false); setStep("details"); return setMsg(j.error === "slot_unavailable" ? t.taken : j.error === "out_of_zone" ? t.zone : j.error === "payments_not_enabled" ? t.nopay : t.err + (j.error ?? r.status)); }

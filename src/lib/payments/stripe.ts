@@ -5,7 +5,10 @@ export function stripe(): Stripe {
   if (!_stripe) {
     const key = process.env.STRIPE_SECRET_KEY;
     if (!key) throw new Error("STRIPE_SECRET_KEY missing");
-    _stripe = new Stripe(key);
+    // On Cloudflare Workers the library's default transport (Node's http module) never answers: the request for a payment
+    // stayed open and the booking page waited for ever (29/12/2026). The fetch transport works on every runtime.
+    // A call that takes too long is given up, so the page can say so instead of waiting.
+    _stripe = new Stripe(key, { httpClient: Stripe.createFetchHttpClient(), timeout: 20000, maxNetworkRetries: 1 });
   }
   return _stripe;
 }
