@@ -1,0 +1,93 @@
+name: SVS directory export
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/svs-directory-export.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - name: Extract directory
+        shell: python
+        run: |
+          import requests, time, re, csv, json
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin, urlsplit
+          from urllib.robotparser import RobotFileParser
+          from pathlib import Path
+          base = 'https://www.gstsvs.ch/fr/recherche-veterinaire/recherche-veterinaire'
+          ua = 'TelevetDirectoryResearch/1.0 (+https://www.televet.co)'
+          s = requests.Session()
+          s.headers['User-Agent'] = ua
+          r = s.get('https://www.gstsvs.ch/robots.txt', timeout=30)
+          assert r.status_code in (200,404), 'Cannot verify robots.txt'
+          rp = RobotFileParser()
+          rp.parse(r.text.splitlines() if r.ok else [])
+          def get(url):
+              assert rp.can_fetch(ua,url), 'Disallowed by robots.txt'
+              time.sleep(max(2,rp.crawl_delay(ua) or 0))
+              r = s.get(url,timeout=45)
+              r.raise_for_status()
+              return BeautifulSoup(r.text,'html.parser')
+          out = Path('svs_export')
+          out.mkdir()
+          url = base+'?tx_solrgstsvs_vetpractice%5Bplace%5D=&tx_solrgstsvs_vetpractice%5Bdistance%5D=50&tx_solrgstsvs_vetpractice%5Bq%5D='
+          links = {}
+          seen = set()
+          expected = None
+          while url:
+              assert url not in seen, 'Pagination loop'
+              seen.add(url)
+              soup = get(url)
+              if expected is None:
+                  m = re.search(r'Filtrer les résultats\s*\(([\d\s]+)\)',soup.get_text(' ',strip=True))
+                  if m: expected = int(re.sub(r'\s','',m[1]))
+              old = len(links)
+              for t in soup.select('a[href]'):
+                  u = urljoin(url,t['href']).split('#')[0]
+                  if urlsplit(u).netloc == urlsplit(base).netloc and '/cabinet/cabinet/' in urlsplit(u).path:
+                      links[u] = t.get_text(' ',strip=True)
+              (out/'links.json').write_text(json.dumps(links,ensure_ascii=False),encoding='utf-8')
+              print('Listing',len(seen),len(links),flush=True)
+              assert len(links)>old, 'No new links'
+              nxt = next((t for t in soup.select('a[href]') if 'Afficher plus' in t.get_text(' ',strip=True)),None)
+              url = urljoin(url,nxt['href']) if nxt else None
+          rows = []
+          errors = {}
+          fields = ['name','listing_text','postal_code','city','phones','emails','websites','source_url','country','detail_text']
+          with (out/'clinics.csv').open('w',encoding='utf-8-sig',newline='') as f:
+              w = csv.DictWriter(f,fieldnames=fields)
+              w.writeheader()
+              for u,listing in links.items():
+                  try:
+                      soup = get(u)
+                      main = soup.select_one('main') or soup
+                      h = main.find('h1') or soup.find('h1')
+                      raw = main.get_text('\n',strip=True)
+                      postal = re.search(r'(?m)^\s*(\d{4})\s+([^\n]+)',raw)
+                      hrefs = [t['href'] for t in main.select('a[href]')]
+                      row = dict(name=h.get_text(' ',strip=True) if h else '',listing_text=listing,postal_code=postal[1] if postal else '',city=postal[2] if postal else '',phones='; '.join(dict.fromkeys(x[4:] for x in hrefs if x.startswith('tel:'))),emails='; '.join(dict.fromkeys(x[7:].split('?')[0] for x in hrefs if x.startswith('mailto:'))),websites='; '.join(dict.fromkeys(x for x in hrefs if x.startswith(('https://','http://')) and urlsplit(x).netloc!=urlsplit(base).netloc)),source_url=u,country='CH',detail_text=raw)
+                      rows.append(row)
+                      w.writerow(row)
+                      f.flush()
+                  except Exception as e:
+                      errors[u]=str(e)
+                      if isinstance(e,requests.HTTPError) and e.response.status_code in (403,429): break
+          (out/'records.json').write_text(json.dumps(rows,ensure_ascii=False),encoding='utf-8')
+          report = dict(expected=expected,discovered=len(links),exported=len(rows),errors=errors,complete=expected==len(links)==len(rows))
+          (out/'report.json').write_text(json.dumps(report,ensure_ascii=False),encoding='utf-8')
+          assert report['complete'], 'Incomplete export'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: svs-directory
+          path: svs_export/
+          retention-days: 7
