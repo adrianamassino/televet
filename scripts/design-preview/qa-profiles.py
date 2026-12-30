@@ -10,6 +10,20 @@ VET = f"{CLINIC}/dr-claire-morel"
 DIRECTORY = f"{BASE}/fr/fr/annuaire/lyon/clinique-veterinaire-de-la-croix-rousse-lyon-00003"
 
 
+def check_actions(page):
+    # Both buttons need room even with a long payment label or a narrow viewport.
+    buttons = page.locator(".bk-actions .btn")
+    expect(buttons).to_have_count(2)
+    for width in (320, 360, 390, 768, 1440):
+        page.set_viewport_size({"width": width, "height": 844})
+        assert buttons.evaluate_all("""([back, next]) => {
+          const a = back.getBoundingClientRect(), b = next.getBoundingClientRect();
+          if ([back, next].some(el => el.scrollWidth > el.clientWidth + 1 || el.offsetHeight < 44)) return false;
+          if (innerWidth <= 640) return b.top - a.bottom >= 14 && a.width === b.width && a.left === b.left;
+          return b.left - a.right >= 14 || b.top - a.bottom >= 14;
+        }"""), width
+
+
 def check_modes(page, url, mode, count):
     page.goto(f"{url}?type={mode}")
     expect(page.locator(".profile-modes a")).to_have_count(count)
@@ -37,10 +51,12 @@ def check_modes(page, url, mode, count):
     expect(page.locator("button.bk-t:visible").first).to_be_visible(timeout=15000)
     page.locator("button.bk-t:visible").first.click()
     if mode == "home":
+        check_actions(page)
         page.locator("#booking-address").fill("12 rue des Archives, 75004 Paris")
         page.locator(".bk-main section button.btn:not(.btn-ghost)").click()
     email = page.locator("#booking-email")
     expect(email).to_be_visible()
+    check_actions(page)
     expect(page.locator("#booking-message, #booking-password, .bk-finish")).to_have_count(0)
     if mode == "video":
         expect(page.locator("#booking-address")).to_have_count(0)

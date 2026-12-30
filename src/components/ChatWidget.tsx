@@ -216,7 +216,7 @@ export default function ChatWidget() {
     fetch("/api/chat/event", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ conversationId: convId.current, key }), keepalive: true }).catch(() => {});
   };
 
-  const launcher = <button ref={launcherRef} type="button" className="tvc-fab" aria-haspopup="dialog" style={open || (!resultHelp && obstructsAction) ? {visibility:"hidden"} : undefined} aria-label={String(t.open)} onClick={() => setOpen(true)}><MessageCircle aria-hidden size={29} fill="white" /><PawPrint className="chat-paw" aria-hidden size={22} fill="currentColor" />
+  const launcher = <button ref={launcherRef} type="button" className="tvc-fab" aria-haspopup="dialog" inert={open} style={open ? {opacity:0} : !resultHelp && obstructsAction ? {visibility:"hidden"} : undefined} aria-label={String(t.open)} onClick={() => setOpen(true)}><MessageCircle aria-hidden size={29} fill="white" /><PawPrint className="chat-paw" aria-hidden size={22} fill="currentColor" />
     {(resultHelp || !compact) && !path.includes("/veterinaire/") && !path.includes("/reserver/") && !msgs.length && <span>{t.fab}</span>}</button>;
   return (
     <>
