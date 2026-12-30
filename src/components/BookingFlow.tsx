@@ -2,7 +2,7 @@
 import { bookingCopy } from "@/lib/booking-copy";
 import { Video, House, Hospital, Stethoscope, ChevronRight } from "lucide-react";
 import { SpeciesSelect } from "@/components/SpeciesPicker";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import { VI } from "@/components/VI";
 import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
@@ -128,7 +128,8 @@ export default function BookingFlow({ mode, lang, country, practiceName, practit
   const [svc, setSvc] = useState<SvcIn | undefined>(svc0);
   const [confirmedNow, setConfirmedNow] = useState(false);
   const [bookingId, setBookingId] = useState("");
-  const [slots, setSlots] = useState<Slot[] | null>(null), [slot, setSlot] = useState<Slot | null>(slot0), [offset, setOffset] = useState(0), [allTimes, setAllTimes] = useState(false);
+  const [slots, setSlots] = useState<Slot[] | null>(null), [slot, setSlot] = useState<Slot | null>(slot0), [win, setWin] = useState("") /* first day of the week shown; "" = the first days with a free time */, [allTimes, setAllTimes] = useState(false), [dayOn, setDayOn] = useState("");
+  const firstWin = useRef("");
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [signedIn, setSignedIn] = useState(false);
   const [login, setLogin] = useState(false), [name, setName] = useState(""), [email, setEmail] = useState(""), [pass, setPass] = useState("");
   const [pets, setPets] = useState<Pet[]>([]), [petId, setPetId] = useState(""), [petName, setPetName] = useState(""), [species, setSpecies] = useState("dog");
@@ -154,12 +155,16 @@ export default function BookingFlow({ mode, lang, country, practiceName, practit
     if (user && d.send) await send({ svc: s, slot: d.slot, address: d.address, access: d.access });
   })(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const today = () => new Date().toISOString().slice(0, 10), plusDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
   useEffect(() => {
     if (step !== "slot" || !svc) return;
     setSlots(null);
-    const from = new Date(Date.now() + offset * 7 * 86400000).toISOString().slice(0, 10);
-    fetch(`/api/availability?service=${svc.id}&practitioner=${practitionerId}&from=${from}&days=7`).then((r) => r.json()).then((j) => setSlots(j.slots ?? [])).catch(() => setSlots([]));
-  }, [step, svc, offset, practitionerId]);
+    // on arrival the server gives the first days that have a free time, even weeks ahead: never an empty table to page through
+    fetch(`/api/availability?service=${svc.id}&practitioner=${practitionerId}&from=${win || today()}&days=7${win ? "" : "&first=1"}`).then((r) => r.json())
+      .then((j: { slots?: Slot[]; from?: string }) => { if (!win && j.from) firstWin.current = j.from; const list = j.slots ?? []; setSlots(list); setDayOn(list[0]?.day ?? ""); setAllTimes(false); })
+      .catch(() => setSlots([]));
+  }, [step, svc, win, practitionerId]);
+  const shown = win || firstWin.current || today();   // first day of the days on screen
 
   const money = (c: number, cur: string) => new Intl.NumberFormat(lang, { style: "currency", currency: cur }).format(ZERO_DECIMAL.has(cur) ? c : c / 100);
   const dayShort = (iso: string) => { const d = new Date(iso); return [new Intl.DateTimeFormat(lang, { weekday: "short", timeZone: timezone }).format(d).replace(".", ""), new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", timeZone: timezone }).format(d)]; };
@@ -281,12 +286,22 @@ export default function BookingFlow({ mode, lang, country, practiceName, practit
       {step === "slot" && <section><h2>{t.slot}</h2>
         {slots === null ? <div className="bk-week loading" aria-busy="true">{[0, 1, 2, 3, 4].map((i) => <div key={i} className="bk-col"><span className="bk-dayh" /><span className="bk-t ghost" /><span className="bk-t ghost" /></div>)}</div>
           : grouped.length === 0 ? <p className="bk-none">{t.none}</p>
-          : <div className="bk-week">{grouped.map(([day, list]) => { const [wd, dm] = dayShort(list[0].start); return <div key={day} className="bk-col">
-            <span className="bk-dayh"><b>{wd}</b><small>{dm}</small></span>
-            {(allTimes ? list : list.slice(0, 5)).map((s) => <button key={s.start} className="bk-t" aria-label={`${dayLabel(s.start)} ${hour(s.start)}`} onClick={() => { setSlot(s); setMsg(""); setStep(svc?.type === "home" ? "where" : "auth"); }}>{hour(s.start)}</button>)}</div>; })}</div>}
-        {!allTimes && grouped.some(([, l]) => l.length > 5) && <button className="bk-all" onClick={() => setAllTimes(true)}>{x.all} ↓</button>}
-        <p className="bk-nav">{offset > 0 && <button className="btn btn-ghost" onClick={() => setOffset(offset - 1)}>← {x.week}</button>} <button className="btn btn-ghost" onClick={() => setOffset(offset + 1)}>{t.more} →</button>
-          {services.length > 1 && <> <button className="btn btn-quiet" onClick={() => { setSvc(undefined); setStep("svc"); }}>{t.svc}</button></>}</p></section>}
+          : <>
+            {/* phone: one row of days, then the times of the chosen day, three across. Wider screens: the week in columns. */}
+            <div className="bk-m">
+              <div className="bk-days" role="tablist" aria-label={t.slot}>{grouped.map(([day, list]) => { const [wd, dm] = dayShort(list[0].start); return <button key={day} role="tab" aria-selected={day === dayOn} className={day === dayOn ? "on" : undefined} onClick={() => { setDayOn(day); setAllTimes(false); }}><b>{wd}</b><small>{dm}</small></button>; })}</div>
+              {(() => { const list = grouped.find(([d]) => d === dayOn)?.[1] ?? grouped[0][1], cut = allTimes ? list : list.slice(0, 12); return <>
+                <p className="bk-dayline">{dayLabel(list[0].start)}</p>
+                <div className="bk-times">{cut.map((s) => <button key={s.start} className="bk-t" aria-label={`${dayLabel(s.start)} ${hour(s.start)}`} onClick={() => { setSlot(s); setMsg(""); setStep(svc?.type === "home" ? "where" : "auth"); }}>{hour(s.start)}</button>)}</div>
+                {!allTimes && list.length > 12 && <button className="bk-all" onClick={() => setAllTimes(true)}>{x.all} ↓</button>}</>; })()}
+            </div>
+            <div className="bk-week">{grouped.map(([day, list]) => { const [wd, dm] = dayShort(list[0].start); return <div key={day} className="bk-col">
+              <span className="bk-dayh"><b>{wd}</b><small>{dm}</small></span>
+              {(allTimes ? list : list.slice(0, 5)).map((s) => <button key={s.start} className="bk-t" aria-label={`${dayLabel(s.start)} ${hour(s.start)}`} onClick={() => { setSlot(s); setMsg(""); setStep(svc?.type === "home" ? "where" : "auth"); }}>{hour(s.start)}</button>)}</div>; })}</div>
+            {!allTimes && grouped.some(([, l]) => l.length > 5) && <button className="bk-all bk-all-wide" onClick={() => setAllTimes(true)}>{x.all} ↓</button>}
+          </>}
+        <p className="bk-nav">{shown > today() && <button className="bk-step" onClick={() => setWin(plusDays(shown, -7) <= (firstWin.current || today()) ? "" : plusDays(shown, -7))}>← {x.week}</button>}<button className="bk-step" onClick={() => setWin(plusDays(shown, 7))}>{t.more} →</button></p>
+        {services.length > 1 && <p className="bk-other"><button onClick={() => { setSvc(undefined); setStep("svc"); }}>{t.svc}</button></p>}</section>}
       {step === "where" && svc && <section><h2>{pf.where}</h2>
         <label className="label" htmlFor="booking-address">{t.address}</label><input id="booking-address" className="field" autoComplete="street-address" value={address} onChange={(e) => setAddress(e.target.value)} />
         <label className="label" htmlFor="booking-access">{t.access}</label><input id="booking-access" className="field" maxLength={300} value={access} onChange={(e) => setAccess(e.target.value)} />

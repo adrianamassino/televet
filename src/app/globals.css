@@ -2711,6 +2711,33 @@ a.post-link-btn strong,a.post-link-btn em{font-style:normal;color:inherit}
 /* v76 — articoli: le tabelle ricostruite stanno nello schermo del telefono (Claude, 29/12/2026) */
 @media (max-width:560px){.prose table{font-size:14px}.prose th,.prose td{min-width:0;padding:8px 8px;overflow-wrap:break-word;hyphens:auto}}
 
+/* v77 — area veterinari: «proponi un altro orario» (Claude, su richiesta di Adriana, 29/12/2026) */
+.propose{margin-top:10px}
+.propose-box{margin-top:10px;padding:14px 16px;border-radius:16px;background:#f5f8ff;border:1px solid #d5defa}
+.propose-times{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.propose-times .bk-t{min-width:74px}
+.propose-times .bk-t.on{background:#2141b8;color:#fff;border-color:#2141b8}
+.propose-wait{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:#fff7e6;border:1px solid #f3dca4}
+.propose-msg{margin:8px 0 0;font-weight:600}
+
+/* v78 — prenotazione: tabella degli orari rifatta per il telefono (Claude, su richiesta di Adriana, 29/12/2026) */
+.bk-m{display:none}
+.bk .bk-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.bk .bk-step{border:0;background:none;padding:10px 4px;color:var(--tp-cobalt,#2141b8);font:700 .95rem var(--display,inherit);cursor:pointer}
+.bk .bk-step:hover{text-decoration:underline}
+.bk .bk-other{margin:6px 0 0}.bk .bk-other button{border:0;background:none;padding:6px 4px;color:#5a6780;font-size:.9rem;text-decoration:underline;cursor:pointer}
+@media (max-width:640px){
+  .bk .bk-week:not(.loading){display:none}.bk .bk-all-wide{display:none}
+  .bk-m{display:block}
+  .bk-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .bk-days::-webkit-scrollbar{display:none}
+  .bk-days button{flex:0 0 auto;min-width:72px;display:grid;gap:2px;justify-items:center;padding:10px 12px;border-radius:16px;border:1.5px solid #dfe6f5;background:#fff;color:var(--tp-navy,#102b46);cursor:pointer;scroll-snap-align:start}
+  .bk-days button b{font:800 .95rem/1.1 var(--display,inherit);text-transform:capitalize}.bk-days button small{font-size:.78rem;color:#5a6780}
+  .bk-days button.on{background:var(--tp-cobalt,#2141b8);border-color:var(--tp-cobalt,#2141b8);color:#fff}.bk-days button.on small{color:#dbe4ff}
+  .bk-dayline{margin:6px 0 10px;font-weight:700;color:var(--tp-navy,#102b46);text-transform:capitalize}
+  .bk-times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .bk-times .bk-t{min-height:52px;font-size:1.05rem;border-radius:14px}
+}
 
 /* v99 — Between results, the mobile launcher stays clear of names, prices and time slots. */
 #result-help{display:none}

@@ -17,13 +17,22 @@ export const GET = handle(async (req) => {
   const { data: prac } = await db.from("practitioners").select("lead_time_min, approved").eq("id", practitionerId).single();
   if (!prac?.approved) throw new HttpError(404, "service not found");
   const { data: rules } = await db.from("opening_rules").select("weekday, start_time, end_time, slot_min").eq("practitioner_id", practitionerId);
-  const to = new Date(from.getTime() + (days + 1) * 86400000);
   // keep what we show honest without waiting for the scheduled job: re-read a connected calendar that is more than 10 minutes old,
   // and give back the times held by payments that were never finished
   await Promise.all([refreshCalendars(practitionerId, 10, 4000), expireUnpaid(practitionerId)]);
-  const slots = filterWeekdays(computeSlots({
-    rules: rules ?? [], timeZone: practice.timezone, durationMin: svc.duration_min,
-    from, days, busy: await busyFor(practitionerId, from, to, svc.type === "home"), leadTimeMin: prac?.lead_time_min ?? 120, // a home visit needs travel time around it
-  }), svc.weekdays);
-  return json({ slots });
+  // first=1 (the booking page on arrival): when the asked days are empty, the first days that DO have a free time are
+  // returned instead, up to three months ahead, so nobody lands on an empty table (Adriana, 29/12/2026).
+  const tries = q.get("first") === "1" ? 13 : 1;
+  let start = from, slots: ReturnType<typeof computeSlots> = [];
+  for (let i = 0; i < tries; i++) {
+    const to = new Date(start.getTime() + (days + 1) * 86400000);
+    slots = filterWeekdays(computeSlots({
+      rules: rules ?? [], timeZone: practice.timezone, durationMin: svc.duration_min,
+      from: start, days, busy: await busyFor(practitionerId, start, to, svc.type === "home"), leadTimeMin: prac?.lead_time_min ?? 120, // a home visit needs travel time around it
+    }), svc.weekdays);
+    if (slots.length || i === tries - 1) break;
+    start = new Date(start.getTime() + days * 86400000);
+  }
+  return json({ slots, from: (slots.length ? start : from).toISOString().slice(0, 10) });
+
 });

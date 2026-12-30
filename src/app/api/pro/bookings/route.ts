@@ -16,7 +16,8 @@ export const GET = handle(async (req) => {
     if (to) q = q.lt("starts_at", to);
     return q;
   };
-  let { data, error } = await run(`${COLS}, travel_min`); // minutes kept free before and after a home visit
+  let { data, error } = await run(`${COLS}, travel_min, service_id, practitioner_id, proposed_start`); // + what the "propose another time" panel needs
+  if (error) ({ data, error } = await run(`${COLS}, travel_min`)); // minutes kept free before and after a home visit
   if (error) ({ data } = await run(COLS));               // database not updated yet (migration 0016)
   return json({ bookings: data ?? [] });
 });

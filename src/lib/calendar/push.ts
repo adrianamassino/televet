@@ -37,3 +37,15 @@ export async function pushBookingToGoogle(b: BookingCtx): Promise<void> {
     }
   }
 }
+
+/** The appointment changed time (a proposal of the vet was accepted): the event in the vet's Google Calendar follows. Never throws. */
+export async function moveBookingInGoogle(bookingId: string, practitionerId: string, start: Date, end: Date): Promise<void> {
+  try {
+    const db = adminClient();
+    const { data: conn } = await db.from("calendar_connections").select("id, external_calendar_id").eq("practitioner_id", practitionerId).eq("provider", "google").eq("status", "active").maybeSingle();
+    if (!conn) return;
+    const { data: s } = await db.from("connection_secrets").select("*").eq("connection_id", conn.id).single<Secret>();
+    if (!s) return;
+    await google.moveEvent(await googleToken(conn.id, s), conn.external_calendar_id ?? "primary", { id: bookingId, start, end });
+  } catch (e) { console.error("google move", e); }
+}

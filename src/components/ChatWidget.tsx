@@ -97,6 +97,7 @@ export default function ChatWidget() {
   // Narrow result cards leave no safe fixed corner. Keep one launcher in the list instead.
   const resultHelp = useSyncExternalStore(subscribe, () => helpSlot, () => null);
   const launcherRef = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
   const [covered, setCovered] = useState(false);
   useEffect(() => {
     if (resultHelp) {
@@ -159,10 +160,18 @@ export default function ChatWidget() {
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, busy]);
   // On a phone the field is not focused on opening: the keyboard would cover the sheet before the visitor has read anything.
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      // The launcher is hidden while the panel is open. Focus it only once it is visible again.
+      if (!returnFocus.current) return;
+      const frame = requestAnimationFrame(() => {
+        launcherRef.current?.focus({ preventScroll: true });
+        returnFocus.current = false;
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+    returnFocus.current = true;
     if (!window.matchMedia("(pointer: coarse)").matches) input.current?.focus();
     else panel.current?.querySelector<HTMLButtonElement>(".tvc-x")?.focus({ preventScroll: true });
-    return () => launcherRef.current?.focus({ preventScroll: true });
   }, [open]);
   // Keyboard open on a phone: the sheet takes exactly the visible area, so the header and the field stay on screen.
   useEffect(() => {

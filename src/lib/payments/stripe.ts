@@ -66,3 +66,27 @@ export const capturePayment = (id: string) => stripe().paymentIntents.capture(id
 /** Cancels an uncaptured authorization (the owner is never charged). */
 export const cancelPayment = (id: string) => stripe().paymentIntents.cancel(id);
 export const refundPayment = (id: string) => stripe().refunds.create({ payment_intent: id, reverse_transfer: true, refund_application_fee: true });
+
+/**
+ * An appointment already paid goes to another vet (admin → Appuntamenti → Sposta): the share of the first vet comes back
+ * to the platform and goes to the new one. The client's payment itself is untouched. Each step carries a key, so a
+ * second try never moves the money twice. Throws when the payment is not captured or Stripe refuses a step.
+ */
+export async function moveBookingPayout(p: { paymentIntentId: string; bookingId: string; toAccount: string; amount: number; fee: number; currency: string }): Promise<void> {
+  const st = stripe(), group = `booking-${p.bookingId}`;
+  const pi = await st.paymentIntents.retrieve(p.paymentIntentId, { expand: ["latest_charge"] });
+  if (pi.status !== "succeeded" || !pi.latest_charge || typeof pi.latest_charge === "string") throw new Error("payment_not_captured");
+  const charge = pi.latest_charge;
+  // what was sent to a vet for this booking: the transfer made with the payment, and any made by an earlier move
+  const ids = new Set<string>();
+  const first = typeof charge.transfer === "string" ? charge.transfer : charge.transfer?.id;
+  if (first) ids.add(first);
+  for (const t of (await st.transfers.list({ transfer_group: group, limit: 20 })).data) ids.add(t.id);
+  for (const id of ids) {
+    const t = await st.transfers.retrieve(id);
+    if (t.destination === p.toAccount && t.amount_reversed === 0) return;   // already with the new vet
+    if (t.amount_reversed < t.amount) await st.transfers.createReversal(id, { refund_application_fee: id === first }, { idempotencyKey: `move-rev-${id}` });
+  }
+  await st.transfers.create({ amount: p.amount - p.fee, currency: p.currency.toLowerCase(), destination: p.toAccount, transfer_group: group, metadata: { booking_id: p.bookingId } },
+    { idempotencyKey: `move-to-v2-${p.bookingId}-${p.toAccount}` });
+}

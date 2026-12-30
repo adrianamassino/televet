@@ -34,8 +34,8 @@ def check_modes(page, url, mode, count):
     expect(page.locator(".bk-options [data-service]").first).to_be_visible()
     assert set(page.locator(".bk-options [data-service]").evaluate_all("els => els.map(el => el.dataset.service)")) == {mode}
     page.locator(".bk-options [data-service]").first.click()
-    expect(page.locator("button.bk-t").first).to_be_visible(timeout=15000)
-    page.locator("button.bk-t").first.click()
+    expect(page.locator("button.bk-t:visible").first).to_be_visible(timeout=15000)
+    page.locator("button.bk-t:visible").first.click()
     if mode == "home":
         page.locator("#booking-address").fill("12 rue des Archives, 75004 Paris")
         page.locator(".bk-main section button.btn:not(.btn-ghost)").click()
