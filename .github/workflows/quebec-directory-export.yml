@@ -1,0 +1,89 @@
+name: Quebec directory discovery
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/quebec-directory-export.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - name: Audit sources and discover directory links
+        shell: python
+        run: |
+          import requests, json, csv, time, re
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit
+          from urllib.robotparser import RobotFileParser
+          from bs4 import BeautifulSoup
+          from concurrent.futures import ThreadPoolExecutor
+          sources = [
+            'https://www.omvq.qc.ca/', 'https://www.amvpq.ca/',
+            'https://avmac.org/petits-animaux', 'https://essorvet.ca/trouver-un-etablissement/',
+            'https://www.globalvet.ca/', 'https://www.groupedaubigny.ca/a-propos-de-nous/cliniques-et-hopitaux',
+            'https://monvet.com/cliniques/', 'https://passionimo.ca/trouvez-un-etablissement/',
+            'https://www.vetstrategy.com/our-clinics/quebec/',
+            'https://www.univet.ca/fr/trouver-un-veterinaire/', 'https://www.anima-plus.com/',
+            'https://www.accesvet.com/', 'https://www.aveq.ca/'
+          ]
+          out = Path('quebec_export')
+          out.mkdir()
+          ua = 'TelevetDirectoryResearch/1.0 (+https://www.televet.co)'
+          def audit(seed):
+              result = dict(source=seed, status='pending_review', links=[], terms=[], errors=[])
+              try:
+                  s = requests.Session()
+                  s.headers['User-Agent'] = ua
+                  root = '{0.scheme}://{0.netloc}'.format(urlsplit(seed))
+                  r = s.get(root+'/robots.txt',timeout=25,allow_redirects=False)
+                  if r.status_code not in (200,404):
+                      raise ValueError('robots unavailable: '+str(r.status_code))
+                  rp = RobotFileParser()
+                  rp.parse(r.text.splitlines() if r.status_code==200 else [])
+                  if not rp.can_fetch(ua,seed):
+                      raise ValueError('robots disallows seed')
+                  time.sleep(max(2,rp.crawl_delay(ua) or 0))
+                  r = s.get(seed,timeout=30,allow_redirects=False)
+                  if r.status_code != 200:
+                      raise ValueError('HTTP '+str(r.status_code)+' redirect '+r.headers.get('Location',''))
+                  soup = BeautifulSoup(r.text,'html.parser')
+                  for a in soup.select('a[href]'):
+                      label = a.get_text(' ',strip=True)
+                      url = urljoin(seed,a['href']).split('#')[0]
+                      if urlsplit(url).netloc != urlsplit(seed).netloc: continue
+                      if re.search(r'terms|conditions|legal|confidential|privacy|utilisation',url+' '+label,re.I):
+                          result['terms'].append(url)
+                      if re.search(r'clinique|clinic|hôpital|hopital|hospital|établissement|etablissement|vétérinaire|veterinaire|location|directory|annuaire',url+' '+label,re.I):
+                          result['links'].append(dict(url=url,label=label))
+                  result['status']='discovered_pending_terms_review'
+              except Exception as e:
+                  result['errors'].append(str(e))
+                  result['status']='blocked'
+              return result
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              results=list(pool.map(audit,sources))
+          (out/'source_audit.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
+          with (out/'candidate_links.csv').open('w',encoding='utf-8-sig',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=['source','url','label'])
+              w.writeheader()
+              seen=set()
+              for r in results:
+                  for link in r['links']:
+                      key=(r['source'],link['url'])
+                      if key not in seen:
+                          seen.add(key)
+                          w.writerow(dict(source=r['source'],**link))
+          print('Sources audited:',len(results),'Candidate links:',len(seen),'Not verified clinic records')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quebec-source-discovery
+          path: quebec_export/
+          retention-days: 30
