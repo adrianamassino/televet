@@ -1,4 +1,10 @@
 {
+  "CL": {
+    "video": {
+      "cents": 1800,
+      "currency": "EUR"
+    }
+  },
   "FR": {
     "video": {
       "cents": 2000,
