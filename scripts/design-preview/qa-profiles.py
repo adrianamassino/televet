@@ -12,10 +12,18 @@ DIRECTORY = f"{BASE}/fr/fr/annuaire/lyon/clinique-veterinaire-de-la-croix-rousse
 
 def check_actions(page):
     # Both buttons need room even with a long payment label or a narrow viewport.
+    companion = page.locator(".booking-companion")
+    expect(companion).to_have_attribute("aria-hidden", "true")
+    assert companion.evaluate("el => el.getAnimations({subtree: true}).length === 0"), "reduced motion"
     buttons = page.locator(".bk-actions .btn")
     expect(buttons).to_have_count(2)
     for width in (320, 360, 390, 768, 1440):
         page.set_viewport_size({"width": width, "height": 844})
+        assert companion.evaluate("""el => {
+          const art = el.querySelector('svg').getBoundingClientRect();
+          return !art.height || (art.height >= 48 &&
+            art.top >= el.previousElementSibling.getBoundingClientRect().bottom);
+        }"""), width
         assert buttons.evaluate_all("""([back, next]) => {
           const a = back.getBoundingClientRect(), b = next.getBoundingClientRect();
           if ([back, next].some(el => el.scrollWidth > el.clientWidth + 1 || el.offsetHeight < 44)) return false;

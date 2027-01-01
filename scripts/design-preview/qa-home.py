@@ -104,7 +104,7 @@ def check_results(page):
         for width in (320, 360, 390, 768, 1280):
             page.set_viewport_size({"width": width, "height": 810})
             issues = page.evaluate("""() => {
-              const nodes = [...document.querySelectorAll('.rs-card, .rs-time, .rs-act, .find-tools summary, .rs-head, .rs-empty, .rs-sub, .rs-day, .rs-book')];
+              const nodes = [...document.querySelectorAll('.find-intro, .rs-h1, .rs-card, .rs-time, .rs-act, .find-tools summary, .rs-head, .rs-empty, .rs-sub, .rs-day, .rs-book')];
               return nodes.filter(el => el.clientWidth && (el.scrollWidth > el.clientWidth + 2 ||
                 el.getBoundingClientRect().right > innerWidth + 1)).map(el=>el.className || el.textContent);
             }""")
@@ -124,6 +124,10 @@ def check_results(page):
     expect(page.locator(".rs-urgent")).to_have_count(0)
     for width in (360, 390):
         page.set_viewport_size({"width": width, "height": 844})
+        # Weekday and date must stay on separate lines, including « Aujourd’hui ».
+        day = page.locator(".rs-day:visible").first
+        assert day.evaluate("""el => el.querySelector('small').getBoundingClientRect().top >=
+            el.querySelector('b').getBoundingClientRect().bottom"""), width
         launcher = page.locator("#result-help .tvc-fab")
         expect(launcher).to_be_visible()
         assert launcher.bounding_box()["y"] >= page.locator(".rs-card").first.evaluate("c => c.getBoundingClientRect().bottom")

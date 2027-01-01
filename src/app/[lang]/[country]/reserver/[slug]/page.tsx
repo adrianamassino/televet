@@ -1,3 +1,4 @@
+import { BookingCompanion, HeartTrail } from "@/components/Companions";
 import { ChevronRight } from "lucide-react";
 import { BookingDialog } from "@/components/BookingDialog";
 import { Avatar } from "@/components/ProfileAvatar";
@@ -57,6 +58,7 @@ export default async function Page({ params, searchParams }: P) {
               ))}
             </ul>
           </div>
+          <div className="booking-companion booking-photo" aria-hidden="true"><span><HeartTrail /></span></div>
         </BookingDialog>
       </main>
     );
@@ -70,6 +72,7 @@ export default async function Page({ params, searchParams }: P) {
       <h1 className="sr-only">{p.name}</h1>
       <BookingDialog name={p.name} back={back} profile={profile}>
         <BookingFlow mode={mode} lang={lang} country={c.code} slug={slug} practiceName={p.name} practitionerId={pr.id} timezone={p.timezone} services={services} preselect={service} preslot={at} logo={p.logo_url} place={[p.postal_code, p.city].filter(Boolean).join(" ") || null} stripeKey={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY} />
+        <BookingCompanion />
       </BookingDialog>
     </main>
   );

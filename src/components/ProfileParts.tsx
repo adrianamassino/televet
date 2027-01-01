@@ -40,7 +40,7 @@ export function ProfileModes({ services, t, mode, booking }: {
   if (!available.length) return null;
   return <ul className="profile-modes">{available.map(([type, icon]) => {
     const label = <><VI n={icon} size={22} />{t.types[type]}</>;
-    return <li key={type}>
+    return <li key={type} data-mode={type}>
       {booking ? <a href={booking + type} data-selected={mode === type} aria-label={t.book + " · " + t.types[type]}>{label}</a> : <span>{label}</span>}
     </li>;
   })}</ul>;

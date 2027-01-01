@@ -1,3 +1,4 @@
+import { SearchCompanions } from "@/components/Companions";
 import { ResultHelpSlot } from "@/components/ChatWidget";
 import { PetMark } from "@/components/CareArt";
 import { welcome } from "@/lib/welcome-copy";
@@ -8,7 +9,7 @@ import { notFound } from "next/navigation";
 import { byFeaturedThenSoonest } from "@/lib/featured";
 import { kept } from "@/lib/kept";
 import { isOffered } from "@/lib/real-prices";
-import { CalendarDays, ChevronDown, ChevronRight, CircleCheck, Hospital, House, MapPin, PawPrint, Search, SlidersHorizontal, Video, Stethoscope, X, type LucideIcon } from "lucide-react";
+import { CalendarDays, ChevronDown, ChevronRight, CircleCheck, Hospital, House, MapPin, Search, SlidersHorizontal, Video, Stethoscope, X, type LucideIcon } from "lucide-react";
 import { ResultsTools } from "./ResultsTools";
 import { adminClient } from "@/lib/supabase";
 import { COUNTRIES, ZERO_DECIMAL } from "@/lib/countries";
@@ -216,7 +217,7 @@ export default async function Results({ params, searchParams }: P) {
           ) : null}
           {goesHome && k !== "video" && <p className="rs-ok"><CircleCheck size={18} aria-hidden />{s.covers}</p>}
           {p.headline && <p className="rs-head">{p.headline}</p>}
-          <ul className="rs-kinds">{kinds.map((x) => <li key={x} className={x === k ? "on" : undefined}><ModeIcon mode={x} />{t.tabs[x as "home"]}</li>)}</ul>
+          <ul className="rs-kinds">{kinds.map((x) => <li key={x} data-mode={x} className={x === k ? "on" : undefined}><ModeIcon mode={x} />{t.tabs[x as "home"]}</li>)}</ul>
         </div>
         {next ? (
           <div className="rs-avail" role="group" aria-label={s.next}>
@@ -251,10 +252,12 @@ export default async function Results({ params, searchParams }: P) {
     <main className="rs" lang={lang}>
       <section className="rs-top">
         <div className="rs-in">
-          <PawPrint className="find-paw" aria-hidden />
-          <nav aria-label="breadcrumb" className="rs-crumb"><a href={base}>Televet</a> › {t.results}</nav>
-          <h1 className="rs-h1">{heading}</h1>
-          <p className="find-caption">{type === "video" ? s.secVd : s.find}</p>
+          <div className="find-intro">
+            <nav aria-label="breadcrumb" className="rs-crumb"><a href={base}>Televet</a> › {t.results}</nav>
+            <h1 className="rs-h1">{heading}</h1>
+            <p className="find-caption">{type === "video" ? s.secVd : s.find}</p>
+            <SearchCompanions mode={type} />
+          </div>
           <ResultsTools>
             <details name="results-options">
               <summary><SlidersHorizontal aria-hidden />{s.filters}{(fSp || fLang) && <i />}</summary>
