@@ -81,6 +81,82 @@ jobs:
                           seen.add(key)
                           w.writerow(dict(source=r['source'],**link))
           print('Sources audited:',len(results),'Candidate links:',len(seen),'Not verified clinic records')
+      - name: Extract clinic cards from approved directories
+        shell: python
+        env:
+          APPROVED_SOURCES: ${{ vars.QC_DIRECTORY_APPROVED_SOURCES }}
+        run: |
+          import os, re, csv, json, time, requests, unicodedata
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin, urlsplit
+          from urllib.robotparser import RobotFileParser
+          from concurrent.futures import ThreadPoolExecutor
+          out=Path('quebec_export')
+          audit=json.loads((out/'source_audit.json').read_text())
+          approved=set(os.environ.get('APPROVED_SOURCES','').split())
+          ua='TelevetDirectoryResearch/1.0 (+https://www.televet.co)'
+          postal=re.compile(r'\b[GHJ]\d[A-Z]\s?\d[A-Z]\d\b',re.I)
+          phone=re.compile(r'(?<!\d)(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?!\d)')
+          email=re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+          clinic=re.compile(r'clinique|clinic|hôpital|hopital|hospital|vétérinaire|veterinaire|veterinary|animal',re.I)
+          def extract(source):
+              seed=source['source']
+              report=dict(source=seed,pages=[],errors=[],status='permission_pending',count=0)
+              rows=[]
+              if seed not in approved: return rows,report
+              s=requests.Session(); s.headers['User-Agent']=ua
+              host=urlsplit(seed).netloc
+              try:
+                  rr=s.get('https://'+host+'/robots.txt',timeout=25,allow_redirects=False)
+                  if rr.status_code not in (200,404): raise ValueError('robots unavailable')
+                  rp=RobotFileParser(); rp.parse(rr.text.splitlines() if rr.ok else [])
+                  queue=[seed]; seen=set()
+                  while queue and len(seen)<300:
+                      u=queue.pop(0)
+                      if u in seen or urlsplit(u).netloc!=host: continue
+                      seen.add(u)
+                      if not rp.can_fetch(ua,u): report['errors'].append([u,'robots denied']); continue
+                      time.sleep(max(2,rp.crawl_delay(ua) or 0))
+                      resp=s.get(u,timeout=30,allow_redirects=False)
+                      if resp.status_code in (403,429): raise ValueError('access limited '+str(resp.status_code))
+                      if resp.status_code!=200: report['errors'].append([u,resp.status_code]); continue
+                      soup=BeautifulSoup(resp.text,'html.parser')
+                      main=soup.select_one('main') or soup
+                      report['pages'].append(u)
+                      for h in main.select('h1,h2,h3,h4,h5,h6'):
+                          name=h.get_text(' ',strip=True)
+                          if not clinic.search(name) or len(name)>180: continue
+                          for card in [h.parent,*list(h.parents)[1:6]]:
+                              raw=card.get_text(' ',strip=True)
+                              pcs=set(x.upper().replace(' ','') for x in postal.findall(raw))
+                              phones=phone.findall(raw)
+                              if len(pcs)>1 or len(raw)>3000: break
+                              if len(pcs)==1 and phones:
+                                  mails=sorted(set(email.findall(raw)))
+                                  rows.append(dict(name=name,postal_code=next(iter(pcs)),phone=phones[0],email=';'.join(mails),source_url=u,status='candidate_review',profile_active='false',consent='unverified',address_candidate=raw[:500]))
+                                  break
+                      for a in main.select('a[href]'):
+                          label=a.get_text(' ',strip=True)
+                          link=urljoin(u,a['href']).split('#')[0]
+                          if urlsplit(link).netloc!=host or link in seen: continue
+                          if 'next' in a.get('rel',[]) or re.fullmatch(r'\d+|suivant|next|voir la clinique|view details|view the clinic|afficher plus',label,re.I):
+                              queue.append(link)
+                  report['status']='page_limit' if queue else 'candidates_extracted'
+              except Exception as e: report['errors'].append(str(e)); report['status']='blocked'
+              report['count']=len(rows)
+              return rows,report
+          with ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(extract,audit))
+          rows=[]; seen=set()
+          for batch,report in results:
+              for row in batch:
+                  key=(row['postal_code'],re.sub(r'\D','',row['phone'])[-10:],unicodedata.normalize('NFKD',row['name']).casefold())
+                  if key not in seen: seen.add(key); rows.append(row)
+          fields=['name','postal_code','phone','email','source_url','status','profile_active','consent','address_candidate']
+          with (out/'clinic_candidates.csv').open('w',encoding='utf-8-sig',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(rows)
+          (out/'extraction_report.json').write_text(json.dumps(dict(candidate_count=len(rows),sources=[r for _,r in results],complete=False),ensure_ascii=False,indent=2))
+          print('Clinic candidates:',len(rows))
       - uses: actions/upload-artifact@v4
         if: always()
         with:
