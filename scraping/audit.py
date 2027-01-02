@@ -99,6 +99,12 @@ def audit(s, clients):
                 )
                 or soup.get_text(" ", strip=True)[-4900:]
             )
+        if s["adapter"] == "metadata":
+            report["resources"] = [
+                a["href"]
+                for a in soup.select("a[href]")
+                if re.search(r"\.csv|geojson|creativecommons|\.zip", a["href"], re.I)
+            ][:18]
         if s.get("dataset"):
             c.check(s["dataset"])
         if s["adapter"] == "catalog":

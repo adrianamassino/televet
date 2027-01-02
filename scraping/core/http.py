@@ -28,6 +28,7 @@ class Origin:
         self.robots = {}
 
     def request(self, url, **kwargs):
+        headers = {**kwargs.pop("headers", {}), "User-Agent": UA}
         with self.slots:
             for attempt in range(4):
                 with self.lock:
@@ -38,7 +39,7 @@ class Origin:
                 try:
                     r = requests.get(
                         url,
-                        headers={"User-Agent": UA},
+                        headers=headers,
                         allow_redirects=False,
                         timeout=(10, 60),
                         stream=True,

@@ -364,6 +364,32 @@
         "evidence": "https://download.bbbike.org/osm/bbbike/Montreal/",
         "checked": "2027-01-02"
       }
+    },
+    {
+      "id": "repertoire-des-municipalites-du-quebec",
+      "priority": 7,
+      "coverage": "municipalités",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/repertoire-des-municipalites-du-quebec",
+      "adapter": "metadata",
+      "confidence": 90,
+      "refresh_days": 90,
+      "policy": {
+        "status": "review",
+        "reason": "licence à vérifier"
+      }
+    },
+    {
+      "id": "decoupages-administratifs",
+      "priority": 7,
+      "coverage": "municipalités",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/decoupages-administratifs",
+      "adapter": "metadata",
+      "confidence": 90,
+      "refresh_days": 90,
+      "policy": {
+        "status": "review",
+        "reason": "licence à vérifier"
+      }
     }
   ],
   "bbox": [
