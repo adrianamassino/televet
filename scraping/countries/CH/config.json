@@ -1,0 +1,79 @@
+{
+  "iso": "CH",
+  "languages": [
+    "fr",
+    "de",
+    "it",
+    "rm"
+  ],
+  "regions": [
+    "Argovie",
+    "Appenzell Rhodes-Extérieures",
+    "Appenzell Rhodes-Intérieures",
+    "Bâle-Campagne",
+    "Bâle-Ville",
+    "Berne",
+    "Fribourg",
+    "Genève",
+    "Glaris",
+    "Grisons",
+    "Jura",
+    "Lucerne",
+    "Neuchâtel",
+    "Nidwald",
+    "Obwald",
+    "Saint-Gall",
+    "Schaffhouse",
+    "Schwytz",
+    "Soleure",
+    "Thurgovie",
+    "Ticino",
+    "Uri",
+    "Valais",
+    "Vaud",
+    "Zoug",
+    "Zurich"
+  ],
+  "aliases": {
+    "rte": "route",
+    "str": "strasse",
+    "strasse": "strasse",
+    "av": "avenue",
+    "dr": "docteur"
+  },
+  "sources": [
+    {
+      "id": "svs",
+      "url": "https://www.gstsvs.ch/fr/recherche-veterinaire/recherche-veterinaire?tx_solrgstsvs_vetpractice%5Bplace%5D=&tx_solrgstsvs_vetpractice%5Bdistance%5D=50&tx_solrgstsvs_vetpractice%5Bq%5D=",
+      "priority": 3,
+      "confidence": 85,
+      "coverage": "cabinets membres, y compris Liechtenstein",
+      "refresh_days": 30,
+      "adapter": "svs",
+      "detail_path": "/cabinet/cabinet/",
+      "next_text": "Afficher plus",
+      "total": "Filtrer les résultats\\s*\\(([\\d\\s]+)\\)"
+    },
+    {
+      "id": "geofabrik",
+      "url": "https://download.geofabrik.de/europe/switzerland.html",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "OSM amenity=veterinary",
+      "refresh_days": 30,
+      "adapter": "pbf",
+      "dataset": "https://download.geofabrik.de/europe/switzerland-latest.osm.pbf"
+    },
+    {
+      "id": "overpass",
+      "url": "https://overpass-api.de/",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "OSM amenity=veterinary",
+      "refresh_days": 30,
+      "adapter": "overpass",
+      "dataset": "https://overpass-api.de/api/interpreter",
+      "area": "CH"
+    }
+  ]
+}
