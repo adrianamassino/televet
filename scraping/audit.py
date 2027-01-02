@@ -100,11 +100,37 @@ def audit(s, clients):
                 or soup.get_text(" ", strip=True)[-4900:]
             )
         if s["adapter"] == "metadata":
+            report["resource_pages"] = {
+                urljoin(s["url"], a["href"]): a.get_text(" ", strip=True)[:110]
+                for a in soup.select('a[href*="/resource/"]')
+                if a.get_text(strip=True)
+            }
+            report["links"] = [
+                a["href"] for a in soup.select("a[href]") if "download" in a["href"]
+            ][:15]
+            report["formats"] = [
+                a.get_text(" ", strip=True)[:140] for a in soup.select(".resource-item")
+            ][:20]
             report["resources"] = [
                 a["href"]
                 for a in soup.select("a[href]")
                 if re.search(r"\.csv|geojson|creativecommons|\.zip", a["href"], re.I)
             ][:18]
+            for a in soup.select(".resource-item"):
+                text = a.get_text(" ", strip=True)
+                if re.search(
+                    "municipalit|régions administratives", text, re.I
+                ) and re.search("csv|geojson", text, re.I):
+                    link = urljoin(s["url"], a.select_one("a[href]")["href"])
+                    page = BeautifulSoup(c.get(link), "html.parser")
+                    report.setdefault("downloads", []).extend(
+                        [
+                            x["href"]
+                            for x in page.select("a[href]")
+                            if re.search("download|csv|geojson", x["href"], re.I)
+                        ]
+                    )
+                    break
         if s.get("dataset"):
             c.check(s["dataset"])
         if s["adapter"] == "catalog":
