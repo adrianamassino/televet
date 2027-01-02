@@ -52,7 +52,8 @@
       "adapter": "svs",
       "detail_path": "/cabinet/cabinet/",
       "next_text": "Afficher plus",
-      "total": "Filtrer les résultats\\s*\\(([\\d\\s]+)\\)"
+      "total": "Filtrer les résultats\\s*\\(([\\d\\s]+)\\)",
+      "skip_audit": true
     },
     {
       "id": "geofabrik",
@@ -62,7 +63,8 @@
       "coverage": "OSM amenity=veterinary",
       "refresh_days": 30,
       "adapter": "pbf",
-      "dataset": "https://download.geofabrik.de/europe/switzerland-latest.osm.pbf"
+      "dataset": "https://download.geofabrik.de/europe/switzerland-latest.osm.pbf",
+      "skip_audit": true
     },
     {
       "id": "overpass",
@@ -73,7 +75,62 @@
       "refresh_days": 30,
       "adapter": "overpass",
       "dataset": "https://overpass-api.de/api/interpreter",
-      "area": "CH"
+      "area": "CH",
+      "skip_audit": true
+    },
+    {
+      "id": "osmfr",
+      "url": "https://download.openstreetmap.fr/extracts/europe/",
+      "adapter": "pbf",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
+    },
+    {
+      "id": "overture",
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&delimiter=/&prefix=release/",
+      "adapter": "overture",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
+    },
+    {
+      "id": "overture-license",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "adapter": "terms",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
+    },
+    {
+      "id": "overture-stac",
+      "url": "https://stac.overturemaps.org/catalog.json",
+      "adapter": "stac",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
+    },
+    {
+      "id": "osm-bbbike",
+      "url": "https://download.bbbike.org/osm/bbbike/Zurich/",
+      "adapter": "pbf",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
+    },
+    {
+      "id": "osm-license",
+      "url": "https://www.openstreetmap.org/copyright",
+      "adapter": "terms",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
     }
   ]
 }

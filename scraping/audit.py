@@ -37,6 +37,10 @@ def audit(s, clients):
             tables=len(soup.select("table")),
             jsonld=len(soup.select('script[type="application/ld+json"]')),
         )
+        if s["adapter"] in ("overture", "stac"):
+            report["metadata"] = body.decode()[:1700]
+        if s["adapter"] == "terms":
+            report["policies"] = soup.get_text(" ", strip=True)[:4600]
         if s.get("dataset"):
             c.check(s["dataset"])
         if s["adapter"] == "catalog":
@@ -61,9 +65,15 @@ def audit(s, clients):
             report["downloads"] = [
                 a["href"]
                 for a in soup.select("a[href]")
-                if "latest" in a["href"] or "policy" in a["href"]
+                if re.search(
+                    "quebec|switzerland|Montreal.*pbf|Zurich.*pbf|licen|POLICY",
+                    a["href"],
+                )
             ][:10]
-            report["intro"] = soup.get_text(" ", strip=True)[:1100]
+            report["intro"] = soup.get_text(" ", strip=True)[:450]
+            for f in report["downloads"]:
+                if f.endswith(".osm.pbf"):
+                    c.check(urljoin(s["url"], f))
         if s["adapter"] == "svs":
             report["filters"] = [i.get("name") for i in soup.select("main [name]")][:55]
             report["listing_count"] = len(soup.select('a[href*="/cabinet/cabinet/"]'))

@@ -44,7 +44,8 @@
       "confidence": 95,
       "coverage": "ordre professionnel",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "amvpq",
@@ -53,7 +54,8 @@
       "confidence": 85,
       "coverage": "membres",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "avmac",
@@ -62,7 +64,8 @@
       "confidence": 85,
       "coverage": "membres",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "essorvet",
@@ -71,7 +74,8 @@
       "confidence": 70,
       "coverage": "répertoire",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "globalvet",
@@ -80,7 +84,8 @@
       "confidence": 85,
       "coverage": "réseau",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "daubigny",
@@ -89,7 +94,8 @@
       "confidence": 85,
       "coverage": "réseau",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "monvet",
@@ -98,7 +104,8 @@
       "confidence": 85,
       "coverage": "réseau",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "passionimo",
@@ -107,7 +114,8 @@
       "confidence": 85,
       "coverage": "réseau",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "vetstrategy",
@@ -116,7 +124,8 @@
       "confidence": 85,
       "coverage": "réseau",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "univet",
@@ -125,7 +134,8 @@
       "confidence": 85,
       "coverage": "réseau",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "animaplus",
@@ -134,7 +144,8 @@
       "confidence": 85,
       "coverage": "réseau",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "accesvet",
@@ -143,7 +154,8 @@
       "confidence": 85,
       "coverage": "réseau",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "aveq",
@@ -152,7 +164,8 @@
       "confidence": 80,
       "coverage": "équins",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "donneesqc",
@@ -162,7 +175,8 @@
       "coverage": "catalogue provincial",
       "refresh_days": 30,
       "adapter": "catalog",
-      "search": "https://www.donneesquebec.ca/recherche/api/3/action/package_search"
+      "search": "https://www.donneesquebec.ca/recherche/api/3/action/package_search",
+      "skip_audit": true
     },
     {
       "id": "identrac",
@@ -171,7 +185,8 @@
       "confidence": 60,
       "coverage": "identité et périmètre à confirmer",
       "refresh_days": 30,
-      "adapter": "cards"
+      "adapter": "cards",
+      "skip_audit": true
     },
     {
       "id": "geofabrik",
@@ -181,7 +196,8 @@
       "coverage": "OSM amenity=veterinary",
       "refresh_days": 30,
       "adapter": "pbf",
-      "dataset": "https://download.geofabrik.de/north-america/canada/quebec-latest.osm.pbf"
+      "dataset": "https://download.geofabrik.de/north-america/canada/quebec-latest.osm.pbf",
+      "skip_audit": true
     },
     {
       "id": "overpass",
@@ -192,7 +208,62 @@
       "refresh_days": 30,
       "adapter": "overpass",
       "dataset": "https://overpass-api.de/api/interpreter",
-      "area": "CA-QC"
+      "area": "CA-QC",
+      "skip_audit": true
+    },
+    {
+      "id": "osmfr",
+      "url": "https://download.openstreetmap.fr/extracts/north-america/canada/",
+      "adapter": "pbf",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
+    },
+    {
+      "id": "overture",
+      "url": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&delimiter=/&prefix=release/",
+      "adapter": "overture",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
+    },
+    {
+      "id": "overture-license",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "adapter": "terms",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
+    },
+    {
+      "id": "overture-stac",
+      "url": "https://stac.overturemaps.org/catalog.json",
+      "adapter": "stac",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
+    },
+    {
+      "id": "osm-bbbike",
+      "url": "https://download.bbbike.org/osm/bbbike/Montreal/",
+      "adapter": "pbf",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
+    },
+    {
+      "id": "osm-license",
+      "url": "https://www.openstreetmap.org/copyright",
+      "adapter": "terms",
+      "priority": 10,
+      "confidence": 65,
+      "coverage": "open data",
+      "refresh_days": 30
     }
   ]
 }
