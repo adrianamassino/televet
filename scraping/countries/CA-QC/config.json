@@ -161,7 +161,8 @@
       "confidence": 85,
       "coverage": "catalogue provincial",
       "refresh_days": 30,
-      "adapter": "catalog"
+      "adapter": "catalog",
+      "search": "https://www.donneesquebec.ca/recherche/api/3/action/package_search"
     },
     {
       "id": "identrac",
@@ -174,7 +175,7 @@
     },
     {
       "id": "geofabrik",
-      "url": "https://download.geofabrik.de/north-america/canada/quebec.html",
+      "url": "https://download.geofabrik.de/north-america/canada/quebec/index.html",
       "priority": 10,
       "confidence": 65,
       "coverage": "OSM amenity=veterinary",

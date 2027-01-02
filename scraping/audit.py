@@ -11,11 +11,11 @@ from bs4 import BeautifulSoup
 from scraping.core.http import Clients, origin
 
 LEGAL = re.compile(
-    r"conditions|terms|legal|utilisation|mentions|copyright|impressum|disclaimer|licen[cs]e|nutzungs|avis.légal|download.policy",
+    r"conditions.utilisation|terms|\blegal|mentions|copyright|impressum|disclaimer|licen[cs]e|nutzungs|avis.légal|download.policy",
     re.I,
 )
 RIGHTS = re.compile(
-    r"licen[cs]e|droits réservés|copyright|[Rr]eproduction|interdit|commercial|automat|scrap|crawl|robot|ODbL|permi[st]|prohibit|autorisation|download.*day|urheberrecht",
+    r"licen[cs]e|droits réservés|copyright|reproduction (?:totale|à)|strictement interdit|usage commercial|automated|scrap|crawl|robot|ODbL|permi[st]|prohibit|autorisation|download.*day|urheberrecht",
     re.I,
 )
 
@@ -39,6 +39,52 @@ def audit(s, clients):
         )
         if s.get("dataset"):
             c.check(s["dataset"])
+        if s["adapter"] == "catalog":
+            report["catalog"] = {}
+            for q in ["vétérinaire", "régions administratives"]:
+                result = json.loads(c.get(s["search"], params={"q": q, "rows": 40}))[
+                    "result"
+                ]
+                report["catalog"][q] = [
+                    dict(
+                        name=d["name"],
+                        license=d.get("license_id"),
+                        resources=[
+                            a["url"]
+                            for a in d["resources"]
+                            if a["format"].lower() in ["csv", "geojson", "json"]
+                        ][:5],
+                    )
+                    for d in result["results"]
+                ]
+        if s["adapter"] == "pbf":
+            report["downloads"] = [
+                a["href"]
+                for a in soup.select("a[href]")
+                if "latest" in a["href"] or "policy" in a["href"]
+            ][:10]
+            report["intro"] = soup.get_text(" ", strip=True)[:1100]
+        if s["adapter"] == "svs":
+            report["filters"] = [i.get("name") for i in soup.select("main [name]")][:55]
+            report["listing_count"] = len(soup.select('a[href*="/cabinet/cabinet/"]'))
+            report["nav"] = [
+                a["href"]
+                for a in soup.select("a[href]")
+                if "plan du site" in a.get_text(" ", strip=True).lower()
+                or "sitemap" in a["href"]
+            ][:5]
+            try:
+                from xml.etree import ElementTree
+
+                xml = ElementTree.fromstring(c.get(c.base + "/sitemap.xml"))
+                report["sitemap"] = [
+                    x.text for x in xml.findall(".//{*}sitemap/{*}loc")
+                ][:20]
+                report["profiles_in_sitemap"] = sum(
+                    "/cabinet/cabinet/" in str(x.text) for x in xml.findall(".//{*}loc")
+                )
+            except Exception as e:
+                report["errors"].append(str(e))
         urls = []
         for a in soup.select("a[href]"):
             u = urljoin(s["url"], a["href"]).split("#")[0]
@@ -55,7 +101,7 @@ def audit(s, clients):
             try:
                 page = soup if u == s["url"] else BeautifulSoup(c.get(u), "html.parser")
                 report["terms"][u] = [
-                    m.group()
+                    re.sub(r"\S+@\S+|(?:\d[ .()-]*){7,}", "[…]", m.group())
                     for m in re.finditer(
                         r".{0,80}(?:" + RIGHTS.pattern + r").{0,160}",
                         page.get_text(" ", strip=True),
@@ -79,6 +125,7 @@ if __name__ == "__main__":
         for p in Path("scraping/countries").glob("*/config.json")
         for s in json.loads(p.read_text())["sources"]
     }
+    sources = {u: s for u, s in sources.items() if not s.get("skip_audit")}
     with ThreadPoolExecutor(4) as pool:
         results = list(pool.map(lambda s: audit(s, clients), sources.values()))
     Path("audit.json").write_text(json.dumps(results, ensure_ascii=False, indent=2))

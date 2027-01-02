@@ -56,7 +56,7 @@
     },
     {
       "id": "geofabrik",
-      "url": "https://download.geofabrik.de/europe/switzerland.html",
+      "url": "https://download.geofabrik.de/europe/switzerland/index.html",
       "priority": 10,
       "confidence": 65,
       "coverage": "OSM amenity=veterinary",
