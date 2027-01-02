@@ -1,0 +1,35 @@
+name: Veterinary open data staging
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['scraping/requests/bulk']
+permissions:
+  contents: read
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        market: [CA-QC, CH]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scraping/requirements.txt pyarrow==21.0.0 pyrage
+      - run: python -m scraping.adapters.overture ${{ matrix.market }} staging
+      - if: always() && hashFiles('staging/**/*') != ''
+        run: python -m scraping.seal staging staging.age
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('staging.age') != ''
+        with:
+          name: bulk-${{ matrix.market }}
+          path: staging.age
+          retention-days: 30

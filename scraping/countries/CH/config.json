@@ -102,8 +102,8 @@
       "coverage": "open data",
       "refresh_days": 30,
       "policy": {
-        "status": "review",
-        "reason": "Évaluation de la licence requise",
+        "status": "robots",
+        "reason": "robots excludes regional download",
         "evidence": "https://download.openstreetmap.fr/extracts/europe/",
         "checked": "2027-01-02"
       }
@@ -114,44 +114,31 @@
       "adapter": "overture",
       "priority": 10,
       "confidence": 65,
-      "coverage": "open data",
+      "coverage": "Overture Places, veterinary_care",
       "refresh_days": 30,
       "policy": {
-        "status": "review",
-        "reason": "Évaluation de la licence requise",
-        "evidence": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&delimiter=/&prefix=release/",
-        "checked": "2027-01-02"
-      }
-    },
-    {
-      "id": "overture-license",
-      "url": "https://docs.overturemaps.org/attribution/",
-      "adapter": "terms",
-      "priority": 10,
-      "confidence": 65,
-      "coverage": "open data",
-      "refresh_days": 30,
-      "policy": {
-        "status": "review",
-        "reason": "Évaluation de la licence requise",
-        "evidence": "https://docs.overturemaps.org/attribution/",
-        "checked": "2027-01-02"
-      }
-    },
-    {
-      "id": "overture-stac",
-      "url": "https://stac.overturemaps.org/catalog.json",
-      "adapter": "stac",
-      "priority": 10,
-      "confidence": 65,
-      "coverage": "open data",
-      "refresh_days": 30,
-      "policy": {
-        "status": "review",
-        "reason": "Évaluation de la licence requise",
-        "evidence": "https://stac.overturemaps.org/catalog.json",
-        "checked": "2027-01-02"
-      }
+        "status": "approved",
+        "checked": "2027-01-02",
+        "expires": "2027-03-31",
+        "reason": "Open data staging only. Retain source credits and licenses. No outreach.",
+        "license": "CDLA-Permissive-2.0, Apache-2.0, CC0-1.0 per provider",
+        "evidence": "https://docs.overturemaps.org/attribution/#places",
+        "scope": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&delimiter=/&prefix=release/",
+        "marketing": false
+      },
+      "version": "2026-12-16.0",
+      "delay": 0.15,
+      "concurrency": 2,
+      "attribution": "Overture Maps Foundation, Places 2026-12-16.0, see NOTICE.md",
+      "categories": [
+        "veterinary_care",
+        "veterinarian",
+        "animal_hospital",
+        "animal_physical_therapy",
+        "emergency_pet_hospital",
+        "holistic_animal_care",
+        "pet_hospice"
+      ]
     },
     {
       "id": "osm-bbbike",
@@ -162,26 +149,17 @@
       "coverage": "open data",
       "refresh_days": 30,
       "policy": {
-        "status": "review",
-        "reason": "Évaluation de la licence requise",
+        "status": "robots",
+        "reason": "HTTP 404",
         "evidence": "https://download.bbbike.org/osm/bbbike/Zurich/",
         "checked": "2027-01-02"
       }
-    },
-    {
-      "id": "osm-license",
-      "url": "https://www.openstreetmap.org/copyright",
-      "adapter": "terms",
-      "priority": 10,
-      "confidence": 65,
-      "coverage": "open data",
-      "refresh_days": 30,
-      "policy": {
-        "status": "review",
-        "reason": "Évaluation de la licence requise",
-        "evidence": "https://www.openstreetmap.org/copyright",
-        "checked": "2027-01-02"
-      }
     }
+  ],
+  "bbox": [
+    5.9,
+    45.8,
+    10.6,
+    47.9
   ]
 }
