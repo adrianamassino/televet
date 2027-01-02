@@ -50,7 +50,19 @@
         "reason": "Conditions d’utilisation, usage public ou commercial interdit",
         "evidence": "https://www.omvq.qc.ca/conditions-utilisation.html",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "amvpq",
@@ -65,7 +77,19 @@
         "reason": "Page associative, aucun droit de collecte en masse établi",
         "evidence": "https://www.amvpq.ca/",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "avmac",
@@ -80,7 +104,19 @@
         "reason": "Annuaire petits animaux, tous droits réservés, réutilisation à confirmer",
         "evidence": "https://avmac.org/petits-animaux",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "essorvet",
@@ -95,7 +131,19 @@
         "reason": "Liste et spécialités disponibles, pas de licence de réutilisation identifiée",
         "evidence": "https://essorvet.ca/trouver-un-etablissement/",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "globalvet",
@@ -110,7 +158,19 @@
         "reason": "Domaine canonique accessible, droits réservés",
         "evidence": "https://globalvet.ca/",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "daubigny",
@@ -125,7 +185,19 @@
         "reason": "Réseau avec avis de copyright, réutilisation à confirmer",
         "evidence": "https://www.groupedaubigny.ca/a-propos-de-nous/cliniques-et-hopitaux",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "monvet",
@@ -140,7 +212,19 @@
         "reason": "Répertoire du groupe, droits réservés",
         "evidence": "https://monvet.com/cliniques/",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "passionimo",
@@ -155,7 +239,19 @@
         "reason": "Autorisation écrite requise pour la diffusion",
         "evidence": "https://passionimo.ca/avis-legal/",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "vetstrategy",
@@ -170,7 +266,19 @@
         "reason": "Province listing, all rights reserved",
         "evidence": "https://www.vetstrategy.com/our-clinics/quebec/",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "univet",
@@ -185,7 +293,19 @@
         "reason": "Recherche régionale, droits réservés",
         "evidence": "https://www.univet.ca/fr/trouver-un-veterinaire/",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "animaplus",
@@ -200,7 +320,19 @@
         "reason": "Page française accessible, pas de licence ouverte établie",
         "evidence": "https://www.anima-plus.com/fr-ca",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "accesvet",
@@ -215,7 +347,19 @@
         "reason": "Page de Blainville, périmètre et droits à confirmer",
         "evidence": "https://www.accesvet.com/fr-ca",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "aveq",
@@ -231,7 +375,19 @@
         "evidence": "https://www.aveq.ca/fr/",
         "checked": "2027-01-02"
       },
-      "skip_audit": true
+      "skip_audit": true,
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "donneesqc",
@@ -262,7 +418,19 @@
         "reason": "Service de micropuces, compte premium, aucun export ouvert identifié",
         "evidence": "https://identrac.ca/",
         "checked": "2027-01-02"
-      }
+      },
+      "card": "article, .clinic, .clinique, .location, .etablissement",
+      "selectors": {
+        "name": "h2,h3,h4",
+        "address": "address,.address,.adresse",
+        "website": ".website"
+      },
+      "patterns": {
+        "postal_code": "\\b([GHJ]\\d[A-Z]\\s?\\d[A-Z]\\d)\\b",
+        "phone": "(\\(?\\d{3}\\)?[. -]\\d{3}[. -]\\d{4})",
+        "email": "([\\w.+-]+@[\\w.-]+\\.[a-z]+)"
+      },
+      "next_text": "Suivant"
     },
     {
       "id": "geofabrik",
@@ -324,11 +492,11 @@
         "status": "approved",
         "checked": "2027-01-02",
         "expires": "2027-03-31",
-        "reason": "Open data staging only. Retain source credits and licenses. No outreach.",
+        "reason": "Restricted professional contacts for review only. Retain attribution and licences. No outreach or presumed consent.",
         "license": "CDLA-Permissive-2.0, Apache-2.0, CC0-1.0 per provider",
         "evidence": "https://docs.overturemaps.org/attribution/#places",
         "scope": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&delimiter=/&prefix=release/",
-        "marketing": false
+        "marketing": true
       },
       "version": "2026-12-16.0",
       "delay": 0.15,
@@ -364,32 +532,6 @@
         "evidence": "https://download.bbbike.org/osm/bbbike/Montreal/",
         "checked": "2027-01-02"
       }
-    },
-    {
-      "id": "repertoire-des-municipalites-du-quebec",
-      "priority": 7,
-      "coverage": "municipalités",
-      "url": "https://www.donneesquebec.ca/recherche/dataset/repertoire-des-municipalites-du-quebec",
-      "adapter": "metadata",
-      "confidence": 90,
-      "refresh_days": 90,
-      "policy": {
-        "status": "review",
-        "reason": "licence à vérifier"
-      }
-    },
-    {
-      "id": "decoupages-administratifs",
-      "priority": 7,
-      "coverage": "municipalités",
-      "url": "https://www.donneesquebec.ca/recherche/dataset/decoupages-administratifs",
-      "adapter": "metadata",
-      "confidence": 90,
-      "refresh_days": 90,
-      "policy": {
-        "status": "review",
-        "reason": "licence à vérifier"
-      }
     }
   ],
   "bbox": [
@@ -397,5 +539,59 @@
     44.9,
     -57,
     62.7
+  ],
+  "number": "^\\s*(\\d+\\w?)\\b",
+  "home": "\\b(domicile|home visits?|house calls?|chez vous|hausbesuche?|zu hause|domicilio)\\b",
+  "species": {
+    "equine": "équ[in]|equine|pferd|chevaux",
+    "companion": "petits animaux|kleintier|small animal",
+    "NAC": "exoti|\\bnac\\b",
+    "livestock": "animaux de production|bovin|nutztier"
+  },
+  "person": "^(dre?\\.?\\s+(?:m[ée]d\\.?\\s+v[ée]t\\.?\\s+)?)([^,/]+)",
+  "facility": "clinique|clinic|hospital|h[oô]pital|cabinet|tierarztpraxis|tierklinik|tierpraxis|tierzentrum|klinik|ospedale|ambulatorio|studio veterinario|tiermedizin|centre v[ée]t|bureau v[ée]t|services? v[ée]t|praxis|tier[äa]rzte|t[i]erspital|centro veterinario",
+  "professional": "v[ée]t[ée]rinaire|veterinary|tierarzt|tierärztin|veterinari[oa]",
+  "exclude": "bureaux administratifs|toilettage|élevage|taxi|toiletteur|garderie|zoofach|chatterie|éducation canine|dog training",
+  "references": [
+    {
+      "id": "municipalities",
+      "url": "https://donneesouvertes.affmunqc.net/repertoire/MUN.csv",
+      "hosts": [
+        "diffusion.mern.gouv.qc.ca",
+        "diffusion.mrn.gouv.qc.ca",
+        "diffusion.mffp.gouv.qc.ca",
+        "diffusion.mrnf.gouv.qc.ca",
+        "www.donneesquebec.ca"
+      ],
+      "policy": {
+        "status": "approved",
+        "reason": "Administrative codes and regions only",
+        "evidence": "https://www.donneesquebec.ca/recherche/dataset/repertoire-des-municipalites-du-quebec",
+        "checked": "2027-01-02",
+        "expires": "2027-03-31",
+        "scope": "https://donneesouvertes.affmunqc.net/repertoire/MUN.csv",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "boundaries",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/decoupages-administratifs/resource/b368d470-71d6-40a2-8457-e4419de2f9c0",
+      "hosts": [
+        "diffusion.mern.gouv.qc.ca",
+        "diffusion.mrn.gouv.qc.ca",
+        "diffusion.mffp.gouv.qc.ca",
+        "diffusion.mrnf.gouv.qc.ca",
+        "www.donneesquebec.ca"
+      ],
+      "policy": {
+        "status": "approved",
+        "reason": "Administrative codes and regions only",
+        "evidence": "https://www.donneesquebec.ca/recherche/dataset/decoupages-administratifs",
+        "checked": "2027-01-02",
+        "expires": "2027-03-31",
+        "scope": "https://www.donneesquebec.ca/recherche/dataset/decoupages-administratifs/resource/b368d470-71d6-40a2-8457-e4419de2f9c0",
+        "license": "CC BY 4.0"
+      }
+    }
   ]
 }

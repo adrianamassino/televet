@@ -1,0 +1,25 @@
+name: Quebec geographic references
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['scraping/adapters/quebec.py']
+permissions:
+  contents: read
+jobs:
+  regions:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install -r scraping/requirements.txt geopandas pyogrio
+      - run: python -m scraping.adapters.quebec
+      - run: cp scraping/NOTICE.md geography/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qc-regions
+          path: geography/
+          retention-days: 30

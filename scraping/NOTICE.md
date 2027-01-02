@@ -16,3 +16,9 @@ Retain this notice, provider metadata, and the accompanying license texts when s
 - Data from [OpenTravel Alliance](https://opentravel.org/). Available under [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/).
 - Data from [Foursquare](https://foursquare.com/). Copyright 2024 Foursquare Labs, Inc. All rights reserved. Available under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Foursquare data was transformed to the Overture schema. Changed: 2026-03-18. [NOTICE.txt](https://opensource.foursquare.com/places-notice-txt/).
 - Data from [AllThePlaces](https://alltheplaces.xyz/). Available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
+
+## Québec — codes and simplified administrative boundaries
+Used for geographic joins, modified by selection and simplification. Accessed 2027-01-02.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+* Ministère des Affaires municipales et de l'Habitation, [Répertoire des municipalités du Québec](https://www.donneesquebec.ca/recherche/dataset/repertoire-des-municipalites-du-quebec), Données Québec.
+* Ministère des Ressources naturelles et des Forêts, [Découpages administratifs](https://www.donneesquebec.ca/recherche/dataset/decoupages-administratifs), Données Québec.

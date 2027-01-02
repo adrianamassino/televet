@@ -120,11 +120,11 @@
         "status": "approved",
         "checked": "2027-01-02",
         "expires": "2027-03-31",
-        "reason": "Open data staging only. Retain source credits and licenses. No outreach.",
+        "reason": "Restricted professional contacts for review only. Retain attribution and licences. No outreach or presumed consent.",
         "license": "CDLA-Permissive-2.0, Apache-2.0, CC0-1.0 per provider",
         "evidence": "https://docs.overturemaps.org/attribution/#places",
         "scope": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&delimiter=/&prefix=release/",
-        "marketing": false
+        "marketing": true
       },
       "version": "2026-12-16.0",
       "delay": 0.15,
@@ -161,5 +161,45 @@
     45.8,
     10.6,
     47.9
-  ]
+  ],
+  "region_map": {
+    "CH-AG": "Argovie",
+    "CH-AR": "Appenzell Rhodes-Extérieures",
+    "CH-AI": "Appenzell Rhodes-Intérieures",
+    "CH-BL": "Bâle-Campagne",
+    "CH-BS": "Bâle-Ville",
+    "CH-BE": "Berne",
+    "CH-FR": "Fribourg",
+    "CH-GE": "Genève",
+    "CH-GL": "Glaris",
+    "CH-GR": "Grisons",
+    "CH-JU": "Jura",
+    "CH-LU": "Lucerne",
+    "CH-NE": "Neuchâtel",
+    "CH-NW": "Nidwald",
+    "CH-OW": "Obwald",
+    "CH-SG": "Saint-Gall",
+    "CH-SH": "Schaffhouse",
+    "CH-SZ": "Schwytz",
+    "CH-SO": "Soleure",
+    "CH-TG": "Thurgovie",
+    "CH-TI": "Ticino",
+    "CH-UR": "Uri",
+    "CH-VS": "Valais",
+    "CH-VD": "Vaud",
+    "CH-ZG": "Zoug",
+    "CH-ZH": "Zurich"
+  },
+  "number": "\\b(\\d+\\w?)$",
+  "home": "\\b(domicile|home visits?|house calls?|chez vous|hausbesuche?|zu hause|domicilio)\\b",
+  "species": {
+    "equine": "équ[in]|equine|pferd|chevaux",
+    "companion": "petits animaux|kleintier|small animal",
+    "NAC": "exoti|\\bnac\\b",
+    "livestock": "animaux de production|bovin|nutztier"
+  },
+  "person": "^(dre?\\.?\\s+(?:m[ée]d\\.?\\s+v[ée]t\\.?\\s+)?)([^,/]+)",
+  "facility": "clinique|clinic|hospital|h[oô]pital|cabinet|tierarztpraxis|tierklinik|tierpraxis|tierzentrum|klinik|ospedale|ambulatorio|studio veterinario|tiermedizin|centre v[ée]t|bureau v[ée]t|services? v[ée]t|praxis|tier[äa]rzte|t[i]erspital|centro veterinario",
+  "professional": "v[ée]t[ée]rinaire|veterinary|tierarzt|tierärztin|veterinari[oa]",
+  "exclude": "bureaux administratifs|toilettage|élevage|taxi|toiletteur|garderie|zoofach|chatterie|éducation canine|dog training"
 }
