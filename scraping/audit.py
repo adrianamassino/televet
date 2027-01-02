@@ -39,8 +39,66 @@ def audit(s, clients):
         )
         if s["adapter"] in ("overture", "stac"):
             report["metadata"] = body.decode()[:1700]
+        if s["adapter"] == "stac":
+            version = json.loads(body)["latest"]
+            for theme in ["places", "divisions"]:
+                root = c.base + "/" + version + "/"
+                doc = json.loads(c.get(root + "catalog.json"))
+                report["catalog_links"] = [
+                    i["href"] for i in doc["links"] if i["rel"] == "child"
+                ]
+                for level in range(3):
+                    target = next(
+                        (
+                            i
+                            for i in doc["links"]
+                            if i["rel"] == "child" and theme in i["href"]
+                        ),
+                        None,
+                    )
+                    if not target:
+                        break
+                    root = urljoin(root, target["href"])
+                    doc = json.loads(c.get(root))
+                    report[theme + str(level)] = [
+                        root,
+                        list(doc),
+                        doc.get("license"),
+                        [
+                            i["href"]
+                            for i in doc["links"]
+                            if i["rel"] in ("child", "item")
+                        ][:3],
+                        str(doc.get("assets", ""))[:500],
+                    ]
+        if s["adapter"] == "overture":
+            from xml.etree import ElementTree
+
+            for group in [
+                "theme=places/type=place",
+                "theme=divisions/type=division_area",
+            ]:
+                xml = ElementTree.fromstring(
+                    c.get(
+                        c.base
+                        + "/?list-type=2&prefix=release/2026-12-16.0/"
+                        + group
+                        + "/"
+                    )
+                )
+                keys = [i.text for i in xml.findall(".//{*}Key")]
+                report[group] = [len(keys), keys[:1]]
+                if keys:
+                    c.check(c.base + "/" + keys[0])
         if s["adapter"] == "terms":
-            report["policies"] = soup.get_text(" ", strip=True)[:4600]
+            report["policies"] = (
+                " ".join(
+                    h.parent.get_text(" ", strip=True)[:1800]
+                    for h in soup.select("h2,h3")
+                    if h.get_text(strip=True).startswith(("Places", "Divisions"))
+                )
+                or soup.get_text(" ", strip=True)[-4900:]
+            )
         if s.get("dataset"):
             c.check(s["dataset"])
         if s["adapter"] == "catalog":
@@ -129,13 +187,22 @@ def audit(s, clients):
 
 
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", nargs="*")
+    only = parser.parse_args().only
     clients = Clients()
     sources = {
         s["url"]: s
         for p in Path("scraping/countries").glob("*/config.json")
         for s in json.loads(p.read_text())["sources"]
     }
-    sources = {u: s for u, s in sources.items() if not s.get("skip_audit")}
+    sources = {
+        u: s
+        for u, s in sources.items()
+        if not s.get("skip_audit") and (not only or s["id"] in only)
+    }
     with ThreadPoolExecutor(4) as pool:
         results = list(pool.map(lambda s: audit(s, clients), sources.values()))
     Path("audit.json").write_text(json.dumps(results, ensure_ascii=False, indent=2))

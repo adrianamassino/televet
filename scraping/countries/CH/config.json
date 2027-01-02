@@ -53,7 +53,12 @@
       "detail_path": "/cabinet/cabinet/",
       "next_text": "Afficher plus",
       "total": "Filtrer les résultats\\s*\\(([\\d\\s]+)\\)",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Impressum sans licence explicite de réutilisation en masse. Analyse locale de la copie fournie uniquement",
+        "evidence": "https://www.gstsvs.ch/fr/impressum",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "geofabrik",
@@ -64,7 +69,12 @@
       "refresh_days": 30,
       "adapter": "pbf",
       "dataset": "https://download.geofabrik.de/europe/switzerland-latest.osm.pbf",
-      "skip_audit": true
+      "policy": {
+        "status": "robots",
+        "reason": "robots.txt exclut le téléchargement .osm.pbf",
+        "evidence": "https://download.geofabrik.de/europe/switzerland-latest.osm.pbf",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "overpass",
@@ -76,7 +86,12 @@
       "adapter": "overpass",
       "dataset": "https://overpass-api.de/api/interpreter",
       "area": "CH",
-      "skip_audit": true
+      "policy": {
+        "status": "robots",
+        "reason": "robots.txt exclut /api/interpreter",
+        "evidence": "https://overpass-api.de/api/interpreter",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "osmfr",
@@ -85,7 +100,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://download.openstreetmap.fr/extracts/europe/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "overture",
@@ -94,7 +115,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&delimiter=/&prefix=release/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "overture-license",
@@ -103,7 +130,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://docs.overturemaps.org/attribution/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "overture-stac",
@@ -112,7 +145,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://stac.overturemaps.org/catalog.json",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "osm-bbbike",
@@ -121,7 +160,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://download.bbbike.org/osm/bbbike/Zurich/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "osm-license",
@@ -130,7 +175,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://www.openstreetmap.org/copyright",
+        "checked": "2027-01-02"
+      }
     }
   ]
 }

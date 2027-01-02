@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r scraping/requirements.txt
-      - run: python -m scraping.audit
+      - run: python -m scraping.audit --only overture overture-stac overture-license
       - uses: actions/upload-artifact@v4
         with:
           name: source-policy-audit

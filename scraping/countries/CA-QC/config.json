@@ -45,7 +45,12 @@
       "coverage": "ordre professionnel",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "denied",
+        "reason": "Conditions d’utilisation, usage public ou commercial interdit",
+        "evidence": "https://www.omvq.qc.ca/conditions-utilisation.html",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "amvpq",
@@ -55,7 +60,12 @@
       "coverage": "membres",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Page associative, aucun droit de collecte en masse établi",
+        "evidence": "https://www.amvpq.ca/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "avmac",
@@ -65,7 +75,12 @@
       "coverage": "membres",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Annuaire petits animaux, tous droits réservés, réutilisation à confirmer",
+        "evidence": "https://avmac.org/petits-animaux",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "essorvet",
@@ -75,7 +90,12 @@
       "coverage": "répertoire",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Liste et spécialités disponibles, pas de licence de réutilisation identifiée",
+        "evidence": "https://essorvet.ca/trouver-un-etablissement/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "globalvet",
@@ -85,7 +105,12 @@
       "coverage": "réseau",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Domaine canonique accessible, droits réservés",
+        "evidence": "https://globalvet.ca/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "daubigny",
@@ -95,7 +120,12 @@
       "coverage": "réseau",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Réseau avec avis de copyright, réutilisation à confirmer",
+        "evidence": "https://www.groupedaubigny.ca/a-propos-de-nous/cliniques-et-hopitaux",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "monvet",
@@ -105,7 +135,12 @@
       "coverage": "réseau",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Répertoire du groupe, droits réservés",
+        "evidence": "https://monvet.com/cliniques/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "passionimo",
@@ -115,7 +150,12 @@
       "coverage": "réseau",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "denied",
+        "reason": "Autorisation écrite requise pour la diffusion",
+        "evidence": "https://passionimo.ca/avis-legal/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "vetstrategy",
@@ -125,7 +165,12 @@
       "coverage": "réseau",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Province listing, all rights reserved",
+        "evidence": "https://www.vetstrategy.com/our-clinics/quebec/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "univet",
@@ -135,7 +180,12 @@
       "coverage": "réseau",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Recherche régionale, droits réservés",
+        "evidence": "https://www.univet.ca/fr/trouver-un-veterinaire/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "animaplus",
@@ -145,7 +195,12 @@
       "coverage": "réseau",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Page française accessible, pas de licence ouverte établie",
+        "evidence": "https://www.anima-plus.com/fr-ca",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "accesvet",
@@ -155,16 +210,27 @@
       "coverage": "réseau",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "review",
+        "reason": "Page de Blainville, périmètre et droits à confirmer",
+        "evidence": "https://www.accesvet.com/fr-ca",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "aveq",
       "url": "https://www.aveq.ca/fr/",
       "priority": 6,
-      "confidence": 80,
-      "coverage": "équins",
+      "confidence": 0,
+      "coverage": "hors sujet",
       "refresh_days": 30,
       "adapter": "cards",
+      "policy": {
+        "status": "unrelated",
+        "reason": "Association des véhicules électriques, pas un annuaire vétérinaire",
+        "evidence": "https://www.aveq.ca/fr/",
+        "checked": "2027-01-02"
+      },
       "skip_audit": true
     },
     {
@@ -176,7 +242,12 @@
       "refresh_days": 30,
       "adapter": "catalog",
       "search": "https://www.donneesquebec.ca/recherche/api/3/action/package_search",
-      "skip_audit": true
+      "policy": {
+        "status": "robots",
+        "reason": "robots.txt exclut package_search, licence à vérifier par jeu de données",
+        "evidence": "https://www.donneesquebec.ca/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "identrac",
@@ -186,7 +257,12 @@
       "coverage": "identité et périmètre à confirmer",
       "refresh_days": 30,
       "adapter": "cards",
-      "skip_audit": true
+      "policy": {
+        "status": "restricted",
+        "reason": "Service de micropuces, compte premium, aucun export ouvert identifié",
+        "evidence": "https://identrac.ca/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "geofabrik",
@@ -197,7 +273,12 @@
       "refresh_days": 30,
       "adapter": "pbf",
       "dataset": "https://download.geofabrik.de/north-america/canada/quebec-latest.osm.pbf",
-      "skip_audit": true
+      "policy": {
+        "status": "robots",
+        "reason": "robots.txt exclut le téléchargement .osm.pbf",
+        "evidence": "https://download.geofabrik.de/north-america/canada/quebec-latest.osm.pbf",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "overpass",
@@ -209,7 +290,12 @@
       "adapter": "overpass",
       "dataset": "https://overpass-api.de/api/interpreter",
       "area": "CA-QC",
-      "skip_audit": true
+      "policy": {
+        "status": "robots",
+        "reason": "robots.txt exclut /api/interpreter",
+        "evidence": "https://overpass-api.de/api/interpreter",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "osmfr",
@@ -218,7 +304,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://download.openstreetmap.fr/extracts/north-america/canada/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "overture",
@@ -227,7 +319,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&delimiter=/&prefix=release/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "overture-license",
@@ -236,7 +334,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://docs.overturemaps.org/attribution/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "overture-stac",
@@ -245,7 +349,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://stac.overturemaps.org/catalog.json",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "osm-bbbike",
@@ -254,7 +364,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://download.bbbike.org/osm/bbbike/Montreal/",
+        "checked": "2027-01-02"
+      }
     },
     {
       "id": "osm-license",
@@ -263,7 +379,13 @@
       "priority": 10,
       "confidence": 65,
       "coverage": "open data",
-      "refresh_days": 30
+      "refresh_days": 30,
+      "policy": {
+        "status": "review",
+        "reason": "Évaluation de la licence requise",
+        "evidence": "https://www.openstreetmap.org/copyright",
+        "checked": "2027-01-02"
+      }
     }
   ]
 }
